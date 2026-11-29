@@ -58,38 +58,49 @@ header{max-width:640px; margin:0 auto; padding:12px 16px 0}
 .row .cb{margin-top:3px}
 .row .cb .bdg{font-size:9.5px; padding:1px 6px}
 
-/* ---------- 직접 조합기 ---------- */
+/* ---------- 정밀 후보 (선택 상태) ---------- */
 .hint{font-size:11px; color:var(--faint); margin:-3px 0 6px}
-.crow{cursor:pointer; align-items:flex-start; -webkit-tap-highlight-color:transparent}
-.crow.sel{background:rgba(156,140,255,.07); box-shadow:inset 2px 0 0 var(--violet)}
-.crow .chips{display:flex; flex-wrap:wrap; gap:5px; margin-top:6px}
-.chip{font-size:11px; font-weight:700; padding:4px 8px; border-radius:99px; border:1px solid var(--line); background:var(--card2); color:#cfd5e0; white-space:nowrap; line-height:1.25}
-.chip:active{opacity:.8}
+.card.cardcand{padding:0; overflow:hidden}
+.cardcand .row{padding:11px 14px; align-items:flex-start; cursor:pointer; border-left:3px solid transparent; transition:background .16s ease, border-color .16s ease; -webkit-tap-highlight-color:transparent}
+.cardcand .row:last-child{border-bottom:none}
+.cardcand .row.sel{background:rgba(156,140,255,.06); border-left-color:var(--violet)}
+.cardcand .row .t{font-size:14px}
+.crow .chips{display:flex; flex-wrap:wrap; gap:5px; margin-top:7px}
+.chip{font-size:11px; font-weight:700; padding:4px 9px; border-radius:99px; border:1px solid #2a3042; background:#141824; color:#cfd5e0; white-space:nowrap; line-height:1.25; transition:background .14s ease, border-color .14s ease, color .14s ease}
+.chip:active{opacity:.85}
 .chip.up{color:#b9aeff}
-.chip.on{background:rgba(156,140,255,.20); border-color:var(--violet); color:#ddd7ff}
-.chip.on::before{content:"\2713 "; font-weight:800}
-.cbar{display:none; position:fixed; left:0; right:0; bottom:calc(64px + env(safe-area-inset-bottom)); z-index:25; padding:0 10px}
-.cbar .in{max-width:620px; margin:0 auto; background:#12151f; border:1px solid #2d3250; border-radius:14px; padding:9px 11px 10px; box-shadow:0 -8px 26px rgba(0,0,0,.55)}
-.cbTop{display:flex; align-items:center; gap:8px}
-.cbSel{font-size:11.5px; font-weight:800; color:#c6bcff; background:rgba(156,140,255,.15); border:1px solid rgba(156,140,255,.45); padding:2px 8px; border-radius:99px; white-space:nowrap}
-.cbOdds{font-size:15px; font-weight:800; color:var(--amber); margin-left:auto; letter-spacing:-.01em}
-.cbEv{font-size:11.5px; font-weight:800; white-space:nowrap}
-.cbMid{display:flex; align-items:center; gap:8px; margin-top:8px}
-.cbStake{display:flex; align-items:center; gap:6px}
-.cbStake button{width:32px; height:32px; border-radius:9px; background:var(--card2); border:1px solid var(--line); font-size:17px; font-weight:700}
-.cbStake button:active{background:var(--line)}
-.cbStake .amt{min-width:74px; text-align:center; font-size:13.5px; font-weight:800}
-.cbPay{margin-left:auto; text-align:right; font-size:10.5px; color:var(--muted); font-weight:600; line-height:1.2}
-.cbPay b{display:block; font-size:14px; color:var(--text); margin-top:1px}
-.cbWarn{margin-top:7px; font-size:10.5px; font-weight:800; color:#ffb3b8; background:rgba(240,97,109,.12); border:1px solid rgba(240,97,109,.5); border-radius:8px; padding:4px 8px}
-.cbBot{display:flex; gap:7px; margin-top:8px}
-.cbBot button{flex:1; padding:9px; border-radius:10px; font-weight:800; font-size:13px}
-.cbCopy{background:var(--violet); color:#12131a}
-.cbCopy.copied{background:var(--teal); color:#08110f}
-.cbCopy:disabled{background:var(--card2); color:var(--faint)}
-.cbReset{flex:0 0 82px; background:var(--card2); border:1px solid var(--line); color:var(--muted)}
-.cbFlash{display:none; font-size:10.5px; font-weight:800; color:var(--amber); text-align:center; margin-top:6px}
-body.has-combo{padding-bottom:250px}
+.chip.on{background:var(--violet); border-color:var(--violet); color:#fff; font-weight:800}
+.chip.on::before{content:"\2713 "; font-weight:900}
+
+/* ---------- 슬림 플로팅 조합 바 ---------- */
+.cbar{display:none; position:fixed; left:0; right:0; bottom:calc(70px + env(safe-area-inset-bottom)); z-index:25; padding:0 10px}
+.cbar .in{max-width:620px; margin:0 auto; background:#10131c; border:1px solid #2a3050; border-radius:14px; padding:8px 10px 9px; box-shadow:0 -6px 20px rgba(0,0,0,.5)}
+.sl1{display:flex; align-items:center; gap:6px; font-size:11px; font-weight:800; color:var(--muted); min-width:0}
+.sl1 .p{flex:0 0 auto; color:#c6bcff; background:rgba(156,140,255,.14); border:1px solid rgba(156,140,255,.4); padding:1px 7px; border-radius:99px; white-space:nowrap}
+.sl1 .o{flex:0 0 auto; color:var(--amber); font-size:12.5px; letter-spacing:-.01em}
+.sl1 .e{flex:0 0 auto; font-size:11px}
+.sl1 .pay{margin-left:auto; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.sl1 .rst{flex:0 0 auto; font-size:10.5px; font-weight:800; color:var(--faint); padding:2px 6px; border-radius:7px; border:1px solid var(--line); background:var(--card2); white-space:nowrap}
+.sl2{display:flex; align-items:center; gap:5px; margin-top:7px}
+.cin{display:flex; align-items:center; flex:1 1 84px; min-width:0; height:36px; background:#0b0e16; border:1px solid #2a3042; border-radius:10px; padding:0 8px}
+.cin input, .pcin input{flex:1; min-width:0; width:100%; background:none; border:none; outline:none; color:#fff; font-size:14px; font-weight:800; text-align:right; font-variant-numeric:tabular-nums; -moz-appearance:textfield}
+.cin input::-webkit-outer-spin-button, .cin input::-webkit-inner-spin-button, .pcin input::-webkit-outer-spin-button, .pcin input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+.cin span, .pcin span{flex:0 0 auto; font-size:10.5px; color:var(--muted); margin-left:3px; font-weight:700}
+.cstep{flex:0 0 34px; height:36px; border-radius:10px; background:var(--card2); border:1px solid var(--line); font-size:16px; font-weight:800; color:#cfd5e0}
+.cstep:active{background:var(--line)}
+.csend{flex:0 0 auto; height:36px; padding:0 12px; border-radius:10px; background:var(--amber); color:#141005; font-size:12.5px; font-weight:900; letter-spacing:-.03em; white-space:nowrap}
+.csend:active{opacity:.88}
+.csend.done{background:var(--teal); color:#08110f}
+.csend:disabled{background:var(--card2); color:var(--faint)}
+body.has-combo{padding-bottom:184px}
+
+/* ---------- 토스트 ---------- */
+#toast{position:fixed; left:50%; bottom:calc(76px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(12px); z-index:40; width:calc(100% - 28px); max-width:380px; display:flex; align-items:center; gap:9px; background:#1b2030; border:1px solid rgba(255,176,32,.45); color:#fff; border-radius:12px; padding:10px 12px; font-size:12px; font-weight:700; line-height:1.38; box-shadow:0 10px 30px rgba(0,0,0,.55); opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease}
+#toast.show{opacity:1; transform:translateX(-50%) translateY(0); pointer-events:auto}
+#toast .tmsg{flex:1; min-width:0; word-break:keep-all}
+#toast .tshare{flex:0 0 auto; background:var(--amber); color:#141005; font-weight:900; font-size:11.5px; padding:6px 10px; border-radius:8px}
+body.has-combo #toast{bottom:calc(184px + env(safe-area-inset-bottom))}
+
 
 /* ---------- tabs ---------- */
 nav.tabs{position:fixed; left:0; right:0; bottom:0; z-index:20; background:rgba(10,12,18,.97); border-top:1px solid var(--line); backdrop-filter:blur(8px)}
@@ -105,40 +116,40 @@ h2.sec{display:flex; justify-content:space-between; align-items:baseline; font-s
 h2.sec:first-child{margin-top:2px}
 h2.sec span{color:var(--faint); font-size:11px; font-weight:600}
 
-/* ---------- pick card ---------- */
-.swipe{display:flex; align-items:flex-start; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; padding-bottom:2px; scrollbar-width:none}
-.swipe::-webkit-scrollbar{display:none}
-.pick{flex:0 0 90%; scroll-snap-align:start; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:14px 15px 15px}
-.pick .hd{display:flex; justify-content:space-between; align-items:center; gap:8px}
-.pick .tagline{font-size:12px; color:var(--muted); font-weight:700}
+/* ---------- 추천 조합 셀 (세로 리스트) ---------- */
+.picklist{display:flex; flex-direction:column; gap:10px}
+.pcell{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:13px 14px 14px}
+.pcell.up{border-color:rgba(156,140,255,.34)}
+.pchd{display:flex; justify-content:space-between; align-items:center; gap:8px}
+.pcl{font-size:11.5px; font-weight:800; color:var(--muted); letter-spacing:-.01em}
 .bdg{font-size:11px; font-weight:800; padding:3px 9px; border-radius:99px; white-space:nowrap}
 .bdg.ts{background:rgba(255,176,32,.15); color:var(--amber); border:1px solid var(--amber)}
 .bdg.ta{background:rgba(107,163,245,.13); color:var(--blue); border:1px solid var(--blue)}
 .bdg.tp{background:rgba(154,163,178,.10); color:var(--muted); border:1px solid var(--faint)}
 .bdg.tu{background:rgba(156,140,255,.16); color:#c6bcff; border:1px solid var(--violet)}
-.nums .c .v3{font-size:9.5px; color:var(--faint); font-weight:700; margin-top:1px}
-.v.vio{color:#c6bcff}
-.pick .ttl{font-size:21px; font-weight:800; line-height:1.3; letter-spacing:-.025em; margin-top:8px}
-.nums{display:grid; grid-template-columns:1fr 1.18fr 1fr; gap:7px; margin-top:13px}
-.nums .c{background:var(--card2); border-radius:11px; padding:9px 4px; text-align:center}
-.nums .l{font-size:10.5px; color:var(--muted); font-weight:600}
-.nums .v{font-size:17px; font-weight:800; letter-spacing:-.02em; margin-top:1px}
-.nums .v.mono{font-size:16px}
-.v.neg{color:var(--coral)} .v.pos{color:var(--teal)} .v.amb{color:var(--amber)}
-.pts{margin-top:12px; display:flex; flex-direction:column; gap:5px}
-.pts li{list-style:none; font-size:13px; color:#cfd5e0; padding-left:14px; position:relative; line-height:1.45}
-.pts li::before{content:""; position:absolute; left:0; top:7px; width:5px; height:5px; border-radius:50%; background:var(--amber)}
-.stake{display:flex; align-items:center; gap:9px; margin-top:13px}
-.stake .btn{width:42px; height:42px; border-radius:11px; background:var(--card2); border:1px solid var(--line); font-size:20px; font-weight:700}
-.stake .btn:active{background:var(--line)}
-.stake .amt{flex:1; text-align:center; font-size:18px; font-weight:800}
-.copybtn{width:100%; margin-top:10px; padding:12px; border-radius:11px; background:var(--amber); color:#111; font-weight:800; font-size:14px}
-.copybtn:active{opacity:.85}
-.copybtn.copied{background:var(--teal)}
-.copybtn:disabled{background:var(--card2); color:var(--faint)}
-.dots{display:flex; justify-content:center; gap:6px; margin:9px 0 0}
-.dots i{width:6px; height:6px; border-radius:50%; background:var(--line)}
-.dots i.on{background:var(--amber)}
+.pcttl{font-size:16px; font-weight:800; line-height:1.34; letter-spacing:-.025em; margin-top:6px; word-break:keep-all}
+.pcnums{display:grid; grid-template-columns:1fr 1fr 1.1fr; gap:6px; margin-top:11px}
+.pcn{background:var(--card2); border-radius:10px; padding:6px 4px 7px; text-align:center; min-width:0}
+.pcn .k{display:block; font-size:9.5px; color:var(--muted); font-weight:700; letter-spacing:-.01em}
+.pcn .v{display:block; font-size:13.5px; font-weight:800; letter-spacing:-.02em; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.pcn .v.amb{color:var(--amber)}
+.pcn .s{display:block; font-size:9px; font-weight:700; color:var(--faint); margin-top:1px}
+.v.neg{color:var(--coral)} .v.pos{color:var(--teal)} .v.amb{color:var(--amber)} .v.vio{color:#c6bcff}
+.pcpts{margin-top:10px; display:flex; flex-direction:column; gap:4px}
+.pcpts li{list-style:none; font-size:12.5px; color:#c3cad8; padding-left:12px; position:relative; line-height:1.42; word-break:keep-all}
+.pcpts li::before{content:""; position:absolute; left:0; top:6px; width:4px; height:4px; border-radius:50%; background:var(--amber)}
+.pcell.up .pcpts li::before{background:var(--violet)}
+.pcbuy{display:flex; align-items:center; gap:5px; margin-top:11px}
+.pcin{display:flex; align-items:center; flex:1 1 72px; min-width:0; height:38px; background:#0b0e16; border:1px solid #2a3042; border-radius:10px; padding:0 7px}
+.pcq{display:flex; gap:3px; flex:0 0 auto}
+.pcq button{height:38px; padding:0 5px; border-radius:9px; background:var(--card2); border:1px solid var(--line); color:#cfd5e0; font-size:10.5px; font-weight:800; letter-spacing:-.02em}
+.pcq button.on{background:rgba(255,176,32,.16); border-color:rgba(255,176,32,.5); color:var(--amber)}
+.pcsend{flex:0 0 auto; height:38px; padding:0 9px; border-radius:10px; background:var(--amber); color:#141005; font-size:11.5px; font-weight:900; letter-spacing:-.04em; white-space:nowrap}
+.pcsend:active{opacity:.88}
+.pcell.up .pcsend{background:var(--violet); color:#12131a}
+.pcsend.done{background:var(--teal); color:#08110f}
+.pcsend:disabled{background:var(--card2); color:var(--faint)}
+
 
 /* ---------- 상세 분석 아코디언 ---------- */
 .adetbtn{display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; margin-top:11px; padding:9px 11px; border-radius:10px; background:var(--card2); border:1px solid var(--line); font-size:12px; font-weight:800; color:#b9c2d4; text-align:left; letter-spacing:-.01em; -webkit-tap-highlight-color:transparent}
@@ -265,12 +276,11 @@ summary{font-size:12px; color:var(--blue); font-weight:700; cursor:pointer}
       </div>
       <div class="uprow"><span class="uk">⚡ 이변·역배</span><span class="uv">2.0배↑ · 결장/상성 근거 · 5천원 소액</span></div>
     </div>
-    <h2 class="sec">오늘의 픽 분석 <span id="pickCount"></span></h2>
-    <div class="swipe" id="pickSwipe"></div>
-    <div class="dots" id="pickDots"></div>
+    <h2 class="sec">추천 조합 <span id="pickCount"></span></h2>
+    <div class="picklist" id="pickList"></div>
     <h2 class="sec">정밀 후보 <span id="candCount">0</span></h2>
     <div class="hint">경기를 눌러 조합기에 담아 (최대 3경기)</div>
-    <div class="card" id="candList"></div>
+    <div class="card cardcand" id="candList"></div>
     <h2 class="sec">전체 경기 <span id="gameCount">0</span></h2>
     <div class="card" id="gameList"></div>
   </section>
@@ -397,18 +407,94 @@ let COMBO = [];            // 직접 조합기: 경기당 1선택, 최대 3경�
 let OPT = {};              // game_no → 선택지 배열 (renderCandidates에서 갱신)
 let DEADLINE_PASSED = false;
 const COMBO_STAKE_KEY = "proto_combo_stake";
-const stakeStore = JSON.parse(localStorage.getItem("proto_stakes")||"{}");
-function getStake(p){ return stakeStore[p.id] || p.recommended_stake || 5000; }
-function setStake(p, v){
-  v = Math.max(1000, Math.min(100000, Math.round(v/1000)*1000));
-  stakeStore[p.id] = v; localStorage.setItem("proto_stakes", JSON.stringify(stakeStore));
+const PICK_STAKE_KEY = "proto_pick_stakes";
+let pickStakes = {};
+try{ pickStakes = JSON.parse(localStorage.getItem(PICK_STAKE_KEY) || "{}") || {}; }catch(e){ pickStakes = {}; }
+function clampStake(v){
+  v = Math.round(Number(v) || 0);
+  if(!isFinite(v) || v < 1000) v = 1000;
+  if(v > 100000) v = 100000;
+  return Math.round(v / 1000) * 1000;
+}
+function getPickStake(p){
+  const v = Number(pickStakes[p.id]);
+  return (isFinite(v) && v > 0) ? v : (p.recommended_stake || 5000);
+}
+function setPickStake(p, v){
+  pickStakes[p.id] = v;
+  try{ localStorage.setItem(PICK_STAKE_KEY, JSON.stringify(pickStakes)); }catch(e){}
   return v;
 }
-// 합의된 예상 적중금을 우선 쓰고, 금액을 바꾸면 비율로 다시 계산
-function payoutOf(p, stake){
-  const rec = p.recommended_stake || 0;
-  if(p.expected_payout != null && rec > 0) return Math.round((p.expected_payout * stake / rec) / 10) * 10;
-  return Math.round(stake * p.combined_odds / 10) * 10;
+// 화면에 보이는 배당 그대로 적중금을 계산한다 (베트맨 10원 단위)
+function payoutFor(stake, odds){ return Math.floor((Number(stake) || 0) * (Number(odds) || 0) / 10) * 10; }
+
+// ---- 베팅 요청 문구 ----
+function roundNoText(){
+  const m = (DATA && DATA.meta) || {};
+  const hit = String(m.round_label || "").match(/(\d+)\s*회차/);
+  if(hit) return hit[1] + "회차";
+  const r = String(m.round || "");
+  return r.length >= 3 ? parseInt(r.slice(-3), 10) + "회차" : "";
+}
+function noParen(s){ return String(s == null ? "" : s).replace(/\s*\([0-9.]+\)/g, "").replace(/\s+/g, " ").trim(); }
+// 픽의 조합 문구: 각 선택 앞에 베트맨 경기번호를 붙인다
+function pickSelText(p){
+  const parts = String(p.selection_summary || "").split(/\s*×\s*/).map(noParen);
+  const gs = Array.isArray(p.games) ? p.games : [];
+  return parts.map((t, i) => (gs[i] ? gs[i] + " " : "") + t).join(" × ");
+}
+function orderText(selText, odds, stake){
+  const rn = roundNoText();
+  return "[프로토 " + (rn ? rn + " " : "") + "배팅 요청] " + selText
+    + " · " + Number(odds).toFixed(2) + "배 · " + fmtWon(stake)
+    + " → 예상 " + fmtWon(payoutFor(stake, odds))
+    + " (베트맨 구매 진행해줘)";
+}
+
+// ---- 클립보드 · 토스트 ----
+async function copyToClipboard(txt){
+  try{
+    if(navigator.clipboard && window.isSecureContext){ await navigator.clipboard.writeText(txt); return true; }
+  }catch(e){}
+  try{
+    const ta = document.createElement("textarea");
+    ta.value = txt; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try{ ta.setSelectionRange(0, ta.value.length); }catch(e){}
+    const ok = document.execCommand("copy"); ta.remove(); return ok;
+  }catch(e){ return false; }
+}
+let toastTimer = null;
+function hideToast(){ const el = document.getElementById("toast"); if(el) el.classList.remove("show"); }
+function showToast(msg, shareText){
+  let el = document.getElementById("toast");
+  if(!el){ el = document.createElement("div"); el.id = "toast"; document.body.appendChild(el); }
+  el.innerHTML = "";
+  const sp = document.createElement("span"); sp.className = "tmsg"; sp.textContent = msg;
+  el.appendChild(sp);
+  if(shareText && navigator.share){
+    const sb = document.createElement("button"); sb.type = "button"; sb.className = "tshare"; sb.textContent = "공유";
+    sb.onclick = () => { try{ navigator.share({ text: shareText }).catch(() => {}); }catch(e){} hideToast(); };
+    el.appendChild(sb);
+  }
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(hideToast, 3800);
+}
+// 배팅 요청 전송: 주문 문구를 클립보드에 복사하고 안내 토스트를 띄운다
+async function sendOrder(selText, odds, stake, btn){
+  if(DEADLINE_PASSED){ showToast("마감된 회차예요 — 다음 회차에 보내자"); return; }
+  const txt = orderText(selText, odds, stake);
+  const ok = await copyToClipboard(txt);
+  if(btn){
+    const prev = btn.textContent;
+    btn.classList.add("done");
+    btn.textContent = ok ? "복사됨 \u2713" : "복사 실패";
+    setTimeout(() => { btn.classList.remove("done"); btn.textContent = prev; }, 1700);
+  }
+  showToast(ok ? "복사 완료! 피클 채팅에 붙여넣어 보내시면 바로 구매해요"
+               : "복사가 막혔어요 — 공유로 보내거나 직접 복사해 주세요", txt);
 }
 function getPersonalTarget(){
   const v = localStorage.getItem("proto_personal_target");
@@ -461,16 +547,30 @@ function renderAll(){
   renderBankroll(); renderTickets(); renderStats();
 }
 
+function pickTopLabel(p){
+  const isUp = tierKind(p.tier) === "upset";
+  if(isUp){
+    const mk = (String(p.label || "").match(/[\u2460-\u2464]/) || [""])[0];
+    return "\u26a1 이변 단폴" + (mk ? " " + mk : "");
+  }
+  const label = String(p.label || "").replace(/\s*\(.*?\)/g, "").trim();
+  const combo = String(p.combo_type || "").trim();
+  if(label && combo && label.indexOf(combo) < 0) return label + " · " + combo;
+  return label || combo;
+}
+
 function renderPicks(){
   const picks = DATA.picks || [];
   $("#pickCount").textContent = picks.length ? picks.length + "건" : "";
+
+  // 강추·추천이 하나도 없으면 상단에 패스 배너
   const hasSA = picks.some(p => tierRank(p.tier) >= 2);
   const upsetCount = picks.filter(p => tierKind(p.tier) === "upset").length;
   const pb = $("#passBanner");
   if(!hasSA && picks.length){
-    const cands = (DATA.candidates||[]).slice().sort((a,b)=>(b.verified_ev==null?-99:b.verified_ev)-(a.verified_ev==null?-99:a.verified_ev));
+    const cands = (DATA.candidates || []).slice().sort((a,b) => (b.verified_ev == null ? -99 : b.verified_ev) - (a.verified_ev == null ? -99 : a.verified_ev));
     const best = cands[0];
-    const bestName = best ? String(best.matchup||"").split(/\s+vs\s+/i)[0] : "";
+    const bestName = best ? String(best.matchup || "").split(/\s+vs\s+/i)[0] : "";
     $("#passTitle").textContent = upsetCount ? "주력 가치픽 없음" : "오늘은 살 만한 픽 없음";
     $("#passLine").textContent = "강추·추천 기준 미달"
       + (upsetCount ? " · 소액 이변·역배 " + upsetCount + "건" : "")
@@ -480,85 +580,84 @@ function renderPicks(){
     pb.style.display = "none";
   }
 
-  const wrap = $("#pickSwipe");
-  if(!picks.length){ wrap.innerHTML = '<div class="pick"><div class="empty">분석할 픽이 없어.</div></div>'; $("#pickDots").innerHTML = ""; return; }
+  const wrap = $("#pickList");
+  if(!picks.length){ wrap.innerHTML = '<div class="pcell"><div class="empty">분석할 픽이 없어.</div></div>'; return; }
+
   wrap.innerHTML = picks.map(p => {
-    const stake = getStake(p);
-    const label = String(p.label||"").replace(/\s*\(.*?\)/g,"").trim();
-    const combo = p.combo_type || "";
-    const head = (combo && label.indexOf(combo) < 0) ? (label + " · " + combo) : (label || combo);
-    const pts = keyPoints(p);
+    const stake = getPickStake(p);
     const isUp = tierKind(p.tier) === "upset";
+    const odds = Number(p.combined_odds) || 0;
+    const pts = keyPoints(p);
     const fp = (p.fair_win_prob != null) ? Number(p.fair_win_prob) : null;
-    const c3 = (isUp && fp != null)
-      ? '<div class="c"><div class="l">공정 승률</div><div class="v mono vio">' + fp.toFixed(1) + '%</div><div class="v3 mono ' + evCls(p.verified_ev) + '">EV ' + evTxt(p.verified_ev) + '</div></div>'
-      : '<div class="c"><div class="l">기대값</div><div class="v mono ' + evCls(p.verified_ev) + '">' + evTxt(p.verified_ev) + '</div></div>';
-    return '<article class="pick" data-pick="' + esc(p.id) + '">'
-      + '<div class="hd"><span class="tagline">' + esc(head) + '</span>' + tierBadge(p.tier) + '</div>'
-      + '<div class="ttl">' + esc(stripOdds(p.selection_summary)) + '</div>'
-      + '<div class="nums">'
-      +   '<div class="c"><div class="l">배당</div><div class="v mono amb">' + Number(p.combined_odds||0).toFixed(2) + '배</div></div>'
-      +   '<div class="c"><div class="l">예상 적중</div><div class="v mono" data-payout="' + esc(p.id) + '">' + fmtWon(payoutOf(p,stake)) + '</div></div>'
-      +   c3
+    const third = (isUp && fp != null)
+      ? '<div class="pcn"><span class="k">공정 승률</span><span class="v mono vio">' + fp.toFixed(1) + '%</span><span class="s mono ' + evCls(p.verified_ev) + '">EV ' + evTxt(p.verified_ev) + '</span></div>'
+      : '<div class="pcn"><span class="k">기대값</span><span class="v mono ' + evCls(p.verified_ev) + '">' + evTxt(p.verified_ev) + '</span></div>';
+    return '<article class="pcell' + (isUp ? " up" : "") + '" data-pick="' + esc(p.id) + '">'
+      + '<div class="pchd"><span class="pcl">' + esc(pickTopLabel(p)) + '</span>' + tierBadge(p.tier) + '</div>'
+      + '<div class="pcttl">' + esc(stripOdds(p.selection_summary)) + '</div>'
+      + '<div class="pcnums">'
+      +   '<div class="pcn"><span class="k">배당</span><span class="v amb mono">' + odds.toFixed(2) + '배</span></div>'
+      +   third
+      +   '<div class="pcn"><span class="k">예상 적중</span><span class="v mono" data-payout="' + esc(p.id) + '">' + fmtWon(payoutFor(stake, odds)) + '</span></div>'
       + '</div>'
-      + '<ul class="pts">' + pts.map(t => '<li>' + esc(t) + '</li>').join("") + '</ul>'
+      + '<ul class="pcpts">' + pts.map(t => '<li>' + esc(t) + '</li>').join("") + '</ul>'
       + detailHTML(p)
-      + '<div class="stake"><button class="btn" data-act="minus" data-id="' + esc(p.id) + '">−</button>'
-      +   '<div class="amt mono" data-stake="' + esc(p.id) + '">' + fmtWon(stake) + '</div>'
-      +   '<button class="btn" data-act="plus" data-id="' + esc(p.id) + '">+</button></div>'
-      + '<button class="copybtn" data-copy="' + esc(p.copy_text_for_pickle||"") + '" data-id="' + esc(p.id) + '">피클에게 보낼 한 줄 복사</button>'
+      + '<div class="pcbuy">'
+      +   '<div class="pcin"><input type="number" inputmode="numeric" pattern="[0-9]*" min="1000" max="100000" step="1000" value="' + stake + '" data-amt="' + esc(p.id) + '" aria-label="배팅 금액"><span>원</span></div>'
+      +   '<div class="pcq">' + [5000,10000,20000].map(q => '<button type="button" data-q="' + q + '">' + (q >= 10000 ? (q/10000) + "만" : (q/1000) + "천") + '</button>').join("") + '</div>'
+      +   '<button type="button" class="pcsend" data-send="' + esc(p.id) + '">배팅 요청 전송</button>'
+      + '</div>'
       + '</article>';
   }).join("");
-  $("#pickDots").innerHTML = picks.map((_,i) => '<i class="' + (i===0?"on":"") + '"></i>').join("");
-  wrap.onscroll = () => {
-    const w = wrap.firstElementChild ? wrap.firstElementChild.offsetWidth + 10 : 1;
-    const idx = Math.round(wrap.scrollLeft / w);
-    document.querySelectorAll("#pickDots i").forEach((d,i) => d.classList.toggle("on", i===idx));
-  };
-  wrap.querySelectorAll('[data-act="minus"],[data-act="plus"]').forEach(btn => {
-    btn.onclick = () => {
-      const p = picks.find(x => x.id === btn.dataset.id); if(!p) return;
-      const cur = getStake(p);
-      const nv = setStake(p, btn.dataset.act === "plus" ? cur + 5000 : cur - 5000);
-      const st = wrap.querySelector('[data-stake="' + p.id + '"]');
-      const po = wrap.querySelector('[data-payout="' + p.id + '"]');
-      if(st) st.textContent = fmtWon(nv);
-      if(po) po.textContent = fmtWon(payoutOf(p, nv));
-      const cp = wrap.querySelector('[data-copy][data-id="' + p.id + '"]');
-      if(cp) cp.dataset.copy = String(p.copy_text_for_pickle||"").replace(/· [\d,]+원$/, "· " + fmtWon(nv));
+
+  wrap.querySelectorAll(".pcell").forEach(cell => {
+    const id = cell.dataset.pick;
+    const p = picks.find(x => x.id === id);
+    if(!p) return;
+    const inp = cell.querySelector(".pcin input");
+    const out = cell.querySelector("[data-payout]");
+    const odds = () => Number(p.combined_odds) || 0;
+    const paint = stake => { out.textContent = stake > 0 ? fmtWon(payoutFor(stake, odds())) : "—"; };
+    const markQ = () => {
+      const v = Number(inp.value);
+      cell.querySelectorAll(".pcq button").forEach(b => b.classList.toggle("on", Number(b.dataset.q) === v));
     };
-  });
-  wrap.querySelectorAll(".copybtn").forEach(btn => {
-    btn.onclick = async () => {
-      const txt = btn.dataset.copy;
-      try{ await navigator.clipboard.writeText(txt); }
-      catch(e){
-        const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
-        try{ document.execCommand("copy"); }catch(_){} ta.remove();
-      }
-      btn.classList.add("copied"); btn.textContent = "복사됨 ✓";
-      setTimeout(() => { btn.classList.remove("copied"); btn.textContent = "피클에게 보낼 한 줄 복사"; }, 1800);
+    inp.addEventListener("input", () => { paint(Number(inp.value) || 0); markQ(); });
+    inp.addEventListener("blur", () => {
+      const v = clampStake(inp.value);
+      inp.value = v; paint(v); setPickStake(p, v); markQ();
+    });
+    cell.querySelectorAll(".pcq button").forEach(b => {
+      b.onclick = () => {
+        const v = clampStake(b.dataset.q);
+        inp.value = v; paint(v); setPickStake(p, v); markQ();
+      };
+    });
+    cell.querySelector(".pcsend").onclick = () => {
+      const v = clampStake(inp.value);
+      inp.value = v; paint(v); setPickStake(p, v); markQ();
+      sendOrder(pickSelText(p), odds(), v, cell.querySelector(".pcsend"));
     };
-  });
-  wrap.querySelectorAll('[data-act="detail"]').forEach(btn => {
-    btn.onclick = () => {
-      const card = btn.closest(".pick");
-      const box = card ? card.querySelector(".adet") : null;
-      if(!box) return;
-      if(btn.getAttribute("aria-expanded") === "true"){
-        box.style.maxHeight = box.scrollHeight + "px";
-        void box.offsetHeight;
-        box.style.maxHeight = "0px";
-        box.classList.remove("open");
-        btn.setAttribute("aria-expanded", "false");
-        setDetailLabel(btn, false);
-      }else{
-        box.style.maxHeight = box.scrollHeight + "px";
-        box.classList.add("open");
-        btn.setAttribute("aria-expanded", "true");
-        setDetailLabel(btn, true);
-      }
-    };
+    cell.querySelectorAll('[data-act="detail"]').forEach(btn => {
+      btn.onclick = () => {
+        const box = cell.querySelector(".adet");
+        if(!box) return;
+        if(btn.getAttribute("aria-expanded") === "true"){
+          box.style.maxHeight = box.scrollHeight + "px";
+          void box.offsetHeight;
+          box.style.maxHeight = "0px";
+          box.classList.remove("open");
+          btn.setAttribute("aria-expanded", "false");
+          setDetailLabel(btn, false);
+        }else{
+          box.style.maxHeight = box.scrollHeight + "px";
+          box.classList.add("open");
+          btn.setAttribute("aria-expanded", "true");
+          setDetailLabel(btn, true);
+        }
+      };
+    });
+    markQ();
   });
 }
 
@@ -691,15 +790,14 @@ function renderCandidates(){
   renderComboBar();
 }
 
-// ---- 조합기 상태 · 플로팅 바 ----
-let flashTimer = null;
+// ---- 조합기 상태 · 슬림 플로팅 바 ----
 function getComboStake(){
   const v = parseInt(localStorage.getItem(COMBO_STAKE_KEY) || "", 10);
   return (isFinite(v) && v > 0) ? v : 5000;
 }
 function setComboStake(v){
-  v = Math.max(1000, Math.min(100000, Math.round(v/1000)*1000));
-  localStorage.setItem(COMBO_STAKE_KEY, String(v));
+  v = clampStake(v);
+  try{ localStorage.setItem(COMBO_STAKE_KEY, String(v)); }catch(e){}
   return v;
 }
 function comboCalc(stake){
@@ -707,13 +805,12 @@ function comboCalc(stake){
   const odds = Math.round(COMBO.reduce((a,o) => a * o.odds, 1) * 100) / 100;  // 화면에 보이는 합산 배당 그대로 적중금을 계산
   const evs = COMBO.map(o => o.ev);
   const ev = evs.every(v => v != null) ? (evs.reduce((a,v) => a * (1 + v/100), 1) - 1) * 100 : null;
-  const payout = Math.round(odds * stake / 10) * 10;
+  const payout = payoutFor(stake, odds);
   const low = COMBO.some(o => o.odds <= 1.20);
   return { odds: odds, ev: ev, stake: stake, payout: payout, low: low };
 }
-function comboText(s){
-  return COMBO.map(o => o.copy + " (" + o.odds.toFixed(2) + ")").join(" × ")
-    + " · " + s.odds.toFixed(2) + "배 · " + fmtWon(s.stake) + " → " + fmtWon(s.payout);
+function comboSelText(){
+  return COMBO.map(o => o.copy).join(" × ");
 }
 function toggleCombo(opt){
   const i = COMBO.findIndex(o => o.game_no === opt.game_no);
@@ -721,7 +818,7 @@ function toggleCombo(opt){
     if(COMBO[i].side === opt.side) COMBO.splice(i, 1);
     else COMBO[i] = opt;
   }else{
-    if(COMBO.length >= 3){ flashComboMsg("최대 3경기까지 담을 수 있어요"); return; }
+    if(COMBO.length >= 3){ showToast("최대 3경기까지 담을 수 있어요"); return; }
     COMBO.push(opt);
   }
   syncComboSel();
@@ -735,13 +832,6 @@ function syncComboSel(){
     ch.classList.toggle("on", COMBO.some(o => o.game_no === ch.dataset.game && o.side === ch.dataset.side));
   });
 }
-function flashComboMsg(msg){
-  const f = document.querySelector("#comboBar .cbFlash");
-  if(!f) return;
-  f.textContent = msg; f.style.display = "block";
-  clearTimeout(flashTimer);
-  flashTimer = setTimeout(() => { f.style.display = "none"; }, 1900);
-}
 function renderComboBar(){
   const bar = $("#comboBar");
   if(!COMBO.length){
@@ -751,35 +841,39 @@ function renderComboBar(){
   }
   const s = comboCalc(getComboStake());
   bar.innerHTML = '<div class="in">'
-    + '<div class="cbTop"><span class="cbSel">' + COMBO.length + '폴더 선택</span>'
-    + '<span class="cbOdds mono">' + s.odds.toFixed(2) + '배</span>'
-    + '<span class="cbEv mono ' + evCls(s.ev) + '">EV ' + evTxt(s.ev) + '</span></div>'
-    + '<div class="cbMid"><div class="cbStake"><button type="button" data-c="minus">−</button>'
-    + '<span class="amt mono">' + fmtWon(s.stake) + '</span>'
-    + '<button type="button" data-c="plus">+</button></div>'
-    + '<div class="cbPay">예상 적중금<b class="mono">' + fmtWon(s.payout) + '</b></div></div>'
-    + (s.low ? '<div class="cbWarn">초저배당 포함(EV 손실 주의)</div>' : '')
-    + '<div class="cbBot"><button type="button" class="cbCopy">복사</button><button type="button" class="cbReset">초기화</button></div>'
-    + '<div class="cbFlash"></div>'
-    + '</div>';
+    + '<div class="sl1"><span class="p">' + COMBO.length + '폴더</span>'
+    + '<span class="o mono">' + s.odds.toFixed(2) + '배</span>'
+    + '<span class="e mono ' + evCls(s.ev) + '">EV ' + evTxt(s.ev) + '</span>'
+    + '<span class="pay mono">예상 ' + fmtWon(s.payout) + '</span>'
+    + '<button type="button" class="rst">초기화 \u2715</button></div>'
+    + '<div class="sl2">'
+    + '<div class="cin"><input type="number" inputmode="numeric" pattern="[0-9]*" min="1000" max="100000" step="1000" value="' + s.stake + '" aria-label="조합 배팅 금액"><span>원</span></div>'
+    + '<button type="button" class="cstep" data-c="minus">−</button>'
+    + '<button type="button" class="cstep" data-c="plus">+</button>'
+    + '<button type="button" class="csend">배팅 요청 전송</button>'
+    + '</div></div>';
   bar.style.display = "block";
   document.body.classList.add("has-combo");
+
+  const inp = bar.querySelector(".cin input");
+  const pay = bar.querySelector(".pay");
+  inp.addEventListener("input", () => {
+    const v = Number(inp.value) || 0;
+    pay.textContent = "예상 " + (v > 0 ? fmtWon(payoutFor(v, s.odds)) : "—");
+  });
+  inp.addEventListener("blur", () => { const v = setComboStake(inp.value); inp.value = v; pay.textContent = "예상 " + fmtWon(payoutFor(v, s.odds)); });
   bar.querySelector('[data-c="minus"]').onclick = () => { setComboStake(getComboStake() - 5000); renderComboBar(); };
   bar.querySelector('[data-c="plus"]').onclick = () => { setComboStake(getComboStake() + 5000); renderComboBar(); };
-  bar.querySelector(".cbReset").onclick = () => { COMBO = []; renderComboBar(); syncComboSel(); };
-  const cp = bar.querySelector(".cbCopy");
-  if(DEADLINE_PASSED){ cp.disabled = true; cp.textContent = "마감됨"; return; }
-  cp.onclick = async () => {
-    const txt = comboText(comboCalc(getComboStake()));
-    try{ await navigator.clipboard.writeText(txt); }
-    catch(e){
-      const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
-      try{ document.execCommand("copy"); }catch(_){} ta.remove();
-    }
-    cp.classList.add("copied"); cp.textContent = "복사됨 ✓";
-    setTimeout(() => { cp.classList.remove("copied"); cp.textContent = "복사"; }, 1800);
+  bar.querySelector(".rst").onclick = () => { COMBO = []; syncComboSel(); renderComboBar(); };
+  const snd = bar.querySelector(".csend");
+  if(DEADLINE_PASSED){ snd.disabled = true; snd.textContent = "마감됨"; return; }
+  snd.onclick = () => {
+    const v = setComboStake(inp.value);
+    inp.value = v;
+    sendOrder(comboSelText(), s.odds, v, snd);
   };
 }
+
 
 function renderGames(){
   const games = DATA.games || [];
@@ -886,8 +980,8 @@ function startCountdown(){
       box.classList.add("done"); box.classList.remove("urgent");
       bar.style.display = "none";
       DEADLINE_PASSED = true;
-      document.querySelectorAll(".copybtn").forEach(b => { b.disabled = true; b.textContent = "마감됨"; });
-      const cbc = document.querySelector("#comboBar .cbCopy");
+      document.querySelectorAll(".pcsend").forEach(b => { b.disabled = true; b.textContent = "마감됨"; });
+      const cbc = document.querySelector("#comboBar .csend");
       if(cbc){ cbc.disabled = true; cbc.textContent = "마감됨"; }
       return;
     }
