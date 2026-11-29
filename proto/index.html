@@ -505,6 +505,10 @@ button.tkc{cursor:pointer}
 .cand-tm.tmline.first{margin-top:0}
 .cand-tm.tmline .nm{min-width:0; overflow:hidden; text-overflow:ellipsis}
 .cand-tm.tmline .vs{margin-left:2px; font-size:9.5px; font-weight:800; color:#5E769B}
+.cand-sub{display:flex; align-items:center; gap:6px}
+.cand-sub .subtxt{min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.cand-sub .cdet{flex:0 0 auto; margin-left:auto; font-size:9.5px; font-weight:800; color:#7FB5FF;
+  padding:1px 4px; border-radius:4px; background:rgba(59,130,246,.12); border:1px solid rgba(59,130,246,.3)}
 .cand-tag.oc{background:rgba(56,189,248,.13); color:var(--cyan); border:1px solid rgba(56,189,248,.42)}
 .cand-hd{align-items:center}
 .cand-hd .cand-tag{margin-top:0}
@@ -628,7 +632,7 @@ button.tkc{cursor:pointer}
         <h2>정밀 후보 · 직접 조합</h2>
         <span class="cnt" id="candCount">0</span>
       </div>
-      <span class="sub">해외 라인 대비 괴리 후보 — 눌러서 슬립에 담기</span>
+      <span class="sub">경기명 탭 → 비교 모달 · 배당 탭 → 슬립 담기</span>
     </header>
     <div class="candwrap">
       <div class="filters" id="filters">
@@ -1807,8 +1811,9 @@ function renderCandidates(){
       +     '<button type="button" class="cand-tm tmline" data-act="match" aria-label="' + esc(c.matchup) + ' 상세">'
       +       teamBadgeHtml(teams[1], {size:18}) + '<span class="nm">' + esc(teams[1]) + '</span>' + formSlot(teams[1])
       +     '</button>'
-      +     '<span class="cand-sub">' + esc(sub).replace(/ · /g, '<span class="sp">·</span>')
+      +     '<span class="cand-sub"><span class="subtxt">' + esc(sub).replace(/ · /g, '<span class="sp">·</span>')
       +       (oc && evTxt2 ? '<span class="sp">·</span>' + esc(evTxt2) : '') + '</span>'
+      +       '<button type="button" class="cdet" data-act="match">비교 ›</button></span>'
       +     '<div class="liveSlot" data-slot="cand:' + esc(c.game_no) + '"></div>'
       +   '</div>'
       +   tagHtml
