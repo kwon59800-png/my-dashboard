@@ -62,6 +62,16 @@
         "피너클 스페인 -16.0 대비 베트맨 -14.5 (1.5점 유리)",
         "마이애미 10경기 8승 2패 상승세"
       ],
+      "analysis_detail": {
+        "injuries": [
+          {"team": "스페인", "state": "in", "players": ["아발데", "프라디야", "유스타"], "text": "아발데·프라디야·유스타 3명 복귀(포함) — 12인 최정예"},
+          {"team": "그리스", "state": "out", "players": ["야니스", "슬루카스", "칼라테스", "라렌차키스", "미토글루", "칼라이차키스", "K.아데토쿤보", "후가스"], "text": "야니스·슬루카스·칼라테스·라렌차키스 불참 + 미토글루·칼라이차키스·K.아데토쿤보·후가스 부상 이탈"},
+          {"team": "클리블랜드", "state": "out", "players": ["에반 모블리", "톰린"], "text": "에반 모블리(발가락) · 톰린 결장(Out)"},
+          {"team": "마이애미", "state": "in", "players": ["아데바요", "위긴스"], "text": "아데바요·위긴스 출전 가능(포함)"}
+        ],
+        "overseas_trend": "피너클 스페인 -16.0(베트맨 -14.5 대비 1.5점 유리) · 해외 시장은 클리블랜드 -1.5 ~ 마이애미 -1.5 사이 혼조 · 마이애미 최근 10경기 8승 2패",
+        "recent_form": "스페인 1차전 몬테네그로 93-62 대승 / 그리스 조지아전 연장 88-92 패"
+      },
       "copy_text_for_pickle": "6756 스페인 -14.5 (1.71) × 6813 마이애미 +1.5 (1.74) · 20,000원",
       "deadline": "2026-11-29T23:00:00+09:00",
       "price_checked_at": "2026-11-29T17:27:00+09:00"
@@ -97,6 +107,16 @@
         "마이애미 변수 완전 분리된 분산 조합",
         "스페인 + 포틀랜드 양쪽 팩트체크 완료"
       ],
+      "analysis_detail": {
+        "injuries": [
+          {"team": "스페인", "state": "in", "players": ["아발데", "프라디야", "유스타"], "text": "아발데·프라디야·유스타 3명 복귀(포함) — 12인 최정예"},
+          {"team": "그리스", "state": "out", "players": ["야니스", "슬루카스", "칼라테스", "라렌차키스", "미토글루", "칼라이차키스", "K.아데토쿤보", "후가스"], "text": "야니스·슬루카스·칼라테스·라렌차키스 불참 + 미토글루·칼라이차키스·K.아데토쿤보·후가스 부상 이탈"},
+          {"team": "포틀랜드", "state": "doubt", "players": ["자 모란트"], "text": "자 모란트 Questionable(출전 불투명) 외 주력 정상 가동"},
+          {"team": "뉴올리언스", "state": "note", "players": [], "text": "주전 공백 누적 및 원정 연전 부담"}
+        ],
+        "overseas_trend": "FanDuel·Tony's Picks -9.5 오픈 → -10.5 이동(베트맨 -8.5가 2점 유리) · Kalshi 9.5점 초과 승률 55%",
+        "recent_form": "포틀랜드 홈 5승 2패·최근 3연승(+8.7 마진) · 맞대결 최근 두 자릿수 승 4회 / 뉴올리언스 최근 10경기 2승 8패(-14.8 마진)"
+      },
       "copy_text_for_pickle": "6756 스페인 -14.5 (1.71) × 6829 포틀랜드 -8.5 (1.69) · 10,000원",
       "deadline": "2026-11-29T23:00:00+09:00",
       "price_checked_at": "2026-11-29T17:27:00+09:00"
@@ -125,6 +145,14 @@
         "베트맨 3.45 vs 해외 3.60 (맨시티 승 3.20 대비 훨씬 유리)",
         "단폴(한경기) 가능 종목"
       ],
+      "analysis_detail": {
+        "injuries": [
+          {"team": "아스널", "state": "out", "players": ["부카요 사카", "마르틴 수비멘디", "다비드 라야"], "text": "부카요 사카 · 마르틴 수비멘디 결장(Out), 다비드 라야 출전 불투명"},
+          {"team": "맨시티", "state": "in", "players": [], "text": "주요 공격진 정상 가동"}
+        ],
+        "overseas_trend": "bet365 무승부 3.60(26.4%) vs 베트맨 3.45 · 맨시티 승은 해외 3.80 → 베트맨 3.20으로 대폭 깎임 · Racing Post Best Bet '무승부'",
+        "recent_form": "최근 리그 맞대결 5경기 중 3번 무승부 · 직전 경기 아스널(2-2, 1-1) / 맨시티(1-1, 2-2) 양팀 모두 2연속 무승부"
+      },
       "copy_text_for_pickle": "6735 아스널 vs 맨시티 무 (3.45) · 5,000원",
       "deadline": "2026-11-29T23:00:00+09:00",
       "price_checked_at": "2026-11-29T19:10:00+09:00"
@@ -153,6 +181,14 @@
         "단폴(한경기) 가능 종목",
         "주전 대거 결장에 따른 홈팀 전력 급감"
       ],
+      "analysis_detail": {
+        "injuries": [
+          {"team": "골든스테이트", "state": "out", "players": ["스테판 커리", "지미 버틀러", "크리스탑스 포르징기스", "모제스 무디"], "text": "스테판 커리 · 지미 버틀러 · 크리스탑스 포르징기스 · 모제스 무디 4명 결장(Out)"},
+          {"team": "LA 클리퍼스", "state": "in", "players": [], "text": "주력 정상 출전"}
+        ],
+        "overseas_trend": "해외 클리퍼스 승(DraftKings 등) 중심 배당 유지 · 베트맨 2.03배 단폴 가능",
+        "recent_form": "골스 주전 이탈 속 최근 9경기 넷 레이팅 -14.1 급락"
+      },
       "copy_text_for_pickle": "6840 골스 vs 클리퍼스 패 (2.03) · 5,000원",
       "deadline": "2026-11-29T23:00:00+09:00",
       "price_checked_at": "2026-11-29T18:50:00+09:00"
@@ -168,6 +204,7 @@
       "deadline": "2026-11-29T23:00:00+09:00",
       "single_eligible": false,
       "filter_reason": "브리프 shortlist + 스캔 상위 후보 (피너클 대비 1.5점 유리)",
+      "trend_note": "피너클 -16.0 · 베트맨 -14.5 (1.5점 유리)",
       "betman_odds": {"market": "핸디캡 -14.5", "home": 1.71, "away": 1.79},
       "overseas_odds": {"source": "Pinnacle", "line": "-16.0", "fair_prob_home": 0.557},
       "line_diff": 1.5,
@@ -187,6 +224,7 @@
       "deadline": "2026-11-29T23:00:00+09:00",
       "single_eligible": false,
       "filter_reason": "브리프 shortlist (라인 괴리 소스 혼재)",
+      "trend_note": "DK·BetMGM -1.5 소스 혼조 · 공정 마이애미 53.5%",
       "betman_odds": {"market": "핸디캡 -1.5", "home": 1.74, "away": 1.74},
       "overseas_odds": {"source": "DraftKings/BetMGM", "line": "소스별 -1.5 방향 혼재", "fair_prob_away": 0.535},
       "line_diff": 3.0,
@@ -206,6 +244,7 @@
       "deadline": "2026-11-29T23:00:00+09:00",
       "single_eligible": false,
       "filter_reason": "브리프 shortlist + 라인 괴리 2점+",
+      "trend_note": "FanDuel -9.5 오픈 → -10.5 이동 · 베트맨 -8.5 (2.0점 유리)",
       "betman_odds": {"market": "핸디캡 -8.5", "home": 1.69, "away": 1.79},
       "overseas_odds": {"source": "FanDuel", "line": "-10.5", "fair_prob_home": 0.553},
       "line_diff": 2.0,
@@ -225,6 +264,7 @@
       "deadline": "2026-11-29T23:00:00+09:00",
       "single_eligible": true,
       "filter_reason": "수동 추가 (단폴 역배 스캔)",
+      "trend_note": "bet365 무 3.60(26.4%) vs 베트맨 3.45 · 맨시티 승 3.80→3.20",
       "betman_odds": {"market": "승무패", "home": 1.78, "draw": 3.45, "away": 3.20},
       "overseas_odds": {"source": "bet365", "home": 1.95, "draw": 3.60, "away": 3.80, "fair_prob_draw": 0.264},
       "line_diff": 0.0,
@@ -244,6 +284,7 @@
       "deadline": "2026-11-29T23:00:00+09:00",
       "single_eligible": true,
       "filter_reason": "수동 추가 (단폴 부상 변수)",
+      "trend_note": "DraftKings 공정 클리퍼스 43.7% · 베트맨 2.03",
       "betman_odds": {"market": "승패", "home": 1.54, "away": 2.03},
       "overseas_odds": {"source": "DraftKings", "fair_prob_away": 0.437},
       "line_diff": 0.0,
@@ -263,6 +304,7 @@
       "deadline": "2026-11-29T23:00:00+09:00",
       "single_eligible": false,
       "filter_reason": "스캔 상위 후보 (해외 +4.5 대비 +5.5, 로빈슨 결장 보류)",
+      "trend_note": "DraftKings -4.5 · 베트맨 -5.5 (1.0점 유리)",
       "betman_odds": {"market": "핸디캡 -5.5", "home": 1.74, "away": 1.70},
       "overseas_odds": {"source": "DraftKings", "line": "-4.5", "fair_prob_away": 0.515},
       "line_diff": 1.0,
