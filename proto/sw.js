@@ -22,9 +22,10 @@ self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET" || url.origin !== self.location.origin) return;
 
   // 화면(문서) 요청: network-first — 새 배포를 바로 보여주고, 오프라인이면 캐시로 받는다.
+  // (HTTP 캐시 max-age=600에 걸려 예전 화면이 남지 않도록 cache:reload 로 받는다)
   if (e.request.mode === "navigate") {
     e.respondWith(
-      fetch(e.request)
+      fetch(e.request, { cache: "reload" })
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();

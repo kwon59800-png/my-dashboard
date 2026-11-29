@@ -8,6 +8,10 @@
 <body>
 <div id="wrap"><iframe id="f" src="./index.html"></iframe></div>
 <script>
+  // QA 문서가 열릴 때마다 앱 화면을 새로 받도록 문서 URL에 시각을 붙인다
+  document.getElementById('f').src = './index.html?qa=' + Date.now();
+</script>
+<script>
   window.__qa = { errs: [], consoleErrs: [] };
   const f = document.getElementById('f');
   function attach(){
