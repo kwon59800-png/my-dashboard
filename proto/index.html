@@ -409,8 +409,9 @@ function renderPicks(){
     const head = (combo && label.indexOf(combo) < 0) ? (label + " · " + combo) : (label || combo);
     const pts = keyPoints(p);
     const isUp = tierKind(p.tier) === "upset";
-    const c3 = isUp
-      ? '<div class="c"><div class="l">공정 승률</div><div class="v mono vio">' + (p.fair_win_prob!=null ? Number(p.fair_win_prob).toFixed(1) + '%' : '—') + '</div><div class="v3 mono ' + evCls(p.verified_ev) + '">EV ' + evTxt(p.verified_ev) + '</div></div>'
+    const fp = (p.fair_win_prob != null) ? Number(p.fair_win_prob) : null;
+    const c3 = (isUp && fp != null)
+      ? '<div class="c"><div class="l">공정 승률</div><div class="v mono vio">' + fp.toFixed(1) + '%</div><div class="v3 mono ' + evCls(p.verified_ev) + '">EV ' + evTxt(p.verified_ev) + '</div></div>'
       : '<div class="c"><div class="l">기대값</div><div class="v mono ' + evCls(p.verified_ev) + '">' + evTxt(p.verified_ev) + '</div></div>';
     return '<article class="pick" data-pick="' + esc(p.id) + '">'
       + '<div class="hd"><span class="tagline">' + esc(head) + '</span>' + tierBadge(p.tier) + '</div>'
