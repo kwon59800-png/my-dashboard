@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0A0C12">
+<meta name="theme-color" content="#070D19">
 <meta name="description" content="프로토 승부식 어시스턴트 — 오늘의 픽, 자금 현황, 복기">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -12,15 +12,16 @@
 <title>프로토 어시스턴트</title>
 <style>
 :root{
-  --bg:#0A0C12; --card:#12151f; --card2:#171b28; --card3:#181c28;
-  --line:#232838; --line2:#2b3145;
-  --text:#e8eaf0; --muted:#9aa3b2; --faint:#8B95A8;
-  --amber:#FFB020; --teal:#4FD1C5; --coral:#F0616D; --violet:#9C8CFF; --blue:#6BA3F5;
+  --bg:#070D19; --card:#0E1629; --card2:#131E36; --card3:#152039;
+  --line:#1E2C47; --line2:#2A3F60;
+  --text:#E9EEF8; --muted:#9FB0C9; --faint:#8FA0BC;
+  --amber:#FFB020; --teal:#4FD1C5; --coral:#F0616D; --violet:#9C8CFF;
+  --cyan:#38BDF8; --blue:#3B82F6; --blue-l:#7FB5FF;
   --tabh:56px;
 }
 *{box-sizing:border-box; margin:0; padding:0}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--bg); color:var(--text); font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+body{background:radial-gradient(1200px 560px at 50% -12%, #0C1A33 0%, #08101F 46%, var(--bg) 78%) no-repeat, var(--bg); background-attachment:scroll; color:var(--text); font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
   font-size:15px; line-height:1.45; padding-bottom:150px; overflow-x:clip; -webkit-font-smoothing:antialiased}
 body.sheet-open{overflow:hidden}
 .mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace; font-variant-numeric:tabular-nums}
@@ -53,7 +54,7 @@ input{font-family:inherit}
 .segtext .note{flex:0 0 auto; font-size:10px; font-weight:700; color:#8B95A8; letter-spacing:-.02em}
 
 /* ================= header (1줄, sticky) ================= */
-.hdr{position:sticky; top:0; z-index:30; background:rgba(10,12,18,.94); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+.hdr{position:sticky; top:0; z-index:30; background:rgba(7,13,25,.95); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line); padding-top:max(12px, env(safe-area-inset-top))}
 .hdr-in{max-width:672px; margin:0 auto; height:48px; display:flex; align-items:center; gap:10px; padding:0 14px}
 .hdr-l{flex:1; min-width:0; display:flex; align-items:baseline; gap:7px}
@@ -66,10 +67,10 @@ input{font-family:inherit}
 .cd.urgent{color:var(--coral)}
 .cd.done{font-size:12px; color:var(--muted); font-weight:700}
 .qbtn{display:flex; align-items:center; gap:4px; height:24px; padding:0 8px 0 4px; border-radius:99px;
-  border:1px solid var(--line2); background:#141824; color:#c3cad8; font-size:10.5px; font-weight:800; white-space:nowrap}
+  border:1px solid var(--line2); background:#131E36; color:#C7D3E6; font-size:10.5px; font-weight:800; white-space:nowrap}
 .qbtn .qm{display:inline-flex; align-items:center; justify-content:center; width:15px; height:15px; border-radius:50%;
-  background:#262c3d; color:#dfe4ee; font-size:10px; font-weight:900; line-height:1}
-.qbtn:active{background:#1b2030}
+  background:#22314F; color:#e5ecf8; font-size:10px; font-weight:900; line-height:1}
+.qbtn:active{background:#1A2942}
 
 /* 1줄 상태 스트립 (주력 없음) */
 .status{max-width:672px; margin:0 auto; padding:0 14px}
@@ -80,17 +81,17 @@ input{font-family:inherit}
 .status[hidden]{display:none}
 
 /* ================= layout ================= */
-html{scroll-padding-top:calc(max(12px, env(safe-area-inset-top)) + 58px)}
+html{scroll-padding-top:calc(max(12px, env(safe-area-inset-top)) + 96px)}
 main{max-width:672px; margin:0 auto; padding:4px 14px 0}
 /* 스크롤로 올라올 때 카드·섹션 윗부분이 스티키 헤더에 턱 걸리지 않게 */
-.pick,.cand,.card,.allg,#pickList,.tabpanel>.sec{scroll-margin-top:calc(max(12px, env(safe-area-inset-top)) + 58px)}
+.pick,.cand,.card,.allg,#pickList,.tabpanel>.sec{scroll-margin-top:calc(max(12px, env(safe-area-inset-top)) + 96px)}
 .tabpanel{display:none}
 .tabpanel.active{display:block}
 
 /* ================= 섹션 헤더 시스템 (v8) — 포인트 바 + 아이콘 + 16px 제목 + 건수 알약 ================= */
 .sec{position:relative; display:block; margin:26px 0 11px; padding:0 1px}
 .sec::before{content:""; position:absolute; left:0; right:0; top:-13px; height:1px;
-  background:linear-gradient(90deg,rgba(30,36,51,0) 0%,#1E2433 13%,#1E2433 87%,rgba(30,36,51,0) 100%)}
+  background:linear-gradient(90deg,rgba(30,44,71,0) 0%,#1E2C47 13%,#1E2C47 87%,rgba(30,44,71,0) 100%)}
 .tabpanel > .sec:first-child{margin-top:18px}
 .tabpanel > .sec:first-child::before{display:none}
 .sec[data-tone="amber"]{--tone:#FFB020; --toneA:rgba(255,176,32,.13); --toneL:rgba(255,176,32,.38)}
@@ -115,14 +116,14 @@ main{max-width:672px; margin:0 auto; padding:4px 14px 0}
 /* ================= 추천 조합 — 콤팩트 셀 ================= */
 .picklist{display:flex; flex-direction:column; gap:10px}
 .pick{--acc:var(--amber); position:relative; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 12px 10px}
-.pick.up{--acc:var(--violet); border-color:#2b2c46}
+.pick.up{--acc:var(--violet); border-color:#2F2B57}
 .pk-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
 .pk-meta{display:flex; align-items:center; gap:6px; min-width:0; flex:1}
 .pk-l{font-size:11.5px; font-weight:800; color:#aeb6c6; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .pk-le{font-size:10px; font-weight:700; color:var(--faint); white-space:nowrap}
 .bdg{flex:0 0 auto; font-size:10px; font-weight:800; padding:2px 7px; border-radius:99px; white-space:nowrap; letter-spacing:-.02em}
 .bdg.ts{background:rgba(255,176,32,.14); color:var(--amber); border:1px solid rgba(255,176,32,.6)}
-.bdg.ta{background:rgba(107,163,245,.12); color:var(--blue); border:1px solid rgba(107,163,245,.55)}
+.bdg.ta{background:rgba(59,130,246,.14); color:var(--blue-l); border:1px solid rgba(59,130,246,.55)}
 .bdg.tp{background:rgba(154,163,178,.08); color:#98a1b1; border:1px solid #2e3446}
 .bdg.tu{background:rgba(156,140,255,.14); color:#c3b9ff; border:1px solid rgba(156,140,255,.6)}
 .pk-nums{flex:0 0 auto; display:flex; align-items:center; gap:6px}
@@ -134,7 +135,7 @@ main{max-width:672px; margin:0 auto; padding:4px 14px 0}
 .pk-title{display:flex; flex-wrap:wrap; align-items:center; gap:4px 7px; font-size:15.5px; font-weight:800; line-height:1.3; letter-spacing:-.025em; margin-top:5px; word-break:keep-all}
 .pk-why{display:flex; align-items:center; gap:8px; margin-top:4px; min-height:20px}
 .pk-why-t{flex:1; min-width:0; font-size:11.5px; color:#9aa3b2; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.pk-more{flex:0 0 auto; height:20px; padding:0 6px; border-radius:6px; border:1px solid var(--line2); background:#161a26;
+.pk-more{flex:0 0 auto; height:20px; padding:0 6px; border-radius:6px; border:1px solid var(--line2); background:#152039;
   color:#aeb6c6; font-size:10.5px; font-weight:800; white-space:nowrap}
 .pk-more[aria-expanded="true"]{color:var(--acc); border-color:rgba(255,176,32,.45); background:rgba(255,176,32,.08)}
 .pick.up .pk-more[aria-expanded="true"]{color:var(--violet); border-color:rgba(156,140,255,.45); background:rgba(156,140,255,.1)}
@@ -159,7 +160,7 @@ main{max-width:672px; margin:0 auto; padding:4px 14px 0}
 
 /* 4줄: 금액 + 전송 */
 .pk-buy{display:flex; align-items:center; gap:5px; margin-top:8px}
-.amt{flex:0 0 80px; display:flex; align-items:center; height:34px; background:#0b0e16; border:1px solid var(--line2); border-radius:9px; padding:0 6px; min-width:0}
+.amt{flex:0 0 80px; display:flex; align-items:center; height:34px; background:#0A1220; border:1px solid var(--line2); border-radius:9px; padding:0 6px; min-width:0}
 .amt input{flex:1; min-width:0; width:100%; background:none; border:none; outline:none; color:#fff; font-size:13px; font-weight:800;
   text-align:right; font-variant-numeric:tabular-nums; -moz-appearance:textfield; padding:0}
 .amt input::-webkit-outer-spin-button, .amt input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
@@ -193,7 +194,7 @@ main{max-width:672px; margin:0 auto; padding:4px 14px 0}
 .candwrap .empty{padding:12px 4px 14px}
 .filters{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; margin:0 0 8px; padding:1px 0 2px}
 .filters::-webkit-scrollbar{display:none}
-.fbtn{flex:0 0 auto; height:30px; padding:0 13px; border-radius:99px; border:1px solid var(--line2); background:#12151f;
+.fbtn{flex:0 0 auto; height:30px; padding:0 13px; border-radius:99px; border:1px solid var(--line2); background:#0E1629;
   color:#b6bece; font-size:12px; font-weight:700; white-space:nowrap}
 .fbtn.on{background:var(--text); border-color:var(--text); color:#0A0C12; font-weight:800}
 .fbtn .n{font-size:10px; opacity:.6; margin-left:3px; font-weight:800}
@@ -208,7 +209,7 @@ main{max-width:672px; margin:0 auto; padding:4px 14px 0}
 .cand-sub .sp{color:#5F6A82; margin:0 3px}
 .cand-tag{flex:0 0 auto; font-size:10px; font-weight:800; padding:3px 6px; border-radius:6px; white-space:nowrap; letter-spacing:-.02em; margin-top:1px}
 .cand-tag.star{background:rgba(255,176,32,.12); color:var(--amber)}
-.cand-tag.plain{background:#191d2a; color:#9aa3b2}
+.cand-tag.plain{background:#16213A; color:#A9B8D0}
 .cand-tag.cold{background:rgba(240,97,109,.1); color:#ff9aa1}
 .ob-grid{display:grid; gap:6px; margin-top:8px}
 .ob-grid.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -218,7 +219,7 @@ main{max-width:672px; margin:0 auto; padding:4px 14px 0}
 .ob-grid.c3 .ob .chip{padding:1px 2px; gap:1px}
 .ob-grid.c3 .ob .op{align-self:flex-end; font-size:13px}
 .ob{display:flex; align-items:center; justify-content:space-between; gap:5px; height:44px; padding:0 10px; min-width:0;
-  border-radius:10px; background:var(--card3); border:1px solid #272d3e; color:#dfe4ee;
+  border-radius:10px; background:var(--card3); border:1px solid #22314F; color:#dfe4ee;
   transition:background .12s ease, border-color .12s ease, color .12s ease}
 .ob .ol{display:flex; align-items:center; gap:4px; font-size:12px; font-weight:700; letter-spacing:-.03em; white-space:nowrap; overflow:hidden; min-width:0}
 .ob .op{flex:0 0 auto; font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace; font-size:14.5px; font-weight:800;
@@ -252,7 +253,7 @@ main{max-width:672px; margin:0 auto; padding:4px 14px 0}
 .g:last-of-type{border-bottom:none}
 .gl{display:flex; justify-content:space-between; font-size:11.5px; font-weight:700}
 .gl em{font-style:normal; color:var(--muted); font-weight:600}
-.bar{height:7px; border-radius:99px; background:#1e2333; overflow:hidden; margin-top:6px}
+.bar{height:7px; border-radius:99px; background:#1B2942; overflow:hidden; margin-top:6px}
 .bar i{display:block; height:100%; border-radius:99px; background:var(--teal)}
 .bar i.warn{background:var(--amber)} .bar i.over{background:var(--coral)}
 .gn{font-size:11px; color:var(--muted); margin-top:5px}
@@ -295,18 +296,18 @@ details.setrow summary::-webkit-details-marker{display:none}
 .empty{color:var(--faint); font-size:12px; text-align:center; padding:16px 8px}
 
 /* ================= 하단 탭 ================= */
-.tabbar{position:fixed; left:0; right:0; bottom:0; z-index:20; background:rgba(10,12,18,.97);
+.tabbar{position:fixed; left:0; right:0; bottom:0; z-index:20; background:rgba(7,13,25,.97);
   -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border-top:1px solid var(--line)}
 .tabbar .in{max-width:672px; margin:0 auto; display:flex; gap:4px; padding:5px 8px calc(5px + env(safe-area-inset-bottom))}
 .tabbar button{flex:1; padding:4px 2px; border-radius:10px; font-size:10.5px; font-weight:700; color:#949EAE}
 .tabbar button .ic{display:block; font-size:16px; line-height:1.25; margin-bottom:1px; opacity:.9}
-.tabbar button.active{color:#fff; background:#181c28}
+.tabbar button.active{color:#fff; background:#16243D}
 .tabbar button.active .ic{opacity:1}
 
 /* ================= 플로팅 슬립 알약 ================= */
 .pill{position:fixed; left:12px; right:12px; bottom:calc(var(--tabh) + 8px + env(safe-area-inset-bottom)); z-index:25;
   max-width:430px; margin:0 auto; height:44px; display:flex; align-items:center; gap:6px; padding:0 6px 0 11px;
-  background:#1b1f2c; border:1px solid #3a4160; border-radius:12px; box-shadow:0 8px 22px rgba(0,0,0,.5);
+  background:#16233A; border:1px solid #33507A; border-radius:12px; box-shadow:0 8px 22px rgba(0,0,0,.5);
   transform:translateY(160%); opacity:0; pointer-events:none; transition:transform .24s cubic-bezier(.3,.7,0,1), opacity .18s ease}
 .pill.show{transform:none; opacity:1; pointer-events:auto}
 .pill .pi{flex:0 0 auto; font-size:13px; line-height:1}
@@ -318,18 +319,18 @@ details.setrow summary::-webkit-details-marker{display:none}
   font-size:11px; font-weight:900; letter-spacing:-.03em; white-space:nowrap}
 
 /* ================= 바텀시트 · 스크림 ================= */
-.scrim{position:fixed; inset:0; z-index:50; background:rgba(4,6,10,.66); opacity:0; pointer-events:none; transition:opacity .22s ease}
+.scrim{position:fixed; inset:0; z-index:50; background:rgba(3,7,15,.72); opacity:0; pointer-events:none; transition:opacity .22s ease}
 .scrim.on{opacity:1; pointer-events:auto}
 .sheet{position:fixed; left:0; right:0; bottom:0; z-index:60; max-width:672px; margin:0 auto;
-  background:#10131c; border-top:1px solid #2b3145; border-radius:18px 18px 0 0;
+  background:#0B1424; border-top:1px solid #24395C; border-radius:18px 18px 0 0;
   padding:6px 14px calc(12px + env(safe-area-inset-bottom)); max-height:88vh; overflow-y:auto; overscroll-behavior:contain;
   transform:translateY(104%); transition:transform .3s cubic-bezier(.32,.72,0,1)}
 .sheet.on{transform:none}
-.sheet .grip{width:38px; height:4px; border-radius:99px; background:#333a52; margin:2px auto 8px}
+.sheet .grip{width:38px; height:4px; border-radius:99px; background:#2C4568; margin:2px auto 8px}
 .sh-hd{display:flex; align-items:center; justify-content:space-between; gap:8px; padding-bottom:8px; border-bottom:1px solid var(--line)}
 .sh-hd .t{font-size:14px; font-weight:800; letter-spacing:-.02em}
 .sh-hd .t small{font-size:10.5px; color:var(--faint); font-weight:700; margin-left:5px}
-.sh-hd .x{flex:0 0 auto; height:26px; padding:0 9px; border-radius:8px; background:#181c28; border:1px solid var(--line2);
+.sh-hd .x{flex:0 0 auto; height:26px; padding:0 9px; border-radius:8px; background:#16233A; border:1px solid var(--line2);
   color:#aeb6c6; font-size:10.5px; font-weight:800; white-space:nowrap}
 .sh-hd .sh-act{display:flex; align-items:center; gap:5px; flex:0 0 auto}
 
@@ -341,7 +342,7 @@ details.setrow summary::-webkit-details-marker{display:none}
 .leg .mu{display:block; font-size:10px; color:var(--faint); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .leg .sel{display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px; font-size:13px; font-weight:800; letter-spacing:-.02em; margin-top:2px; min-width:0}
 .leg .od{flex:0 0 auto; font-size:13px; font-weight:800; color:var(--amber); letter-spacing:-.02em}
-.leg .lx{flex:0 0 auto; width:26px; height:26px; border-radius:8px; background:#1a1e2b; border:1px solid var(--line2);
+.leg .lx{flex:0 0 auto; width:26px; height:26px; border-radius:8px; background:#16233A; border:1px solid var(--line2);
   color:#8d96a8; font-size:12px; font-weight:800; line-height:1}
 .mtrs{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
 .mtr{background:var(--card2); border-radius:10px; padding:8px 10px}
@@ -350,7 +351,7 @@ details.setrow summary::-webkit-details-marker{display:none}
 .warnbox{display:flex; align-items:flex-start; gap:6px; margin-top:8px; padding:7px 9px; border-radius:9px;
   background:rgba(240,97,109,.1); border:1px solid rgba(240,97,109,.4); color:#ffb3b8; font-size:11px; font-weight:700; line-height:1.4}
 .amtrow{display:flex; align-items:center; gap:7px; margin-top:11px}
-.amtbig{flex:1 1 auto; min-width:0; display:flex; align-items:center; height:44px; background:#0b0e16; border:1px solid var(--line2);
+.amtbig{flex:1 1 auto; min-width:0; display:flex; align-items:center; height:44px; background:#0A1220; border:1px solid var(--line2);
   border-radius:10px; padding:0 10px}
 .amtbig input{flex:1; min-width:0; width:100%; background:none; border:none; outline:none; color:#fff; font-size:16px; font-weight:800;
   text-align:right; font-variant-numeric:tabular-nums; -moz-appearance:textfield}
@@ -380,12 +381,12 @@ details.setrow summary::-webkit-details-marker{display:none}
 .ru .d{flex:1; min-width:0; font-size:11.5px; color:#c3cad8; line-height:1.4; word-break:keep-all}
 .ru .d em{font-style:normal; color:#fff; font-weight:800}
 .ru .d span{color:var(--faint)}
-.rule-note{margin-top:9px; padding:8px 9px; border-radius:9px; background:#141824; border:1px solid var(--line);
+.rule-note{margin-top:9px; padding:8px 9px; border-radius:9px; background:#101B30; border:1px solid var(--line);
   font-size:10.5px; color:var(--muted); line-height:1.45; word-break:keep-all}
 
 /* 토스트 */
 #toast{position:fixed; left:50%; bottom:calc(var(--tabh) + 62px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(10px);
-  z-index:80; width:calc(100% - 28px); max-width:380px; display:flex; align-items:center; gap:9px; background:#1b2030;
+  z-index:80; width:calc(100% - 28px); max-width:380px; display:flex; align-items:center; gap:9px; background:#13223C;
   border:1px solid rgba(255,176,32,.45); color:#fff; border-radius:12px; padding:10px 12px; font-size:11.5px; font-weight:700;
   line-height:1.38; box-shadow:0 10px 30px rgba(0,0,0,.55); opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease}
 #toast.show{opacity:1; transform:translateX(-50%) translateY(0); pointer-events:auto}
@@ -394,6 +395,184 @@ details.setrow summary::-webkit-details-marker{display:none}
 /* 시트가 열려 있으면 토스트는 조작 영역을 가리지 않도록 헤더 아래로 올린다 */
 body.sheet-open #toast{bottom:auto; top:calc(env(safe-area-inset-top) + 54px); transform:translateX(-50%) translateY(-10px)}
 body.sheet-open #toast.show{transform:translateX(-50%) translateY(0)}
+
+/* =====================================================================
+   v10 — LineSmart 에디션 (딥 네이비 × 시안 / 티커 · 현황 타일 · 무브먼트 · 엠블럼 · 폼)
+   ===================================================================== */
+/* ── 라이브 스코어 티커 ── */
+.ticker{background:linear-gradient(90deg,rgba(56,189,248,.07) 0%,rgba(56,189,248,.015) 45%,rgba(56,189,248,.07) 100%);
+  border-bottom:1px solid var(--line)}
+.ticker .tin{max-width:672px; margin:0 auto; display:flex; align-items:center; gap:8px; height:36px; padding-left:14px}
+.ltag{flex:0 0 auto; display:inline-flex; align-items:center; gap:4px; height:17px; padding:0 6px; border-radius:5px;
+  background:rgba(240,97,109,.16); border:1px solid rgba(240,97,109,.45); color:#FF9098;
+  font-size:8.5px; font-weight:900; letter-spacing:.08em}
+.ltag i{width:4px; height:4px; border-radius:50%; background:var(--coral); box-shadow:0 0 7px var(--coral); animation:lpulse 1.8s ease-in-out infinite}
+@keyframes lpulse{0%,100%{opacity:1}50%{opacity:.18}}
+.ltag.off{background:rgba(148,163,184,.1); border-color:#2A3F60; color:#93A5C1}
+.ltag.off i{display:none}
+.trail{flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:6px; overflow-x:auto; overflow-y:hidden;
+  scrollbar-width:none; -webkit-overflow-scrolling:touch; padding:0 14px 0 0}
+.trail::-webkit-scrollbar{display:none}
+.tkc{flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; height:25px; padding:0 7px; border-radius:7px;
+  background:#0C1830; border:1px solid #1C2C4A; color:#CBD6E8; font-size:10px; font-weight:700; white-space:nowrap}
+button.tkc{cursor:pointer}
+.tkc .lg{font-size:8px; font-weight:900; letter-spacing:.06em; color:#6E8FBE}
+.tkc .sc{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10.5px; font-weight:800;
+  color:#EAF1FB; letter-spacing:-.03em; font-variant-numeric:tabular-nums}
+.tkc .st{font-size:8.5px; font-weight:800; color:#8FA0BC}
+.tkc.mine{border-color:rgba(255,176,32,.5); background:rgba(255,176,32,.09)}
+.tkc .star{font-size:9px; color:var(--amber); line-height:1}
+.tkc.live .st{color:#FF8B96}
+.tkc.live{border-color:rgba(240,97,109,.42)}
+.tkc.pre{opacity:.72}
+.tkc.dim{color:#A9B8D0}
+.trail .none{flex:0 0 auto; font-size:10px; font-weight:700; color:#7E90AC; white-space:nowrap}
+
+/* ── 오늘의 현황 2×2 ── */
+.slate{display:grid; grid-template-columns:1fr 1fr; gap:7px; margin-top:10px}
+.sl{position:relative; overflow:hidden; min-width:0; padding:8px 10px 9px; border-radius:12px; border:1px solid var(--line);
+  background:linear-gradient(155deg,#101E39 0%,#0C1527 100%)}
+.sl::after{content:""; position:absolute; right:-18px; top:-20px; width:56px; height:56px; border-radius:50%;
+  background:radial-gradient(circle,var(--slc,rgba(56,189,248,.16)) 0%,rgba(0,0,0,0) 70%)}
+.sl .k{position:relative; display:flex; align-items:center; gap:4px; font-size:10px; font-weight:800; color:#93A5C1; white-space:nowrap}
+.sl .v{position:relative; display:flex; align-items:baseline; gap:2px; margin-top:2px; color:#fff; line-height:1.15;
+  font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace; font-size:19px; font-weight:800; letter-spacing:-.05em;
+  font-variant-numeric:tabular-nums}
+.sl .v small{font-family:inherit; font-size:9.5px; font-weight:700; color:#8FA0BC; letter-spacing:0; margin-left:1px}
+.sl.cyan{--slc:rgba(56,189,248,.2)} .sl.cyan .v{color:#DCF3FF}
+.sl.violet{--slc:rgba(156,140,255,.2)}
+.sl.amber{--slc:rgba(255,176,32,.2)} .sl.amber .v{color:#FFD37A}
+.sl.teal{--slc:rgba(79,209,197,.2)} .sl.teal .v{color:#8FF0E6}
+
+/* ── 라인 무브먼트 가로 스트립 ── */
+.mvw{margin:0 -14px}
+.mv{display:flex; gap:8px; overflow-x:auto; overflow-y:hidden; scrollbar-width:none;
+  -webkit-overflow-scrolling:touch; padding:1px 14px 5px; scroll-snap-type:x proximity}
+.mv::-webkit-scrollbar{display:none}
+.mvc{flex:0 0 208px; scroll-snap-align:start; min-width:0; padding:8px 10px 9px; border-radius:12px;
+  background:var(--card); border:1px solid var(--line)}
+.mvc.oc{border-color:rgba(56,189,248,.4); background:linear-gradient(158deg,rgba(56,189,248,.1) 0%,rgba(14,22,41,1) 58%)}
+.mvc .top{display:flex; align-items:center; gap:5px; min-width:0}
+.mvc .lg{flex:0 1 auto; min-width:0; overflow:hidden; text-overflow:ellipsis; font-size:8.5px; font-weight:900; letter-spacing:.04em; color:#7FA7D9; white-space:nowrap}
+.mvc .top .gno{flex:0 0 auto}
+.mvc .gno{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace; font-size:9px; font-weight:800; color:#6E8FBE}
+.mvc .oct{display:inline-flex; align-self:flex-start; margin-top:4px; padding:1px 5px; border-radius:4px; font-size:8px; font-weight:900;
+  color:var(--cyan); background:rgba(56,189,248,.13); border:1px solid rgba(56,189,248,.42); letter-spacing:-.01em; white-space:nowrap}
+.mvc .tm{display:flex; align-items:center; gap:5px; margin-top:6px; min-width:0; font-size:12.5px; font-weight:800; color:#EAF1FB}
+.mvc .tm b{font-weight:800; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.mvc .nums{display:flex; align-items:center; gap:5px; margin-top:5px; font-size:13px; font-weight:800; letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums}
+.mvc .frm{color:#93A5C1}
+.mvc .ar{font-size:11px; color:#5E769B}
+.mvc .to{color:#fff}
+.mvc .gain{margin-left:auto; flex:0 0 auto; padding:1px 5px; border-radius:5px; font-size:9.5px; font-weight:900; white-space:nowrap;
+  color:var(--teal); background:rgba(79,209,197,.12); border:1px solid rgba(79,209,197,.35)}
+.mvc .src{margin-top:4px; font-size:9px; font-weight:600; color:#7E90AC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+
+/* ── 팀 엠블럼 ── */
+.tb{position:relative; flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; overflow:hidden;
+  border-radius:50%; background:#16233A; border:1px solid rgba(255,255,255,.12); vertical-align:-.2em}
+.tb img{width:100%; height:100%; object-fit:contain; display:block}
+.tb .ti{display:none; width:100%; height:100%; align-items:center; justify-content:center;
+  font-size:.52em; font-weight:900; letter-spacing:-.02em; color:#fff; line-height:1; padding-top:.2px}
+.tb.fb .ti{display:flex}
+.tb.fb img{display:none}
+.tb.s14{width:14px; height:14px; font-size:14px}
+.tb.s16{width:16px; height:16px; font-size:16px}
+.tb.s18{width:18px; height:18px; font-size:18px}
+.tb.s22{width:22px; height:22px; font-size:22px}
+.tb.s28{width:28px; height:28px; font-size:28px}
+.tb.s42{width:42px; height:42px; font-size:42px; border-width:1.5px}
+
+/* ── 최근 5경기 폼 블록 ── */
+.form{display:inline-flex; align-items:center; gap:2px; flex:0 0 auto}
+.form i{display:block; width:11px; height:11px; border-radius:3px; font-style:normal; font-size:8px; font-weight:900;
+  line-height:11px; text-align:center; color:#04120E; opacity:1}
+.form i.w{background:#4FD1C5; color:#04130F}
+.form i.l{background:#F0616D; color:#1B0407}
+.form i.d{background:#FFB020; color:#1A1102}
+.form i.u{background:#22314F; color:#5E769B}
+.form.wait i{background:#1B2942; animation:sk 1.4s ease-in-out infinite}
+.form.wait i:nth-child(2){animation-delay:.12s} .form.wait i:nth-child(3){animation-delay:.24s}
+.form.wait i:nth-child(4){animation-delay:.36s} .form.wait i:nth-child(5){animation-delay:.48s}
+@keyframes sk{0%,100%{opacity:.45}50%{opacity:.9}}
+.form .rec{margin-left:3px; font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace; font-size:9.5px; font-weight:800;
+  color:#9FB0C9; letter-spacing:-.03em}
+
+/* ── 정밀 후보 행: 두 팀 라인 ── */
+.cand-tm.tmline{display:flex; align-items:center; gap:5px; font-size:13px; font-weight:800; letter-spacing:-.015em;
+  white-space:nowrap; overflow:hidden; min-width:0; margin-top:2px}
+.cand-tm.tmline.first{margin-top:0}
+.cand-tm.tmline .nm{min-width:0; overflow:hidden; text-overflow:ellipsis}
+.cand-tm.tmline .vs{margin-left:2px; font-size:9.5px; font-weight:800; color:#5E769B}
+.cand-tag.oc{background:rgba(56,189,248,.13); color:var(--cyan); border:1px solid rgba(56,189,248,.42)}
+.cand-hd{align-items:center}
+.cand-hd .cand-tag{margin-top:0}
+.cand-mt .cand-sub{margin-top:3px}
+.cand-live{display:inline-flex; align-items:center; gap:4px; margin-top:5px; padding:2px 6px; border-radius:5px;
+  font-size:10px; font-weight:800; background:rgba(240,97,109,.12); border:1px solid rgba(240,97,109,.38); color:#FF9AA1}
+.cand-live b{font-family:"IBM Plex Mono",Menlo,monospace; font-weight:800; letter-spacing:-.02em}
+.cand-live.post{background:rgba(148,163,184,.09); border-color:#2A3F60; color:#A9B8D0}
+
+/* ── 티켓 실시간 스코어 배지 ── */
+.tk-live{display:inline-flex; align-items:center; gap:4px; margin-top:6px; padding:2px 6px; border-radius:5px;
+  font-size:10px; font-weight:800; background:rgba(240,97,109,.11); border:1px solid rgba(240,97,109,.36); color:#FF9AA1}
+.tk-live b{font-family:"IBM Plex Mono",Menlo,monospace; font-weight:800; letter-spacing:-.03em}
+.tk-live.post{background:rgba(148,163,184,.09); border-color:#2A3F60; color:#A9B8D0}
+.tk-live.pre{background:rgba(56,189,248,.08); border-color:rgba(56,189,248,.3); color:#9FE9FF}
+
+/* ── 경기 상세 모달 ── */
+.mhero{display:flex; align-items:flex-start; justify-content:space-between; gap:6px; padding:12px 0 10px}
+.mteam{flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:5px; text-align:center}
+.mteam .nm{max-width:100%; font-size:12px; font-weight:800; color:#EAF1FB; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.mteam .sc{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace; font-size:27px; font-weight:800; letter-spacing:-.05em;
+  line-height:1; color:#8FA0BC; font-variant-numeric:tabular-nums}
+.mteam .sc.live{color:#FFB35C}
+.mteam .sc.fin{color:#fff}
+.mmid{flex:0 0 auto; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-width:66px; padding-top:14px}
+.mmid .stt{font-size:9.5px; font-weight:900; letter-spacing:.02em; color:#FF8B96; white-space:nowrap}
+.mmid .stt.post{color:#A9B8D0} .mmid .stt.pre{color:#9FE9FF}
+.mmid .vs{font-size:10px; font-weight:900; color:#5E769B}
+.mmid .t{font-size:9px; font-weight:700; color:#8FA0BC; white-space:nowrap}
+.msec{margin-top:12px}
+.msec .sh{display:flex; align-items:center; gap:5px; font-size:10.5px; font-weight:800; color:#9FB0C9}
+.msec .sh span{padding:1px 5px; border-radius:4px; background:rgba(56,189,248,.1); border:1px solid rgba(56,189,248,.3); color:#9FE9FF; font-weight:900}
+.cmp{width:100%; border-collapse:collapse}
+.cmp th,.cmp td{padding:6px 4px; font-size:11px; text-align:right; border-bottom:1px solid var(--line)}
+.cmp th{font-size:9.5px; font-weight:800; color:#8FA0BC; border-bottom:1px solid var(--line2)}
+.cmp td:first-child,.cmp th:first-child{text-align:left; font-weight:800; color:#CBD6E8; white-space:nowrap}
+.cmp td{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace; font-weight:700; color:#DCE6F5; letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums}
+.cmp tr.bm td{color:#FFD37A}
+.cmp tr:last-child td{border-bottom:none}
+.cmp .dim{color:#6E8FBE}
+.envchips{display:flex; flex-wrap:wrap; gap:5px; margin-top:7px}
+.env{display:inline-flex; align-items:center; gap:4px; padding:2px 7px; border-radius:6px; font-size:10px; font-weight:800;
+  background:rgba(56,189,248,.1); border:1px solid rgba(56,189,248,.3); color:#9FE9FF}
+.env.w{background:rgba(255,176,32,.11); border-color:rgba(255,176,32,.38); color:#FFD37A}
+.env.g{background:rgba(79,209,197,.11); border-color:rgba(79,209,197,.34); color:#8FF0E6}
+.mact{display:flex; gap:6px; margin-top:12px}
+.mact button{flex:1 1 0; min-width:0; height:38px; border-radius:10px; font-size:11.5px; font-weight:900; letter-spacing:-.03em;
+  background:var(--card2); border:1px solid var(--line2); color:#DCE6F5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.mact button.on{background:var(--violet); border-color:var(--violet); color:#0d0b16}
+.mact button:disabled{background:#16233A; color:#7E90AC; border-color:#24395C}
+.mvc{text-align:left}
+.src-note{margin-top:6px; font-size:9.5px; font-weight:600; color:#7E90AC; line-height:1.4; word-break:keep-all}
+.ocnote{display:flex; align-items:center; flex-wrap:wrap; gap:3px; margin-top:8px; padding:6px 8px; border-radius:8px;
+  font-size:10px; font-weight:800; color:#9FE9FF; background:rgba(56,189,248,.09); border:1px solid rgba(56,189,248,.32)}
+.ocnote b{color:#fff; font-weight:900; margin-left:2px}
+.mp{margin-top:5px; font-size:11.5px; line-height:1.45; color:#CFD9E8; word-break:keep-all}
+.minj{display:flex; align-items:flex-start; gap:6px; margin-top:6px}
+.minj .tm{flex:0 0 auto; margin-top:1px; font-size:9.5px; font-weight:800; line-height:1.4; padding:1px 5px; border-radius:5px; white-space:nowrap;
+  background:rgba(154,163,178,.1); border:1px solid rgba(154,163,178,.3); color:#9FB0C9}
+.minj .tm i{font-style:normal; font-size:8px; font-weight:700; margin-left:2px; opacity:.85}
+.minj .tm.st-in{background:rgba(79,209,197,.12); border-color:rgba(79,209,197,.45); color:var(--teal)}
+.minj .tm.st-out{background:rgba(240,97,109,.11); border-color:rgba(240,97,109,.42); color:#FF9AA1}
+.minj .tm.st-doubt{background:rgba(255,176,32,.11); border-color:rgba(255,176,32,.42); color:var(--amber)}
+.minj .tx{flex:1; min-width:0; font-size:11.5px; line-height:1.45; color:#CFD9E8; word-break:keep-all}
+.minj .tx strong{font-weight:800; color:#fff}
+.vsd{font-size:8px; font-weight:800; color:#5E769B; margin:0 1px}
+.segtext .part .tb, .pk-title .tb, .tks .tb{margin-right:1px}
 </style>
 </head>
 <body>
@@ -409,12 +588,30 @@ body.sheet-open #toast.show{transform:translateX(-50%) translateY(0)}
       <button type="button" class="qbtn" id="basisBtn" aria-label="등급 기준 보기"><span class="qm">?</span>기준</button>
     </div>
   </div>
+  <div class="ticker" aria-label="실시간 스코어 티커">
+    <div class="tin">
+      <span class="ltag" id="liveTag"><i></i>LIVE</span>
+      <div class="trail" id="scoreTicker"><span class="none">스코어 확인 중…</span></div>
+    </div>
+  </div>
 </header>
 
 <div class="status" id="statusStrip" hidden><div class="in" id="statusLine"></div></div>
 
 <main>
   <section class="tabpanel active" id="tab1">
+    <div class="slate" id="slateTiles" aria-label="오늘의 현황"></div>
+
+    <header class="sec" data-tone="teal">
+      <div class="sec-hd">
+        <i class="sec-bar" aria-hidden="true"></i><span class="sec-ic" aria-hidden="true">⚡</span>
+        <h2>라인 무브먼트</h2>
+        <span class="cnt" id="mvCount"></span>
+      </div>
+      <span class="sub">해외 샤프 라인 → 베트맨 고정 라인 · 괴리만 뽑았어</span>
+    </header>
+    <div class="mvw"><div class="mv" id="mvStrip"></div></div>
+
     <header class="sec" data-tone="amber">
       <div class="sec-hd">
         <i class="sec-bar" aria-hidden="true"></i><span class="sec-ic" aria-hidden="true">🎯</span>
@@ -584,6 +781,16 @@ body.sheet-open #toast.show{transform:translateX(-50%) translateY(0)}
   <div class="rule-note">EV = 해외 무마진 공정확률 × 베트맨 배당 − 1. 해외 라인이 베트맨보다 유리하게 벌어졌으면 같은 EV라도 우선한다.</div>
 </section>
 
+<!-- 경기 상세 -->
+<section class="sheet" id="matchSheet" role="dialog" aria-modal="true" aria-label="경기 상세" aria-hidden="true">
+  <div class="grip"></div>
+  <div class="sh-hd">
+    <div class="t">경기 상세 <small id="matchSub">—</small></div>
+    <button type="button" class="x" data-close="1">닫기 ✕</button>
+  </div>
+  <div id="matchBody"></div>
+</section>
+
 <div id="toast"></div>
 
 <script>
@@ -642,8 +849,17 @@ function badgeLegHtml(leg, size, arrow){
     if(lm){ line = lm[1]; s = s.slice(0, -line.length).trim(); }
   }
   const name = s;
+  const bs = size === "sm" ? 16 : 18;
+  const showBadge = size !== "xs";
   let html = gno ? '<span class="gno">' + esc(gno) + '</span>' : "";
-  if(name) html += '<span class="nm">' + esc(name) + '</span>';
+  if(name){
+    const parts = name.split(/\s+vs\s+/i);
+    if(parts.length > 1){
+      html += '<span class="nm">' + parts.map(p => (showBadge ? teamBadgeHtml(p, {size:bs}) + " " : "") + esc(p)).join('<span class="vsd">vs</span>') + '</span>';
+    }else{
+      html += (showBadge ? teamBadgeHtml(name, {size:bs}) : "") + '<span class="nm">' + esc(name) + '</span>';
+    }
+  }
   const numHtml = line ? '<span class="n">' + esc(line) + '</span>' : "";
   if(line){
     if(kind === "over" || kind === "under") html += chipTag(kind, numHtml + " " + out, size, arrow);
@@ -677,6 +893,412 @@ function tierBadge(t){
   if(k === "A") return '<span class="bdg ta">👍 추천</span>';
   if(k === "upset") return '<span class="bdg tu">⚡ 이변·역배</span>';
   return '<span class="bdg tp">⏸️ 관망</span>';
+}
+
+/* =====================================================================
+   v10 LineSmart — 팀 엠블럼 · 최근 5경기 폼 · 라이브 스코어 · 상세 모달
+   ===================================================================== */
+// [espn키, 표기약자, 한글팀명, 영문팀명, 별칭[], 팀컬러]
+const NBA_TEAMS = [
+  ["atl","ATL","애틀랜타","Atlanta Hawks",["애틀랜타","호크스"],"#E03A3E"],
+  ["bos","BOS","보스턴","Boston Celtics",["보스턴","셀틱스","보스톤"],"#007A33"],
+  ["bkn","BKN","브루클린","Brooklyn Nets",["브루클린","네츠"],"#4A4A55"],
+  ["cha","CHA","샬럿","Charlotte Hornets",["샬럿","호네츠","샬롯"],"#1D1160"],
+  ["chi","CHI","시카고","Chicago Bulls",["시카고","불스"],"#CE1141"],
+  ["cle","CLE","클리블랜드","Cleveland Cavaliers",["클리블랜드","캐벌리어스","캐브스","클리브랜드"],"#860038"],
+  ["dal","DAL","댈러스","Dallas Mavericks",["댈러스","매버릭스","댈스","달라스"],"#00538C"],
+  ["den","DEN","덴버","Denver Nuggets",["덴버","너기츠"],"#0E2240"],
+  ["det","DET","디트로이트","Detroit Pistons",["디트로이트","피스턴스"],"#C8102E"],
+  ["gs","GS","골든스테이트","Golden State Warriors",["골든스테이트","골스","워리어스"],"#1D428A"],
+  ["hou","HOU","휴스턴","Houston Rockets",["휴스턴","로키츠"],"#CE1141"],
+  ["ind","IND","인디애나","Indiana Pacers",["인디애나","페이서스"],"#002D62"],
+  ["lac","LAC","클리퍼스","LA Clippers",["클리퍼스","LA클리퍼스"],"#C8102E"],
+  ["lal","LAL","레이커스","Los Angeles Lakers",["레이커스","레이커","LA레이커스"],"#552583"],
+  ["mem","MEM","멤피스","Memphis Grizzlies",["멤피스","그리즐리스"],"#5D76A9"],
+  ["mia","MIA","마이애미","Miami Heat",["마이애미","히트"],"#98002E"],
+  ["mil","MIL","밀워키","Milwaukee Bucks",["밀워키","벅스"],"#00471B"],
+  ["min","MIN","미네소타","Minnesota Timberwolves",["미네소타","팀버울브스"],"#0C2340"],
+  ["no","NO","뉴올리언스","New Orleans Pelicans",["뉴올리언스","펠리컨스","펠스"],"#0C2340"],
+  ["ny","NY","뉴욕","New York Knicks",["뉴욕","닉스"],"#006BB6"],
+  ["okc","OKC","오클라호마시티","Oklahoma City Thunder",["오클라호마시티","오클라호마","썬더","OKC"],"#007AC1"],
+  ["orl","ORL","올랜도","Orlando Magic",["올랜도","매직"],"#0077C0"],
+  ["phi","PHI","필라델피아","Philadelphia 76ers",["필라델피아","식서스","세븐티식서스"],"#006BB6"],
+  ["phx","PHX","피닉스","Phoenix Suns",["피닉스","선즈"],"#E56020"],
+  ["por","POR","포틀랜드","Portland Trail Blazers",["포틀랜드","블레이저스","블레이저"],"#E03A3E"],
+  ["sac","SAC","새크라멘토","Sacramento Kings",["새크라멘토","색라멘토","킹스"],"#5A2D81"],
+  ["sa","SA","샌안토니오","San Antonio Spurs",["샌안토니오","스퍼스","샌안"],"#8A8D8F"],
+  ["tor","TOR","토론토","Toronto Raptors",["토론토","랩터스"],"#CE1141"],
+  ["utah","UTAH","유타","Utah Jazz",["유타","재즈"],"#002B5C"],
+  ["wsh","WSH","워싱턴","Washington Wizards",["워싱턴","위저즈"],"#002B5C"]
+];
+// [espn팀ID, 표기약자, 한글팀명, 영문팀명, 별칭[], 팀컬러]
+const EPL_TEAMS = [
+  ["349","BOU","본머스","AFC Bournemouth",["본머스","바운머스"],"#DA291C"],
+  ["359","ARS","아스널","Arsenal",["아스널","아스날"],"#EF0107"],
+  ["362","AVL","아스톤 빌라","Aston Villa",["아스톤빌라","빌라"],"#95BFE5"],
+  ["337","BRE","브렌트퍼드","Brentford",["브렌트퍼드","브렌트포드"],"#E30613"],
+  ["331","BHA","브라이턴","Brighton & Hove Albion",["브라이턴","브라이트턴"],"#0057B8"],
+  ["363","CHE","첼시","Chelsea",["첼시"],"#034694"],
+  ["388","COV","코번트리","Coventry City",["코번트리"],"#78D0F3"],
+  ["384","CRY","크리스털 팰리스","Crystal Palace",["크리스털팰리스","팰리스"],"#1B458F"],
+  ["368","EVE","에버턴","Everton",["에버턴","에버튼"],"#003399"],
+  ["370","FUL","풀럼","Fulham",["풀럼"],"#000000"],
+  ["306","HUL","헐 시티","Hull City",["헐시티","헐"],"#F5A12D"],
+  ["373","IPS","입스위치","Ipswich Town",["입스위치"],"#3A64A3"],
+  ["357","LEE","리즈","Leeds United",["리즈"],"#FFCD00"],
+  ["364","LIV","리버풀","Liverpool",["리버풀"],"#C8102E"],
+  ["382","MNC","맨체스터 시티","Manchester City",["맨체스터시티","맨시티"],"#6CABDD"],
+  ["360","MAN","맨체스터 유나이티드","Manchester United",["맨체스터유나이티드","맨유"],"#DA291C"],
+  ["361","NEW","뉴캐슬","Newcastle United",["뉴캐슬"],"#241F20"],
+  ["393","NFO","노팅엄 포리스트","Nottingham Forest",["노팅엄","노팅엄포리스트"],"#DD0000"],
+  ["366","SUN","선덜랜드","Sunderland",["선덜랜드","선더랜드"],"#EB172B"],
+  ["367","TOT","토트넘","Tottenham Hotspur",["토트넘"],"#132257"]
+];
+// 엠블럼 없이 컬러 이니셜만 쓰는 팀 (국가대표 · 국내리그)
+const EXTRA_TEAMS = [
+  {lg:"fiba", abbr:"ESP", ko:"스페인", al:["스페인"], color:"#C60B1E"},
+  {lg:"fiba", abbr:"GRE", ko:"그리스", al:["그리스"], color:"#0D5EAF"},
+  {lg:"fiba", abbr:"MNE", ko:"몬테네그로", al:["몬테네그로"], color:"#C40308"},
+  {lg:"fiba", abbr:"GEO", ko:"조지아", al:["조지아"], color:"#E4002B"},
+  {lg:"wkbl", abbr:"삼성", ko:"삼성생명", al:["삼성생명","삼성"], color:"#074CA1"},
+  {lg:"wkbl", abbr:"도로", ko:"도로공사", al:["도로공사","한국도로공사"], color:"#E60012"},
+  {lg:"kbl", abbr:"KBL", ko:"국내팀", al:[], color:"#334E7A"}
+];
+const TEAM_LIST = [];
+NBA_TEAMS.forEach(t => TEAM_LIST.push({lg:"nba", espn:t[0], abbr:t[1], ko:t[2], en:t[3], al:t[4], color:t[5],
+  logo:"https://a.espncdn.com/i/teamlogos/nba/500/" + t[0] + ".png"}));
+EPL_TEAMS.forEach(t => TEAM_LIST.push({lg:"epl", espn:t[0], abbr:t[1], ko:t[2], en:t[3], al:t[4], color:t[5],
+  logo:"https://a.espncdn.com/i/teamlogos/soccer/500/" + t[0] + ".png"}));
+EXTRA_TEAMS.forEach(t => TEAM_LIST.push({lg:t.lg, espn:null, abbr:t.abbr, ko:t.ko, en:"", al:t.al, color:t.color, logo:null}));
+
+function normTeam(s){
+  return String(s == null ? "" : s).replace(/\s+/g, "").replace(/^[0-9]{3,6}/, "").replace(/[\(\)]/g, "").trim();
+}
+function findTeamByName(name){
+  const raw = String(name == null ? "" : name);
+  if(!raw.trim()) return null;
+  // 조합 표기("아스널 vs 맨시티")는 첫 팀 기준
+  const first = raw.split(/\s+vs\s+/i)[0];
+  const n = normTeam(first);
+  if(!n) return null;
+  for(let i = 0; i < TEAM_LIST.length; i++){
+    const t = TEAM_LIST[i];
+    if(normTeam(t.ko) === n) return t;
+    if(normTeam(t.abbr).toLowerCase() === n.toLowerCase()) return t;
+    for(let j = 0; j < t.al.length; j++) if(normTeam(t.al[j]) === n) return t;
+  }
+  for(let i = 0; i < TEAM_LIST.length; i++){
+    const t = TEAM_LIST[i];
+    const keys = t.al.concat([t.ko, t.abbr]);
+    for(let j = 0; j < keys.length; j++){
+      const k = normTeam(keys[j]);
+      if(k.length >= 2 && n.length >= 2 && (n.indexOf(k) >= 0 || k.indexOf(n) >= 0))
+        return t;
+    }
+  }
+  return null;
+}
+function teamByIds(lg, abbr){
+  const a = String(abbr || "").toUpperCase();
+  for(let i = 0; i < TEAM_LIST.length; i++){
+    const t = TEAM_LIST[i];
+    if(t.lg === lg && String(t.abbr).toUpperCase() === a) return t;
+  }
+  return null;
+}
+function teamBadgeHtml(name, opt){
+  opt = opt || {};
+  const size = opt.size || 18;
+  const t = (name && typeof name === "object") ? name : findTeamByName(name);
+  if(!t) return "";
+  const ini = esc(t.abbr);
+  const col = t.color || "#334E7A";
+  if(t.logo){
+    return '<span class="tb s' + size + '">'
+      + '<img src="' + t.logo + '" alt="" onerror="tbFallback(this)">'
+      + '<span class="ti" style="background:' + col + '">' + ini + '</span></span>';
+  }
+  return '<span class="tb fb s' + size + '" style="background:' + col + '"><span class="ti">' + ini + '</span></span>';
+}
+function tbFallback(img){
+  const p = img && img.parentNode;
+  if(!p) return;
+  p.classList.add("fb");
+  const ti = p.querySelector(".ti");
+  if(ti) ti.style.display = "flex";
+}
+function legBadgesHtml(name, size){
+  const parts = String(name == null ? "" : name).split(/\s+vs\s+/i);
+  const out = [];
+  parts.forEach(p => { const b = teamBadgeHtml(p, {size:size}); if(b) out.push(b); });
+  return out.length ? out.join('<span class="vsd">vs</span>') : "";
+}
+
+// ── 최근 5경기 폼 (ESPN 일정 → W/L/D) ──
+const FORM_CACHE_KEY = "proto_form_v10";
+let FORM_CACHE = {};
+try{ FORM_CACHE = JSON.parse(localStorage.getItem(FORM_CACHE_KEY) || "{}") || {}; }catch(e){ FORM_CACHE = {}; }
+const FORM_TTL = 6 * 3600 * 1000;
+const FORM_JOBS = {};
+function formCacheGet(key){
+  const v = FORM_CACHE[key];
+  if(!v || !v.at || !v.seq || !v.seq.length) return null;
+  if(Date.now() - v.at > FORM_TTL) return null;
+  return v.seq;
+}
+function formCacheSet(key, seq){
+  FORM_CACHE[key] = {seq:seq, at:Date.now()};
+  try{ localStorage.setItem(FORM_CACHE_KEY, JSON.stringify(FORM_CACHE)); }catch(e){}
+}
+function fetchJSON(url, ms){
+  return new Promise((resolve, reject) => {
+    let timer = null;
+    const ctl = (typeof AbortController !== "undefined") ? new AbortController() : null;
+    timer = setTimeout(() => { if(ctl) try{ ctl.abort(); }catch(e){} reject(new Error("timeout")); }, ms || 9000);
+    const opts = ctl ? {signal: ctl.signal, cache:"no-store"} : {cache:"no-store"};
+    fetch(url, opts)
+      .then(r => { if(!r.ok) throw new Error("http " + r.status); return r.json(); })
+      .then(j => { clearTimeout(timer); resolve(j); })
+      .catch(e => { clearTimeout(timer); reject(e); });
+  });
+}
+function outcomeOf(me, op){
+  if(!me) return "u";
+  if(me.winner === true) return "w";
+  if(op && op.winner === true) return "l";
+  const a = me.score, b = op && op.score;
+  const av = (a && typeof a === "object") ? parseFloat(a.value != null ? a.value : a.displayValue) : parseFloat(a);
+  const bv = (b && typeof b === "object") ? parseFloat(b.value != null ? b.value : b.displayValue) : parseFloat(b);
+  if(isFinite(av) && isFinite(bv)) return av > bv ? "w" : (av < bv ? "l" : "d");
+  return "u";
+}
+async function fetchTeamForm(t){
+  const url = t.lg === "nba"
+    ? "https://site.api.espn.com/apis/site/v2/sports/basketball/nba/teams/" + t.espn + "/schedule"
+    : "https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/teams/" + t.espn + "/schedule";
+  const j = await fetchJSON(url, 9000);
+  const myId = j && j.team && j.team.id ? String(j.team.id) : null;
+  const games = [];
+  ((j && j.events) || []).forEach(e => {
+    const c = e.competitions && e.competitions[0];
+    if(!c) return;
+    const st = (c.status && c.status.type && c.status.type.state) || "";
+    if(st !== "post") return;
+    const comps = c.competitors || [];
+    let me = null;
+    if(myId) me = comps.filter(x => x.team && String(x.team.id) === myId)[0] || null;
+    if(!me) me = comps.filter(x => x.team && String(x.team.abbreviation || "").toUpperCase() === String(t.abbr).toUpperCase())[0] || null;
+    if(!me) return;
+    const op = comps.filter(x => x !== me)[0] || null;
+    games.push({d:e.date || "", r:outcomeOf(me, op)});
+  });
+  games.sort((a,b) => String(a.d).localeCompare(String(b.d)));
+  return games.slice(-5).map(g => g.r);
+}
+function loadForm(name){
+  const t = findTeamByName(name);
+  if(!t || !t.logo) return Promise.resolve(null);
+  const key = t.lg + ":" + t.espn;
+  const cached = formCacheGet(key);
+  if(cached) return Promise.resolve(cached);
+  if(FORM_JOBS[key]) return FORM_JOBS[key];
+  FORM_JOBS[key] = fetchTeamForm(t).then(seq => {
+    if(seq && seq.length) formCacheSet(key, seq);
+    return (seq && seq.length) ? seq : null;
+  }).catch(() => null).then(v => { delete FORM_JOBS[key]; return v; });
+  return FORM_JOBS[key];
+}
+function formHtml(seq){
+  if(!seq || !seq.length) return "";
+  const w = seq.filter(x => x === "w").length;
+  const l = seq.filter(x => x === "l").length;
+  const d = seq.filter(x => x === "d").length;
+  const blocks = seq.map(x => '<i class="' + x + '">' + (x === "w" ? "W" : (x === "l" ? "L" : (x === "d" ? "D" : "·"))) + '</i>').join("");
+  return '<span class="form" aria-label="최근 5경기 ' + w + '승 ' + l + '패">' + blocks
+    + '<span class="rec">' + w + '-' + l + (d ? "-" + d : "") + '</span></span>';
+}
+function formSlot(name){
+  return '<span class="form wait" data-team="' + esc(name) + '"><i></i><i></i><i></i><i></i><i></i></span>';
+}
+function ensureForms(){
+  const nodes = [].slice.call(document.querySelectorAll('.form[data-team]'));
+  const jobs = {};
+  nodes.forEach(n => {
+    const nm = n.getAttribute("data-team") || "";
+    if(!jobs[nm]) jobs[nm] = [];
+    jobs[nm].push(n);
+  });
+  Object.keys(jobs).forEach(nm => {
+    const list = jobs[nm];
+    loadForm(nm).then(seq => {
+      const html = formHtml(seq);
+      list.forEach(n => {
+        if(!n.parentNode) return;
+        if(!html){ n.parentNode.removeChild(n); return; }
+        const box = document.createElement("span");
+        box.innerHTML = html;
+        n.parentNode.replaceChild(box.firstChild, n);
+      });
+    }).catch(() => { list.forEach(n => { if(n.parentNode) n.parentNode.removeChild(n); }); });
+  });
+}
+
+// ── 라이브 스코어 (ESPN 무료 Scoreboard) ──
+const ESPN_FEEDS = [
+  {lg:"NBA", sport:"basketball", league:"nba", url:"https://site.api.espn.com/apis/site/v2/sports/basketball/nba/scoreboard"},
+  {lg:"EPL", sport:"soccer", league:"eng.1", url:"https://site.api.espn.com/apis/site/v2/sports/soccer/eng.1/scoreboard"}
+];
+let LIVE = [];
+let LIVE_AT = 0;
+let LIVE_OK = false;
+function normScore(c){
+  if(c == null) return "";
+  if(typeof c === "object") return (c.displayValue != null ? String(c.displayValue) : (c.value != null ? String(c.value) : ""));
+  return String(c);
+}
+function normEvent(e, cfg){
+  const c = e.competitions && e.competitions[0];
+  if(!c) return null;
+  const comps = c.competitors || [];
+  const home = comps.filter(x => x.homeAway === "home")[0] || comps[0] || {};
+  const away = comps.filter(x => x.homeAway === "away")[0] || comps[1] || {};
+  const st = (c.status && c.status.type) || {};
+  const mk = x => ({
+    abbr: (x.team && x.team.abbreviation) || "",
+    name: (x.team && (x.team.shortDisplayName || x.team.displayName)) || "",
+    score: normScore(x.score),
+    winner: x.winner === true
+  });
+  return {
+    id: String(e.id || ""), lg: cfg.lg, date: e.date || "",
+    state: st.state || "pre", detail: st.shortDetail || st.detail || "",
+    clock: (c.status && c.status.displayClock) || "",
+    home: mk(home), away: mk(away)
+  };
+}
+async function refreshLive(force){
+  if(!force && Date.now() - LIVE_AT < 45000) return;
+  let ok = false;
+  const res = await Promise.all(ESPN_FEEDS.map(async cfg => {
+    try{
+      const j = await fetchJSON(cfg.url, 9000);
+      ok = true;
+      return ((j && j.events) || []).map(e => normEvent(e, cfg)).filter(Boolean);
+    }catch(err){ return []; }
+  }));
+  LIVE_AT = Date.now();
+  if(ok){ LIVE = [].concat.apply([], res); LIVE_OK = true; }
+  renderTicker();
+  applyLiveBadges();
+}
+function extractTeams(text){
+  const out = [];
+  String(text == null ? "" : text).split(/\s*[×x]\s*/).forEach(part => {
+    part.split(/\s+vs\s+/i).forEach(seg => {
+      const nm = seg.replace(/^\s*\d{3,6}\s*/, "").replace(/[+-]?\d+(?:\.\d+)?/g, "")
+        .replace(/(승|패|무|오버|언더)/g, "").replace(/\([^)]*\)/g, "").trim();
+      if(!nm) return;
+      const t = findTeamByName(nm);
+      if(t && out.indexOf(t) < 0) out.push(t);
+    });
+  });
+  return out;
+}
+function myTeams(){
+  const out = [];
+  const add = list => list.forEach(t => { if(out.indexOf(t) < 0) out.push(t); });
+  (DATA.candidates || []).forEach(c => add(extractTeams(c.matchup)));
+  (DATA.picks || []).forEach(p => add(extractTeams(p.selection_summary)));
+  (DATA.tickets || []).forEach(t => add(extractTeams(t.summary)));
+  (DATA.games || []).forEach(g => add(extractTeams(g.matchup)));
+  return out;
+}
+function eventHasTeams(ev, teams){
+  const lg = String(ev.lg || "").toLowerCase();
+  return teams.some(t => t.lg === lg && (String(t.abbr).toUpperCase() === String(ev.home.abbr).toUpperCase()
+    || String(t.abbr).toUpperCase() === String(ev.away.abbr).toUpperCase()));
+}
+function eventScoreText(ev){
+  return ev.away.abbr + " " + ev.away.score + " : " + ev.home.score + " " + ev.home.abbr;
+}
+function findEventForTeams(names){
+  const teams = extractTeams(names).filter(t => t.lg === "nba" || t.lg === "epl");
+  if(!teams.length || !LIVE.length) return null;
+  let best = null, bestHit = 0;
+  LIVE.forEach(ev => {
+    const lg = ev.lg.toLowerCase();
+    let hit = 0;
+    teams.forEach(t => { if(t.lg === lg && (t.abbr === ev.home.abbr || t.abbr === ev.away.abbr)) hit++; });
+    if(hit > bestHit){ bestHit = hit; best = ev; }
+  });
+  return best;
+}
+function findEventForGameNo(gno){
+  const c = (DATA.candidates || []).filter(x => String(x.game_no) === String(gno))[0];
+  if(!c) return null;
+  return findEventForTeams(c.matchup);
+}
+function renderTicker(){
+  const rail = $("#scoreTicker");
+  if(!rail) return;
+  const tag = $("#liveTag");
+  const teams = myTeams();
+  const sorted = LIVE.slice().sort((a, b) => {
+    const am = eventHasTeams(a, teams) ? 0 : 1, bm = eventHasTeams(b, teams) ? 0 : 1;
+    if(am !== bm) return am - bm;
+    const ord = {in:0, post:1, pre:2};
+    if(ord[a.state] !== ord[b.state]) return ord[a.state] - ord[b.state];
+    return String(a.date).localeCompare(String(b.date));
+  });
+  const liveN = sorted.filter(e => e.state === "in").length;
+  if(tag){
+    tag.classList.toggle("off", !LIVE_OK || !liveN);
+    tag.lastChild.nodeValue = liveN ? ("LIVE " + liveN) : "SCORE";
+  }
+  if(!sorted.length){
+    rail.innerHTML = '<span class="none">' + (LIVE_OK ? "지금 진행·예정된 NBA·EPL 경기가 없어" : "스코어는 경기 시작과 함께 자동으로 떠") + '</span>';
+    return;
+  }
+  rail.innerHTML = sorted.slice(0, 16).map(ev => {
+    const mine = eventHasTeams(ev, teams);
+    const cls = "tkc" + (mine ? " mine" : "") + (ev.state === "in" ? " live" : "") + (ev.state === "pre" ? " pre" : "");
+    const sc = ev.state === "pre" ? '<span class="sc">' + esc(ev.away.abbr) + " v " + esc(ev.home.abbr) + '</span>'
+      : '<span class="sc">' + esc(ev.away.abbr) + " " + esc(ev.away.score) + "-" + esc(ev.home.score) + " " + esc(ev.home.abbr) + '</span>';
+    const stt = ev.state === "pre" ? (fmtHM(ev.date) + " 예정")
+      : (ev.state === "post" ? "종료" : (ev.detail || "진행"));
+    const inner = (mine ? '<span class="star">★</span>' : "")
+      + '<span class="lg">' + esc(ev.lg) + '</span>' + sc + '<span class="st">' + esc(stt) + '</span>';
+    if(mine){
+      return '<button type="button" class="' + cls + '" data-live="' + esc(ev.id) + '" data-lg="' + esc(ev.lg) + '">' + inner + '</button>';
+    }
+    return '<span class="' + cls + '">' + inner + '</span>';
+  }).join("");
+  rail.querySelectorAll('button[data-live]').forEach(b => {
+    b.onclick = () => {
+      const ev = LIVE.filter(x => x.id === b.dataset.live && x.lg === b.dataset.lg)[0];
+      if(ev) openMatchByEvent(ev);
+    };
+  });
+}
+function applyLiveBadges(){
+  document.querySelectorAll('[data-slot]').forEach(slot => {
+    const key = String(slot.getAttribute("data-slot") || "");
+    const parts = key.split(":");
+    const kind = parts[0], id = parts[1];
+    let ev = null;
+    if(kind === "cand") ev = findEventForGameNo(id);
+    else if(kind === "ticket"){
+      const t = (DATA.tickets || []).filter(x => String(x.ticket_no) === id)[0];
+      if(t) ev = findEventForTeams(t.summary);
+    }
+    if(!ev){ slot.innerHTML = ""; return; }
+    const cls = (kind === "cand" ? "cand-live" : "tk-live") + (ev.state === "post" ? " post" : (ev.state === "pre" ? " pre" : ""));
+    let txt = "";
+    if(ev.state === "in") txt = '<b>● ' + esc(ev.detail || "진행") + '</b> ' + esc(eventScoreText(ev));
+    else if(ev.state === "post") txt = '종료 · ' + esc(eventScoreText(ev));
+    else txt = '예정 · ' + fmtDT(ev.date);
+    slot.innerHTML = '<span class="' + cls + '">' + txt + '</span>';
+  });
 }
 // 내부 검증 문구는 화면에 내보내지 않는다 — 합의된 결론만
 const INTERNAL = /(출처|미확정|교차검증|정정|검증|주장|디버그)/;
@@ -852,6 +1474,7 @@ async function loadData(){
   renderAll();
   startCountdown();
   refreshQuiet();
+  refreshLive(true);
 }
 async function refreshQuiet(){
   try{
@@ -868,9 +1491,69 @@ async function refreshQuiet(){
 // ---- render ----
 function renderAll(){
   renderHeader();
+  renderSlate(); renderMovement();
   renderPicks(); renderCandidates(); renderGames();
   renderBankroll(); renderTickets(); renderStats();
   renderSlip();
+  applyLiveBadges();
+  ensureForms();
+}
+function renderSlate(){
+  const el = $("#slateTiles");
+  if(!el) return;
+  const m = DATA.meta || {};
+  const cands = (DATA.candidates || []).length;
+  const upset = (DATA.picks || []).filter(p => tierKind(p.tier) === "upset").length;
+  const bal = (DATA.bankroll || {}).balance;
+  const tile = (ic, k, v, unit, tone) => '<div class="sl ' + tone + '"><div class="k"><span>' + ic + '</span>' + esc(k) + '</div>'
+    + '<div class="v">' + esc(v) + (unit ? '<small>' + esc(unit) + '</small>' : '') + '</div></div>';
+  el.innerHTML = tile("🗓", "발매 경기", fmt(m.total_games_count || (DATA.games || []).length), "경기", "cyan")
+    + tile("🎯", "정밀 후보", fmt(cands), "건", "violet")
+    + tile("⚡", "이변·역배", fmt(upset), "건", "amber")
+    + tile("💰", "예치금", fmt(bal), "원", "teal");
+}
+function lineNum(s){
+  const m = String(s == null ? "" : s).match(/-?\d+(?:\.\d+)?/);
+  return m ? parseFloat(m[0]) : null;
+}
+function renderMovement(){
+  const el = $("#mvStrip");
+  if(!el) return;
+  const cands = (DATA.candidates || []).filter(c => {
+    const ld = Number(c.line_diff);
+    return isFinite(ld) && Math.abs(ld) >= 1 && c.line_direction === "confirmed";
+  }).sort((a, b) => Math.abs(Number(b.line_diff)) - Math.abs(Number(a.line_diff)));
+  const cnt = $("#mvCount");
+  if(cnt) cnt.textContent = cands.length ? cands.length + "건" : "";
+  if(!cands.length){
+    el.innerHTML = '<div class="mvc"><div class="top"><span class="lg">라인</span><span class="gno">–</span></div>'
+      + '<div class="tm"><b>움직임 포착 없음</b></div><div class="src">해외와 베트맨 라인이 같아 — 괴리가 생기면 자동으로 뜬다</div></div>';
+    return;
+  }
+  el.innerHTML = cands.map(c => {
+    const teams = splitTeams(c.matchup);
+    const o = c.overseas_odds || {}, bm = c.betman_odds || {};
+    // 어느 쪽에 유리한지: 해외 공정확률이 원정에 있으면 원정 기준
+    const side = (o.fair_prob_away != null && o.fair_prob_home == null) ? "away" : "home";
+    const t = side === "away" ? teams[1] : teams[0];
+    const sign = side === "away" ? -1 : 1;
+    const fr = lineNum(o.line), tr = lineNum(bm.market);
+    const from = fr != null ? fr * sign : null;
+    const to = tr != null ? tr * sign : null;
+    const ld = Math.abs(Number(c.line_diff) || 0);
+    const oc = ld >= 1.5;
+    const signTxt = v => (v == null) ? '—' : ((v > 0 ? '+' : '') + v.toFixed(1));
+    return '<button type="button" class="mvc' + (oc ? ' oc' : '') + '" data-mv="' + esc(c.game_no) + '">'
+      + '<div class="top"><span class="lg">' + esc(c.league || c.sport || '') + '</span><span class="gno">' + esc(c.game_no) + '</span></div>'
+      + (oc ? '<span class="oct">OFF-CONSENSUS · +' + ld.toFixed(1) + '</span>' : '')
+      + '<div class="tm">' + teamBadgeHtml(t, {size:16}) + '<b>' + esc(t) + '</b></div>'
+      + '<div class="nums mono"><span class="frm">' + signTxt(from) + '</span>'
+      + '<span class="ar">→</span><span class="to">' + signTxt(to) + '</span>'
+      + '<span class="gain">+' + ld.toFixed(1) + '점 유리</span></div>'
+      + '<div class="src">' + esc(o.source || '해외') + ' → 베트맨</div>'
+      + '</button>';
+  }).join("");
+  el.querySelectorAll('[data-mv]').forEach(b => { b.onclick = () => openMatch(b.dataset.mv); });
 }
 function renderHeader(){
   const m = DATA.meta || {};
@@ -1101,6 +1784,10 @@ function renderCandidates(){
   el.innerHTML = cands.map(c => {
     const opts = OPT[c.game_no] || [];
     const tg = candTag(c);
+    const teams = splitTeams(c.matchup);
+    const ld = Math.abs(Number(c.line_diff) || 0);
+    const oc = ld >= 1.5 && c.line_direction === "confirmed";
+    const evTxt2 = (c.verified_ev != null) ? "EV " + evTxt(c.verified_ev) : "";
     const sub = [c.league || c.sport, fmtDT(c.start_time)].filter(Boolean).join(" · ")
       + (c.single_eligible ? " · 단폴" : "");
     const cells = opts.map(o => {
@@ -1108,11 +1795,23 @@ function renderCandidates(){
       return '<button type="button" class="ob' + (on ? " on" : "") + '" data-game="' + esc(o.game_no) + '" data-side="' + esc(o.side) + '">'
         + '<span class="ol segtext">' + formatPickBadgeHtml(o.chip, {size:"xs"}) + '</span><span class="op">' + o.odds.toFixed(2) + '</span></button>';
     }).join("");
+    const tagHtml = oc
+      ? '<span class="cand-tag oc">OFF-CONSENSUS · +' + ld.toFixed(1) + '</span>'
+      : '<span class="cand-tag ' + tg.cls + '">' + esc(tg.txt) + '</span>';
     return '<div class="cand" data-game="' + esc(c.game_no) + '">'
       + '<div class="cand-hd">'
-      +   '<div class="cand-mt"><span class="cand-tm">' + esc(c.matchup) + '</span>'
-      +   '<span class="cand-sub">' + esc(sub).replace(/ · /g, '<span class="sp">·</span>') + '</span></div>'
-      +   '<span class="cand-tag ' + tg.cls + '">' + esc(tg.txt) + '</span>'
+      +   '<div class="cand-mt">'
+      +     '<button type="button" class="cand-tm tmline first" data-act="match" aria-label="' + esc(c.matchup) + ' 상세">'
+      +       teamBadgeHtml(teams[0], {size:18}) + '<span class="nm">' + esc(teams[0]) + '</span>' + formSlot(teams[0])
+      +     '</button>'
+      +     '<button type="button" class="cand-tm tmline" data-act="match" aria-label="' + esc(c.matchup) + ' 상세">'
+      +       teamBadgeHtml(teams[1], {size:18}) + '<span class="nm">' + esc(teams[1]) + '</span>' + formSlot(teams[1])
+      +     '</button>'
+      +     '<span class="cand-sub">' + esc(sub).replace(/ · /g, '<span class="sp">·</span>')
+      +       (oc && evTxt2 ? '<span class="sp">·</span>' + esc(evTxt2) : '') + '</span>'
+      +     '<div class="liveSlot" data-slot="cand:' + esc(c.game_no) + '"></div>'
+      +   '</div>'
+      +   tagHtml
       + '</div>'
       + '<div class="ob-grid ' + (opts.length >= 3 ? "c3" : "c2") + '">' + cells + '</div>'
       + '</div>';
@@ -1124,6 +1823,14 @@ function renderCandidates(){
       if(o) toggleSlip(o);
     });
   });
+  el.querySelectorAll('[data-act="match"]').forEach(b => {
+    b.addEventListener("click", () => {
+      const cell = b.closest(".cand");
+      if(cell) openMatch(cell.dataset.game);
+    });
+  });
+  applyLiveBadges();
+  ensureForms();
 }
 
 function renderGames(){
@@ -1242,8 +1949,9 @@ function openSheet(id){
 function closeSheets(){
   openSheetId = null;
   $("#scrim").classList.remove("on");
-  ["slipSheet", "basisSheet"].forEach(id => {
+  ["slipSheet", "basisSheet", "matchSheet"].forEach(id => {
     const el = document.getElementById(id);
+    if(!el) return;
     el.classList.remove("on");
     el.setAttribute("aria-hidden", "true");
   });
@@ -1291,15 +1999,17 @@ function renderTickets(){
     const cls = hit ? "hit" : (miss ? "miss" : "live");
     const txt = hit ? "적중" : (miss ? "미적중" : "진행중");
     const ret = miss ? "0원" : (hit ? fmtWon(t.expected_payout) : "—");
-    return '<div class="tk ' + cls + '"><div class="tkrow"><span class="tno mono">' + esc(t.ticket_no) + '</span>'
+    return '<div class="tk ' + cls + '" data-ticket="' + esc(t.ticket_no) + '"><div class="tkrow"><span class="tno mono">' + esc(t.ticket_no) + '</span>'
       + '<span class="st ' + cls + '">' + txt + '</span></div>'
       + '<div class="tks segtext">' + formatPickBadgeHtml(t.summary, {size:"sm"}) + '</div>'
+      + '<div class="liveSlot" data-slot="ticket:' + esc(t.ticket_no) + '"></div>'
       + '<div class="tkn"><span>배당<b>' + Number(t.odds||0).toFixed(2) + '배</b></span>'
       + '<span>베팅<b>' + fmtWon(t.stake) + '</b></span>'
       + '<span>적중금<b>' + ret + '</b></span></div></div>';
   };
   $("#liveTickets").innerHTML = live.length ? live.map(card).join("") : '<div class="card"><div class="empty">진행 중인 베팅이 없어.</div></div>';
   $("#settledTickets").innerHTML = done.length ? done.map(card).join("") : '<div class="card"><div class="empty">정산된 베팅이 없어.</div></div>';
+  applyLiveBadges();
 }
 function renderStats(){
   const s = DATA.stats || {};
@@ -1400,10 +2110,216 @@ $("#filters").addEventListener("click", e => {
   renderSlip();
 });
 
+// ---- v10: 경기 상세 모달 ----
+let matchCtx = null;
+function mlToDec(ml){
+  const n = Number(ml);
+  if(!isFinite(n) || n === 0) return null;
+  return n > 0 ? 1 + n / 100 : 1 + 100 / Math.abs(n);
+}
+function fmtOdds(v){ return (v == null || !isFinite(v)) ? "—" : (Math.round(v * 100) / 100).toFixed(2); }
+async function fetchEspnOdds(ev){
+  if(!ev) return null;
+  const sp = ev.lg === "NBA" ? "basketball/leagues/nba" : "soccer/leagues/eng.1";
+  try{
+    const j = await fetchJSON("https://sports.core.api.espn.com/v2/sports/" + sp + "/events/" + ev.id
+      + "/competitions/" + ev.id + "/odds", 7000);
+    const it = (j && j.items && j.items[0]) || null;
+    if(!it) return null;
+    return {
+      src: (it.provider && it.provider.name) || "ESPN",
+      line: it.details || "",
+      home: mlToDec(it.homeTeamOdds && it.homeTeamOdds.moneyLine),
+      away: mlToDec(it.awayTeamOdds && it.awayTeamOdds.moneyLine),
+      draw: mlToDec(it.drawOdds && it.drawOdds.moneyLine)
+    };
+  }catch(e){ return null; }
+}
+function injuriesFor(gameNo, matchup){
+  const out = [], seen = {};
+  const teams = matchup ? splitTeams(matchup) : [];
+  const want = teams.map(t => normTeam(t)).filter(Boolean);
+  const wantTeams = teams.map(t => findTeamByName(t)).filter(Boolean);
+  (DATA.picks || []).forEach(p => {
+    if((p.games || []).map(String).indexOf(String(gameNo)) < 0) return;
+    const d = p.analysis_detail || {};
+    const arr = Array.isArray(d.injuries) ? d.injuries : [];
+    arr.forEach(e => {
+      if(want.length){
+        const et = findTeamByName(e.team);
+        const tn = normTeam(e.team);
+        const hit = (et && wantTeams.indexOf(et) >= 0)
+          || (tn && want.some(w => w.indexOf(tn) >= 0 || tn.indexOf(w) >= 0));
+        if(!hit) return;
+      }
+      const k = String(e.team || "") + "|" + String(e.text || "");
+      if(seen[k]) return;
+      seen[k] = 1; out.push(e);
+    });
+  });
+  return out;
+}
+function openMatch(gameNo){
+  const c = (DATA.candidates || []).filter(x => String(x.game_no) === String(gameNo))[0];
+  if(!c) return;
+  matchCtx = {c:c, ev:findEventForTeams(c.matchup)};
+  renderMatchBody();
+  openSheet("matchSheet");
+}
+function openMatchByEvent(ev){
+  if(!ev) return;
+  const c = (DATA.candidates || []).filter(x => {
+    const teams = extractTeams(x.matchup);
+    return teams.some(t => t.lg === String(ev.lg).toLowerCase()
+      && (String(t.abbr).toUpperCase() === String(ev.home.abbr).toUpperCase()
+        || String(t.abbr).toUpperCase() === String(ev.away.abbr).toUpperCase()));
+  })[0];
+  if(c){ openMatch(c.game_no); return; }
+  matchCtx = {c:null, ev:ev};
+  renderMatchBody();
+  openSheet("matchSheet");
+}
+function renderMatchBody(){
+  const body = $("#matchBody");
+  const ctx = matchCtx;
+  if(!body || !ctx) return;
+  const c = ctx.c, ev = ctx.ev;
+  const names = c ? splitTeams(c.matchup) : [(ev.away.name || ev.away.abbr), (ev.home.name || ev.home.abbr)];
+  const t0 = findTeamByName(names[0]), t1 = findTeamByName(names[1]);
+  const sub = $("#matchSub");
+  if(sub) sub.textContent = c ? (c.league || c.sport || "") + " · " + c.game_no : (ev ? ev.lg + " · " + ev.away.abbr + " vs " + ev.home.abbr : "");
+  const sideOf = t => {
+    if(!ev || !t) return null;
+    if(t.lg !== String(ev.lg).toLowerCase()) return null;
+    if(String(ev.home.abbr).toUpperCase() === String(t.abbr).toUpperCase()) return ev.home;
+    if(String(ev.away.abbr).toUpperCase() === String(t.abbr).toUpperCase()) return ev.away;
+    return null;
+  };
+  const s0 = sideOf(t0), s1 = sideOf(t1);
+  const scCls = ev ? (ev.state === "in" ? " live" : (ev.state === "post" ? " fin" : "")) : "";
+  const scoreHtml = s => (s && s.score !== "" && s.score != null && !(ev && ev.state === "pre")) ? '<div class="sc' + scCls + '">' + esc(s.score) + '</div>' : '';
+  const midTxt = ev ? (ev.state === "in" ? (ev.detail || "진행") : (ev.state === "post" ? "종료" : fmtHM(ev.date) + " 예정"))
+    : (c && c.start_time ? fmtDT(c.start_time) : "예정");
+  const midCls = ev ? (ev.state === "in" ? "" : (ev.state === "post" ? " post" : " pre")) : " pre";
+
+  let html = '<div class="mhero">'
+    + '<div class="mteam">' + teamBadgeHtml(t0 || names[0], {size:42})
+    +   '<div class="nm">' + esc(names[0]) + '</div>' + formSlot(names[0]) + scoreHtml(s0) + '</div>'
+    + '<div class="mmid"><div class="stt' + midCls + '">' + esc(midTxt) + '</div><div class="vs">VS</div>'
+    +   '<div class="t">' + esc(c ? (c.league || c.sport || "") : ev.lg) + '</div></div>'
+    + '<div class="mteam">' + teamBadgeHtml(t1 || names[1], {size:42})
+    +   '<div class="nm">' + esc(names[1]) + '</div>' + formSlot(names[1]) + scoreHtml(s1) + '</div>'
+    + '</div>';
+
+  const hasDraw = !!(c && c.betman_odds && c.betman_odds.draw != null);
+  const spanCols = hasDraw ? 4 : 3;
+
+  if(c){
+    const bm = c.betman_odds || {}, o = c.overseas_odds || {};
+    const bl = lineNum(bm.market);
+    const bmLine = (bl != null) ? bl.toFixed(1) : "—";
+    html += '<div class="msec"><div class="sh"><span>비교</span>베트맨 vs 해외</div>'
+      + '<table class="cmp"><thead><tr><th>소스</th><th>라인</th><th>홈</th>' + (hasDraw ? '<th>무</th>' : '') + '<th>원정</th></tr></thead><tbody>'
+      + '<tr class="bm"><td>베트맨</td><td>' + esc(bmLine) + '</td><td>' + fmtOdds(bm.home) + '</td>'
+      + (hasDraw ? '<td>' + fmtOdds(bm.draw) + '</td>' : '') + '<td>' + fmtOdds(bm.away) + '</td></tr>'
+      + '<tr><td>' + esc(o.source || "해외") + '</td><td>' + esc(o.line || "—") + '</td><td>' + fmtOdds(o.home) + '</td>'
+      + (hasDraw ? '<td>' + fmtOdds(o.draw) + '</td>' : '') + '<td>' + fmtOdds(o.away) + '</td></tr>'
+      + '<tr id="dkRow"><td>DraftKings</td><td colspan="' + spanCols + '" class="dim">불러오는 중…</td></tr>'
+      + '</tbody></table>';
+    const probs = noVigProbs(c);
+    const pr = [];
+    if(probs.home != null) pr.push("홈 " + (probs.home * 100).toFixed(1) + "%");
+    if(probs.draw != null) pr.push("무 " + (probs.draw * 100).toFixed(1) + "%");
+    if(probs.away != null) pr.push("원정 " + (probs.away * 100).toFixed(1) + "%");
+    if(pr.length) html += '<div class="src-note">무마진 공정확률 · ' + esc(pr.join(" · ")) + '</div>';
+    const ld = Math.abs(Number(c.line_diff) || 0);
+    if(ld >= 1.5 && c.line_direction === "confirmed"){
+      html += '<div class="ocnote">OFF-CONSENSUS · 해외 ' + esc(o.line || "—") + ' → 베트맨 ' + esc(bmLine)
+        + ' <b>+' + ld.toFixed(1) + '점 유리</b></div>';
+    }
+    html += '</div>';
+
+    const outdoor = String(c.sport || "").indexOf("축구") >= 0 || String(c.league || "").toUpperCase().indexOf("EPL") >= 0;
+    const chips = ['<span class="env' + (outdoor ? ' g' : '') + '">' + (outdoor ? '🌿 야외 경기' : '🏟️ 실내 경기') + '</span>'];
+    if(c.weather){
+      const w = c.weather;
+      const ic = (Number(w.precip_pct) >= 50) ? '🌧️' : (Number(w.wind_kmh) >= 30 ? '💨' : (Number(w.temp_c) <= 3 ? '❄️' : '🌤️'));
+      chips.push('<span class="env w">' + ic + ' ' + esc(w.condition || "") + (w.temp_c != null ? ' ' + w.temp_c + '°C' : '')
+        + (w.precip_pct != null ? ' · 강수 ' + w.precip_pct + '%' : '') + (w.wind_kmh != null ? ' · 바람 ' + w.wind_kmh + 'km/h' : '') + '</span>');
+    }
+    html += '<div class="msec"><div class="sh"><span>환경</span>날씨 · 경기 조건</div><div class="envchips">' + chips.join("") + '</div>';
+    if(c.weather) html += '<div class="src-note">' + esc(c.weather.source || "Apple Weather")
+      + (c.weather.checked_at ? ' · ' + esc(dtParts(c.weather.checked_at) ? fmtDT(c.weather.checked_at) : c.weather.checked_at) + ' 확인' : '') + '</div>';
+    html += '</div>';
+
+    const inj = injuriesFor(c.game_no, c.matchup);
+    if(inj.length){
+      html += '<div class="msec"><div class="sh"><span>부상</span>결장 · 포함</div>'
+        + inj.map(e => {
+            const st = INJ_LABEL[e.state] ? e.state : "note";
+            return '<div class="minj"><span class="tm st-' + st + '">' + esc(e.team || "") + '<i>' + INJ_LABEL[st] + '</i></span>'
+              + '<div class="tx">' + injuryText(e) + '</div></div>';
+          }).join("")
+        + '</div>';
+    }
+
+    const trend = [], form = [];
+    if(c.trend_note) trend.push(c.trend_note);
+    (DATA.picks || []).forEach(p => {
+      if((p.games || []).map(String).indexOf(String(c.game_no)) < 0) return;
+      const d = p.analysis_detail || {};
+      if(d.overseas_trend && trend.indexOf(d.overseas_trend) < 0) trend.push(d.overseas_trend);
+      if(d.recent_form && form.indexOf(d.recent_form) < 0) form.push(d.recent_form);
+    });
+    if(trend.length) html += '<div class="msec"><div class="sh"><span>추세</span>해외 라인 흐름</div>'
+      + trend.map(t => '<div class="mp">' + esc(t) + '</div>').join("") + '</div>';
+    if(form.length) html += '<div class="msec"><div class="sh"><span>흐름</span>최근 경기 메모</div>'
+      + form.map(t => '<div class="mp">' + esc(t) + '</div>').join("") + '</div>';
+
+    const opts = OPT[c.game_no] || [];
+    if(opts.length){
+      html += '<div class="mact">' + opts.map(o => {
+        const on = SLIP.some(x => x.game_no === o.game_no && x.side === o.side);
+        return '<button type="button" class="' + (on ? "on" : "") + '" data-add="' + esc(o.side) + '"' + (DEADLINE_PASSED ? " disabled" : "") + '>'
+          + esc(o.chip) + ' <span class="mono">' + o.odds.toFixed(2) + '</span></button>';
+      }).join("") + '</div>';
+      if(DEADLINE_PASSED) html += '<div class="sh-ft">이번 회차는 마감됐어 — 조합만 담아두고 다음 회차에 쓰자</div>';
+    }
+  }else if(ev){
+    html += '<div class="msec"><div class="sh"><span>스코어</span>' + esc(ev.lg) + ' · ' + esc(ev.detail || "") + '</div>'
+      + '<div class="mp">' + esc(eventScoreText(ev)) + ' · ' + fmtDT(ev.date) + ' ' + fmtHM(ev.date) + '</div></div>';
+  }
+
+  body.innerHTML = html;
+  ensureForms();
+  body.querySelectorAll('[data-add]').forEach(b => {
+    b.onclick = () => {
+      const o = (OPT[c.game_no] || []).filter(x => x.side === b.dataset.add)[0];
+      if(o){ toggleSlip(o); renderMatchBody(); }
+    };
+  });
+  if(c && ev){
+    fetchEspnOdds(ev).then(dk => {
+      const row = document.getElementById("dkRow");
+      if(!row) return;
+      if(!dk){ row.innerHTML = '<td>DraftKings</td><td colspan="' + spanCols + '" class="dim">해외 배당 없음</td>'; return; }
+      row.innerHTML = '<td>' + esc(dk.src) + '</td><td>' + esc(dk.line || "—") + '</td><td>' + fmtOdds(dk.home) + '</td>'
+        + (hasDraw ? '<td>' + fmtOdds(dk.draw) + '</td>' : '') + '<td>' + fmtOdds(dk.away) + '</td>';
+    });
+  }else if(c){
+    const row = document.getElementById("dkRow");
+    if(row) row.innerHTML = '<td>DraftKings</td><td colspan="' + spanCols + '" class="dim">경기 전 · 해외 배당 없음</td>';
+  }
+}
+
 // ---- service worker ----
 if("serviceWorker" in navigator){
   window.addEventListener("load", () => { navigator.serviceWorker.register("./sw.js").catch(()=>{}); });
 }
+
+// ---- v10: 라이브 스코어 60초 갱신 ----
+setInterval(() => { if(document.hidden) return; refreshLive(true); }, 60000);
+document.addEventListener("visibilitychange", () => { if(!document.hidden) refreshLive(false); });
 
 loadData();
 
