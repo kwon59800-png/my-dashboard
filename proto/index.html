@@ -52,8 +52,44 @@ header{max-width:640px; margin:0 auto; padding:12px 16px 0}
 .tbar .cell.ts{background:rgba(255,176,32,.10); border-color:rgba(255,176,32,.38)} .tbar .cell.ts .k,.tbar .cell.ts .v{color:var(--amber)}
 .tbar .cell.ta{background:rgba(107,163,245,.09); border-color:rgba(107,163,245,.34)} .tbar .cell.ta .k,.tbar .cell.ta .v{color:var(--blue)}
 .tbar .cell.tp{background:rgba(154,163,178,.07); border-color:rgba(154,163,178,.24)} .tbar .cell.tp .k,.tbar .cell.tp .v{color:var(--muted)}
+.tbar .uprow{display:flex; flex-wrap:wrap; align-items:center; gap:4px 7px; margin-top:6px; padding:5px 8px; border-radius:9px; background:rgba(156,140,255,.10); border:1px solid rgba(156,140,255,.36)}
+.tbar .uprow .uk{font-size:10.5px; font-weight:800; color:#c6bcff; white-space:nowrap}
+.tbar .uprow .uv{font-size:9.5px; font-weight:700; color:#a99df0; white-space:nowrap; letter-spacing:-.01em}
 .row .cb{margin-top:3px}
 .row .cb .bdg{font-size:9.5px; padding:1px 6px}
+
+/* ---------- 직접 조합기 ---------- */
+.hint{font-size:11px; color:var(--faint); margin:-3px 0 6px}
+.crow{cursor:pointer; align-items:flex-start; -webkit-tap-highlight-color:transparent}
+.crow.sel{background:rgba(156,140,255,.07); box-shadow:inset 2px 0 0 var(--violet)}
+.crow .chips{display:flex; flex-wrap:wrap; gap:5px; margin-top:6px}
+.chip{font-size:11px; font-weight:700; padding:4px 8px; border-radius:99px; border:1px solid var(--line); background:var(--card2); color:#cfd5e0; white-space:nowrap; line-height:1.25}
+.chip:active{opacity:.8}
+.chip.up{color:#b9aeff}
+.chip.on{background:rgba(156,140,255,.20); border-color:var(--violet); color:#ddd7ff}
+.chip.on::before{content:"\2713 "; font-weight:800}
+.cbar{display:none; position:fixed; left:0; right:0; bottom:calc(64px + env(safe-area-inset-bottom)); z-index:25; padding:0 10px}
+.cbar .in{max-width:620px; margin:0 auto; background:#12151f; border:1px solid #2d3250; border-radius:14px; padding:9px 11px 10px; box-shadow:0 -8px 26px rgba(0,0,0,.55)}
+.cbTop{display:flex; align-items:center; gap:8px}
+.cbSel{font-size:11.5px; font-weight:800; color:#c6bcff; background:rgba(156,140,255,.15); border:1px solid rgba(156,140,255,.45); padding:2px 8px; border-radius:99px; white-space:nowrap}
+.cbOdds{font-size:15px; font-weight:800; color:var(--amber); margin-left:auto; letter-spacing:-.01em}
+.cbEv{font-size:11.5px; font-weight:800; white-space:nowrap}
+.cbMid{display:flex; align-items:center; gap:8px; margin-top:8px}
+.cbStake{display:flex; align-items:center; gap:6px}
+.cbStake button{width:32px; height:32px; border-radius:9px; background:var(--card2); border:1px solid var(--line); font-size:17px; font-weight:700}
+.cbStake button:active{background:var(--line)}
+.cbStake .amt{min-width:74px; text-align:center; font-size:13.5px; font-weight:800}
+.cbPay{margin-left:auto; text-align:right; font-size:10.5px; color:var(--muted); font-weight:600; line-height:1.2}
+.cbPay b{display:block; font-size:14px; color:var(--text); margin-top:1px}
+.cbWarn{margin-top:7px; font-size:10.5px; font-weight:800; color:#ffb3b8; background:rgba(240,97,109,.12); border:1px solid rgba(240,97,109,.5); border-radius:8px; padding:4px 8px}
+.cbBot{display:flex; gap:7px; margin-top:8px}
+.cbBot button{flex:1; padding:9px; border-radius:10px; font-weight:800; font-size:13px}
+.cbCopy{background:var(--violet); color:#12131a}
+.cbCopy.copied{background:var(--teal); color:#08110f}
+.cbCopy:disabled{background:var(--card2); color:var(--faint)}
+.cbReset{flex:0 0 82px; background:var(--card2); border:1px solid var(--line); color:var(--muted)}
+.cbFlash{display:none; font-size:10.5px; font-weight:800; color:var(--amber); text-align:center; margin-top:6px}
+body.has-combo{padding-bottom:250px}
 
 /* ---------- tabs ---------- */
 nav.tabs{position:fixed; left:0; right:0; bottom:0; z-index:20; background:rgba(10,12,18,.97); border-top:1px solid var(--line); backdrop-filter:blur(8px)}
@@ -79,6 +115,9 @@ h2.sec span{color:var(--faint); font-size:11px; font-weight:600}
 .bdg.ts{background:rgba(255,176,32,.15); color:var(--amber); border:1px solid var(--amber)}
 .bdg.ta{background:rgba(107,163,245,.13); color:var(--blue); border:1px solid var(--blue)}
 .bdg.tp{background:rgba(154,163,178,.10); color:var(--muted); border:1px solid var(--faint)}
+.bdg.tu{background:rgba(156,140,255,.16); color:#c6bcff; border:1px solid var(--violet)}
+.nums .c .v3{font-size:9.5px; color:var(--faint); font-weight:700; margin-top:1px}
+.v.vio{color:#c6bcff}
 .pick .ttl{font-size:21px; font-weight:800; line-height:1.3; letter-spacing:-.025em; margin-top:8px}
 .nums{display:grid; grid-template-columns:1fr 1.18fr 1fr; gap:7px; margin-top:13px}
 .nums .c{background:var(--card2); border-radius:11px; padding:9px 4px; text-align:center}
@@ -181,7 +220,7 @@ summary{font-size:12px; color:var(--blue); font-weight:700; cursor:pointer}
 </header>
 
 <div class="pass" id="passBanner"><div class="in">
-  <div class="l1">오늘은 살 만한 픽 없음</div>
+  <div class="l1" id="passTitle">오늘은 살 만한 픽 없음</div>
   <div class="l2" id="passLine"></div>
 </div></div>
 
@@ -200,11 +239,13 @@ summary{font-size:12px; color:var(--blue); font-weight:700; cursor:pointer}
         <div class="cell ta"><div class="k">👍 추천(A)</div><div class="v">단일 -5%↑</div><div class="v2">2폴더 -10%↑</div></div>
         <div class="cell tp"><div class="k">⏸️ 관망(Pass)</div><div class="v">기준 미달</div><div class="v2">-10% 미만</div></div>
       </div>
+      <div class="uprow"><span class="uk">⚡ 이변·역배</span><span class="uv">2.0배↑ · 결장/상성 근거 · 5천원 소액</span></div>
     </div>
     <h2 class="sec">오늘의 픽 분석 <span id="pickCount"></span></h2>
     <div class="swipe" id="pickSwipe"></div>
     <div class="dots" id="pickDots"></div>
     <h2 class="sec">정밀 후보 <span id="candCount">0</span></h2>
+    <div class="hint">경기를 눌러 조합기에 담아 (최대 3경기)</div>
     <div class="card" id="candList"></div>
     <h2 class="sec">전체 경기 <span id="gameCount">0</span></h2>
     <div class="card" id="gameList"></div>
@@ -229,9 +270,11 @@ summary{font-size:12px; color:var(--blue); font-weight:700; cursor:pointer}
   </section>
 </main>
 
+<div class="cbar" id="comboBar"></div>
+
 <script>
 // ---- embedded fallback (sample proto-data.json, 2026-11-29 20:42) ----
-const FALLBACK_DATA = {"meta":{"round":"260141","round_label":"프로토 승부식 141회차","total_games_count":47,"generated_at":"2026-11-29T20:42:00+09:00","next_update_at":"2026-11-29T21:45:00+09:00","update_schedule":["08:30","21:45","22:45","경기종료"],"data_status":"ok","data_source_note":"베트맨 141회차 실측(18:50·19:15) + 해외 샤프 라인 대조","betting_deadline":"2026-11-29T23:00:00+09:00","tier_rules":{"tier_s":"verified_ev > 0% OR (line_diff >= 2.0 AND verified_ev >= -2.0%)","tier_a_single":"-5.0% <= verified_ev <= 0%","tier_a_parlay2":"-10.0% <= verified_ev < -2.0%","pass":"Below Tier A thresholds"}},"bankroll":{"balance":20000,"system_limit":100000,"system_used":73600,"system_remaining":26400,"personal_target":25000,"personal_used":40000,"today_settled_bet":33600,"today_settled_return":43600,"today_net_profit":10000,"balance_source":"베트맨 직접 확인","balance_checked_at":"2026-11-29T19:15:00+09:00"},"picks":[{"id":"pick_141_1","label":"1안 (진행 중)","combo_type":"2폴더","games":["6756","6813"],"selection_summary":"스페인 -14.5 승 (1.71) × 마이애미 +1.5 패 (1.74)","combined_odds":2.98,"recommended_stake":20000,"expected_payout":60000,"claimed_ev":-3.7,"verified_ev":-11.0,"tier":"Pass","tier_reason":"브리프 추정 EV -3.7%였으나 교차검증(마이애미 출처 혼재) 기준 2폴더 -11%로 Pass 구간","verification_status":"corrected","correction_history":[{"original":"마이애미 +1.5 단일 +EV(+0.9%~+2.7%) · 조합 -3.7%","corrected":"해외 일부 소스 클리블랜드 -1.5 유지로 방향 미확정, 조합 검증 EV 약 -11%","source":"뮤즈 교차검증 (2026-11-29 17:43)","at":"2026-11-29T17:43:00+09:00"}],"key_variables":["스페인 아발데·프라디야·유스타 합류 vs 그리스 야니스·슬루카스 외 6명 결장","클리블랜드 모블리 Out · 마이애미 라인 출처 혼재(방향 미확정)"],"reasons":["스페인 최정예 12인 vs 그리스 주전 6명 이탈","피너클 스페인 -16.0 대비 베트맨 -14.5 (1.5점 유리)","마이애미 10경기 8승 2패 상승세"],"copy_text_for_pickle":"6756 스페인 -14.5 (1.71) × 6813 마이애미 +1.5 (1.74) · 20,000원","deadline":"2026-11-29T23:00:00+09:00","price_checked_at":"2026-11-29T17:27:00+09:00"},{"id":"pick_141_2","label":"분산안 (진행 중)","combo_type":"2폴더","games":["6756","6829"],"selection_summary":"스페인 -14.5 승 (1.71) × 포틀랜드 -8.5 승 (1.69)","combined_odds":2.89,"recommended_stake":10000,"expected_payout":29000,"claimed_ev":-11.0,"verified_ev":-11.0,"tier":"Pass","tier_reason":"포틀랜드 2점 유리하나 저배당(1.69)으로 2폴더 합산 EV -11.0%","verification_status":"corrected","correction_history":[{"original":"최근 맞대결 두 자릿수 승 5회","corrected":"2025-11-12 경기 125-117(+8점) 정정 → 두 자릿수 승 4회","source":"뮤즈 교차검증","at":"2026-11-29T17:43:00+09:00"}],"key_variables":["포틀랜드 홈 5승 2패·3연승 vs 뉴올리언스 최근 10경기 2승 8패","그리스 저득점 템포 늪 농구 시 스페인 핸디 커버 리스크"],"reasons":["해외 -10.5 대비 베트맨 -8.5 (2.0점 유리 기준점)","마이애미 변수 완전 분리된 분산 조합","스페인 + 포틀랜드 양쪽 팩트체크 완료"],"copy_text_for_pickle":"6756 스페인 -14.5 (1.71) × 6829 포틀랜드 -8.5 (1.69) · 10,000원","deadline":"2026-11-29T23:00:00+09:00","price_checked_at":"2026-11-29T17:27:00+09:00"},{"id":"pick_141_3","label":"단폴 역배 ① (진행 중)","combo_type":"단폴","games":["6735"],"selection_summary":"아스널 vs 맨체스터 시티 무 (3.45)","combined_odds":3.45,"recommended_stake":5000,"expected_payout":17250,"claimed_ev":-9.1,"verified_ev":-9.1,"tier":"Pass","tier_reason":"단폴 가능 역배 소액 재미 픽 (공정 26.4%, 맨시티 승 -20.1% 대비 무승부 -9.1% 압도적 유리)","verification_status":"verified","correction_history":[],"key_variables":["아스널 사카·수비멘디 Out, 라야 불투명","최근 맞대결 5경기 중 3무, 양팀 직전 2연속 무승부"],"reasons":["베트맨 3.45 vs 해외 3.60 (맨시티 승 3.20 대비 훨씬 유리)","단폴(한경기) 가능 종목"],"copy_text_for_pickle":"6735 아스널 vs 맨시티 무 (3.45) · 5,000원","deadline":"2026-11-29T23:00:00+09:00","price_checked_at":"2026-11-29T19:10:00+09:00"},{"id":"pick_141_4","label":"단폴 역배 ② (진행 중)","combo_type":"단폴","games":["6840"],"selection_summary":"골든스테이트 vs LA 클리퍼스 패 (2.03)","combined_odds":2.03,"recommended_stake":5000,"expected_payout":10150,"claimed_ev":-11.2,"verified_ev":-11.2,"tier":"Pass","tier_reason":"단폴 가능 부상 변수 픽 (골스 주전 4명 Out)","verification_status":"verified","correction_history":[],"key_variables":["골스 커리·버틀러·포르징기스·무디 4명 Out","골스 최근 9경기 넷 레이팅 -14.1"],"reasons":["단폴(한경기) 가능 종목","주전 대거 결장에 따른 홈팀 전력 급감"],"copy_text_for_pickle":"6840 골스 vs 클리퍼스 패 (2.03) · 5,000원","deadline":"2026-11-29T23:00:00+09:00","price_checked_at":"2026-11-29T18:50:00+09:00"}],"candidates":[{"game_no":"6756","sport":"농구","league":"FIBA 월드컵 예선","matchup":"스페인 vs 그리스","start_time":"2026-11-30T02:00:00+09:00","deadline":"2026-11-29T23:00:00+09:00","single_eligible":false,"filter_reason":"브리프 shortlist + 스캔 상위 후보 (피너클 대비 1.5점 유리)","betman_odds":{"market":"핸디캡 -14.5","home":1.71,"away":1.79},"overseas_odds":{"source":"Pinnacle","line":"-16.0","fair_prob_home":0.557},"line_diff":1.5,"line_direction":"confirmed","claimed_ev":-4.8,"verified_ev":-4.8,"tier":"Tier A","verification_status":"verified","price_checked_at":"2026-11-29T17:27:00+09:00"},{"game_no":"6813","sport":"농구","league":"NBA","matchup":"클리블랜드 vs 마이애미","start_time":"2026-11-30T05:30:00+09:00","deadline":"2026-11-29T23:00:00+09:00","single_eligible":false,"filter_reason":"브리프 shortlist (라인 괴리 소스 혼재)","betman_odds":{"market":"핸디캡 -1.5","home":1.74,"away":1.74},"overseas_odds":{"source":"DraftKings/BetMGM","line":"소스별 -1.5 방향 혼재","fair_prob_away":0.535},"line_diff":3.0,"line_direction":"방향 미확정","claimed_ev":1.5,"verified_ev":-6.9,"tier":"Pass","verification_status":"corrected","price_checked_at":"2026-11-29T17:27:00+09:00"},{"game_no":"6829","sport":"농구","league":"NBA","matchup":"포틀랜드 vs 뉴올리언스","start_time":"2026-11-30T08:00:00+09:00","deadline":"2026-11-29T23:00:00+09:00","single_eligible":false,"filter_reason":"브리프 shortlist + 라인 괴리 2점+","betman_odds":{"market":"핸디캡 -8.5","home":1.69,"away":1.79},"overseas_odds":{"source":"FanDuel","line":"-10.5","fair_prob_home":0.553},"line_diff":2.0,"line_direction":"confirmed","claimed_ev":-6.5,"verified_ev":-6.5,"tier":"Pass","verification_status":"corrected","price_checked_at":"2026-11-29T18:02:00+09:00"},{"game_no":"6735","sport":"축구","league":"EPL","matchup":"아스널 vs 맨체스터 시티","start_time":"2026-11-30T01:30:00+09:00","deadline":"2026-11-29T23:00:00+09:00","single_eligible":true,"filter_reason":"수동 추가 (단폴 역배 스캔)","betman_odds":{"market":"승무패","home":1.78,"draw":3.45,"away":3.2},"overseas_odds":{"source":"bet365","home":1.95,"draw":3.6,"away":3.8,"fair_prob_draw":0.264},"line_diff":0.0,"line_direction":"confirmed","claimed_ev":-9.1,"verified_ev":-9.1,"tier":"Pass","verification_status":"verified","price_checked_at":"2026-11-29T19:10:00+09:00"},{"game_no":"6840","sport":"농구","league":"NBA","matchup":"골든스테이트 vs LA 클리퍼스","start_time":"2026-11-30T10:30:00+09:00","deadline":"2026-11-29T23:00:00+09:00","single_eligible":true,"filter_reason":"수동 추가 (단폴 부상 변수)","betman_odds":{"market":"승패","home":1.54,"away":2.03},"overseas_odds":{"source":"DraftKings","fair_prob_away":0.437},"line_diff":0.0,"line_direction":"confirmed","claimed_ev":-11.2,"verified_ev":-11.2,"tier":"Pass","verification_status":"verified","price_checked_at":"2026-11-29T18:50:00+09:00"},{"game_no":"6801","sport":"농구","league":"NBA","matchup":"샌안토니오 vs 보스턴","start_time":"2026-11-30T05:00:00+09:00","deadline":"2026-11-29T23:00:00+09:00","single_eligible":false,"filter_reason":"스캔 상위 후보 (해외 +4.5 대비 +5.5, 로빈슨 결장 보류)","betman_odds":{"market":"핸디캡 -5.5","home":1.74,"away":1.7},"overseas_odds":{"source":"DraftKings","line":"-4.5","fair_prob_away":0.515},"line_diff":1.0,"line_direction":"confirmed","claimed_ev":-12.4,"verified_ev":-12.4,"tier":"Pass","verification_status":"verified","price_checked_at":"2026-11-29T17:27:00+09:00"}],"games":[{"game_no":"6735","sport":"축구","league":"EPL","matchup":"아스널 vs 맨체스터 시티","start_time":"2026-11-30T01:30:00+09:00","single_eligible":true,"odds_summary":"1.78 / 3.45 / 3.20"},{"game_no":"6756","sport":"농구","league":"FIBA","matchup":"스페인 vs 그리스 (-14.5)","start_time":"2026-11-30T02:00:00+09:00","single_eligible":false,"odds_summary":"1.71 / 1.79"},{"game_no":"6801","sport":"농구","league":"NBA","matchup":"샌안토니오 vs 보스턴 (-5.5)","start_time":"2026-11-30T05:00:00+09:00","single_eligible":false,"odds_summary":"1.74 / 1.70"},{"game_no":"6813","sport":"농구","league":"NBA","matchup":"클리블랜드 vs 마이애미 (-1.5)","start_time":"2026-11-30T05:30:00+09:00","single_eligible":false,"odds_summary":"1.74 / 1.74"},{"game_no":"6829","sport":"농구","league":"NBA","matchup":"포틀랜드 vs 뉴올리언스 (-8.5)","start_time":"2026-11-30T08:00:00+09:00","single_eligible":false,"odds_summary":"1.69 / 1.79"},{"game_no":"6840","sport":"농구","league":"NBA","matchup":"골든스테이트 vs LA 클리퍼스","start_time":"2026-11-30T10:30:00+09:00","single_eligible":true,"odds_summary":"1.54 / 2.03"}],"tickets":[{"ticket_no":"C20A-FA9A-9619-D4C0","purchased_at":"2026-11-29T19:12:19+09:00","summary":"6735 아스널 vs 맨시티 무 (단폴)","odds":3.45,"stake":5000,"expected_payout":17250,"status":"발매중","next_kickoff":"2026-11-30T01:30:00+09:00","source":"베트맨 직접 확인"},{"ticket_no":"9202-FE03-D721-D0A0","purchased_at":"2026-11-29T17:35:00+09:00","summary":"6756 스페인 -14.5 × 6813 마이애미 +1.5","odds":3.0,"stake":20000,"expected_payout":60000,"status":"발매중","next_kickoff":"2026-11-30T02:00:00+09:00","source":"베트맨 직접 확인"},{"ticket_no":"AA02-FBC6-5739-D360","purchased_at":"2026-11-29T17:46:00+09:00","summary":"6756 스페인 -14.5 × 6829 포틀랜드 -8.5","odds":2.9,"stake":10000,"expected_payout":29000,"status":"발매중","next_kickoff":"2026-11-30T02:00:00+09:00","source":"베트맨 직접 확인"},{"ticket_no":"9202-FBDB-1601-D0C0","purchased_at":"2026-11-29T19:14:24+09:00","summary":"6840 골스 vs 클리퍼스 패 (단폴)","odds":2.03,"stake":5000,"expected_payout":10150,"status":"발매중","next_kickoff":"2026-11-30T10:30:00+09:00","source":"베트맨 직접 확인"},{"ticket_no":"F202-EAAA-F711-D250","purchased_at":"2026-11-29T13:32:50+09:00","summary":"6619 삼성생명 +1.5 × 6623 도로공사 -1.5","odds":2.1,"stake":8600,"expected_payout":0,"status":"적중안됨","next_kickoff":"2026-11-29T16:00:00+09:00","source":"베트맨 직접 확인"},{"ticket_no":"921A-DE55-5771-DAC0","purchased_at":"2026-11-29T09:44:00+09:00","summary":"6502 시카고 231.5 언더","odds":1.75,"stake":10000,"expected_payout":17500,"status":"적중","next_kickoff":"2026-11-29T09:00:00+09:00","source":"베트맨 직접 확인"},{"ticket_no":"9A02-D9B2-7741-DEF0","purchased_at":"2026-11-29T09:31:00+09:00","summary":"6514 휴스턴 -12.5 승","odds":1.74,"stake":15000,"expected_payout":26100,"status":"적중","next_kickoff":"2026-11-29T09:00:00+09:00","source":"베트맨 직접 확인"}],"stats":{"target_sample_per_segment":30,"target_sample_total":100,"live_summary":{"settled_count":3,"wins":2,"losses":1,"hit_rate":0.667,"total_staked":33600,"total_return":43600,"roi_pct":29.8},"paper_summary":{"tracked_count":5,"pending_count":5,"wins":0,"losses":0,"hit_rate":null},"segments":[{"key":"gap_2plus","label":"해외 괴리 2점+","samples":2,"wins":1,"losses":0,"pending":1,"hit_rate":1.0,"clv_beat_rate":1.0,"roi_pct":74.0},{"key":"gap_1_to_1_5","label":"해외 괴리 1~1.5점","samples":3,"wins":0,"losses":0,"pending":3,"hit_rate":null,"clv_beat_rate":0.67,"roi_pct":null},{"key":"same_line","label":"동일 라인 (변수 승부)","samples":4,"wins":1,"losses":1,"pending":2,"hit_rate":0.5,"clv_beat_rate":0.25,"roi_pct":-6.0},{"key":"nba_handi","label":"NBA 핸디캡","samples":5,"wins":1,"losses":0,"pending":4,"hit_rate":1.0,"clv_beat_rate":0.8,"roi_pct":74.0},{"key":"nba_ou","label":"NBA 언오버","samples":2,"wins":1,"losses":0,"pending":1,"hit_rate":1.0,"clv_beat_rate":1.0,"roi_pct":75.0},{"key":"low_odds_trap","label":"초저배당 함정(1.01~1.20)","samples":1,"wins":0,"losses":1,"pending":0,"hit_rate":0.0,"clv_beat_rate":0.0,"roi_pct":-100.0}]}};
+const FALLBACK_DATA = {"meta":{"round":"260141","round_label":"프로토 승부식 141회차","total_games_count":47,"generated_at":"2026-11-29T20:42:00+09:00","next_update_at":"2026-11-29T21:45:00+09:00","update_schedule":["08:30","21:45","22:45","경기종료"],"data_status":"ok","data_source_note":"베트맨 141회차 실측(18:50·19:15) + 해외 샤프 라인 대조","betting_deadline":"2026-11-29T23:00:00+09:00","tier_rules":{"tier_s":"verified_ev > 0% OR (line_diff >= 2.0 AND verified_ev >= -2.0%)","tier_a_single":"-5.0% <= verified_ev <= 0%","tier_a_parlay2":"-10.0% <= verified_ev < -2.0%","pass":"Below Tier A thresholds","upset":"배당 2.00배 이상 + 결장/상성 근거 (5,000원 소액)"}},"bankroll":{"balance":20000,"system_limit":100000,"system_used":73600,"system_remaining":26400,"personal_target":25000,"personal_used":40000,"today_settled_bet":33600,"today_settled_return":43600,"today_net_profit":10000,"balance_source":"베트맨 직접 확인","balance_checked_at":"2026-11-29T19:15:00+09:00"},"picks":[{"id":"pick_141_1","label":"1안 (진행 중)","combo_type":"2폴더","games":["6756","6813"],"selection_summary":"스페인 -14.5 승 (1.71) × 마이애미 +1.5 패 (1.74)","combined_odds":2.98,"recommended_stake":20000,"expected_payout":60000,"claimed_ev":-3.7,"verified_ev":-11.0,"tier":"Pass","tier_reason":"브리프 추정 EV -3.7%였으나 교차검증(마이애미 출처 혼재) 기준 2폴더 -11%로 Pass 구간","verification_status":"corrected","correction_history":[{"original":"마이애미 +1.5 단일 +EV(+0.9%~+2.7%) · 조합 -3.7%","corrected":"해외 일부 소스 클리블랜드 -1.5 유지로 방향 미확정, 조합 검증 EV 약 -11%","source":"뮤즈 교차검증 (2026-11-29 17:43)","at":"2026-11-29T17:43:00+09:00"}],"key_variables":["스페인 아발데·프라디야·유스타 합류 vs 그리스 야니스·슬루카스 외 6명 결장","클리블랜드 모블리 Out · 마이애미 라인 출처 혼재(방향 미확정)"],"reasons":["스페인 최정예 12인 vs 그리스 주전 6명 이탈","피너클 스페인 -16.0 대비 베트맨 -14.5 (1.5점 유리)","마이애미 10경기 8승 2패 상승세"],"copy_text_for_pickle":"6756 스페인 -14.5 (1.71) × 6813 마이애미 +1.5 (1.74) · 20,000원","deadline":"2026-11-29T23:00:00+09:00","price_checked_at":"2026-11-29T17:27:00+09:00"},{"id":"pick_141_2","label":"분산안 (진행 중)","combo_type":"2폴더","games":["6756","6829"],"selection_summary":"스페인 -14.5 승 (1.71) × 포틀랜드 -8.5 승 (1.69)","combined_odds":2.89,"recommended_stake":10000,"expected_payout":29000,"claimed_ev":-11.0,"verified_ev":-11.0,"tier":"Pass","tier_reason":"포틀랜드 2점 유리하나 저배당(1.69)으로 2폴더 합산 EV -11.0%","verification_status":"corrected","correction_history":[{"original":"최근 맞대결 두 자릿수 승 5회","corrected":"2025-11-12 경기 125-117(+8점) 정정 → 두 자릿수 승 4회","source":"뮤즈 교차검증","at":"2026-11-29T17:43:00+09:00"}],"key_variables":["포틀랜드 홈 5승 2패·3연승 vs 뉴올리언스 최근 10경기 2승 8패","그리스 저득점 템포 늪 농구 시 스페인 핸디 커버 리스크"],"reasons":["해외 -10.5 대비 베트맨 -8.5 (2.0점 유리 기준점)","마이애미 변수 완전 분리된 분산 조합","스페인 + 포틀랜드 양쪽 팩트체크 완료"],"copy_text_for_pickle":"6756 스페인 -14.5 (1.71) × 6829 포틀랜드 -8.5 (1.69) · 10,000원","deadline":"2026-11-29T23:00:00+09:00","price_checked_at":"2026-11-29T17:27:00+09:00"},{"id":"pick_141_3","label":"단폴 역배 ① (진행 중)","combo_type":"단폴","games":["6735"],"selection_summary":"아스널 vs 맨체스터 시티 무 (3.45)","combined_odds":3.45,"recommended_stake":5000,"expected_payout":17250,"claimed_ev":-9.1,"verified_ev":-9.1,"fair_win_prob":26.4,"tier":"Upset","tier_reason":"단폴 가능 역배 소액 재미 픽 (공정 26.4%, 맨시티 승 -20.1% 대비 무승부 -9.1% 압도적 유리)","verification_status":"verified","correction_history":[],"key_variables":["아스널 사카·수비멘디 Out, 라야 불투명","최근 맞대결 5경기 중 3무, 양팀 직전 2연속 무승부"],"reasons":["베트맨 3.45 vs 해외 3.60 (맨시티 승 3.20 대비 훨씬 유리)","단폴(한경기) 가능 종목"],"copy_text_for_pickle":"6735 아스널 vs 맨시티 무 (3.45) · 5,000원","deadline":"2026-11-29T23:00:00+09:00","price_checked_at":"2026-11-29T19:10:00+09:00"},{"id":"pick_141_4","label":"단폴 역배 ② (진행 중)","combo_type":"단폴","games":["6840"],"selection_summary":"골든스테이트 vs LA 클리퍼스 패 (2.03)","combined_odds":2.03,"recommended_stake":5000,"expected_payout":10150,"claimed_ev":-11.2,"verified_ev":-11.2,"fair_win_prob":43.7,"tier":"Upset","tier_reason":"단폴 가능 부상 변수 픽 (골스 주전 4명 Out)","verification_status":"verified","correction_history":[],"key_variables":["골스 커리·버틀러·포르징기스·무디 4명 Out","골스 최근 9경기 넷 레이팅 -14.1"],"reasons":["단폴(한경기) 가능 종목","주전 대거 결장에 따른 홈팀 전력 급감"],"copy_text_for_pickle":"6840 골스 vs 클리퍼스 패 (2.03) · 5,000원","deadline":"2026-11-29T23:00:00+09:00","price_checked_at":"2026-11-29T18:50:00+09:00"}],"candidates":[{"game_no":"6756","sport":"농구","league":"FIBA 월드컵 예선","matchup":"스페인 vs 그리스","start_time":"2026-11-30T02:00:00+09:00","deadline":"2026-11-29T23:00:00+09:00","single_eligible":false,"filter_reason":"브리프 shortlist + 스캔 상위 후보 (피너클 대비 1.5점 유리)","betman_odds":{"market":"핸디캡 -14.5","home":1.71,"away":1.79},"overseas_odds":{"source":"Pinnacle","line":"-16.0","fair_prob_home":0.557},"line_diff":1.5,"line_direction":"confirmed","claimed_ev":-4.8,"verified_ev":-4.8,"tier":"Tier A","verification_status":"verified","price_checked_at":"2026-11-29T17:27:00+09:00"},{"game_no":"6813","sport":"농구","league":"NBA","matchup":"클리블랜드 vs 마이애미","start_time":"2026-11-30T05:30:00+09:00","deadline":"2026-11-29T23:00:00+09:00","single_eligible":false,"filter_reason":"브리프 shortlist (라인 괴리 소스 혼재)","betman_odds":{"market":"핸디캡 -1.5","home":1.74,"away":1.74},"overseas_odds":{"source":"DraftKings/BetMGM","line":"소스별 -1.5 방향 혼재","fair_prob_away":0.535},"line_diff":3.0,"line_direction":"방향 미확정","claimed_ev":1.5,"verified_ev":-6.9,"tier":"Pass","verification_status":"corrected","price_checked_at":"2026-11-29T17:27:00+09:00"},{"game_no":"6829","sport":"농구","league":"NBA","matchup":"포틀랜드 vs 뉴올리언스","start_time":"2026-11-30T08:00:00+09:00","deadline":"2026-11-29T23:00:00+09:00","single_eligible":false,"filter_reason":"브리프 shortlist + 라인 괴리 2점+","betman_odds":{"market":"핸디캡 -8.5","home":1.69,"away":1.79},"overseas_odds":{"source":"FanDuel","line":"-10.5","fair_prob_home":0.553},"line_diff":2.0,"line_direction":"confirmed","claimed_ev":-6.5,"verified_ev":-6.5,"tier":"Pass","verification_status":"corrected","price_checked_at":"2026-11-29T18:02:00+09:00"},{"game_no":"6735","sport":"축구","league":"EPL","matchup":"아스널 vs 맨체스터 시티","start_time":"2026-11-30T01:30:00+09:00","deadline":"2026-11-29T23:00:00+09:00","single_eligible":true,"filter_reason":"수동 추가 (단폴 역배 스캔)","betman_odds":{"market":"승무패","home":1.78,"draw":3.45,"away":3.2},"overseas_odds":{"source":"bet365","home":1.95,"draw":3.6,"away":3.8,"fair_prob_draw":0.264},"line_diff":0.0,"line_direction":"confirmed","claimed_ev":-9.1,"verified_ev":-9.1,"tier":"Pass","verification_status":"verified","price_checked_at":"2026-11-29T19:10:00+09:00"},{"game_no":"6840","sport":"농구","league":"NBA","matchup":"골든스테이트 vs LA 클리퍼스","start_time":"2026-11-30T10:30:00+09:00","deadline":"2026-11-29T23:00:00+09:00","single_eligible":true,"filter_reason":"수동 추가 (단폴 부상 변수)","betman_odds":{"market":"승패","home":1.54,"away":2.03},"overseas_odds":{"source":"DraftKings","fair_prob_away":0.437},"line_diff":0.0,"line_direction":"confirmed","claimed_ev":-11.2,"verified_ev":-11.2,"tier":"Pass","verification_status":"verified","price_checked_at":"2026-11-29T18:50:00+09:00"},{"game_no":"6801","sport":"농구","league":"NBA","matchup":"샌안토니오 vs 보스턴","start_time":"2026-11-30T05:00:00+09:00","deadline":"2026-11-29T23:00:00+09:00","single_eligible":false,"filter_reason":"스캔 상위 후보 (해외 +4.5 대비 +5.5, 로빈슨 결장 보류)","betman_odds":{"market":"핸디캡 -5.5","home":1.74,"away":1.7},"overseas_odds":{"source":"DraftKings","line":"-4.5","fair_prob_away":0.515},"line_diff":1.0,"line_direction":"confirmed","claimed_ev":-12.4,"verified_ev":-12.4,"tier":"Pass","verification_status":"verified","price_checked_at":"2026-11-29T17:27:00+09:00"}],"games":[{"game_no":"6735","sport":"축구","league":"EPL","matchup":"아스널 vs 맨체스터 시티","start_time":"2026-11-30T01:30:00+09:00","single_eligible":true,"odds_summary":"1.78 / 3.45 / 3.20"},{"game_no":"6756","sport":"농구","league":"FIBA","matchup":"스페인 vs 그리스 (-14.5)","start_time":"2026-11-30T02:00:00+09:00","single_eligible":false,"odds_summary":"1.71 / 1.79"},{"game_no":"6801","sport":"농구","league":"NBA","matchup":"샌안토니오 vs 보스턴 (-5.5)","start_time":"2026-11-30T05:00:00+09:00","single_eligible":false,"odds_summary":"1.74 / 1.70"},{"game_no":"6813","sport":"농구","league":"NBA","matchup":"클리블랜드 vs 마이애미 (-1.5)","start_time":"2026-11-30T05:30:00+09:00","single_eligible":false,"odds_summary":"1.74 / 1.74"},{"game_no":"6829","sport":"농구","league":"NBA","matchup":"포틀랜드 vs 뉴올리언스 (-8.5)","start_time":"2026-11-30T08:00:00+09:00","single_eligible":false,"odds_summary":"1.69 / 1.79"},{"game_no":"6840","sport":"농구","league":"NBA","matchup":"골든스테이트 vs LA 클리퍼스","start_time":"2026-11-30T10:30:00+09:00","single_eligible":true,"odds_summary":"1.54 / 2.03"}],"tickets":[{"ticket_no":"C20A-FA9A-9619-D4C0","purchased_at":"2026-11-29T19:12:19+09:00","summary":"6735 아스널 vs 맨시티 무 (단폴)","odds":3.45,"stake":5000,"expected_payout":17250,"status":"발매중","next_kickoff":"2026-11-30T01:30:00+09:00","source":"베트맨 직접 확인"},{"ticket_no":"9202-FE03-D721-D0A0","purchased_at":"2026-11-29T17:35:00+09:00","summary":"6756 스페인 -14.5 × 6813 마이애미 +1.5","odds":3.0,"stake":20000,"expected_payout":60000,"status":"발매중","next_kickoff":"2026-11-30T02:00:00+09:00","source":"베트맨 직접 확인"},{"ticket_no":"AA02-FBC6-5739-D360","purchased_at":"2026-11-29T17:46:00+09:00","summary":"6756 스페인 -14.5 × 6829 포틀랜드 -8.5","odds":2.9,"stake":10000,"expected_payout":29000,"status":"발매중","next_kickoff":"2026-11-30T02:00:00+09:00","source":"베트맨 직접 확인"},{"ticket_no":"9202-FBDB-1601-D0C0","purchased_at":"2026-11-29T19:14:24+09:00","summary":"6840 골스 vs 클리퍼스 패 (단폴)","odds":2.03,"stake":5000,"expected_payout":10150,"status":"발매중","next_kickoff":"2026-11-30T10:30:00+09:00","source":"베트맨 직접 확인"},{"ticket_no":"F202-EAAA-F711-D250","purchased_at":"2026-11-29T13:32:50+09:00","summary":"6619 삼성생명 +1.5 × 6623 도로공사 -1.5","odds":2.1,"stake":8600,"expected_payout":0,"status":"적중안됨","next_kickoff":"2026-11-29T16:00:00+09:00","source":"베트맨 직접 확인"},{"ticket_no":"921A-DE55-5771-DAC0","purchased_at":"2026-11-29T09:44:00+09:00","summary":"6502 시카고 231.5 언더","odds":1.75,"stake":10000,"expected_payout":17500,"status":"적중","next_kickoff":"2026-11-29T09:00:00+09:00","source":"베트맨 직접 확인"},{"ticket_no":"9A02-D9B2-7741-DEF0","purchased_at":"2026-11-29T09:31:00+09:00","summary":"6514 휴스턴 -12.5 승","odds":1.74,"stake":15000,"expected_payout":26100,"status":"적중","next_kickoff":"2026-11-29T09:00:00+09:00","source":"베트맨 직접 확인"}],"stats":{"target_sample_per_segment":30,"target_sample_total":100,"live_summary":{"settled_count":3,"wins":2,"losses":1,"hit_rate":0.667,"total_staked":33600,"total_return":43600,"roi_pct":29.8},"paper_summary":{"tracked_count":5,"pending_count":5,"wins":0,"losses":0,"hit_rate":null},"segments":[{"key":"gap_2plus","label":"해외 괴리 2점+","samples":2,"wins":1,"losses":0,"pending":1,"hit_rate":1.0,"clv_beat_rate":1.0,"roi_pct":74.0},{"key":"gap_1_to_1_5","label":"해외 괴리 1~1.5점","samples":3,"wins":0,"losses":0,"pending":3,"hit_rate":null,"clv_beat_rate":0.67,"roi_pct":null},{"key":"same_line","label":"동일 라인 (변수 승부)","samples":4,"wins":1,"losses":1,"pending":2,"hit_rate":0.5,"clv_beat_rate":0.25,"roi_pct":-6.0},{"key":"nba_handi","label":"NBA 핸디캡","samples":5,"wins":1,"losses":0,"pending":4,"hit_rate":1.0,"clv_beat_rate":0.8,"roi_pct":74.0},{"key":"nba_ou","label":"NBA 언오버","samples":2,"wins":1,"losses":0,"pending":1,"hit_rate":1.0,"clv_beat_rate":1.0,"roi_pct":75.0},{"key":"low_odds_trap","label":"초저배당 함정(1.01~1.20)","samples":1,"wins":0,"losses":1,"pending":0,"hit_rate":0.0,"clv_beat_rate":0.0,"roi_pct":-100.0}]}};
 
 // ---- helpers ----
 const $ = s => document.querySelector(s);
@@ -251,17 +294,20 @@ function fmtDT(iso){ const p = dtParts(iso); return p ? (parseInt(p.month,10) + 
 function fmtHM(iso){ const p = dtParts(iso); return p ? (p.hour + ":" + p.minute) : "—"; }
 function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function stripOdds(s){ return String(s==null?"":s).replace(/\s*\([0-9.]+\)/g,"").replace(/\s+/g," ").trim(); }
-// 등급 표기: 데이터가 Tier S/A/Pass 어느 표기로 와도 같은 뜻으로 읽는다
-function tierRank(t){
+// 등급 표기: Tier S/A/Pass/Upset 어느 표기로 와도 같은 뜻으로 읽는다
+function tierKind(t){
   const s = String(t==null?"":t).toUpperCase().replace(/\s+/g,"");
-  if(s === "TIERS" || s === "S" || s.indexOf("강추") >= 0) return 3;
-  if(s === "TIERA" || s === "A" || s.indexOf("추천") >= 0) return 2;
-  return 1;
+  if(s === "UPSET" || s.indexOf("이변") >= 0) return "upset";
+  if(s === "TIERS" || s === "S" || s.indexOf("강추") >= 0) return "S";
+  if(s === "TIERA" || s === "A" || s.indexOf("추천") >= 0) return "A";
+  return "pass";
 }
+function tierRank(t){ const k = tierKind(t); return k === "S" ? 3 : (k === "A" ? 2 : 1); }
 function tierBadge(t){
-  const r = tierRank(t);
-  if(r >= 3) return '<span class="bdg ts">🔥 강추(S)</span>';
-  if(r === 2) return '<span class="bdg ta">👍 추천(A)</span>';
+  const k = tierKind(t);
+  if(k === "S") return '<span class="bdg ts">🔥 강추(S)</span>';
+  if(k === "A") return '<span class="bdg ta">👍 추천(A)</span>';
+  if(k === "upset") return '<span class="bdg tu">⚡ 이변·역배</span>';
   return '<span class="bdg tp">⏸️ 관망(Pass)</span>';
 }
 // 내부 검증 문구는 화면에 내보내지 않는다 — 합의된 결론만
@@ -281,6 +327,10 @@ function keyPoints(p){
 
 // ---- state ----
 let DATA = null;
+let COMBO = [];            // 직접 조합기: 경기당 1선택, 최대 3경기
+let OPT = {};              // game_no → 선택지 배열 (renderCandidates에서 갱신)
+let DEADLINE_PASSED = false;
+const COMBO_STAKE_KEY = "proto_combo_stake";
 const stakeStore = JSON.parse(localStorage.getItem("proto_stakes")||"{}");
 function getStake(p){ return stakeStore[p.id] || p.recommended_stake || 5000; }
 function setStake(p, v){
@@ -333,14 +383,18 @@ function renderAll(){
 
 function renderPicks(){
   const picks = DATA.picks || [];
-  // 패스 배너는 2줄
   $("#pickCount").textContent = picks.length ? picks.length + "건" : "";
   const hasSA = picks.some(p => tierRank(p.tier) >= 2);
+  const upsetCount = picks.filter(p => tierKind(p.tier) === "upset").length;
   const pb = $("#passBanner");
   if(!hasSA && picks.length){
     const cands = (DATA.candidates||[]).slice().sort((a,b)=>(b.verified_ev==null?-99:b.verified_ev)-(a.verified_ev==null?-99:a.verified_ev));
     const best = cands[0];
-    $("#passLine").textContent = best ? ("강추(S)·추천(A) 기준 미달 · 단일 최선 " + best.matchup + " (" + evTxt(best.verified_ev) + ")") : "강추(S)·추천(A) 기준 미달";
+    const bestName = best ? String(best.matchup||"").split(/\s+vs\s+/i)[0] : "";
+    $("#passTitle").textContent = upsetCount ? "주력 가치픽 없음" : "오늘은 살 만한 픽 없음";
+    $("#passLine").textContent = "강추·추천 기준 미달"
+      + (upsetCount ? " · 소액 이변·역배 " + upsetCount + "건" : "")
+      + (best ? " (단일 최선 " + bestName + " " + evTxt(best.verified_ev) + ")" : "");
     pb.style.display = "block";
   }else{
     pb.style.display = "none";
@@ -354,13 +408,17 @@ function renderPicks(){
     const combo = p.combo_type || "";
     const head = (combo && label.indexOf(combo) < 0) ? (label + " · " + combo) : (label || combo);
     const pts = keyPoints(p);
+    const isUp = tierKind(p.tier) === "upset";
+    const c3 = isUp
+      ? '<div class="c"><div class="l">공정 승률</div><div class="v mono vio">' + (p.fair_win_prob!=null ? Number(p.fair_win_prob).toFixed(1) + '%' : '—') + '</div><div class="v3 mono ' + evCls(p.verified_ev) + '">EV ' + evTxt(p.verified_ev) + '</div></div>'
+      : '<div class="c"><div class="l">기대값</div><div class="v mono ' + evCls(p.verified_ev) + '">' + evTxt(p.verified_ev) + '</div></div>';
     return '<article class="pick" data-pick="' + esc(p.id) + '">'
       + '<div class="hd"><span class="tagline">' + esc(head) + '</span>' + tierBadge(p.tier) + '</div>'
       + '<div class="ttl">' + esc(stripOdds(p.selection_summary)) + '</div>'
       + '<div class="nums">'
       +   '<div class="c"><div class="l">배당</div><div class="v mono amb">' + Number(p.combined_odds||0).toFixed(2) + '배</div></div>'
       +   '<div class="c"><div class="l">예상 적중</div><div class="v mono" data-payout="' + esc(p.id) + '">' + fmtWon(payoutOf(p,stake)) + '</div></div>'
-      +   '<div class="c"><div class="l">기대값</div><div class="v mono ' + evCls(p.verified_ev) + '">' + evTxt(p.verified_ev) + '</div></div>'
+      +   c3
       + '</div>'
       + '<ul class="pts">' + pts.map(t => '<li>' + esc(t) + '</li>').join("") + '</ul>'
       + '<div class="stake"><button class="btn" data-act="minus" data-id="' + esc(p.id) + '">−</button>'
@@ -402,21 +460,222 @@ function renderPicks(){
   });
 }
 
+// ---- 정밀 후보 → 직접 조합기 ----
+function splitTeams(s){
+  const a = String(s||"").split(/\s+vs\s+/i);
+  return [String(a[0]||"").trim(), String(a[1]||"").trim()];
+}
+function toNum(v){ const n = parseFloat(v); return isFinite(n) ? n : null; }
+// 해외 배당/공정확률에서 무마진 공정 확률을 구한다 (없는 쪽은 2지선다 상보로 보정)
+function noVigProbs(c){
+  const o = c.overseas_odds || {};
+  const h = toNum(o.home), d = toNum(o.draw), a = toNum(o.away);
+  const out = {};
+  if(h && a){
+    const inv = [1/h];
+    if(d) inv.push(1/d);
+    inv.push(1/a);
+    const sum = inv.reduce((x,y) => x+y, 0);
+    out.home = inv[0]/sum;
+    if(d){ out.draw = inv[1]/sum; out.away = inv[2]/sum; }
+    else { out.away = inv[1]/sum; }
+  }
+  const ph = toNum(o.fair_prob_home), pd = toNum(o.fair_prob_draw), pa = toNum(o.fair_prob_away);
+  if(out.home == null && ph != null) out.home = ph;
+  if(out.draw == null && pd != null) out.draw = pd;
+  if(out.away == null && pa != null) out.away = pa;
+  const b = c.betman_odds || {};
+  if(b.draw == null){
+    if(out.home != null && out.away == null) out.away = 1 - out.home;
+    if(out.away != null && out.home == null) out.home = 1 - out.away;
+  }
+  return out;
+}
+// 한 경기에서 고를 수 있는 선택지들 (홈/무/원정 · 핸디 양방향)
+function candidateOptions(c){
+  const b = c.betman_odds || {};
+  const t = splitTeams(c.matchup), home = t[0], away = t[1];
+  const market = String(b.market || "");
+  const probs = noVigProbs(c);
+  const lr = market.match(/(-?\+?\d+(?:\.\d+)?)/);
+  const line = lr ? toNum(lr[1]) : null;
+  const fmtL = v => (v > 0 ? "+" : "") + v;
+  const out = [];
+  const push = (side, chip, copy, kind) => {
+    const odds = toNum(b[side]);
+    if(odds == null) return;
+    const p = probs[side];
+    out.push({
+      game_no: c.game_no, side: side, chip: chip, copy: copy, kind: kind,
+      odds: odds, matchup: c.matchup,
+      prob: (p == null ? null : p * 100),
+      ev: (p == null ? null : (p * odds - 1) * 100)
+    });
+  };
+  if(b.draw != null && line == null){
+    push("home", home + " 승", c.game_no + " " + c.matchup + " " + home + " 승", "3way");
+    push("draw", "무", c.game_no + " " + c.matchup + " 무", "3way");
+    push("away", away + " 승", c.game_no + " " + c.matchup + " " + away + " 승", "3way");
+  }else if(line != null && b.draw == null){
+    push("home", home + " " + fmtL(line), c.game_no + " " + home + " " + fmtL(line), "handi");
+    push("away", away + " " + fmtL(-line), c.game_no + " " + away + " " + fmtL(-line), "handi");
+  }else{
+    push("home", home + " 승", c.game_no + " " + c.matchup + " " + home + " 승", "2way");
+    push("away", away + " 승", c.game_no + " " + c.matchup + " " + away + " 승", "2way");
+  }
+  return out;
+}
+// 행을 그냥 톡 치면 담기는 기본 픽 = 해외 공정 확률이 명시된(분석 대상) 쪽
+function repOptionOf(gameNo){
+  const list = OPT[gameNo] || [];
+  if(!list.length) return null;
+  const c = (DATA.candidates || []).find(x => x.game_no === gameNo) || {};
+  const fo = c.overseas_odds || {}, b = c.betman_odds || {};
+  let side = null;
+  if(toNum(fo.fair_prob_draw) != null && b.draw != null) side = "draw";
+  else if(toNum(fo.fair_prob_home) != null) side = "home";
+  else if(toNum(fo.fair_prob_away) != null) side = "away";
+  if(!side){
+    let best = null;
+    list.forEach(o => { if(o.ev != null && (!best || o.ev > best.ev)) best = o; });
+    return best || list[0];
+  }
+  return list.find(o => o.side === side) || list[0];
+}
+
 function renderCandidates(){
   const cands = DATA.candidates || [];
   $("#candCount").textContent = cands.length ? cands.length + "건" : "";
   const el = $("#candList");
-  if(!cands.length){ el.innerHTML = '<div class="empty">정밀 후보가 없어.</div>'; return; }
+  if(!cands.length){ el.innerHTML = '<div class="empty">정밀 후보가 없어.</div>'; OPT = {}; renderComboBar(); return; }
+  OPT = {};
+  cands.forEach(c => { OPT[c.game_no] = candidateOptions(c); });
+  // 데이터가 갱신되면 담아둔 조합도 최신 배당·선택지로 다시 맞춘다
+  COMBO = COMBO.map(o => (OPT[o.game_no] || []).find(x => x.side === o.side) || null).filter(Boolean);
+
   el.innerHTML = cands.map(c => {
-    const o = c.betman_odds || {};
-    const od = [o.home, o.draw, o.away].filter(v => v != null).join(" / ");
+    const opts = OPT[c.game_no] || [];
     const sub = [c.sport, c.league, fmtDT(c.start_time) + " 시작"].filter(Boolean).join(" · ") + (c.single_eligible ? " · 단폴" : "");
-    return '<div class="row"><div class="l"><div class="t">' + esc(c.matchup) + '</div>'
-      + '<div class="s">' + esc(sub) + '</div></div>'
-      + '<div class="r"><div class="o mono">' + esc(od) + '</div>'
-      + '<div class="e ' + evCls(c.verified_ev) + '">' + evTxt(c.verified_ev) + '</div>'
+    const chips = opts.map(o => {
+      const on = COMBO.some(x => x.game_no === o.game_no && x.side === o.side);
+      return '<button type="button" class="chip' + (on ? " on" : "") + (o.odds >= 2 ? " up" : "") + '" data-game="' + esc(o.game_no) + '" data-side="' + esc(o.side) + '">'
+        + esc(o.chip) + ' (' + o.odds.toFixed(2) + ')</button>';
+    }).join("");
+    const sel = COMBO.some(x => x.game_no === c.game_no);
+    return '<div class="row crow' + (sel ? " sel" : "") + '" data-game="' + esc(c.game_no) + '" role="button">'
+      + '<div class="l"><div class="t">' + esc(c.matchup) + '</div>'
+      + '<div class="s">' + esc(sub) + '</div>'
+      + (chips ? '<div class="chips">' + chips + '</div>' : '')
+      + '</div>'
+      + '<div class="r"><div class="e ' + evCls(c.verified_ev) + '">' + evTxt(c.verified_ev) + '</div>'
       + (tierRank(c.tier) >= 2 ? '<div class="cb">' + tierBadge(c.tier) + '</div>' : '') + '</div></div>';
   }).join("");
+
+  el.querySelectorAll(".chip").forEach(ch => {
+    ch.addEventListener("click", ev => {
+      ev.stopPropagation();
+      const o = (OPT[ch.dataset.game] || []).find(x => x.side === ch.dataset.side);
+      if(o) toggleCombo(o);
+    });
+  });
+  el.querySelectorAll(".crow").forEach(row => {
+    row.addEventListener("click", () => {
+      const o = repOptionOf(row.dataset.game);
+      if(o) toggleCombo(o);
+    });
+  });
+  syncComboSel();
+  renderComboBar();
+}
+
+// ---- 조합기 상태 · 플로팅 바 ----
+let flashTimer = null;
+function getComboStake(){
+  const v = parseInt(localStorage.getItem(COMBO_STAKE_KEY) || "", 10);
+  return (isFinite(v) && v > 0) ? v : 5000;
+}
+function setComboStake(v){
+  v = Math.max(1000, Math.min(100000, Math.round(v/1000)*1000));
+  localStorage.setItem(COMBO_STAKE_KEY, String(v));
+  return v;
+}
+function comboCalc(stake){
+  if(!COMBO.length) return null;
+  const odds = Math.round(COMBO.reduce((a,o) => a * o.odds, 1) * 100) / 100;  // 화면에 보이는 합산 배당 그대로 적중금을 계산
+  const evs = COMBO.map(o => o.ev);
+  const ev = evs.every(v => v != null) ? (evs.reduce((a,v) => a * (1 + v/100), 1) - 1) * 100 : null;
+  const payout = Math.round(odds * stake / 10) * 10;
+  const low = COMBO.some(o => o.odds <= 1.20);
+  return { odds: odds, ev: ev, stake: stake, payout: payout, low: low };
+}
+function comboText(s){
+  return COMBO.map(o => o.copy + " (" + o.odds.toFixed(2) + ")").join(" × ")
+    + " · " + s.odds.toFixed(2) + "배 · " + fmtWon(s.stake) + " → " + fmtWon(s.payout);
+}
+function toggleCombo(opt){
+  const i = COMBO.findIndex(o => o.game_no === opt.game_no);
+  if(i >= 0){
+    if(COMBO[i].side === opt.side) COMBO.splice(i, 1);
+    else COMBO[i] = opt;
+  }else{
+    if(COMBO.length >= 3){ flashComboMsg("최대 3경기까지 담을 수 있어요"); return; }
+    COMBO.push(opt);
+  }
+  syncComboSel();
+  renderComboBar();
+}
+function syncComboSel(){
+  document.querySelectorAll("#candList .crow").forEach(row => {
+    row.classList.toggle("sel", COMBO.some(o => o.game_no === row.dataset.game));
+  });
+  document.querySelectorAll("#candList .chip").forEach(ch => {
+    ch.classList.toggle("on", COMBO.some(o => o.game_no === ch.dataset.game && o.side === ch.dataset.side));
+  });
+}
+function flashComboMsg(msg){
+  const f = document.querySelector("#comboBar .cbFlash");
+  if(!f) return;
+  f.textContent = msg; f.style.display = "block";
+  clearTimeout(flashTimer);
+  flashTimer = setTimeout(() => { f.style.display = "none"; }, 1900);
+}
+function renderComboBar(){
+  const bar = $("#comboBar");
+  if(!COMBO.length){
+    bar.style.display = "none"; bar.innerHTML = "";
+    document.body.classList.remove("has-combo");
+    return;
+  }
+  const s = comboCalc(getComboStake());
+  bar.innerHTML = '<div class="in">'
+    + '<div class="cbTop"><span class="cbSel">' + COMBO.length + '폴더 선택</span>'
+    + '<span class="cbOdds mono">' + s.odds.toFixed(2) + '배</span>'
+    + '<span class="cbEv mono ' + evCls(s.ev) + '">EV ' + evTxt(s.ev) + '</span></div>'
+    + '<div class="cbMid"><div class="cbStake"><button type="button" data-c="minus">−</button>'
+    + '<span class="amt mono">' + fmtWon(s.stake) + '</span>'
+    + '<button type="button" data-c="plus">+</button></div>'
+    + '<div class="cbPay">예상 적중금<b class="mono">' + fmtWon(s.payout) + '</b></div></div>'
+    + (s.low ? '<div class="cbWarn">초저배당 포함(EV 손실 주의)</div>' : '')
+    + '<div class="cbBot"><button type="button" class="cbCopy">복사</button><button type="button" class="cbReset">초기화</button></div>'
+    + '<div class="cbFlash"></div>'
+    + '</div>';
+  bar.style.display = "block";
+  document.body.classList.add("has-combo");
+  bar.querySelector('[data-c="minus"]').onclick = () => { setComboStake(getComboStake() - 5000); renderComboBar(); };
+  bar.querySelector('[data-c="plus"]').onclick = () => { setComboStake(getComboStake() + 5000); renderComboBar(); };
+  bar.querySelector(".cbReset").onclick = () => { COMBO = []; renderComboBar(); syncComboSel(); };
+  const cp = bar.querySelector(".cbCopy");
+  if(DEADLINE_PASSED){ cp.disabled = true; cp.textContent = "마감됨"; return; }
+  cp.onclick = async () => {
+    const txt = comboText(comboCalc(getComboStake()));
+    try{ await navigator.clipboard.writeText(txt); }
+    catch(e){
+      const ta = document.createElement("textarea"); ta.value = txt; document.body.appendChild(ta); ta.select();
+      try{ document.execCommand("copy"); }catch(_){} ta.remove();
+    }
+    cp.classList.add("copied"); cp.textContent = "복사됨 ✓";
+    setTimeout(() => { cp.classList.remove("copied"); cp.textContent = "복사"; }, 1800);
+  };
 }
 
 function renderGames(){
@@ -523,7 +782,10 @@ function startCountdown(){
       cd.textContent = "마감됨";
       box.classList.add("done"); box.classList.remove("urgent");
       bar.style.display = "none";
+      DEADLINE_PASSED = true;
       document.querySelectorAll(".copybtn").forEach(b => { b.disabled = true; b.textContent = "마감됨"; });
+      const cbc = document.querySelector("#comboBar .cbCopy");
+      if(cbc){ cbc.disabled = true; cbc.textContent = "마감됨"; }
       return;
     }
     const h = Math.floor(diff/3600000), m = Math.floor(diff%3600000/60000), s = Math.floor(diff%60000/1000);

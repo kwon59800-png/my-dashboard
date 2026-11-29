@@ -13,7 +13,8 @@
       "tier_s": "verified_ev > 0% OR (line_diff >= 2.0 AND verified_ev >= -2.0%)",
       "tier_a_single": "-5.0% <= verified_ev <= 0%",
       "tier_a_parlay2": "-10.0% <= verified_ev < -2.0%",
-      "pass": "Below Tier A thresholds"
+      "pass": "Below Tier A thresholds",
+      "upset": "배당 2.00배 이상 + 결장/상성 근거 (5,000원 소액)"
     }
   },
   "bankroll": {
@@ -111,7 +112,8 @@
       "expected_payout": 17250,
       "claimed_ev": -9.1,
       "verified_ev": -9.1,
-      "tier": "Pass",
+      "fair_win_prob": 26.4,
+      "tier": "Upset",
       "tier_reason": "단폴 가능 역배 소액 재미 픽 (공정 26.4%, 맨시티 승 -20.1% 대비 무승부 -9.1% 압도적 유리)",
       "verification_status": "verified",
       "correction_history": [],
@@ -138,7 +140,8 @@
       "expected_payout": 10150,
       "claimed_ev": -11.2,
       "verified_ev": -11.2,
-      "tier": "Pass",
+      "fair_win_prob": 43.7,
+      "tier": "Upset",
       "tier_reason": "단폴 가능 부상 변수 픽 (골스 주전 4명 Out)",
       "verification_status": "verified",
       "correction_history": [],
