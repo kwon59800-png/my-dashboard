@@ -429,6 +429,20 @@ async function loadData(){
   }
   renderAll();
   startCountdown();
+  refreshQuiet();
+}
+
+// 서비스워커가 직전 캐시(stale)를 먼저 보여줄 수 있으므로, 한 번 더 최신 JSON을 확인한다
+async function refreshQuiet(){
+  try{
+    const r = await fetch("./proto-data.json?ts=" + Date.now(), {cache:"no-store"});
+    if(!r.ok) return;
+    const j = await r.json();
+    if(!j || !j.meta) return;
+    const prev = DATA && DATA.meta ? DATA.meta.generated_at : null;
+    if(prev === j.meta.generated_at) return;
+    DATA = j; renderAll(); startCountdown();
+  }catch(e){}
 }
 
 // ---- render ----

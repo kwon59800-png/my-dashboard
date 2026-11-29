@@ -37,18 +37,23 @@ self.addEventListener("fetch", (e) => {
     return;
   }
 
-  // proto-data.json: stale-while-revalidate (show cached instantly, refresh in background)
+  // proto-data.json: 캐시를 먼저 보여주고(stale-while-revalidate) 뒤에서 갱신한다.
+  // 앱이 ?ts= 를 붙여 보내는 최신 확인 요청은 네트워크를 우선한다(실패하면 캐시).
   if (url.pathname.endsWith("proto-data.json")) {
+    const key = new Request(url.origin + url.pathname); // 쿼리는 무시하고 한 키로만 캐시
     e.respondWith(
       caches.open(CACHE).then(async (cache) => {
-        const cached = await cache.match(e.request);
-        const network = fetch(e.request)
-          .then((res) => {
-            if (res && res.ok) cache.put(e.request, res.clone());
+        const cached = await cache.match(key);
+        const fresh = () =>
+          fetch(e.request).then((res) => {
+            if (res && res.ok) cache.put(key, res.clone());
             return res;
-          })
-          .catch(() => cached);
-        return cached || network;
+          });
+        if (url.search) {
+          try { return await fresh(); } catch (err) { return cached || Response.error(); }
+        }
+        fresh().catch(() => {});
+        return cached || fresh();
       })
     );
     return;
