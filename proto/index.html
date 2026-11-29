@@ -5,306 +5,464 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#0A0C12">
 <meta name="description" content="프로토 승부식 어시스턴트 — 오늘의 픽, 자금 현황, 복기">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 <title>프로토 어시스턴트</title>
 <style>
 :root{
-  --bg:#0A0C12; --card:#12151f; --card2:#171b28; --line:#232838;
+  --bg:#0A0C12; --card:#12151f; --card2:#171b28; --card3:#181c28;
+  --line:#232838; --line2:#2b3145;
   --text:#e8eaf0; --muted:#9aa3b2; --faint:#6b7386;
   --amber:#FFB020; --teal:#4FD1C5; --coral:#F0616D; --violet:#9C8CFF; --blue:#6BA3F5;
-  --radius:16px;
+  --tabh:56px;
 }
 *{box-sizing:border-box; margin:0; padding:0}
 html{-webkit-text-size-adjust:100%}
-body{background:var(--bg); color:var(--text); font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif; font-size:15px; line-height:1.5; padding-bottom:88px}
+body{background:var(--bg); color:var(--text); font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;
+  font-size:15px; line-height:1.45; padding-bottom:150px; overflow-x:clip; -webkit-font-smoothing:antialiased}
+body.sheet-open{overflow:hidden}
 .mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace; font-variant-numeric:tabular-nums}
-button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit}
+button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit; -webkit-tap-highlight-color:transparent}
 input{font-family:inherit}
+.pos{color:var(--teal)} .neg{color:var(--coral)}
 
-/* ---------- header ---------- */
-header{max-width:640px; margin:0 auto; padding:12px 16px 0}
-.hrow{display:flex; justify-content:space-between; align-items:center; gap:10px}
-.rt{font-size:17px; font-weight:800; letter-spacing:-.02em}
-.rs{font-size:12px; color:var(--muted); margin-top:1px}
-.cd{text-align:right; line-height:1.1}
-.cdl{font-size:10.5px; color:var(--faint); font-weight:600}
-.cdo{font-size:19px; font-weight:800; color:var(--amber); letter-spacing:.01em}
-.cd.urgent .cdo{color:var(--coral)}
-.cd.done .cdo{font-size:14px; color:var(--muted)}
-.urgentbar{display:none; margin-top:8px; background:rgba(240,97,109,.12); border:1px solid var(--coral); color:#ffb3b8; border-radius:12px; padding:8px 12px; font-size:12.5px; font-weight:700}
+/* ================= header (1줄, sticky) ================= */
+.hdr{position:sticky; top:0; z-index:30; background:rgba(10,12,18,.94); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--line); padding-top:env(safe-area-inset-top)}
+.hdr-in{max-width:672px; margin:0 auto; height:48px; display:flex; align-items:center; gap:10px; padding:0 14px}
+.hdr-l{flex:1; min-width:0; display:flex; align-items:baseline; gap:7px}
+.hdr-t{font-size:15px; font-weight:800; letter-spacing:-.02em; white-space:nowrap}
+.hdr-t b{font-weight:800; color:#fff}
+.hdr-s{font-size:11px; font-weight:600; color:var(--faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.hdr-r{flex:0 0 auto; display:flex; align-items:center; gap:7px}
+.cd{display:flex; align-items:center; gap:4px; font-size:14.5px; font-weight:800; color:var(--amber); letter-spacing:-.01em; white-space:nowrap}
+.cd .ic{font-size:11px; opacity:.8}
+.cd.urgent{color:var(--coral)}
+.cd.done{font-size:12px; color:var(--muted); font-weight:700}
+.qbtn{display:flex; align-items:center; gap:4px; height:24px; padding:0 8px 0 4px; border-radius:99px;
+  border:1px solid var(--line2); background:#141824; color:#c3cad8; font-size:10.5px; font-weight:800; white-space:nowrap}
+.qbtn .qm{display:inline-flex; align-items:center; justify-content:center; width:15px; height:15px; border-radius:50%;
+  background:#262c3d; color:#dfe4ee; font-size:10px; font-weight:900; line-height:1}
+.qbtn:active{background:#1b2030}
 
-/* ---------- pass banner ---------- */
-.pass{display:none; max-width:640px; margin:10px auto 0; padding:0 16px}
-.pass .in{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:9px 13px}
-.pass .l1{font-size:13.5px; font-weight:800}
-.pass .l2{font-size:11.5px; color:var(--muted); margin-top:2px}
+/* 1줄 상태 스트립 (주력 없음) */
+.status{max-width:672px; margin:0 auto; padding:0 14px}
+.status .in{height:26px; display:flex; align-items:center; gap:5px; font-size:11px; font-weight:600; color:#aeb6c6;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis; border-bottom:1px solid var(--line)}
+.status .in b{color:#dfe4ee; font-weight:800}
+.status .in .sep{color:#3a4154}
+.status[hidden]{display:none}
 
-/* ---------- tier criteria bar ---------- */
-.tbar{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:8px 10px 9px; margin:0 0 9px}
-.tbar .thd{display:flex; align-items:baseline; gap:6px; font-size:10.5px; font-weight:800; color:var(--muted); letter-spacing:.02em}
-.tbar .thd em{font-style:normal; font-size:9.5px; color:var(--faint); font-weight:600; letter-spacing:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.tbar .grid{display:grid; grid-template-columns:1.1fr 1.25fr 1.02fr; gap:6px; margin-top:6px}
-.tbar .cell{border-radius:9px; padding:5px 7px 6px; border:1px solid transparent; background:var(--card2); min-width:0}
-.tbar .cell .k{font-size:11px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.tbar .cell .v{font-size:11.5px; font-weight:800; margin-top:1px; font-variant-numeric:tabular-nums}
-.tbar .cell .v2{font-size:10px; color:var(--muted); font-weight:600; margin-top:1px; line-height:1.3}
-.tbar .cell.ts{background:rgba(255,176,32,.10); border-color:rgba(255,176,32,.38)} .tbar .cell.ts .k,.tbar .cell.ts .v{color:var(--amber)}
-.tbar .cell.ta{background:rgba(107,163,245,.09); border-color:rgba(107,163,245,.34)} .tbar .cell.ta .k,.tbar .cell.ta .v{color:var(--blue)}
-.tbar .cell.tp{background:rgba(154,163,178,.07); border-color:rgba(154,163,178,.24)} .tbar .cell.tp .k,.tbar .cell.tp .v{color:var(--muted)}
-.tbar .uprow{display:flex; flex-wrap:wrap; align-items:center; gap:4px 7px; margin-top:6px; padding:5px 8px; border-radius:9px; background:rgba(156,140,255,.10); border:1px solid rgba(156,140,255,.36)}
-.tbar .uprow .uk{font-size:10.5px; font-weight:800; color:#c6bcff; white-space:nowrap}
-.tbar .uprow .uv{font-size:9.5px; font-weight:700; color:#a99df0; white-space:nowrap; letter-spacing:-.01em}
-.row .cb{margin-top:3px}
-.row .cb .bdg{font-size:9.5px; padding:1px 6px}
-
-/* ---------- 정밀 후보 (선택 상태) ---------- */
-.hint{font-size:11px; color:var(--faint); margin:-3px 0 6px}
-.card.cardcand{padding:0; overflow:hidden}
-.cardcand .row{padding:11px 14px; align-items:flex-start; cursor:pointer; border-left:3px solid transparent; transition:background .16s ease, border-color .16s ease; -webkit-tap-highlight-color:transparent}
-.cardcand .row:last-child{border-bottom:none}
-.cardcand .row.sel{background:rgba(156,140,255,.06); border-left-color:var(--violet)}
-.cardcand .row .t{font-size:14px}
-.crow .chips{display:flex; flex-wrap:wrap; gap:5px; margin-top:7px}
-.chip{font-size:11px; font-weight:700; padding:4px 9px; border-radius:99px; border:1px solid #2a3042; background:#141824; color:#cfd5e0; white-space:nowrap; line-height:1.25; transition:background .14s ease, border-color .14s ease, color .14s ease}
-.chip:active{opacity:.85}
-.chip.up{color:#b9aeff}
-.chip.on{background:var(--violet); border-color:var(--violet); color:#fff; font-weight:800}
-.chip.on::before{content:"\2713 "; font-weight:900}
-
-/* ---------- 슬림 플로팅 조합 바 ---------- */
-.cbar{display:none; position:fixed; left:0; right:0; bottom:calc(70px + env(safe-area-inset-bottom)); z-index:25; padding:0 10px}
-.cbar .in{max-width:620px; margin:0 auto; background:#10131c; border:1px solid #2a3050; border-radius:14px; padding:8px 10px 9px; box-shadow:0 -6px 20px rgba(0,0,0,.5)}
-.sl1{display:flex; align-items:center; gap:6px; font-size:11px; font-weight:800; color:var(--muted); min-width:0}
-.sl1 .p{flex:0 0 auto; color:#c6bcff; background:rgba(156,140,255,.14); border:1px solid rgba(156,140,255,.4); padding:1px 7px; border-radius:99px; white-space:nowrap}
-.sl1 .o{flex:0 0 auto; color:var(--amber); font-size:12.5px; letter-spacing:-.01em}
-.sl1 .e{flex:0 0 auto; font-size:11px}
-.sl1 .pay{margin-left:auto; color:var(--text); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.sl1 .rst{flex:0 0 auto; font-size:10.5px; font-weight:800; color:var(--faint); padding:2px 6px; border-radius:7px; border:1px solid var(--line); background:var(--card2); white-space:nowrap}
-.sl2{display:flex; align-items:center; gap:5px; margin-top:7px}
-.cin{display:flex; align-items:center; flex:1 1 84px; min-width:0; height:36px; background:#0b0e16; border:1px solid #2a3042; border-radius:10px; padding:0 8px}
-.cin input, .pcin input{flex:1; min-width:0; width:100%; background:none; border:none; outline:none; color:#fff; font-size:14px; font-weight:800; text-align:right; font-variant-numeric:tabular-nums; -moz-appearance:textfield}
-.cin input::-webkit-outer-spin-button, .cin input::-webkit-inner-spin-button, .pcin input::-webkit-outer-spin-button, .pcin input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
-.cin span, .pcin span{flex:0 0 auto; font-size:10.5px; color:var(--muted); margin-left:3px; font-weight:700}
-.cstep{flex:0 0 34px; height:36px; border-radius:10px; background:var(--card2); border:1px solid var(--line); font-size:16px; font-weight:800; color:#cfd5e0}
-.cstep:active{background:var(--line)}
-.csend{flex:0 0 auto; height:36px; padding:0 12px; border-radius:10px; background:var(--amber); color:#141005; font-size:12.5px; font-weight:900; letter-spacing:-.03em; white-space:nowrap}
-.csend:active{opacity:.88}
-.csend.done{background:var(--teal); color:#08110f}
-.csend:disabled{background:var(--card2); color:var(--faint)}
-body.has-combo{padding-bottom:184px}
-
-/* ---------- 토스트 ---------- */
-#toast{position:fixed; left:50%; bottom:calc(76px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(12px); z-index:40; width:calc(100% - 28px); max-width:380px; display:flex; align-items:center; gap:9px; background:#1b2030; border:1px solid rgba(255,176,32,.45); color:#fff; border-radius:12px; padding:10px 12px; font-size:12px; font-weight:700; line-height:1.38; box-shadow:0 10px 30px rgba(0,0,0,.55); opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease}
-#toast.show{opacity:1; transform:translateX(-50%) translateY(0); pointer-events:auto}
-#toast .tmsg{flex:1; min-width:0; word-break:keep-all}
-#toast .tshare{flex:0 0 auto; background:var(--amber); color:#141005; font-weight:900; font-size:11.5px; padding:6px 10px; border-radius:8px}
-body.has-combo #toast{bottom:calc(184px + env(safe-area-inset-bottom))}
-
-
-/* ---------- tabs ---------- */
-nav.tabs{position:fixed; left:0; right:0; bottom:0; z-index:20; background:rgba(10,12,18,.97); border-top:1px solid var(--line); backdrop-filter:blur(8px)}
-nav.tabs .row{max-width:640px; margin:0 auto; display:flex; padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
-nav.tabs button{flex:1; padding:6px 4px; font-size:11.5px; color:var(--muted); border-radius:10px; font-weight:700}
-nav.tabs button .ic{display:block; font-size:17px; line-height:1.25}
-nav.tabs button.active{color:var(--amber); background:var(--card)}
-
-main{max-width:640px; margin:0 auto; padding:10px 16px 0}
+/* ================= layout ================= */
+main{max-width:672px; margin:0 auto; padding:0 14px}
 .tabpanel{display:none}
 .tabpanel.active{display:block}
-h2.sec{display:flex; justify-content:space-between; align-items:baseline; font-size:12px; color:var(--muted); font-weight:700; letter-spacing:.03em; margin:18px 0 7px}
-h2.sec:first-child{margin-top:2px}
-h2.sec span{color:var(--faint); font-size:11px; font-weight:600}
+.sec{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:15px 0 8px; padding:0 1px}
+.sec h2{font-size:12px; font-weight:800; letter-spacing:.04em; color:#cbd2df}
+.sec span{font-size:11px; font-weight:700; color:var(--faint); white-space:nowrap}
+.sec:first-child{margin-top:12px}
 
-/* ---------- 추천 조합 셀 (세로 리스트) ---------- */
-.picklist{display:flex; flex-direction:column; gap:10px}
-.pcell{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:13px 14px 14px}
-.pcell.up{border-color:rgba(156,140,255,.34)}
-.pchd{display:flex; justify-content:space-between; align-items:center; gap:8px}
-.pcl{font-size:11.5px; font-weight:800; color:var(--muted); letter-spacing:-.01em}
-.bdg{font-size:11px; font-weight:800; padding:3px 9px; border-radius:99px; white-space:nowrap}
-.bdg.ts{background:rgba(255,176,32,.15); color:var(--amber); border:1px solid var(--amber)}
-.bdg.ta{background:rgba(107,163,245,.13); color:var(--blue); border:1px solid var(--blue)}
-.bdg.tp{background:rgba(154,163,178,.10); color:var(--muted); border:1px solid var(--faint)}
-.bdg.tu{background:rgba(156,140,255,.16); color:#c6bcff; border:1px solid var(--violet)}
-.pcttl{font-size:16px; font-weight:800; line-height:1.34; letter-spacing:-.025em; margin-top:6px; word-break:keep-all}
-.pcnums{display:grid; grid-template-columns:1fr 1fr 1.1fr; gap:6px; margin-top:11px}
-.pcn{background:var(--card2); border-radius:10px; padding:6px 4px 7px; text-align:center; min-width:0}
-.pcn .k{display:block; font-size:9.5px; color:var(--muted); font-weight:700; letter-spacing:-.01em}
-.pcn .v{display:block; font-size:13.5px; font-weight:800; letter-spacing:-.02em; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.pcn .v.amb{color:var(--amber)}
-.pcn .s{display:block; font-size:9px; font-weight:700; color:var(--faint); margin-top:1px}
-.v.neg{color:var(--coral)} .v.pos{color:var(--teal)} .v.amb{color:var(--amber)} .v.vio{color:#c6bcff}
-.pcpts{margin-top:10px; display:flex; flex-direction:column; gap:4px}
-.pcpts li{list-style:none; font-size:12.5px; color:#c3cad8; padding-left:12px; position:relative; line-height:1.42; word-break:keep-all}
-.pcpts li::before{content:""; position:absolute; left:0; top:6px; width:4px; height:4px; border-radius:50%; background:var(--amber)}
-.pcell.up .pcpts li::before{background:var(--violet)}
-.pcbuy{display:flex; align-items:center; gap:5px; margin-top:11px}
-.pcin{display:flex; align-items:center; flex:1 1 72px; min-width:0; height:38px; background:#0b0e16; border:1px solid #2a3042; border-radius:10px; padding:0 7px}
-.pcq{display:flex; gap:3px; flex:0 0 auto}
-.pcq button{height:38px; padding:0 5px; border-radius:9px; background:var(--card2); border:1px solid var(--line); color:#cfd5e0; font-size:10.5px; font-weight:800; letter-spacing:-.02em}
-.pcq button.on{background:rgba(255,176,32,.16); border-color:rgba(255,176,32,.5); color:var(--amber)}
-.pcsend{flex:0 0 auto; height:38px; padding:0 9px; border-radius:10px; background:var(--amber); color:#141005; font-size:11.5px; font-weight:900; letter-spacing:-.04em; white-space:nowrap}
-.pcsend:active{opacity:.88}
-.pcell.up .pcsend{background:var(--violet); color:#12131a}
-.pcsend.done{background:var(--teal); color:#08110f}
-.pcsend:disabled{background:var(--card2); color:var(--faint)}
+/* ================= 추천 조합 — 콤팩트 셀 ================= */
+.picklist{display:flex; flex-direction:column; gap:8px}
+.pick{--acc:var(--amber); position:relative; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 12px 10px}
+.pick.up{--acc:var(--violet); border-color:#2b2c46}
+.pk-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
+.pk-meta{display:flex; align-items:center; gap:6px; min-width:0; flex:1}
+.pk-l{font-size:11.5px; font-weight:800; color:#aeb6c6; letter-spacing:-.01em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.pk-le{font-size:10px; font-weight:700; color:var(--faint); white-space:nowrap}
+.bdg{flex:0 0 auto; font-size:10px; font-weight:800; padding:2px 7px; border-radius:99px; white-space:nowrap; letter-spacing:-.02em}
+.bdg.ts{background:rgba(255,176,32,.14); color:var(--amber); border:1px solid rgba(255,176,32,.6)}
+.bdg.ta{background:rgba(107,163,245,.12); color:var(--blue); border:1px solid rgba(107,163,245,.55)}
+.bdg.tp{background:rgba(154,163,178,.08); color:#98a1b1; border:1px solid #2e3446}
+.bdg.tu{background:rgba(156,140,255,.14); color:#c3b9ff; border:1px solid rgba(156,140,255,.6)}
+.pk-nums{flex:0 0 auto; display:flex; align-items:center; gap:6px}
+.pk-odds{font-size:19px; font-weight:800; letter-spacing:-.03em; color:var(--acc); line-height:1}
+.pk-tag{font-size:10px; font-weight:800; padding:2px 5px; border-radius:5px; white-space:nowrap; letter-spacing:-.02em}
+.pk-tag.n{background:rgba(240,97,109,.12); color:#ff9aa1}
+.pk-tag.p{background:rgba(79,209,197,.12); color:var(--teal)}
+.pk-tag.v{background:rgba(156,140,255,.13); color:#c3b9ff}
+.pk-title{font-size:15.5px; font-weight:800; line-height:1.3; letter-spacing:-.025em; margin-top:4px; word-break:keep-all}
+.pk-why{display:flex; align-items:center; gap:8px; margin-top:4px; min-height:20px}
+.pk-why-t{flex:1; min-width:0; font-size:11.5px; color:#9aa3b2; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.pk-more{flex:0 0 auto; height:20px; padding:0 6px; border-radius:6px; border:1px solid var(--line2); background:#161a26;
+  color:#aeb6c6; font-size:10.5px; font-weight:800; white-space:nowrap}
+.pk-more[aria-expanded="true"]{color:var(--acc); border-color:rgba(255,176,32,.45); background:rgba(255,176,32,.08)}
+.pick.up .pk-more[aria-expanded="true"]{color:var(--violet); border-color:rgba(156,140,255,.45); background:rgba(156,140,255,.1)}
 
-
-/* ---------- 상세 분석 아코디언 ---------- */
-.adetbtn{display:flex; align-items:center; justify-content:space-between; gap:8px; width:100%; margin-top:11px; padding:9px 11px; border-radius:10px; background:var(--card2); border:1px solid var(--line); font-size:12px; font-weight:800; color:#b9c2d4; text-align:left; letter-spacing:-.01em; -webkit-tap-highlight-color:transparent}
-.adetbtn:active{opacity:.85}
-.adetbtn .ch{flex:0 0 auto; font-size:10px; color:var(--faint); transition:transform .28s ease, color .2s ease}
-.adetbtn[aria-expanded="true"]{color:var(--amber); border-color:rgba(255,176,32,.5); background:rgba(255,176,32,.08)}
-.adetbtn[aria-expanded="true"] .ch{transform:rotate(180deg); color:var(--amber)}
-.adet{overflow:hidden; max-height:0; opacity:0; transition:max-height .34s cubic-bezier(.4,0,.2,1), opacity .26s ease}
+/* 상세 아코디언 */
+.adet{overflow:hidden; max-height:0; opacity:0; transition:max-height .32s cubic-bezier(.4,0,.2,1), opacity .24s ease}
 .adet.open{opacity:1}
-.adet .in{padding:11px 0 1px}
-.adet .sec+.sec{margin-top:10px; padding-top:10px; border-top:1px dashed var(--line)}
-.adet .sh{display:flex; align-items:center; gap:5px; font-size:11px; font-weight:800; color:var(--muted); letter-spacing:.01em}
-.adet .inj{display:flex; align-items:flex-start; gap:6px; margin-top:6px}
-.adet .tm{flex:0 0 auto; margin-top:2px; font-size:10px; font-weight:800; line-height:1.4; padding:1px 6px; border-radius:6px; white-space:nowrap; background:rgba(154,163,178,.10); border:1px solid rgba(154,163,178,.32); color:var(--muted)}
-.adet .tm i{font-style:normal; font-size:8.5px; font-weight:700; margin-left:3px; opacity:.85}
+.adet .in{padding:9px 0 2px; border-top:1px dashed var(--line); margin-top:6px}
+.adet .sec2+.sec2{margin-top:8px; padding-top:8px; border-top:1px dashed var(--line)}
+.adet .sh{display:flex; align-items:center; gap:5px; font-size:10.5px; font-weight:800; color:var(--muted)}
+.adet .inj{display:flex; align-items:flex-start; gap:6px; margin-top:5px}
+.adet .tm{flex:0 0 auto; margin-top:1px; font-size:9.5px; font-weight:800; line-height:1.4; padding:1px 5px; border-radius:5px; white-space:nowrap;
+  background:rgba(154,163,178,.1); border:1px solid rgba(154,163,178,.32); color:var(--muted)}
+.adet .tm i{font-style:normal; font-size:8px; font-weight:700; margin-left:2px; opacity:.85}
 .adet .tm.st-in{background:rgba(79,209,197,.12); border-color:rgba(79,209,197,.45); color:var(--teal)}
 .adet .tm.st-out{background:rgba(240,97,109,.11); border-color:rgba(240,97,109,.42); color:#ff9aa1}
 .adet .tm.st-doubt{background:rgba(255,176,32,.11); border-color:rgba(255,176,32,.42); color:var(--amber)}
-.adet .tx{flex:1; min-width:0; font-size:12px; color:#cfd5e0; line-height:1.5; word-break:keep-all}
+.adet .tx{flex:1; min-width:0; font-size:11.5px; color:#cfd5e0; line-height:1.45; word-break:keep-all}
 .adet .tx strong{font-weight:800; color:#fff}
-.adet .p{font-size:12px; color:#cfd5e0; line-height:1.5; margin-top:5px; word-break:keep-all}
-.adet .p b{font-weight:800; color:#fff}
-@media (prefers-reduced-motion:reduce){.adet{transition:none}.adetbtn .ch{transition:none}}
-.row .tn{font-size:10.5px; color:var(--faint); margin-top:3px; line-height:1.4; word-break:keep-all}
+.adet .p{font-size:11.5px; color:#cfd5e0; line-height:1.45; margin-top:4px; word-break:keep-all}
+@media (prefers-reduced-motion:reduce){.adet{transition:none}}
 
-/* ---------- compact lists ---------- */
-.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:4px 14px}
-.row{display:flex; justify-content:space-between; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid var(--line)}
-.row:last-child{border-bottom:none}
-.row .l{min-width:0; flex:1}
-.row .t{font-size:13.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.row .s{font-size:11.5px; color:var(--muted); margin-top:1px}
-.row .r{text-align:right; flex-shrink:0}
-.row .o{font-size:14px; font-weight:800}
-.row .e{font-size:11.5px; font-weight:700; margin-top:1px}
-.e.neg{color:var(--coral)} .e.pos{color:var(--teal)}
+/* 4줄: 금액 + 전송 */
+.pk-buy{display:flex; align-items:center; gap:5px; margin-top:8px}
+.amt{flex:0 0 80px; display:flex; align-items:center; height:34px; background:#0b0e16; border:1px solid var(--line2); border-radius:9px; padding:0 6px; min-width:0}
+.amt input{flex:1; min-width:0; width:100%; background:none; border:none; outline:none; color:#fff; font-size:13px; font-weight:800;
+  text-align:right; font-variant-numeric:tabular-nums; -moz-appearance:textfield; padding:0}
+.amt input::-webkit-outer-spin-button, .amt input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+.amt span{flex:0 0 auto; font-size:9.5px; color:var(--faint); margin-left:2px; font-weight:700}
+.qs{display:flex; gap:4px; flex:0 0 auto}
+.qs button{height:34px; padding:0 6px; border-radius:8px; background:var(--card2); border:1px solid var(--line); color:#c3cad8;
+  font-size:10.5px; font-weight:800; letter-spacing:-.03em; white-space:nowrap}
+.qs button.on{background:rgba(255,176,32,.14); border-color:rgba(255,176,32,.55); color:var(--amber)}
+.pick.up .qs button.on{background:rgba(156,140,255,.14); border-color:rgba(156,140,255,.55); color:#c3b9ff}
+.send{flex:1 1 auto; min-width:0; height:34px; padding:0 7px; border-radius:9px; background:var(--acc); color:#151004;
+  font-size:11px; font-weight:900; letter-spacing:-.045em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.pick.up .send{color:#0e0b18}
+.send:active{filter:brightness(.94)}
+.send.done{background:var(--teal); color:#07110f}
+.send:disabled{background:var(--card2); color:var(--faint); border:1px solid var(--line)}
 
-/* ---------- tab2 ---------- */
-.bal{display:flex; justify-content:space-between; align-items:flex-end; gap:10px; padding:12px 0; border-bottom:1px solid var(--line)}
-.bal .l{font-size:11.5px; color:var(--muted); font-weight:600}
-.bal .big{font-size:27px; font-weight:800; letter-spacing:-.02em; margin-top:1px}
-.bal .r{text-align:right; font-size:11.5px; color:var(--muted)}
-.bal .r b{display:block; font-size:16px; margin-top:1px}
-.g{padding:11px 0; border-bottom:1px solid var(--line)}
+/* 아주 좁은 화면(≤360px)에서는 금액줄을 두 줄로 — 전송 버튼 글자가 잘리지 않게 */
+@media (max-width:360px){
+  .pk-buy{flex-wrap:wrap}
+  .send{flex:1 1 100%; order:3; margin-top:5px}
+  .qs{flex:1 1 auto; justify-content:flex-end}
+  .ob-grid.c3 .ob{padding:0 7px}
+  .ob-grid.c3 .ob .ol{font-size:10.5px}
+  .pk-l{font-size:11px}
+}
+
+/* ================= 정밀 후보 ================= */
+.filters{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; margin:0 0 8px; padding:1px 0 2px}
+.filters::-webkit-scrollbar{display:none}
+.fbtn{flex:0 0 auto; height:30px; padding:0 13px; border-radius:99px; border:1px solid var(--line2); background:#12151f;
+  color:#b6bece; font-size:12px; font-weight:700; white-space:nowrap}
+.fbtn.on{background:var(--text); border-color:var(--text); color:#0A0C12; font-weight:800}
+.fbtn .n{font-size:10px; opacity:.6; margin-left:3px; font-weight:800}
+
+.card{background:var(--card); border:1px solid var(--line); border-radius:14px; padding:0 12px; overflow:hidden}
+.cand{padding:10px 0 11px; border-bottom:1px solid var(--line)}
+.cand:last-child{border-bottom:none}
+.cand-hd{display:flex; align-items:flex-start; justify-content:space-between; gap:8px}
+.cand-mt{min-width:0; flex:1}
+.cand-tm{display:block; font-size:13.5px; font-weight:800; letter-spacing:-.015em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.cand-sub{display:block; font-size:10.5px; color:var(--faint); font-weight:600; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.cand-sub .sp{color:#3c4459; margin:0 3px}
+.cand-tag{flex:0 0 auto; font-size:10px; font-weight:800; padding:3px 6px; border-radius:6px; white-space:nowrap; letter-spacing:-.02em; margin-top:1px}
+.cand-tag.star{background:rgba(255,176,32,.12); color:var(--amber)}
+.cand-tag.plain{background:#191d2a; color:#9aa3b2}
+.cand-tag.cold{background:rgba(240,97,109,.1); color:#ff9aa1}
+.ob-grid{display:grid; gap:6px; margin-top:8px}
+.ob-grid.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ob-grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ob-grid.c3 .ob{flex-direction:column; align-items:stretch; justify-content:center; gap:1px; height:50px; padding:0 9px}
+.ob-grid.c3 .ob .ol{font-size:11px; line-height:1.2}
+.ob-grid.c3 .ob .op{align-self:flex-end; font-size:13px}
+.ob{display:flex; align-items:center; justify-content:space-between; gap:5px; height:44px; padding:0 10px; min-width:0;
+  border-radius:10px; background:var(--card3); border:1px solid #272d3e; color:#dfe4ee;
+  transition:background .12s ease, border-color .12s ease, color .12s ease}
+.ob .ol{font-size:12px; font-weight:700; letter-spacing:-.03em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
+.ob .op{flex:0 0 auto; font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace; font-size:14.5px; font-weight:800;
+  letter-spacing:-.03em; color:#fff; font-variant-numeric:tabular-nums}
+.ob.on{background:var(--violet); border-color:var(--violet); color:#0d0b16}
+.ob.on .ol,.ob.on .op{color:#0d0b16}
+.ob.on .ol{font-weight:800}
+.ob:active{filter:brightness(1.12)}
+
+/* 전체 경기 (접힘) */
+.allg{margin-top:14px; border:1px solid var(--line); border-radius:14px; background:var(--card); overflow:hidden}
+.allg>summary{display:flex; align-items:center; justify-content:space-between; gap:8px; list-style:none; cursor:pointer; padding:12px 13px;
+  font-size:12px; font-weight:800; color:#cbd2df; letter-spacing:.02em}
+.allg>summary::-webkit-details-marker{display:none}
+.allg>summary .ch{font-size:10px; color:var(--faint); transition:transform .2s ease}
+.allg[open]>summary .ch{transform:rotate(180deg)}
+.allg .body{border-top:1px solid var(--line); padding:0 13px}
+.grow{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 0; border-bottom:1px solid var(--line)}
+.grow:last-child{border-bottom:none}
+.grow .t{font-size:12.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
+.grow .s{font-size:10px; color:var(--faint); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.grow .o{flex:0 0 auto; font-size:11.5px; font-weight:800; color:#c3cad8}
+
+/* ================= tab2 자금·티켓 ================= */
+.bal{display:flex; align-items:flex-end; justify-content:space-between; gap:10px; padding:12px 1px; border-bottom:1px solid var(--line)}
+.bal .k{font-size:10.5px; color:var(--faint); font-weight:700}
+.bal .v{font-size:24px; font-weight:800; letter-spacing:-.03em; line-height:1.2; margin-top:1px}
+.bal .r{text-align:right}
+.bal .r .v{font-size:17px}
+.trio{display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:10px 0 2px}
+.g{padding:10px 0; border-bottom:1px solid var(--line)}
 .g:last-of-type{border-bottom:none}
-.gl{display:flex; justify-content:space-between; font-size:12.5px; font-weight:700}
+.gl{display:flex; justify-content:space-between; font-size:11.5px; font-weight:700}
 .gl em{font-style:normal; color:var(--muted); font-weight:600}
-.bar{height:8px; border-radius:99px; background:var(--line); overflow:hidden; margin-top:6px}
+.bar{height:7px; border-radius:99px; background:#1e2333; overflow:hidden; margin-top:6px}
 .bar i{display:block; height:100%; border-radius:99px; background:var(--teal)}
 .bar i.warn{background:var(--amber)} .bar i.over{background:var(--coral)}
-.gn{font-size:11.5px; color:var(--muted); margin-top:5px}
+.gn{font-size:11px; color:var(--muted); margin-top:5px}
 .gn b{color:var(--text)}
-details{margin-top:10px}
-summary{font-size:12px; color:var(--blue); font-weight:700; cursor:pointer}
-.setrow{display:flex; align-items:center; gap:8px; margin-top:9px}
-.setrow input{width:110px; background:var(--card2); border:1px solid var(--line); color:var(--text); border-radius:9px; padding:8px 10px; font-size:14px; text-align:right}
-.setrow button{padding:8px 13px; border-radius:9px; background:var(--card2); border:1px solid var(--line); font-weight:700; font-size:13px}
-.tk{background:var(--card); border:1px solid var(--line); border-left:3px solid var(--blue); border-radius:12px; padding:11px 13px; margin-bottom:8px}
+details.setrow{margin-top:8px}
+details.setrow summary{list-style:none; font-size:11.5px; color:var(--blue); font-weight:700; cursor:pointer; padding:6px 0}
+details.setrow summary::-webkit-details-marker{display:none}
+.setline{display:flex; align-items:center; gap:6px; margin-top:4px}
+.setline input{width:104px; background:var(--card2); border:1px solid var(--line2); color:var(--text); border-radius:9px; padding:8px 9px; font-size:13px; text-align:right}
+.setline button{padding:8px 12px; border-radius:9px; background:var(--card2); border:1px solid var(--line2); font-weight:700; font-size:12px}
+.tk{background:var(--card); border:1px solid var(--line); border-left:3px solid var(--blue); border-radius:12px; padding:9px 11px; margin-bottom:7px}
 .tk.hit{border-left-color:var(--teal)} .tk.miss{border-left-color:var(--coral)}
 .tkrow{display:flex; justify-content:space-between; align-items:center; gap:8px}
-.tno{font-size:10.5px; color:var(--faint)}
-.st{font-size:10.5px; font-weight:800; padding:2px 8px; border-radius:99px; white-space:nowrap}
+.tno{font-size:9.5px; color:var(--faint); letter-spacing:.02em}
+.st{font-size:9.5px; font-weight:800; padding:2px 7px; border-radius:99px; white-space:nowrap}
 .st.live{background:rgba(107,163,245,.14); color:var(--blue)}
 .st.hit{background:rgba(79,209,197,.14); color:var(--teal)}
 .st.miss{background:rgba(240,97,109,.14); color:var(--coral)}
-.tks{font-size:13.5px; font-weight:700; margin-top:3px; line-height:1.35}
-.tknums{display:flex; gap:12px; margin-top:6px; font-size:11.5px; color:var(--muted)}
-.tknums b{color:var(--text); font-weight:800; margin-left:3px}
+.tks{font-size:13px; font-weight:800; margin-top:3px; line-height:1.35; letter-spacing:-.01em}
+.tkn{display:flex; gap:12px; margin-top:5px; font-size:10.5px; color:var(--faint)}
+.tkn b{color:#dfe4ee; font-weight:800; margin-left:3px}
 
-/* ---------- tab3 ---------- */
-.sumtop{display:flex; justify-content:space-between; align-items:flex-end; gap:10px; padding:10px 0 4px}
-.bignum{font-size:29px; font-weight:800; letter-spacing:-.02em; line-height:1.1}
-.bignum small{font-size:12px; color:var(--muted); font-weight:700; margin-left:3px}
-.sumnote{font-size:11.5px; color:var(--muted); margin-top:3px}
-.statgrid{display:grid; grid-template-columns:1fr 1fr; gap:9px; padding:8px 0 10px}
-.sc{background:var(--card2); border-radius:11px; padding:11px}
-.sc .n{font-size:19px; font-weight:800}
+/* ================= tab3 복기 ================= */
+.sumtop{display:flex; justify-content:space-between; align-items:flex-end; gap:10px; padding:11px 0 6px}
+.bignum{font-size:27px; font-weight:800; letter-spacing:-.03em; line-height:1.1}
+.bignum small{font-size:11px; color:var(--muted); font-weight:700; margin-left:3px}
+.sumnote{font-size:11px; color:var(--muted); margin-top:3px}
+.statgrid{display:grid; grid-template-columns:1fr 1fr; gap:8px; padding:4px 0 8px}
+.sc{background:var(--card2); border-radius:11px; padding:10px}
+.sc .n{font-size:16px; font-weight:800; letter-spacing:-.02em}
 .sc .n.good{color:var(--teal)} .sc .n.bad{color:var(--coral)}
-.sc .l{font-size:11px; color:var(--muted); margin-top:2px}
-.seg{padding:10px 0; border-bottom:1px solid var(--line)}
+.sc .l{font-size:10.5px; color:var(--muted); margin-top:2px}
+.seg{padding:9px 0; border-bottom:1px solid var(--line)}
 .seg:last-child{border-bottom:none}
-.sgh{display:flex; justify-content:space-between; align-items:baseline; font-size:13px; font-weight:700; gap:8px}
-.sgh span.n{color:var(--muted); font-size:11.5px; font-weight:600}
-.sgf{display:flex; gap:14px; margin-top:5px; font-size:11.5px; color:var(--muted)}
+.sgh{display:flex; justify-content:space-between; align-items:baseline; gap:8px; font-size:12.5px; font-weight:700}
+.sgh span.n{color:var(--faint); font-size:10.5px; font-weight:600; white-space:nowrap}
+.sgf{display:flex; gap:14px; margin-top:4px; font-size:11px; color:var(--muted)}
 .sgf b{color:var(--text); margin-left:3px}
 .sgf b.pos{color:var(--teal)} .sgf b.neg{color:var(--coral)}
-.empty{color:var(--faint); font-size:12.5px; text-align:center; padding:18px 8px}
+.empty{color:var(--faint); font-size:12px; text-align:center; padding:16px 8px}
+
+/* ================= 하단 탭 ================= */
+.tabbar{position:fixed; left:0; right:0; bottom:0; z-index:20; background:rgba(10,12,18,.97);
+  -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border-top:1px solid var(--line)}
+.tabbar .in{max-width:672px; margin:0 auto; display:flex; gap:4px; padding:5px 8px calc(5px + env(safe-area-inset-bottom))}
+.tabbar button{flex:1; padding:4px 2px; border-radius:10px; font-size:10.5px; font-weight:700; color:#8d96a8}
+.tabbar button .ic{display:block; font-size:16px; line-height:1.25; margin-bottom:1px; opacity:.9}
+.tabbar button.active{color:#fff; background:#181c28}
+.tabbar button.active .ic{opacity:1}
+
+/* ================= 플로팅 슬립 알약 ================= */
+.pill{position:fixed; left:12px; right:12px; bottom:calc(var(--tabh) + 8px + env(safe-area-inset-bottom)); z-index:25;
+  max-width:430px; margin:0 auto; height:44px; display:flex; align-items:center; gap:6px; padding:0 6px 0 11px;
+  background:#1b1f2c; border:1px solid #3a4160; border-radius:12px; box-shadow:0 8px 22px rgba(0,0,0,.5);
+  transform:translateY(160%); opacity:0; pointer-events:none; transition:transform .24s cubic-bezier(.3,.7,0,1), opacity .18s ease}
+.pill.show{transform:none; opacity:1; pointer-events:auto}
+.pill .pi{flex:0 0 auto; font-size:13px; line-height:1}
+.pill .pl{flex:0 0 auto; font-size:11px; font-weight:800; color:#c3b9ff; background:rgba(156,140,255,.14);
+  border:1px solid rgba(156,140,255,.4); border-radius:99px; padding:1px 7px; white-space:nowrap}
+.pill .po{flex:0 0 auto; font-size:13px; font-weight:800; color:var(--amber); letter-spacing:-.02em; white-space:nowrap}
+.pill .pp{flex:1 1 auto; min-width:0; font-size:10.5px; font-weight:700; color:#cbd2df; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.pill .pb{flex:0 0 auto; height:32px; padding:0 10px; border-radius:9px; background:var(--amber); color:#151004;
+  font-size:11px; font-weight:900; letter-spacing:-.03em; white-space:nowrap}
+
+/* ================= 바텀시트 · 스크림 ================= */
+.scrim{position:fixed; inset:0; z-index:50; background:rgba(4,6,10,.66); opacity:0; pointer-events:none; transition:opacity .22s ease}
+.scrim.on{opacity:1; pointer-events:auto}
+.sheet{position:fixed; left:0; right:0; bottom:0; z-index:60; max-width:672px; margin:0 auto;
+  background:#10131c; border-top:1px solid #2b3145; border-radius:18px 18px 0 0;
+  padding:6px 14px calc(12px + env(safe-area-inset-bottom)); max-height:88vh; overflow-y:auto; overscroll-behavior:contain;
+  transform:translateY(104%); transition:transform .3s cubic-bezier(.32,.72,0,1)}
+.sheet.on{transform:none}
+.sheet .grip{width:38px; height:4px; border-radius:99px; background:#333a52; margin:2px auto 8px}
+.sh-hd{display:flex; align-items:center; justify-content:space-between; gap:8px; padding-bottom:8px; border-bottom:1px solid var(--line)}
+.sh-hd .t{font-size:14px; font-weight:800; letter-spacing:-.02em}
+.sh-hd .t small{font-size:10.5px; color:var(--faint); font-weight:700; margin-left:5px}
+.sh-hd .x{flex:0 0 auto; height:26px; padding:0 9px; border-radius:8px; background:#181c28; border:1px solid var(--line2);
+  color:#aeb6c6; font-size:10.5px; font-weight:800; white-space:nowrap}
+.sh-hd .sh-act{display:flex; align-items:center; gap:5px; flex:0 0 auto}
+
+/* 슬립 다리 */
+.legs{padding:2px 0}
+.leg{display:flex; align-items:center; gap:8px; padding:9px 0; border-bottom:1px solid var(--line)}
+.leg:last-child{border-bottom:none}
+.leg .info{flex:1; min-width:0}
+.leg .mu{display:block; font-size:10px; color:var(--faint); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.leg .sel{display:block; font-size:13px; font-weight:800; letter-spacing:-.02em; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.leg .od{flex:0 0 auto; font-size:13px; font-weight:800; color:var(--amber); letter-spacing:-.02em}
+.leg .lx{flex:0 0 auto; width:26px; height:26px; border-radius:8px; background:#1a1e2b; border:1px solid var(--line2);
+  color:#8d96a8; font-size:12px; font-weight:800; line-height:1}
+.mtrs{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px}
+.mtr{background:var(--card2); border-radius:10px; padding:8px 10px}
+.mtr .k{font-size:10px; color:var(--faint); font-weight:700}
+.mtr .v{font-size:16px; font-weight:800; letter-spacing:-.02em; margin-top:1px}
+.warnbox{display:flex; align-items:flex-start; gap:6px; margin-top:8px; padding:7px 9px; border-radius:9px;
+  background:rgba(240,97,109,.1); border:1px solid rgba(240,97,109,.4); color:#ffb3b8; font-size:11px; font-weight:700; line-height:1.4}
+.amtrow{display:flex; align-items:center; gap:7px; margin-top:11px}
+.amtbig{flex:1 1 auto; min-width:0; display:flex; align-items:center; height:44px; background:#0b0e16; border:1px solid var(--line2);
+  border-radius:10px; padding:0 10px}
+.amtbig input{flex:1; min-width:0; width:100%; background:none; border:none; outline:none; color:#fff; font-size:16px; font-weight:800;
+  text-align:right; font-variant-numeric:tabular-nums; -moz-appearance:textfield}
+.amtbig input::-webkit-outer-spin-button, .amtbig input::-webkit-inner-spin-button{-webkit-appearance:none; margin:0}
+.amtbig span{flex:0 0 auto; font-size:10.5px; color:var(--muted); margin-left:3px; font-weight:700}
+.qgrid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:6px; margin-top:6px}
+.qgrid button{height:34px; border-radius:9px; background:var(--card2); border:1px solid var(--line2); color:#c3cad8;
+  font-size:11.5px; font-weight:800; white-space:nowrap}
+.qgrid button.on{background:rgba(255,176,32,.14); border-color:rgba(255,176,32,.55); color:var(--amber)}
+.payrow{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin-top:11px; padding-top:10px; border-top:1px solid var(--line)}
+.payrow .k{font-size:11px; color:var(--muted); font-weight:700}
+.payrow .v{font-size:21px; font-weight:800; letter-spacing:-.03em; color:var(--amber)}
+.payrow .v small{font-size:9.5px; color:var(--faint); font-weight:700; margin-left:8px; letter-spacing:0}
+.cta{display:block; width:100%; height:50px; margin-top:10px; border-radius:12px; background:var(--amber); color:#151004;
+  font-size:15px; font-weight:900; letter-spacing:-.03em}
+.cta:active{filter:brightness(.95)}
+.cta.done{background:var(--teal); color:#07110f}
+.cta:disabled{background:#1a1e2b; color:var(--faint); border:1px solid var(--line2)}
+.sh-ft{margin-top:8px; text-align:center; font-size:9.5px; color:#4d5568; font-weight:600; word-break:keep-all}
+
+/* 기준 시트 */
+.rules{padding:2px 0 4px}
+.ru{display:flex; align-items:flex-start; gap:9px; padding:10px 0; border-bottom:1px solid var(--line)}
+.ru:last-child{border-bottom:none}
+.ru .k{flex:0 0 auto; width:100px; font-size:11.5px; font-weight:800; letter-spacing:-.02em}
+.ru.s .k{color:var(--amber)} .ru.a .k{color:var(--blue)} .ru.u .k{color:#c3b9ff} .ru.p .k{color:#98a1b1}
+.ru .d{flex:1; min-width:0; font-size:11.5px; color:#c3cad8; line-height:1.4; word-break:keep-all}
+.ru .d em{font-style:normal; color:#fff; font-weight:800}
+.ru .d span{color:var(--faint)}
+.rule-note{margin-top:9px; padding:8px 9px; border-radius:9px; background:#141824; border:1px solid var(--line);
+  font-size:10.5px; color:var(--muted); line-height:1.45; word-break:keep-all}
+
+/* 토스트 */
+#toast{position:fixed; left:50%; bottom:calc(var(--tabh) + 62px + env(safe-area-inset-bottom)); transform:translateX(-50%) translateY(10px);
+  z-index:80; width:calc(100% - 28px); max-width:380px; display:flex; align-items:center; gap:9px; background:#1b2030;
+  border:1px solid rgba(255,176,32,.45); color:#fff; border-radius:12px; padding:10px 12px; font-size:11.5px; font-weight:700;
+  line-height:1.38; box-shadow:0 10px 30px rgba(0,0,0,.55); opacity:0; pointer-events:none; transition:opacity .2s ease, transform .2s ease}
+#toast.show{opacity:1; transform:translateX(-50%) translateY(0); pointer-events:auto}
+#toast .tmsg{flex:1; min-width:0; word-break:keep-all}
+#toast .tshare{flex:0 0 auto; background:var(--amber); color:#151004; font-weight:900; font-size:11px; padding:6px 10px; border-radius:8px}
+/* 시트가 열려 있으면 토스트는 조작 영역을 가리지 않도록 헤더 아래로 올린다 */
+body.sheet-open #toast{bottom:auto; top:calc(env(safe-area-inset-top) + 54px); transform:translateX(-50%) translateY(-10px)}
+body.sheet-open #toast.show{transform:translateX(-50%) translateY(0)}
 </style>
 </head>
 <body>
-<header>
-  <div class="hrow">
-    <div>
-      <div class="rt" id="roundTitle">프로토 승부식</div>
-      <div class="rs" id="roundSub">—</div>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="hdr-l">
+      <span class="hdr-t">프로토 <b id="roundNo">—</b></span>
+      <span class="hdr-s" id="roundSub">—</span>
     </div>
-    <div class="cd" id="deadlineBox">
-      <div class="cdl">마감까지</div>
-      <div class="cdo mono" id="countdown">--:--:--</div>
+    <div class="hdr-r">
+      <span class="cd mono" id="deadlineBox"><span class="ic">⏱</span><b id="countdown">--:--:--</b></span>
+      <button type="button" class="qbtn" id="basisBtn" aria-label="등급 기준 보기"><span class="qm">?</span>기준</button>
     </div>
   </div>
-  <div class="urgentbar" id="urgentBar"></div>
 </header>
 
-<div class="pass" id="passBanner"><div class="in">
-  <div class="l1" id="passTitle">오늘은 살 만한 픽 없음</div>
-  <div class="l2" id="passLine"></div>
-</div></div>
-
-<nav class="tabs"><div class="row">
-  <button data-tab="tab1" class="active"><span class="ic">🎯</span>오늘의 픽</button>
-  <button data-tab="tab2"><span class="ic">🎫</span>내 베팅·한도</button>
-  <button data-tab="tab3"><span class="ic">📊</span>복기·학습</button>
-</div></nav>
+<div class="status" id="statusStrip" hidden><div class="in" id="statusLine"></div></div>
 
 <main>
   <section class="tabpanel active" id="tab1">
-    <div class="tbar" id="tierBar">
-      <div class="thd">등급 기준 <em>EV = 검증 기대값</em></div>
-      <div class="grid">
-        <div class="cell ts"><div class="k">🔥 강추(S)</div><div class="v">EV 0%↑</div><div class="v2">2점↑ 유리 -2%↑</div></div>
-        <div class="cell ta"><div class="k">👍 추천(A)</div><div class="v">단일 -5%↑</div><div class="v2">2폴더 -10%↑</div></div>
-        <div class="cell tp"><div class="k">⏸️ 관망(Pass)</div><div class="v">기준 미달</div><div class="v2">-10% 미만</div></div>
-      </div>
-      <div class="uprow"><span class="uk">⚡ 이변·역배</span><span class="uv">2.0배↑ · 결장/상성 근거 · 5천원 소액</span></div>
-    </div>
-    <h2 class="sec">추천 조합 <span id="pickCount"></span></h2>
+    <div class="sec"><h2>추천 조합</h2><span id="pickCount"></span></div>
     <div class="picklist" id="pickList"></div>
-    <h2 class="sec">정밀 후보 <span id="candCount">0</span></h2>
-    <div class="hint">경기를 눌러 조합기에 담아 (최대 3경기)</div>
-    <div class="card cardcand" id="candList"></div>
-    <h2 class="sec">전체 경기 <span id="gameCount">0</span></h2>
-    <div class="card" id="gameList"></div>
+
+    <div class="sec"><h2>정밀 후보</h2><span id="candCount">0</span></div>
+    <div class="filters" id="filters">
+      <button type="button" class="fbtn on" data-f="all">전체</button>
+      <button type="button" class="fbtn" data-f="농구">농구</button>
+      <button type="button" class="fbtn" data-f="축구">축구</button>
+      <button type="button" class="fbtn" data-f="단폴">단폴</button>
+    </div>
+    <div class="card" id="candList"></div>
+
+    <details class="allg" id="allGames">
+      <summary><span>전체 경기 <span id="gameCount">0</span></span><span class="ch">▾</span></summary>
+      <div class="body" id="gameList"></div>
+    </details>
   </section>
 
   <section class="tabpanel" id="tab2">
-    <h2 class="sec">자금 · 한도</h2>
-    <div class="card" id="bankrollCard"></div>
-    <h2 class="sec">진행 중 <span id="liveCount">0</span></h2>
+    <div class="sec"><h2>자금 · 한도</h2><span id="balSrc"></span></div>
+    <div class="card" id="bankrollCard" style="padding:0 12px"></div>
+    <div class="sec"><h2>진행 중</h2><span id="liveCount">0</span></div>
     <div id="liveTickets"></div>
-    <h2 class="sec">정산 완료 <span id="settledCount">0</span></h2>
+    <div class="sec"><h2>정산 완료</h2><span id="settledCount">0</span></div>
     <div id="settledTickets"></div>
   </section>
 
   <section class="tabpanel" id="tab3">
-    <h2 class="sec">실전 성적</h2>
-    <div class="card" id="liveSummary"></div>
-    <h2 class="sec">관찰 후보</h2>
-    <div class="card" id="paperSummary"></div>
-    <h2 class="sec">세그먼트 <span id="segTarget">30</span></h2>
-    <div class="card" id="segList"></div>
+    <div class="sec"><h2>실전 성적</h2><span>정산 기준</span></div>
+    <div class="card" id="liveSummary" style="padding:0 12px"></div>
+    <div class="sec"><h2>관찰 후보</h2><span>페이퍼</span></div>
+    <div class="card" id="paperSummary" style="padding:0 12px"></div>
+    <div class="sec"><h2>세그먼트</h2><span id="segTarget">표본 30</span></div>
+    <div class="card" id="segList" style="padding:0 12px"></div>
   </section>
 </main>
 
-<div class="cbar" id="comboBar"></div>
+<div class="pill" id="slipPill" aria-hidden="true">
+  <span class="pi">🎯</span>
+  <span class="pl" id="pillLegs">2폴더</span>
+  <span class="po mono" id="pillOdds">2.98배</span>
+  <span class="pp mono" id="pillPay">예상 14,900원</span>
+  <button type="button" class="pb" id="pillOpen">슬립 열기 ▲</button>
+</div>
+
+<nav class="tabbar"><div class="in">
+  <button type="button" data-tab="tab1" class="active"><span class="ic">🎯</span>오늘의 픽</button>
+  <button type="button" data-tab="tab2"><span class="ic">🎫</span>내 베팅·한도</button>
+  <button type="button" data-tab="tab3"><span class="ic">📊</span>복기·학습</button>
+</div></nav>
+
+<div class="scrim" id="scrim"></div>
+
+<!-- 베팅 슬립 -->
+<section class="sheet" id="slipSheet" role="dialog" aria-modal="true" aria-label="베팅 슬립" aria-hidden="true">
+  <div class="grip"></div>
+  <div class="sh-hd">
+    <div class="t">베팅 슬립 <small id="slipSub">경기 0 · 최대 3</small></div>
+    <div class="sh-act">
+      <button type="button" class="x" id="slipReset">초기화</button>
+      <button type="button" class="x" data-close="1">▾ 닫기</button>
+    </div>
+  </div>
+  <div class="legs" id="slipLegs"></div>
+  <div id="slipWarn"></div>
+  <div class="mtrs">
+    <div class="mtr"><div class="k">합산 배당</div><div class="v mono" id="slipOdds">—</div></div>
+    <div class="mtr"><div class="k">추정 EV</div><div class="v mono" id="slipEv">—</div></div>
+  </div>
+  <div class="amtrow">
+    <div class="amtbig"><input type="number" inputmode="numeric" pattern="[0-9]*" min="1000" max="100000" step="1000" id="slipAmt" aria-label="배팅 금액"><span>원</span></div>
+  </div>
+  <div class="qgrid" id="slipQuick">
+    <button type="button" data-q="5000">5천</button>
+    <button type="button" data-q="10000">1만</button>
+    <button type="button" data-q="20000">2만</button>
+    <button type="button" data-q="50000">5만</button>
+  </div>
+  <div class="payrow"><span class="k">예상 적중금</span><span class="v mono" id="slipPay">—<small>10원 단위</small></span></div>
+  <button type="button" class="cta" id="slipSend">베팅 요청 전송</button>
+  <div class="sh-ft">전송하면 주문 문구가 복사돼요 · 피클 채팅에 붙여넣으면 바로 구매</div>
+</section>
+
+<!-- 등급 기준 -->
+<section class="sheet" id="basisSheet" role="dialog" aria-modal="true" aria-label="등급 기준" aria-hidden="true">
+  <div class="grip"></div>
+  <div class="sh-hd">
+    <div class="t">등급 기준 <small>EV = 검증 기대값</small></div>
+    <button type="button" class="x" data-close="1">닫기 ✕</button>
+  </div>
+  <div class="rules">
+    <div class="ru s"><div class="k">🔥 강추 (S)</div><div class="d"><em>EV 0% 이상</em><br><span>또는 해외 라인 2점↑ 유리 + EV -2% 이상</span></div></div>
+    <div class="ru a"><div class="k">👍 추천 (A)</div><div class="d"><em>단일 -5% 이상</em> / <em>2폴더 -10% 이상</em><br><span>조합은 두 다리 합산 기대값으로 본다</span></div></div>
+    <div class="ru u"><div class="k">⚡ 이변·역배</div><div class="d"><em>배당 2.0배 이상</em> + 결장·상성 근거<br><span>5,000원 소액 재미 픽</span></div></div>
+    <div class="ru p"><div class="k">⏸️ 관망 (Pass)</div><div class="d"><em>기준 미달</em><br><span>-10% 미만 또는 방향 미확정</span></div></div>
+  </div>
+  <div class="rule-note">EV = 해외 무마진 공정확률 × 베트맨 배당 − 1. 해외 라인이 베트맨보다 유리하게 벌어졌으면 같은 EV라도 우선한다.</div>
+</section>
+
+<div id="toast"></div>
 
 <script>
 // ---- embedded fallback (sample proto-data.json, 2026-11-29 20:42) ----
@@ -314,7 +472,7 @@ const FALLBACK_DATA = {"meta":{"round":"260141","round_label":"프로토 승부�
 const $ = s => document.querySelector(s);
 const fmt = n => (n==null||isNaN(n)) ? "—" : Math.round(n).toLocaleString("ko-KR");
 const fmtWon = n => fmt(n) + "원";
-const evTxt = v => (v==null) ? "—" : (v>0?"+":"") + v.toFixed(1) + "%";
+const evTxt = v => (v==null) ? "—" : (v>0?"+":"") + Number(v).toFixed(1) + "%";
 const evCls = v => (v==null) ? "" : (v>0 ? "pos" : "neg");
 const KST = "Asia/Seoul";
 function dtParts(iso){
@@ -339,10 +497,10 @@ function tierKind(t){
 function tierRank(t){ const k = tierKind(t); return k === "S" ? 3 : (k === "A" ? 2 : 1); }
 function tierBadge(t){
   const k = tierKind(t);
-  if(k === "S") return '<span class="bdg ts">🔥 강추(S)</span>';
-  if(k === "A") return '<span class="bdg ta">👍 추천(A)</span>';
+  if(k === "S") return '<span class="bdg ts">🔥 강추</span>';
+  if(k === "A") return '<span class="bdg ta">👍 추천</span>';
   if(k === "upset") return '<span class="bdg tu">⚡ 이변·역배</span>';
-  return '<span class="bdg tp">⏸️ 관망(Pass)</span>';
+  return '<span class="bdg tp">⏸️ 관망</span>';
 }
 // 내부 검증 문구는 화면에 내보내지 않는다 — 합의된 결론만
 const INTERNAL = /(출처|미확정|교차검증|정정|검증|주장|디버그)/;
@@ -359,9 +517,8 @@ function keyPoints(p){
   return out;
 }
 
-// ---- 상세 분석 아코디언 (결장·해외추세·최근 흐름) ----
+// ---- 상세 아코디언 (결장·해외추세·최근 흐름) ----
 const INJ_LABEL = {in:"포함", out:"결장", doubt:"불투명", note:"변수"};
-// 선수 이름만 굵게: esc 후 첫 등장을 토큰으로 바꿔 중복 중첩을 피한다
 function injuryText(e){
   let txt = esc(e.text || "");
   const toks = [];
@@ -373,13 +530,9 @@ function injuryText(e){
   });
   return txt.replace(/\u0001(\d+)\u0002/g, (m,k) => "<strong>" + toks[+k] + "</strong>");
 }
-function setDetailLabel(btn, open){
-  const lbl = btn.querySelector("span:not(.ch)");
-  if(lbl) lbl.textContent = open ? "상세 분석 접기" : "상세 분석 보기 (결장·해외추세)";
-}
-function detailHTML(p){
+function detailParts(p){
   const d = p.analysis_detail;
-  if(!d) return "";
+  if(!d) return {has:false, btn:"", panel:""};
   let inj = d.injuries;
   if(inj && !Array.isArray(inj) && typeof inj === "object"){
     inj = Object.keys(inj).map(k => ({team:k, state:"note", text:String(inj[k])}));
@@ -387,26 +540,30 @@ function detailHTML(p){
   inj = Array.isArray(inj) ? inj : [];
   const secs = [];
   if(inj.length){
-    secs.push('<div class="sec"><div class="sh">🏥 결장 · 포함 명단</div>' + inj.map(e => {
+    secs.push('<div class="sec2"><div class="sh">🏥 결장 · 포함</div>' + inj.map(e => {
       const st = INJ_LABEL[e.state] ? e.state : "note";
       return '<div class="inj"><span class="tm st-' + st + '">' + esc(e.team || "") + '<i>' + INJ_LABEL[st] + '</i></span>'
         + '<div class="tx">' + injuryText(e) + '</div></div>';
     }).join("") + '</div>');
   }
-  if(d.overseas_trend) secs.push('<div class="sec"><div class="sh">🌐 해외 사이트 추세</div><div class="p">' + esc(d.overseas_trend) + '</div></div>');
-  if(d.recent_form) secs.push('<div class="sec"><div class="sh">📈 최근 흐름 · 맞대결</div><div class="p">' + esc(d.recent_form) + '</div></div>');
-  if(!secs.length) return "";
-  return '<button type="button" class="adetbtn" data-act="detail" aria-expanded="false" aria-controls="adet-' + esc(p.id) + '">'
-    + '<span>상세 분석 보기 (결장·해외추세)</span><span class="ch">▾</span></button>'
-    + '<div class="adet" id="adet-' + esc(p.id) + '" data-detail="' + esc(p.id) + '"><div class="in">' + secs.join("") + '</div></div>';
+  if(d.overseas_trend) secs.push('<div class="sec2"><div class="sh">🌐 해외 추세</div><div class="p">' + esc(d.overseas_trend) + '</div></div>');
+  if(d.recent_form) secs.push('<div class="sec2"><div class="sh">📈 최근 흐름</div><div class="p">' + esc(d.recent_form) + '</div></div>');
+  if(!secs.length) return {has:false, btn:"", panel:""};
+  const id = "adet-" + esc(p.id);
+  return {
+    has:true,
+    btn:'<button type="button" class="pk-more" data-act="detail" aria-expanded="false" aria-controls="' + id + '">상세 ▾</button>',
+    panel:'<div class="adet" id="' + id + '"><div class="in">' + secs.join("") + '</div></div>'
+  };
 }
 
 // ---- state ----
 let DATA = null;
-let COMBO = [];            // 직접 조합기: 경기당 1선택, 최대 3경기
-let OPT = {};              // game_no → 선택지 배열 (renderCandidates에서 갱신)
+let SLIP = [];             // 슬립: 경기당 1선택, 최대 3경기
+let OPT = {};              // game_no → 선택지 배열
 let DEADLINE_PASSED = false;
-const COMBO_STAKE_KEY = "proto_combo_stake";
+let FILTER = "all";
+const SLIP_STAKE_KEY = "proto_combo_stake";
 const PICK_STAKE_KEY = "proto_pick_stakes";
 let pickStakes = {};
 try{ pickStakes = JSON.parse(localStorage.getItem(PICK_STAKE_KEY) || "{}") || {}; }catch(e){ pickStakes = {}; }
@@ -425,10 +582,9 @@ function setPickStake(p, v){
   try{ localStorage.setItem(PICK_STAKE_KEY, JSON.stringify(pickStakes)); }catch(e){}
   return v;
 }
-// 화면에 보이는 배당 그대로 적중금을 계산한다 (베트맨 10원 단위)
 function payoutFor(stake, odds){ return Math.floor((Number(stake) || 0) * (Number(odds) || 0) / 10) * 10; }
 
-// ---- 베팅 요청 문구 ----
+// ---- 주문 문구 ----
 function roundNoText(){
   const m = (DATA && DATA.meta) || {};
   const hit = String(m.round_label || "").match(/(\d+)\s*회차/);
@@ -437,7 +593,6 @@ function roundNoText(){
   return r.length >= 3 ? parseInt(r.slice(-3), 10) + "회차" : "";
 }
 function noParen(s){ return String(s == null ? "" : s).replace(/\s*\([0-9.]+\)/g, "").replace(/\s+/g, " ").trim(); }
-// 픽의 조합 문구: 각 선택 앞에 베트맨 경기번호를 붙인다
 function pickSelText(p){
   const parts = String(p.selection_summary || "").split(/\s*×\s*/).map(noParen);
   const gs = Array.isArray(p.games) ? p.games : [];
@@ -482,19 +637,20 @@ function showToast(msg, shareText){
   clearTimeout(toastTimer);
   toastTimer = setTimeout(hideToast, 3800);
 }
-// 배팅 요청 전송: 주문 문구를 클립보드에 복사하고 안내 토스트를 띄운다
 async function sendOrder(selText, odds, stake, btn){
-  if(DEADLINE_PASSED){ showToast("마감된 회차예요 — 다음 회차에 보내자"); return; }
+  if(DEADLINE_PASSED){ showToast("마감된 회차예요 — 다음 회차에 보내자"); return false; }
   const txt = orderText(selText, odds, stake);
   const ok = await copyToClipboard(txt);
   if(btn){
-    const prev = btn.textContent;
+    const prev = btn.getAttribute("data-label") || btn.textContent;
+    btn.setAttribute("data-label", prev);
     btn.classList.add("done");
-    btn.textContent = ok ? "복사됨 \u2713" : "복사 실패";
+    btn.textContent = ok ? "복사됨 ✓" : "복사 실패";
     setTimeout(() => { btn.classList.remove("done"); btn.textContent = prev; }, 1700);
   }
   showToast(ok ? "복사 완료! 피클 채팅에 붙여넣어 보내시면 바로 구매해요"
                : "복사가 막혔어요 — 공유로 보내거나 직접 복사해 주세요", txt);
+  return ok;
 }
 function getPersonalTarget(){
   const v = localStorage.getItem("proto_personal_target");
@@ -521,8 +677,6 @@ async function loadData(){
   startCountdown();
   refreshQuiet();
 }
-
-// 서비스워커가 직전 캐시(stale)를 먼저 보여줄 수 있으므로, 한 번 더 최신 JSON을 확인한다
 async function refreshQuiet(){
   try{
     const r = await fetch("./proto-data.json?ts=" + Date.now(), {cache:"no-store"});
@@ -537,22 +691,37 @@ async function refreshQuiet(){
 
 // ---- render ----
 function renderAll(){
-  const m = DATA.meta || {};
-  $("#roundTitle").textContent = m.round_label || "프로토 승부식";
-  const sub = [];
-  if(m.total_games_count) sub.push(m.total_games_count + "경기");
-  if(m.betting_deadline) sub.push("마감 " + fmtHM(m.betting_deadline));
-  $("#roundSub").textContent = sub.join(" · ");
+  renderHeader();
   renderPicks(); renderCandidates(); renderGames();
   renderBankroll(); renderTickets(); renderStats();
+  renderSlip();
+}
+function renderHeader(){
+  const m = DATA.meta || {};
+  $("#roundNo").textContent = roundNoText() || "승부식";
+  const sub = [];
+  if(m.total_games_count) sub.push(m.total_games_count + "경기");
+  if(m.betting_deadline) sub.push(fmtHM(m.betting_deadline) + " 마감");
+  $("#roundSub").textContent = sub.join(" · ");
+  renderStatus();
+}
+function renderStatus(){
+  const picks = DATA.picks || [];
+  const el = $("#statusStrip");
+  const hasSA = picks.some(p => tierRank(p.tier) >= 2);
+  if(hasSA || !picks.length){ el.hidden = true; return; }
+  const upset = picks.filter(p => tierKind(p.tier) === "upset").length;
+  const best = (DATA.candidates || []).filter(c => c.verified_ev != null)
+    .sort((a,b) => b.verified_ev - a.verified_ev)[0];
+  const name = best ? String(best.matchup || "").split(/\s+vs\s+/i)[0] : "";
+  const bits = ["주력 가치픽 없음"];
+  if(upset) bits.push("소액 이변·역배 " + upset + "건");
+  if(best) bits.push("단일 최선 " + name + " " + evTxt(best.verified_ev));
+  $("#statusLine").innerHTML = bits.map(t => '<b>' + esc(t) + '</b>').join('<span class="sep"> · </span>');
+  el.hidden = false;
 }
 
 function pickTopLabel(p){
-  const isUp = tierKind(p.tier) === "upset";
-  if(isUp){
-    const mk = (String(p.label || "").match(/[\u2460-\u2464]/) || [""])[0];
-    return "\u26a1 이변 단폴" + (mk ? " " + mk : "");
-  }
   const label = String(p.label || "").replace(/\s*\(.*?\)/g, "").trim();
   const combo = String(p.combo_type || "").trim();
   if(label && combo && label.indexOf(combo) < 0) return label + " · " + combo;
@@ -562,112 +731,103 @@ function pickTopLabel(p){
 function renderPicks(){
   const picks = DATA.picks || [];
   $("#pickCount").textContent = picks.length ? picks.length + "건" : "";
-
-  // 강추·추천이 하나도 없으면 상단에 패스 배너
-  const hasSA = picks.some(p => tierRank(p.tier) >= 2);
-  const upsetCount = picks.filter(p => tierKind(p.tier) === "upset").length;
-  const pb = $("#passBanner");
-  if(!hasSA && picks.length){
-    const cands = (DATA.candidates || []).slice().sort((a,b) => (b.verified_ev == null ? -99 : b.verified_ev) - (a.verified_ev == null ? -99 : a.verified_ev));
-    const best = cands[0];
-    const bestName = best ? String(best.matchup || "").split(/\s+vs\s+/i)[0] : "";
-    $("#passTitle").textContent = upsetCount ? "주력 가치픽 없음" : "오늘은 살 만한 픽 없음";
-    $("#passLine").textContent = "강추·추천 기준 미달"
-      + (upsetCount ? " · 소액 이변·역배 " + upsetCount + "건" : "")
-      + (best ? " (단일 최선 " + bestName + " " + evTxt(best.verified_ev) + ")" : "");
-    pb.style.display = "block";
-  }else{
-    pb.style.display = "none";
-  }
-
   const wrap = $("#pickList");
-  if(!picks.length){ wrap.innerHTML = '<div class="pcell"><div class="empty">분석할 픽이 없어.</div></div>'; return; }
+  if(!picks.length){ wrap.innerHTML = '<article class="pick"><div class="empty">분석할 픽이 없어.</div></article>'; return; }
 
   wrap.innerHTML = picks.map(p => {
     const stake = getPickStake(p);
     const isUp = tierKind(p.tier) === "upset";
     const odds = Number(p.combined_odds) || 0;
     const pts = keyPoints(p);
+    const why = pts[0] || "";
     const fp = (p.fair_win_prob != null) ? Number(p.fair_win_prob) : null;
-    const third = (isUp && fp != null)
-      ? '<div class="pcn"><span class="k">공정 승률</span><span class="v mono vio">' + fp.toFixed(1) + '%</span><span class="s mono ' + evCls(p.verified_ev) + '">EV ' + evTxt(p.verified_ev) + '</span></div>'
-      : '<div class="pcn"><span class="k">기대값</span><span class="v mono ' + evCls(p.verified_ev) + '">' + evTxt(p.verified_ev) + '</span></div>';
-    return '<article class="pcell' + (isUp ? " up" : "") + '" data-pick="' + esc(p.id) + '">'
-      + '<div class="pchd"><span class="pcl">' + esc(pickTopLabel(p)) + '</span>' + tierBadge(p.tier) + '</div>'
-      + '<div class="pcttl">' + esc(stripOdds(p.selection_summary)) + '</div>'
-      + '<div class="pcnums">'
-      +   '<div class="pcn"><span class="k">배당</span><span class="v amb mono">' + odds.toFixed(2) + '배</span></div>'
-      +   third
-      +   '<div class="pcn"><span class="k">예상 적중</span><span class="v mono" data-payout="' + esc(p.id) + '">' + fmtWon(payoutFor(stake, odds)) + '</span></div>'
+    const ev = (p.verified_ev != null) ? Number(p.verified_ev) : null;
+    const tag = (isUp && fp != null)
+      ? '<span class="pk-tag v">승률 ' + fp.toFixed(1) + '%</span>'
+      : '<span class="pk-tag ' + (ev != null && ev > 0 ? "p" : "n") + '">EV ' + evTxt(ev) + '</span>';
+    const evMini = (isUp && ev != null) ? '<span class="pk-le mono">EV ' + evTxt(ev) + '</span>' : "";
+    const dt = detailParts(p);
+    return '<article class="pick' + (isUp ? " up" : "") + '" data-pick="' + esc(p.id) + '">'
+      + '<div class="pk-top">'
+      +   '<div class="pk-meta"><span class="pk-l">' + esc(pickTopLabel(p)) + '</span>' + evMini + tierBadge(p.tier) + '</div>'
+      +   '<div class="pk-nums"><span class="pk-odds mono">' + odds.toFixed(2) + '배</span>' + tag + '</div>'
       + '</div>'
-      + '<ul class="pcpts">' + pts.map(t => '<li>' + esc(t) + '</li>').join("") + '</ul>'
-      + detailHTML(p)
-      + '<div class="pcbuy">'
-      +   '<div class="pcin"><input type="number" inputmode="numeric" pattern="[0-9]*" min="1000" max="100000" step="1000" value="' + stake + '" data-amt="' + esc(p.id) + '" aria-label="배팅 금액"><span>원</span></div>'
-      +   '<div class="pcq">' + [5000,10000,20000].map(q => '<button type="button" data-q="' + q + '">' + (q >= 10000 ? (q/10000) + "만" : (q/1000) + "천") + '</button>').join("") + '</div>'
-      +   '<button type="button" class="pcsend" data-send="' + esc(p.id) + '">배팅 요청 전송</button>'
+      + '<div class="pk-title">' + esc(stripOdds(p.selection_summary)) + '</div>'
+      + '<div class="pk-why"><span class="pk-why-t">' + esc(why) + '</span>' + dt.btn + '</div>'
+      + dt.panel
+      + '<div class="pk-buy">'
+      +   '<div class="amt"><input type="number" inputmode="numeric" pattern="[0-9]*" min="1000" max="100000" step="1000" value="' + stake + '" data-amt="' + esc(p.id) + '" aria-label="배팅 금액"><span>원</span></div>'
+      +   '<div class="qs">' + [5000,10000,20000].map(q => '<button type="button" data-q="' + q + '">' + (q >= 10000 ? (q/10000) + "만" : (q/1000) + "천") + '</button>').join("") + '</div>'
+      +   '<button type="button" class="send" data-send="' + esc(p.id) + '" data-label="' + esc(sendLabel(stake, odds)) + '">' + esc(sendLabel(stake, odds)) + '</button>'
       + '</div>'
       + '</article>';
   }).join("");
 
-  wrap.querySelectorAll(".pcell").forEach(cell => {
-    const id = cell.dataset.pick;
-    const p = picks.find(x => x.id === id);
+  wrap.querySelectorAll(".pick").forEach(cell => {
+    const p = picks.find(x => x.id === cell.dataset.pick);
     if(!p) return;
-    const inp = cell.querySelector(".pcin input");
-    const out = cell.querySelector("[data-payout]");
+    const inp = cell.querySelector(".amt input");
+    const btn = cell.querySelector(".send");
     const odds = () => Number(p.combined_odds) || 0;
-    const paint = stake => { out.textContent = stake > 0 ? fmtWon(payoutFor(stake, odds())) : "—"; };
+    const paint = stake => {
+      const lbl = sendLabel(stake, odds());
+      btn.textContent = lbl; btn.setAttribute("data-label", lbl);
+    };
     const markQ = () => {
       const v = Number(inp.value);
-      cell.querySelectorAll(".pcq button").forEach(b => b.classList.toggle("on", Number(b.dataset.q) === v));
+      cell.querySelectorAll(".qs button").forEach(b => b.classList.toggle("on", Number(b.dataset.q) === v));
     };
     inp.addEventListener("input", () => { paint(Number(inp.value) || 0); markQ(); });
     inp.addEventListener("blur", () => {
       const v = clampStake(inp.value);
       inp.value = v; paint(v); setPickStake(p, v); markQ();
     });
-    cell.querySelectorAll(".pcq button").forEach(b => {
+    cell.querySelectorAll(".qs button").forEach(b => {
       b.onclick = () => {
         const v = clampStake(b.dataset.q);
         inp.value = v; paint(v); setPickStake(p, v); markQ();
       };
     });
-    cell.querySelector(".pcsend").onclick = () => {
+    btn.onclick = () => {
       const v = clampStake(inp.value);
       inp.value = v; paint(v); setPickStake(p, v); markQ();
-      sendOrder(pickSelText(p), odds(), v, cell.querySelector(".pcsend"));
+      sendOrder(pickSelText(p), odds(), v, btn);
     };
-    cell.querySelectorAll('[data-act="detail"]').forEach(btn => {
-      btn.onclick = () => {
+    if(DEADLINE_PASSED){ btn.disabled = true; btn.textContent = "마감됨"; btn.removeAttribute("data-label"); }
+    cell.querySelectorAll('[data-act="detail"]').forEach(b => {
+      b.onclick = () => {
         const box = cell.querySelector(".adet");
         if(!box) return;
-        if(btn.getAttribute("aria-expanded") === "true"){
+        const open = b.getAttribute("aria-expanded") === "true";
+        if(open){
           box.style.maxHeight = box.scrollHeight + "px";
           void box.offsetHeight;
           box.style.maxHeight = "0px";
           box.classList.remove("open");
-          btn.setAttribute("aria-expanded", "false");
-          setDetailLabel(btn, false);
+          b.setAttribute("aria-expanded", "false");
+          b.textContent = "상세 ▾";
         }else{
           box.style.maxHeight = box.scrollHeight + "px";
           box.classList.add("open");
-          btn.setAttribute("aria-expanded", "true");
-          setDetailLabel(btn, true);
+          b.setAttribute("aria-expanded", "true");
+          b.textContent = "상세 ▴";
         }
       };
     });
     markQ();
   });
 }
+function sendLabel(stake, odds){
+  const v = Number(stake) || 0;
+  return "예상 " + (v > 0 ? fmtWon(payoutFor(v, odds)) : "—") + " · 요청 →";
+}
 
-// ---- 정밀 후보 → 직접 조합기 ----
+// ---- 정밀 후보 → 슬립 ----
 function splitTeams(s){
   const a = String(s||"").split(/\s+vs\s+/i);
   return [String(a[0]||"").trim(), String(a[1]||"").trim()];
 }
 function toNum(v){ const n = parseFloat(v); return isFinite(n) ? n : null; }
-// 해외 배당/공정확률에서 무마진 공정 확률을 구한다 (없는 쪽은 2지선다 상보로 보정)
 function noVigProbs(c){
   const o = c.overseas_odds || {};
   const h = toNum(o.home), d = toNum(o.draw), a = toNum(o.away);
@@ -692,7 +852,6 @@ function noVigProbs(c){
   }
   return out;
 }
-// 한 경기에서 고를 수 있는 선택지들 (홈/무/원정 · 핸디 양방향)
 function candidateOptions(c){
   const b = c.betman_odds || {};
   const t = splitTeams(c.matchup), home = t[0], away = t[1];
@@ -726,154 +885,70 @@ function candidateOptions(c){
   }
   return out;
 }
-// 행을 그냥 톡 치면 담기는 기본 픽 = 해외 공정 확률이 명시된(분석 대상) 쪽
-function repOptionOf(gameNo){
-  const list = OPT[gameNo] || [];
-  if(!list.length) return null;
-  const c = (DATA.candidates || []).find(x => x.game_no === gameNo) || {};
-  const fo = c.overseas_odds || {}, b = c.betman_odds || {};
-  let side = null;
-  if(toNum(fo.fair_prob_draw) != null && b.draw != null) side = "draw";
-  else if(toNum(fo.fair_prob_home) != null) side = "home";
-  else if(toNum(fo.fair_prob_away) != null) side = "away";
-  if(!side){
-    let best = null;
-    list.forEach(o => { if(o.ev != null && (!best || o.ev > best.ev)) best = o; });
-    return best || list[0];
-  }
-  return list.find(o => o.side === side) || list[0];
+
+function candTag(c){
+  const ld = Number(c.line_diff) || 0;
+  const ev = (c.verified_ev != null) ? Number(c.verified_ev) : null;
+  const conf = (c.line_direction === "confirmed");
+  if(ld >= 1 && conf) return {cls: ld >= 2 ? "star" : "plain", txt: "★ +" + ld.toFixed(1) + "점 유리 · " + evTxt(ev)};
+  return {cls: (ev != null && ev >= 3 ? "star" : (ev != null && ev <= -12 ? "cold" : "plain")), txt: "EV " + evTxt(ev)};
 }
-
+function passFilter(c){
+  if(FILTER === "all") return true;
+  if(FILTER === "단폴") return !!c.single_eligible;
+  return c.sport === FILTER;
+}
+function renderFilters(){
+  const all = DATA.candidates || [];
+  const n = {all: all.length, "농구": 0, "축구": 0, "단폴": 0};
+  all.forEach(c => { if(n[c.sport] != null) n[c.sport]++; if(c.single_eligible) n["단폴"]++; });
+  document.querySelectorAll("#filters .fbtn").forEach(b => {
+    const f = b.dataset.f;
+    b.classList.toggle("on", f === FILTER);
+    b.innerHTML = esc(f === "all" ? "전체" : f) + (n[f] ? '<span class="n">' + n[f] + '</span>' : "");
+  });
+}
 function renderCandidates(){
-  const cands = DATA.candidates || [];
-  $("#candCount").textContent = cands.length ? cands.length + "건" : "";
-  const el = $("#candList");
-  if(!cands.length){ el.innerHTML = '<div class="empty">정밀 후보가 없어.</div>'; OPT = {}; renderComboBar(); return; }
+  const all = DATA.candidates || [];
+  renderFilters();
   OPT = {};
-  cands.forEach(c => { OPT[c.game_no] = candidateOptions(c); });
-  // 데이터가 갱신되면 담아둔 조합도 최신 배당·선택지로 다시 맞춘다
-  COMBO = COMBO.map(o => (OPT[o.game_no] || []).find(x => x.side === o.side) || null).filter(Boolean);
+  all.forEach(c => { OPT[c.game_no] = candidateOptions(c); });
+  SLIP = SLIP.map(o => (OPT[o.game_no] || []).find(x => x.side === o.side) || null).filter(Boolean);
 
+  const cands = all.filter(passFilter);
+  $("#candCount").textContent = cands.length + "건";
+  const el = $("#candList");
+  if(!cands.length){
+    el.innerHTML = '<div class="empty">' + (all.length ? "이 필터에 맞는 후보가 없어." : "정밀 후보가 없어.") + '</div>';
+    renderSlip(); return;
+  }
   el.innerHTML = cands.map(c => {
     const opts = OPT[c.game_no] || [];
-    const sub = [c.sport, c.league, fmtDT(c.start_time) + " 시작"].filter(Boolean).join(" · ") + (c.single_eligible ? " · 단폴" : "");
-    const chips = opts.map(o => {
-      const on = COMBO.some(x => x.game_no === o.game_no && x.side === o.side);
-      return '<button type="button" class="chip' + (on ? " on" : "") + (o.odds >= 2 ? " up" : "") + '" data-game="' + esc(o.game_no) + '" data-side="' + esc(o.side) + '">'
-        + esc(o.chip) + ' (' + o.odds.toFixed(2) + ')</button>';
+    const tg = candTag(c);
+    const sub = [c.league || c.sport, fmtDT(c.start_time)].filter(Boolean).join(" · ")
+      + (c.single_eligible ? " · 단폴" : "");
+    const cells = opts.map(o => {
+      const on = SLIP.some(x => x.game_no === o.game_no && x.side === o.side);
+      return '<button type="button" class="ob' + (on ? " on" : "") + '" data-game="' + esc(o.game_no) + '" data-side="' + esc(o.side) + '">'
+        + '<span class="ol">' + esc(o.chip) + '</span><span class="op">' + o.odds.toFixed(2) + '</span></button>';
     }).join("");
-    const sel = COMBO.some(x => x.game_no === c.game_no);
-    return '<div class="row crow' + (sel ? " sel" : "") + '" data-game="' + esc(c.game_no) + '" role="button">'
-      + '<div class="l"><div class="t">' + esc(c.matchup) + '</div>'
-      + '<div class="s">' + esc(sub) + '</div>'
-      + (c.trend_note ? '<div class="tn">' + esc(c.trend_note) + '</div>' : '')
-      + (chips ? '<div class="chips">' + chips + '</div>' : '')
+    return '<div class="cand" data-game="' + esc(c.game_no) + '">'
+      + '<div class="cand-hd">'
+      +   '<div class="cand-mt"><span class="cand-tm">' + esc(c.matchup) + '</span>'
+      +   '<span class="cand-sub">' + esc(sub).replace(/ · /g, '<span class="sp">·</span>') + '</span></div>'
+      +   '<span class="cand-tag ' + tg.cls + '">' + esc(tg.txt) + '</span>'
       + '</div>'
-      + '<div class="r"><div class="e ' + evCls(c.verified_ev) + '">' + evTxt(c.verified_ev) + '</div>'
-      + (tierRank(c.tier) >= 2 ? '<div class="cb">' + tierBadge(c.tier) + '</div>' : '') + '</div></div>';
+      + '<div class="ob-grid ' + (opts.length >= 3 ? "c3" : "c2") + '">' + cells + '</div>'
+      + '</div>';
   }).join("");
 
-  el.querySelectorAll(".chip").forEach(ch => {
-    ch.addEventListener("click", ev => {
-      ev.stopPropagation();
-      const o = (OPT[ch.dataset.game] || []).find(x => x.side === ch.dataset.side);
-      if(o) toggleCombo(o);
+  el.querySelectorAll(".ob").forEach(b => {
+    b.addEventListener("click", () => {
+      const o = (OPT[b.dataset.game] || []).find(x => x.side === b.dataset.side);
+      if(o) toggleSlip(o);
     });
   });
-  el.querySelectorAll(".crow").forEach(row => {
-    row.addEventListener("click", () => {
-      const o = repOptionOf(row.dataset.game);
-      if(o) toggleCombo(o);
-    });
-  });
-  syncComboSel();
-  renderComboBar();
 }
-
-// ---- 조합기 상태 · 슬림 플로팅 바 ----
-function getComboStake(){
-  const v = parseInt(localStorage.getItem(COMBO_STAKE_KEY) || "", 10);
-  return (isFinite(v) && v > 0) ? v : 5000;
-}
-function setComboStake(v){
-  v = clampStake(v);
-  try{ localStorage.setItem(COMBO_STAKE_KEY, String(v)); }catch(e){}
-  return v;
-}
-function comboCalc(stake){
-  if(!COMBO.length) return null;
-  const odds = Math.round(COMBO.reduce((a,o) => a * o.odds, 1) * 100) / 100;  // 화면에 보이는 합산 배당 그대로 적중금을 계산
-  const evs = COMBO.map(o => o.ev);
-  const ev = evs.every(v => v != null) ? (evs.reduce((a,v) => a * (1 + v/100), 1) - 1) * 100 : null;
-  const payout = payoutFor(stake, odds);
-  const low = COMBO.some(o => o.odds <= 1.20);
-  return { odds: odds, ev: ev, stake: stake, payout: payout, low: low };
-}
-function comboSelText(){
-  return COMBO.map(o => o.copy).join(" × ");
-}
-function toggleCombo(opt){
-  const i = COMBO.findIndex(o => o.game_no === opt.game_no);
-  if(i >= 0){
-    if(COMBO[i].side === opt.side) COMBO.splice(i, 1);
-    else COMBO[i] = opt;
-  }else{
-    if(COMBO.length >= 3){ showToast("최대 3경기까지 담을 수 있어요"); return; }
-    COMBO.push(opt);
-  }
-  syncComboSel();
-  renderComboBar();
-}
-function syncComboSel(){
-  document.querySelectorAll("#candList .crow").forEach(row => {
-    row.classList.toggle("sel", COMBO.some(o => o.game_no === row.dataset.game));
-  });
-  document.querySelectorAll("#candList .chip").forEach(ch => {
-    ch.classList.toggle("on", COMBO.some(o => o.game_no === ch.dataset.game && o.side === ch.dataset.side));
-  });
-}
-function renderComboBar(){
-  const bar = $("#comboBar");
-  if(!COMBO.length){
-    bar.style.display = "none"; bar.innerHTML = "";
-    document.body.classList.remove("has-combo");
-    return;
-  }
-  const s = comboCalc(getComboStake());
-  bar.innerHTML = '<div class="in">'
-    + '<div class="sl1"><span class="p">' + COMBO.length + '폴더</span>'
-    + '<span class="o mono">' + s.odds.toFixed(2) + '배</span>'
-    + '<span class="e mono ' + evCls(s.ev) + '">EV ' + evTxt(s.ev) + '</span>'
-    + '<span class="pay mono">예상 ' + fmtWon(s.payout) + '</span>'
-    + '<button type="button" class="rst">초기화 \u2715</button></div>'
-    + '<div class="sl2">'
-    + '<div class="cin"><input type="number" inputmode="numeric" pattern="[0-9]*" min="1000" max="100000" step="1000" value="' + s.stake + '" aria-label="조합 배팅 금액"><span>원</span></div>'
-    + '<button type="button" class="cstep" data-c="minus">−</button>'
-    + '<button type="button" class="cstep" data-c="plus">+</button>'
-    + '<button type="button" class="csend">배팅 요청 전송</button>'
-    + '</div></div>';
-  bar.style.display = "block";
-  document.body.classList.add("has-combo");
-
-  const inp = bar.querySelector(".cin input");
-  const pay = bar.querySelector(".pay");
-  inp.addEventListener("input", () => {
-    const v = Number(inp.value) || 0;
-    pay.textContent = "예상 " + (v > 0 ? fmtWon(payoutFor(v, s.odds)) : "—");
-  });
-  inp.addEventListener("blur", () => { const v = setComboStake(inp.value); inp.value = v; pay.textContent = "예상 " + fmtWon(payoutFor(v, s.odds)); });
-  bar.querySelector('[data-c="minus"]').onclick = () => { setComboStake(getComboStake() - 5000); renderComboBar(); };
-  bar.querySelector('[data-c="plus"]').onclick = () => { setComboStake(getComboStake() + 5000); renderComboBar(); };
-  bar.querySelector(".rst").onclick = () => { COMBO = []; syncComboSel(); renderComboBar(); };
-  const snd = bar.querySelector(".csend");
-  if(DEADLINE_PASSED){ snd.disabled = true; snd.textContent = "마감됨"; return; }
-  snd.onclick = () => {
-    const v = setComboStake(inp.value);
-    inp.value = v;
-    sendOrder(comboSelText(), s.odds, v, snd);
-  };
-}
-
 
 function renderGames(){
   const games = DATA.games || [];
@@ -881,11 +956,125 @@ function renderGames(){
   $("#gameCount").textContent = total + "경기";
   const el = $("#gameList");
   if(!games.length){ el.innerHTML = '<div class="empty">경기 목록이 없어.</div>'; return; }
-  el.innerHTML = games.map(g => '<div class="row"><div class="l"><div class="t">' + esc(g.matchup) + '</div>'
+  el.innerHTML = games.map(g => '<div class="grow"><div style="min-width:0">'
+    + '<div class="t">' + esc(g.matchup) + '</div>'
     + '<div class="s">' + esc(g.league || g.sport || "") + ' · ' + fmtDT(g.start_time) + (g.single_eligible ? " · 단폴" : "") + '</div></div>'
-    + '<div class="r"><div class="o mono">' + esc(g.odds_summary || "") + '</div></div></div>').join("");
+    + '<div class="o mono">' + esc(g.odds_summary || "") + '</div></div>').join("");
 }
 
+// ---- 슬립 상태 · 알약 · 시트 ----
+function getSlipStake(){
+  const v = parseInt(localStorage.getItem(SLIP_STAKE_KEY) || "", 10);
+  return (isFinite(v) && v > 0) ? v : 5000;
+}
+function setSlipStake(v){
+  v = clampStake(v);
+  try{ localStorage.setItem(SLIP_STAKE_KEY, String(v)); }catch(e){}
+  return v;
+}
+function slipCalc(stake){
+  if(!SLIP.length) return null;
+  const odds = Math.round(SLIP.reduce((a,o) => a * o.odds, 1) * 100) / 100;
+  const evs = SLIP.map(o => o.ev);
+  const ev = evs.every(v => v != null) ? (evs.reduce((a,v) => a * (1 + v/100), 1) - 1) * 100 : null;
+  return { odds: odds, ev: ev, stake: stake, payout: payoutFor(stake, odds), low: SLIP.some(o => o.odds <= 1.20) };
+}
+function slipSelText(){ return SLIP.map(o => o.copy).join(" × "); }
+function slipLegWord(){ return SLIP.length === 1 ? "단폴" : SLIP.length + "폴더"; }
+function toggleSlip(opt){
+  const i = SLIP.findIndex(o => o.game_no === opt.game_no);
+  if(i >= 0){
+    if(SLIP[i].side === opt.side) SLIP.splice(i, 1);
+    else SLIP[i] = opt;
+  }else{
+    if(SLIP.length >= 3){ showToast("최대 3경기까지 담을 수 있어요"); return; }
+    SLIP.push(opt);
+  }
+  syncSlipSel();
+  renderSlip();
+  if(!SLIP.length) closeSheets();
+}
+function syncSlipSel(){
+  document.querySelectorAll("#candList .ob").forEach(b => {
+    b.classList.toggle("on", SLIP.some(o => o.game_no === b.dataset.game && o.side === b.dataset.side));
+  });
+}
+
+function renderSlip(){
+  const pill = $("#slipPill");
+  const n = SLIP.length;
+  const s = n ? slipCalc(getSlipStake()) : null;
+  if(!n){
+    pill.classList.remove("show");
+    pill.setAttribute("aria-hidden", "true");
+    closeSheets();
+    return;
+  }
+  $("#pillLegs").textContent = slipLegWord();
+  $("#pillOdds").textContent = s.odds.toFixed(2) + "배";
+  $("#pillPay").textContent = "예상 " + fmtWon(s.payout);
+  pill.classList.add("show");
+  pill.setAttribute("aria-hidden", "false");
+  if(openSheetId === "slipSheet") renderSlipSheet();
+}
+
+function renderSlipSheet(){
+  const s = slipCalc(getSlipStake());
+  if(!s) return;
+  $("#slipSub").textContent = "경기 " + SLIP.length + " · 최대 3";
+  $("#slipLegs").innerHTML = SLIP.map((o, i) => {
+    const t = splitTeams(o.matchup);
+    return '<div class="leg" data-i="' + i + '">'
+      + '<div class="info"><span class="mu">' + esc(o.game_no + " · " + t[0] + " vs " + t[1]) + '</span>'
+      + '<span class="sel">' + esc(o.chip) + '</span></div>'
+      + '<span class="od mono">' + o.odds.toFixed(2) + '</span>'
+      + '<button type="button" class="lx" data-del="' + i + '" aria-label="' + esc(o.chip) + ' 삭제">✕</button>'
+      + '</div>';
+  }).join("");
+  $("#slipWarn").innerHTML = s.low
+    ? '<div class="warnbox"><span>⚠</span><span>초저배당(1.20 이하) 포함 — 맞혀도 기대값이 마이너스예요</span></div>'
+    : "";
+  $("#slipOdds").textContent = s.odds.toFixed(2) + "배";
+  const evEl = $("#slipEv");
+  evEl.textContent = s.ev == null ? "—" : evTxt(s.ev);
+  evEl.className = "v mono " + (s.ev == null ? "" : evCls(s.ev));
+  const amt = $("#slipAmt");
+  amt.value = s.stake;
+  document.querySelectorAll("#slipQuick button").forEach(b => b.classList.toggle("on", Number(b.dataset.q) === Number(s.stake)));
+  $("#slipPay").innerHTML = (s.stake > 0 ? fmtWon(s.payout) : "—") + '<small>10원 단위</small>';
+
+  const send = $("#slipSend");
+  if(DEADLINE_PASSED){ send.disabled = true; send.textContent = "마감됨"; }
+  else { send.disabled = false; send.textContent = "베팅 요청 전송"; send.removeAttribute("data-label"); }
+
+  $("#slipLegs").querySelectorAll("[data-del]").forEach(b => {
+    b.onclick = () => { SLIP.splice(Number(b.dataset.del), 1); syncSlipSel(); renderSlip(); if(!SLIP.length) closeSheets(); };
+  });
+}
+
+// 시트 열기·닫기
+let openSheetId = null;
+function openSheet(id){
+  openSheetId = id;
+  if(id === "slipSheet") renderSlipSheet();
+  const sc = $("#scrim");
+  sc.classList.add("on");
+  document.getElementById(id).classList.add("on");
+  document.getElementById(id).setAttribute("aria-hidden", "false");
+  document.body.classList.add("sheet-open");
+}
+function closeSheets(){
+  openSheetId = null;
+  $("#scrim").classList.remove("on");
+  ["slipSheet", "basisSheet"].forEach(id => {
+    const el = document.getElementById(id);
+    el.classList.remove("on");
+    el.setAttribute("aria-hidden", "true");
+  });
+  document.body.classList.remove("sheet-open");
+}
+
+// ---- tab2 ----
 function gaugeHTML(label, used, limit){
   const pct = limit > 0 ? Math.round(used / limit * 100) : 0;
   const over = used > limit;
@@ -895,24 +1084,25 @@ function gaugeHTML(label, used, limit){
     + '<div class="bar"><i class="' + cls + '" style="width:' + width + '%"></i></div>'
     + '<div class="gn">' + fmtWon(used) + ' / ' + fmtWon(limit) + ' · 남음 <b>' + fmtWon(Math.max(0, limit - used)) + '</b></div></div>';
 }
-
 function renderBankroll(){
   const b = DATA.bankroll || {};
   const pt = getPersonalTarget();
   const net = b.today_net_profit;
+  $("#balSrc").textContent = b.balance_source || "";
   $("#bankrollCard").innerHTML = '<div class="bal">'
-    + '<div><div class="l">예치금 잔액</div><div class="big mono">' + fmtWon(b.balance) + '</div></div>'
-    + '<div class="r">오늘 정산<b class="mono ' + (net>=0?"pos":"neg") + '" style="color:' + (net>=0?"var(--teal)":"var(--coral)") + '">' + (net>0?"+":"") + fmtWon(net) + '</b>'
-    + '베팅 ' + fmtWon(b.today_settled_bet) + ' · 회수 ' + fmtWon(b.today_settled_return) + '</div></div>'
+    + '<div><div class="k">예치금 잔액</div><div class="v mono">' + fmtWon(b.balance) + '</div></div>'
+    + '<div class="r"><div class="k">오늘 정산</div><div class="v mono ' + (net>=0?"pos":"neg") + '">' + (net>0?"+":"") + fmtWon(net) + '</div></div>'
+    + '</div>'
+    + '<div class="trio"><div class="sc"><div class="n mono">' + fmtWon(b.today_settled_bet) + '</div><div class="l">오늘 베팅</div></div>'
+    + '<div class="sc"><div class="n mono">' + fmtWon(b.today_settled_return) + '</div><div class="l">오늘 회수</div></div></div>'
     + gaugeHTML("회차 한도", b.system_used, b.system_limit)
     + gaugeHTML("개인 한도 (주간)", b.personal_used, pt)
-    + '<details><summary>개인 한도 변경</summary><div class="setrow"><input id="ptInput" type="number" step="1000" min="5000" max="100000" value="' + pt + '"><span style="font-size:12px;color:var(--muted)">원 / 주</span><button id="ptSave">저장</button></div></details>';
+    + '<details class="setrow"><summary>개인 한도 변경</summary><div class="setline"><input id="ptInput" type="number" step="1000" min="5000" max="100000" value="' + pt + '"><span style="font-size:11px;color:var(--muted)">원 / 주</span><button id="ptSave">저장</button></div></details>';
   $("#ptSave").onclick = () => {
     const v = parseInt($("#ptInput").value, 10);
     if(!isNaN(v)) setPersonalTarget(v);
   };
 }
-
 function renderTickets(){
   const tks = DATA.tickets || [];
   const live = tks.filter(t => t.status === "발매중");
@@ -928,28 +1118,27 @@ function renderTickets(){
     return '<div class="tk ' + cls + '"><div class="tkrow"><span class="tno mono">' + esc(t.ticket_no) + '</span>'
       + '<span class="st ' + cls + '">' + txt + '</span></div>'
       + '<div class="tks">' + esc(stripOdds(t.summary)) + '</div>'
-      + '<div class="tknums"><span>배당<b>' + Number(t.odds||0).toFixed(2) + '배</b></span>'
+      + '<div class="tkn"><span>배당<b>' + Number(t.odds||0).toFixed(2) + '배</b></span>'
       + '<span>베팅<b>' + fmtWon(t.stake) + '</b></span>'
       + '<span>적중금<b>' + ret + '</b></span></div></div>';
   };
   $("#liveTickets").innerHTML = live.length ? live.map(card).join("") : '<div class="card"><div class="empty">진행 중인 베팅이 없어.</div></div>';
   $("#settledTickets").innerHTML = done.length ? done.map(card).join("") : '<div class="card"><div class="empty">정산된 베팅이 없어.</div></div>';
 }
-
 function renderStats(){
   const s = DATA.stats || {};
   const live = s.live_summary || {}, paper = s.paper_summary || {};
   const segs = s.segments || [];
   const target = s.target_sample_per_segment || 30;
-  $("#segTarget").textContent = "표본 " + target + "경기 목표";
+  $("#segTarget").textContent = "표본 " + target + " 목표";
   const roi = live.roi_pct != null ? (live.roi_pct > 0 ? "+" : "") + live.roi_pct.toFixed(1) + "%" : "—";
   const hr = live.hit_rate != null ? Math.round(live.hit_rate * 1000) / 10 + "%" : "—";
   $("#liveSummary").innerHTML = '<div class="sumtop">'
     + '<div><div class="bignum" style="color:' + (live.roi_pct >= 0 ? "var(--teal)" : "var(--coral)") + '">' + roi + '<small>ROI</small></div>'
     + '<div class="sumnote">정산 ' + (live.settled_count||0) + '건 · 적중률 ' + hr + '</div></div>'
-    + '<div style="text-align:right;font-size:11.5px;color:var(--muted)">베팅 ' + fmtWon(live.total_staked) + '<br>회수 ' + fmtWon(live.total_return) + '</div></div>'
+    + '<div style="text-align:right;font-size:11px;color:var(--muted)">베팅 ' + fmtWon(live.total_staked) + '<br>회수 ' + fmtWon(live.total_return) + '</div></div>'
     + '<div class="statgrid"><div class="sc"><div class="n">' + (live.wins||0) + '승 ' + (live.losses||0) + '패</div><div class="l">정산 결과</div></div>'
-    + '<div class="sc"><div class="n">' + fmtWon(live.total_return - live.total_staked) + '</div><div class="l">순손익</div></div></div>';
+    + '<div class="sc"><div class="n ' + ((live.total_return - live.total_staked) >= 0 ? "good" : "bad") + '">' + fmtWon(live.total_return - live.total_staked) + '</div><div class="l">순손익</div></div></div>';
   const phr = paper.hit_rate != null ? Math.round(paper.hit_rate * 1000) / 10 + "%" : "—";
   $("#paperSummary").innerHTML = '<div class="statgrid" style="padding-top:10px">'
     + '<div class="sc"><div class="n">' + (paper.tracked_count||0) + '건</div><div class="l">관찰 중 · 대기 ' + (paper.pending_count||0) + '</div></div>'
@@ -971,44 +1160,68 @@ let cdTimer = null;
 function startCountdown(){
   if(cdTimer) clearInterval(cdTimer);
   const dl = DATA && DATA.meta && DATA.meta.betting_deadline ? new Date(DATA.meta.betting_deadline).getTime() : NaN;
-  const box = $("#deadlineBox"), cd = $("#countdown"), bar = $("#urgentBar");
+  const box = $("#deadlineBox"), cd = $("#countdown");
   function tick(){
     if(isNaN(dl)){ cd.textContent = "—"; return; }
     const diff = dl - Date.now();
     if(diff <= 0){
-      cd.textContent = "마감됨";
+      cd.textContent = "마감";
       box.classList.add("done"); box.classList.remove("urgent");
-      bar.style.display = "none";
       DEADLINE_PASSED = true;
-      document.querySelectorAll(".pcsend").forEach(b => { b.disabled = true; b.textContent = "마감됨"; });
-      const cbc = document.querySelector("#comboBar .csend");
-      if(cbc){ cbc.disabled = true; cbc.textContent = "마감됨"; }
+      document.querySelectorAll(".send").forEach(b => { b.disabled = true; b.textContent = "마감됨"; });
+      const cta = $("#slipSend");
+      if(cta){ cta.disabled = true; cta.textContent = "마감됨"; }
       return;
     }
     const h = Math.floor(diff/3600000), m = Math.floor(diff%3600000/60000), s = Math.floor(diff%60000/1000);
     cd.textContent = String(h).padStart(2,"0") + ":" + String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0");
-    const minsLeft = diff/60000;
-    if(minsLeft <= 60){
-      box.classList.add("urgent");
-      bar.style.display = "block";
-      bar.textContent = "마감 " + Math.ceil(minsLeft) + "분 전 · 지금 구매해야 해";
-    }else{
-      box.classList.remove("urgent");
-      bar.style.display = "none";
-    }
+    box.classList.toggle("urgent", diff <= 3600000);
   }
   tick(); cdTimer = setInterval(tick, 1000);
 }
 
-// ---- tabs ----
-document.querySelectorAll("nav.tabs button").forEach(b => {
+// ---- events ----
+document.querySelectorAll(".tabbar button").forEach(b => {
   b.onclick = () => {
-    document.querySelectorAll("nav.tabs button").forEach(x => x.classList.remove("active"));
+    document.querySelectorAll(".tabbar button").forEach(x => x.classList.remove("active"));
     b.classList.add("active");
     document.querySelectorAll(".tabpanel").forEach(p => p.classList.remove("active"));
     document.getElementById(b.dataset.tab).classList.add("active");
+    closeSheets();
     window.scrollTo({top:0});
   };
+});
+$("#basisBtn").onclick = () => openSheet("basisSheet");
+$("#pillOpen").onclick = () => { if(SLIP.length) openSheet("slipSheet"); };
+$("#scrim").onclick = closeSheets;
+document.querySelectorAll('[data-close]').forEach(b => { b.onclick = closeSheets; });
+document.addEventListener("keydown", e => { if(e.key === "Escape") closeSheets(); });
+$("#slipReset").onclick = () => { SLIP = []; syncSlipSel(); renderSlip(); };
+$("#slipAmt").addEventListener("input", () => {
+  const v = Number($("#slipAmt").value) || 0;
+  const s = slipCalc(v);
+  if(!s) return;
+  $("#slipPay").innerHTML = (v > 0 ? fmtWon(payoutFor(v, s.odds)) : "—") + '<small>10원 단위</small>';
+  document.querySelectorAll("#slipQuick button").forEach(b => b.classList.toggle("on", Number(b.dataset.q) === v));
+});
+$("#slipAmt").addEventListener("blur", () => { setSlipStake($("#slipAmt").value); renderSlipSheet(); renderSlip(); });
+document.querySelectorAll("#slipQuick button").forEach(b => {
+  b.onclick = () => { setSlipStake(b.dataset.q); renderSlipSheet(); renderSlip(); };
+});
+$("#slipSend").onclick = async () => {
+  const s = slipCalc(getSlipStake());
+  if(!s) return;
+  const v = setSlipStake($("#slipAmt").value);
+  $("#slipAmt").value = v;
+  const ok = await sendOrder(slipSelText(), s.odds, v, $("#slipSend"));
+  if(ok) setTimeout(() => closeSheets(), 1200);
+};
+$("#filters").addEventListener("click", e => {
+  const b = e.target.closest(".fbtn");
+  if(!b) return;
+  FILTER = b.dataset.f;
+  renderCandidates();
+  renderSlip();
 });
 
 // ---- service worker ----
@@ -1017,6 +1230,7 @@ if("serviceWorker" in navigator){
 }
 
 loadData();
+
 </script>
 </body>
 </html>
