@@ -256,7 +256,12 @@ function setStake(p, v){
   stakeStore[p.id] = v; localStorage.setItem("proto_stakes", JSON.stringify(stakeStore));
   return v;
 }
-function payoutOf(p, stake){ return Math.round(stake * p.combined_odds / 10) * 10; }
+// 합의된 예상 적중금을 우선 쓰고, 금액을 바꾸면 비율로 다시 계산
+function payoutOf(p, stake){
+  const rec = p.recommended_stake || 0;
+  if(p.expected_payout != null && rec > 0) return Math.round((p.expected_payout * stake / rec) / 10) * 10;
+  return Math.round(stake * p.combined_odds / 10) * 10;
+}
 function getPersonalTarget(){
   const v = localStorage.getItem("proto_personal_target");
   return v ? parseInt(v,10) : ((DATA && DATA.bankroll && DATA.bankroll.personal_target) || 25000);
