@@ -44,11 +44,11 @@ header{max-width:640px; margin:0 auto; padding:12px 16px 0}
 .tbar{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:8px 10px 9px; margin:0 0 9px}
 .tbar .thd{display:flex; align-items:baseline; gap:6px; font-size:10.5px; font-weight:800; color:var(--muted); letter-spacing:.02em}
 .tbar .thd em{font-style:normal; font-size:9.5px; color:var(--faint); font-weight:600; letter-spacing:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.tbar .grid{display:grid; grid-template-columns:1fr 1.3fr 1fr; gap:6px; margin-top:6px}
+.tbar .grid{display:grid; grid-template-columns:1.1fr 1.25fr 1.02fr; gap:6px; margin-top:6px}
 .tbar .cell{border-radius:9px; padding:5px 7px 6px; border:1px solid transparent; background:var(--card2); min-width:0}
 .tbar .cell .k{font-size:11px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .tbar .cell .v{font-size:11.5px; font-weight:800; margin-top:1px; font-variant-numeric:tabular-nums}
-.tbar .cell .v2{font-size:10px; color:var(--muted); font-weight:600; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.tbar .cell .v2{font-size:10px; color:var(--muted); font-weight:600; margin-top:1px; line-height:1.3}
 .tbar .cell.ts{background:rgba(255,176,32,.10); border-color:rgba(255,176,32,.38)} .tbar .cell.ts .k,.tbar .cell.ts .v{color:var(--amber)}
 .tbar .cell.ta{background:rgba(107,163,245,.09); border-color:rgba(107,163,245,.34)} .tbar .cell.ta .k,.tbar .cell.ta .v{color:var(--blue)}
 .tbar .cell.tp{background:rgba(154,163,178,.07); border-color:rgba(154,163,178,.24)} .tbar .cell.tp .k,.tbar .cell.tp .v{color:var(--muted)}
@@ -196,7 +196,7 @@ summary{font-size:12px; color:var(--blue); font-weight:700; cursor:pointer}
     <div class="tbar" id="tierBar">
       <div class="thd">등급 기준 <em>EV = 검증 기대값</em></div>
       <div class="grid">
-        <div class="cell ts"><div class="k">🔥 강추(S)</div><div class="v">EV 0%↑</div><div class="v2">2점↑ 유리 시 -2%↑</div></div>
+        <div class="cell ts"><div class="k">🔥 강추(S)</div><div class="v">EV 0%↑</div><div class="v2">2점↑ 유리 -2%↑</div></div>
         <div class="cell ta"><div class="k">👍 추천(A)</div><div class="v">단일 -5%↑</div><div class="v2">2폴더 -10%↑</div></div>
         <div class="cell tp"><div class="k">⏸️ 관망(Pass)</div><div class="v">기준 미달</div><div class="v2">-10% 미만</div></div>
       </div>
