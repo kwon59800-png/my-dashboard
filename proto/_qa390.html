@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>proto v9 QA 390x844</title>
+<style>
+  html,body{margin:0;padding:0;background:#05060a}
+  #wrap{width:390px;height:844px;overflow:hidden;position:relative}
+  iframe{width:390px;height:844px;border:0;display:block;background:#0A0C12}
+</style></head>
+<body>
+<div id="wrap"><iframe id="f" src="./index.html"></iframe></div>
+<script>
+  window.__qa = { errs: [], consoleErrs: [] };
+  const f = document.getElementById('f');
+  function attach(){
+    try{
+      const w = f.contentWindow;
+      w.addEventListener('error', e => window.__qa.errs.push(String(e.message)));
+      w.addEventListener('unhandledrejection', e => window.__qa.errs.push('rejection:' + String(e.reason)));
+      const ce = w.console.error;
+      w.console.error = function(){ window.__qa.consoleErrs.push([].slice.call(arguments).join(' ')); return ce.apply(w.console, arguments); };
+      window.__qa.attached = true;
+    }catch(e){ window.__qa.attachErr = String(e); }
+  }
+  f.addEventListener('load', () => { if(window.__qa.attached) return; attach(); });
+</script>
+</body></html>
