@@ -40,6 +40,21 @@ header{max-width:640px; margin:0 auto; padding:12px 16px 0}
 .pass .l1{font-size:13.5px; font-weight:800}
 .pass .l2{font-size:11.5px; color:var(--muted); margin-top:2px}
 
+/* ---------- tier criteria bar ---------- */
+.tbar{background:var(--card); border:1px solid var(--line); border-radius:12px; padding:8px 10px 9px; margin:0 0 9px}
+.tbar .thd{display:flex; align-items:baseline; gap:6px; font-size:10.5px; font-weight:800; color:var(--muted); letter-spacing:.02em}
+.tbar .thd em{font-style:normal; font-size:9.5px; color:var(--faint); font-weight:600; letter-spacing:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.tbar .grid{display:grid; grid-template-columns:1fr 1.3fr 1fr; gap:6px; margin-top:6px}
+.tbar .cell{border-radius:9px; padding:5px 7px 6px; border:1px solid transparent; background:var(--card2); min-width:0}
+.tbar .cell .k{font-size:11px; font-weight:800; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.tbar .cell .v{font-size:11.5px; font-weight:800; margin-top:1px; font-variant-numeric:tabular-nums}
+.tbar .cell .v2{font-size:10px; color:var(--muted); font-weight:600; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.tbar .cell.ts{background:rgba(255,176,32,.10); border-color:rgba(255,176,32,.38)} .tbar .cell.ts .k,.tbar .cell.ts .v{color:var(--amber)}
+.tbar .cell.ta{background:rgba(107,163,245,.09); border-color:rgba(107,163,245,.34)} .tbar .cell.ta .k,.tbar .cell.ta .v{color:var(--blue)}
+.tbar .cell.tp{background:rgba(154,163,178,.07); border-color:rgba(154,163,178,.24)} .tbar .cell.tp .k,.tbar .cell.tp .v{color:var(--muted)}
+.row .cb{margin-top:3px}
+.row .cb .bdg{font-size:9.5px; padding:1px 6px}
+
 /* ---------- tabs ---------- */
 nav.tabs{position:fixed; left:0; right:0; bottom:0; z-index:20; background:rgba(10,12,18,.97); border-top:1px solid var(--line); backdrop-filter:blur(8px)}
 nav.tabs .row{max-width:640px; margin:0 auto; display:flex; padding:6px 8px calc(6px + env(safe-area-inset-bottom))}
@@ -178,6 +193,15 @@ summary{font-size:12px; color:var(--blue); font-weight:700; cursor:pointer}
 
 <main>
   <section class="tabpanel active" id="tab1">
+    <div class="tbar" id="tierBar">
+      <div class="thd">등급 기준 <em>EV = 검증 기대값</em></div>
+      <div class="grid">
+        <div class="cell ts"><div class="k">🔥 강추(S)</div><div class="v">EV 0%↑</div><div class="v2">2점↑ 유리 시 -2%↑</div></div>
+        <div class="cell ta"><div class="k">👍 추천(A)</div><div class="v">단일 -5%↑</div><div class="v2">2폴더 -10%↑</div></div>
+        <div class="cell tp"><div class="k">⏸️ 관망(Pass)</div><div class="v">기준 미달</div><div class="v2">-10% 미만</div></div>
+      </div>
+    </div>
+    <h2 class="sec">오늘의 픽 분석 <span id="pickCount"></span></h2>
     <div class="swipe" id="pickSwipe"></div>
     <div class="dots" id="pickDots"></div>
     <h2 class="sec">정밀 후보 <span id="candCount">0</span></h2>
@@ -227,10 +251,18 @@ function fmtDT(iso){ const p = dtParts(iso); return p ? (parseInt(p.month,10) + 
 function fmtHM(iso){ const p = dtParts(iso); return p ? (p.hour + ":" + p.minute) : "—"; }
 function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function stripOdds(s){ return String(s==null?"":s).replace(/\s*\([0-9.]+\)/g,"").replace(/\s+/g," ").trim(); }
+// 등급 표기: 데이터가 Tier S/A/Pass 어느 표기로 와도 같은 뜻으로 읽는다
+function tierRank(t){
+  const s = String(t==null?"":t).toUpperCase().replace(/\s+/g,"");
+  if(s === "TIERS" || s === "S" || s.indexOf("강추") >= 0) return 3;
+  if(s === "TIERA" || s === "A" || s.indexOf("추천") >= 0) return 2;
+  return 1;
+}
 function tierBadge(t){
-  if(t === "Tier S") return '<span class="bdg ts">Tier S</span>';
-  if(t === "Tier A") return '<span class="bdg ta">Tier A</span>';
-  return '<span class="bdg tp">Pass</span>';
+  const r = tierRank(t);
+  if(r >= 3) return '<span class="bdg ts">🔥 강추(S)</span>';
+  if(r === 2) return '<span class="bdg ta">👍 추천(A)</span>';
+  return '<span class="bdg tp">⏸️ 관망(Pass)</span>';
 }
 // 내부 검증 문구는 화면에 내보내지 않는다 — 합의된 결론만
 const INTERNAL = /(출처|미확정|교차검증|정정|검증|주장|디버그)/;
@@ -302,19 +334,20 @@ function renderAll(){
 function renderPicks(){
   const picks = DATA.picks || [];
   // 패스 배너는 2줄
-  const hasSA = picks.some(p => p.tier === "Tier S" || p.tier === "Tier A");
+  $("#pickCount").textContent = picks.length ? picks.length + "건" : "";
+  const hasSA = picks.some(p => tierRank(p.tier) >= 2);
   const pb = $("#passBanner");
   if(!hasSA && picks.length){
     const cands = (DATA.candidates||[]).slice().sort((a,b)=>(b.verified_ev==null?-99:b.verified_ev)-(a.verified_ev==null?-99:a.verified_ev));
     const best = cands[0];
-    $("#passLine").textContent = best ? ("Tier S·A 기준 미달 · 최선 " + best.matchup + " " + evTxt(best.verified_ev)) : "Tier S·A 기준 미달";
+    $("#passLine").textContent = best ? ("강추(S)·추천(A) 기준 미달 · 단일 최선 " + best.matchup + " (" + evTxt(best.verified_ev) + ")") : "강추(S)·추천(A) 기준 미달";
     pb.style.display = "block";
   }else{
     pb.style.display = "none";
   }
 
   const wrap = $("#pickSwipe");
-  if(!picks.length){ wrap.innerHTML = '<div class="pick"><div class="empty">추천 픽이 없어.</div></div>'; $("#pickDots").innerHTML = ""; return; }
+  if(!picks.length){ wrap.innerHTML = '<div class="pick"><div class="empty">분석할 픽이 없어.</div></div>'; $("#pickDots").innerHTML = ""; return; }
   wrap.innerHTML = picks.map(p => {
     const stake = getStake(p);
     const label = String(p.label||"").replace(/\s*\(.*?\)/g,"").trim();
@@ -381,7 +414,8 @@ function renderCandidates(){
     return '<div class="row"><div class="l"><div class="t">' + esc(c.matchup) + '</div>'
       + '<div class="s">' + esc(sub) + '</div></div>'
       + '<div class="r"><div class="o mono">' + esc(od) + '</div>'
-      + '<div class="e ' + evCls(c.verified_ev) + '">' + evTxt(c.verified_ev) + '</div></div></div>';
+      + '<div class="e ' + evCls(c.verified_ev) + '">' + evTxt(c.verified_ev) + '</div>'
+      + (tierRank(c.tier) >= 2 ? '<div class="cb">' + tierBadge(c.tier) + '</div>' : '') + '</div></div>';
   }).join("");
 }
 
