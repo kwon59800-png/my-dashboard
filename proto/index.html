@@ -1250,7 +1250,7 @@ function renderTicker(){
   const sorted = LIVE.slice().sort((a, b) => {
     const am = eventHasTeams(a, teams) ? 0 : 1, bm = eventHasTeams(b, teams) ? 0 : 1;
     if(am !== bm) return am - bm;
-    const ord = {in:0, post:1, pre:2};
+    const ord = {in:0, pre:1, post:2};
     if(ord[a.state] !== ord[b.state]) return ord[a.state] - ord[b.state];
     return String(a.date).localeCompare(String(b.date));
   });
