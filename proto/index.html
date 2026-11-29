@@ -59,13 +59,34 @@ input{font-family:inherit}
 main{max-width:672px; margin:0 auto; padding:0 14px}
 .tabpanel{display:none}
 .tabpanel.active{display:block}
-.sec{display:flex; align-items:baseline; justify-content:space-between; gap:8px; margin:15px 0 8px; padding:0 1px}
-.sec h2{font-size:12px; font-weight:800; letter-spacing:.04em; color:#cbd2df}
-.sec span{font-size:11px; font-weight:700; color:var(--faint); white-space:nowrap}
-.sec:first-child{margin-top:12px}
+
+/* ================= 섹션 헤더 시스템 (v8) — 포인트 바 + 아이콘 + 16px 제목 + 건수 알약 ================= */
+.sec{position:relative; display:block; margin:26px 0 11px; padding:0 1px}
+.sec::before{content:""; position:absolute; left:0; right:0; top:-13px; height:1px;
+  background:linear-gradient(90deg,rgba(30,36,51,0) 0%,#1E2433 13%,#1E2433 87%,rgba(30,36,51,0) 100%)}
+.tabpanel > .sec:first-child{margin-top:15px}
+.tabpanel > .sec:first-child::before{display:none}
+.sec[data-tone="amber"]{--tone:#FFB020; --toneA:rgba(255,176,32,.13); --toneL:rgba(255,176,32,.38)}
+.sec[data-tone="violet"]{--tone:#9C8CFF; --toneA:rgba(156,140,255,.13); --toneL:rgba(156,140,255,.38)}
+.sec[data-tone="teal"]{--tone:#4FD1C5; --toneA:rgba(79,209,197,.12); --toneL:rgba(79,209,197,.36)}
+.sec[data-tone="blue"]{--tone:#6BA3F5; --toneA:rgba(107,163,245,.12); --toneL:rgba(107,163,245,.36)}
+.sec[data-tone="muted"]{--tone:#98a1b1; --toneA:rgba(154,163,178,.1); --toneL:rgba(154,163,178,.28)}
+.sec-hd{display:flex; align-items:center; gap:8px; min-width:0}
+.sec-bar{flex:0 0 auto; display:block; width:3.5px; height:16px; border-radius:2px; background:var(--tone);
+  box-shadow:0 0 9px var(--toneA)}
+.sec-ic{flex:0 0 auto; font-size:13px; line-height:1; margin-right:-2px}
+.sec h2{flex:0 1 auto; min-width:0; font-size:16px; font-weight:700; letter-spacing:-.02em; color:#fff;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.sec .cnt{flex:0 0 auto; margin-left:auto; font-size:10.5px; font-weight:800; letter-spacing:-.01em;
+  padding:3px 8px; border-radius:99px; background:var(--toneA); color:var(--tone);
+  border:1px solid var(--toneL); white-space:nowrap; font-variant-numeric:tabular-nums}
+.sec .cnt:empty{display:none}
+.sec .sub{display:block; font-size:11px; font-weight:600; color:var(--muted); margin-top:5px; padding-left:11.5px;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.sec .ch{flex:0 0 auto; font-size:10px; color:var(--faint); margin-left:2px; transition:transform .2s ease}
 
 /* ================= 추천 조합 — 콤팩트 셀 ================= */
-.picklist{display:flex; flex-direction:column; gap:8px}
+.picklist{display:flex; flex-direction:column; gap:10px}
 .pick{--acc:var(--amber); position:relative; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:10px 12px 10px}
 .pick.up{--acc:var(--violet); border-color:#2b2c46}
 .pk-top{display:flex; align-items:center; justify-content:space-between; gap:8px}
@@ -138,7 +159,11 @@ main{max-width:672px; margin:0 auto; padding:0 14px}
   .pk-l{font-size:11px}
 }
 
-/* ================= 정밀 후보 ================= */
+/* ================= 정밀 후보 (헤더 아래 한 블록) ================= */
+.candwrap{border:1px solid var(--line); border-radius:16px; background:var(--card); padding:9px 10px 2px; overflow:hidden}
+.candwrap .filters{margin:0 0 8px}
+.candwrap .card{border:none; border-radius:0; background:none; padding:0 2px; overflow:visible}
+.candwrap .empty{padding:12px 4px 14px}
 .filters{display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; margin:0 0 8px; padding:1px 0 2px}
 .filters::-webkit-scrollbar{display:none}
 .fbtn{flex:0 0 auto; height:30px; padding:0 13px; border-radius:99px; border:1px solid var(--line2); background:#12151f;
@@ -175,14 +200,12 @@ main{max-width:672px; margin:0 auto; padding:0 14px}
 .ob.on .ol{font-weight:800}
 .ob:active{filter:brightness(1.12)}
 
-/* 전체 경기 (접힘) */
-.allg{margin-top:14px; border:1px solid var(--line); border-radius:14px; background:var(--card); overflow:hidden}
-.allg>summary{display:flex; align-items:center; justify-content:space-between; gap:8px; list-style:none; cursor:pointer; padding:12px 13px;
-  font-size:12px; font-weight:800; color:#cbd2df; letter-spacing:.02em}
+/* 전체 경기 (접힘) — 섹션 헤더가 곧 토글 */
+.allg{margin:0}
+.allg>summary{list-style:none; cursor:pointer; -webkit-tap-highlight-color:transparent}
 .allg>summary::-webkit-details-marker{display:none}
-.allg>summary .ch{font-size:10px; color:var(--faint); transition:transform .2s ease}
 .allg[open]>summary .ch{transform:rotate(180deg)}
-.allg .body{border-top:1px solid var(--line); padding:0 13px}
+.allg .body{margin-top:2px; border:1px solid var(--line); border-radius:14px; background:var(--card); padding:0 13px; overflow:hidden}
 .grow{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 0; border-bottom:1px solid var(--line)}
 .grow:last-child{border-bottom:none}
 .grow .t{font-size:12.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
@@ -363,39 +386,109 @@ body.sheet-open #toast.show{transform:translateX(-50%) translateY(0)}
 
 <main>
   <section class="tabpanel active" id="tab1">
-    <div class="sec"><h2>추천 조합</h2><span id="pickCount"></span></div>
+    <header class="sec" data-tone="amber">
+      <div class="sec-hd">
+        <i class="sec-bar" aria-hidden="true"></i><span class="sec-ic" aria-hidden="true">🎯</span>
+        <h2>추천 조합</h2>
+        <span class="cnt" id="pickCount"></span>
+      </div>
+      <span class="sub">경기를 눌러 조합기에 담아 — 최대 3경기</span>
+    </header>
     <div class="picklist" id="pickList"></div>
 
-    <div class="sec"><h2>정밀 후보</h2><span id="candCount">0</span></div>
-    <div class="filters" id="filters">
-      <button type="button" class="fbtn on" data-f="all">전체</button>
-      <button type="button" class="fbtn" data-f="농구">농구</button>
-      <button type="button" class="fbtn" data-f="축구">축구</button>
-      <button type="button" class="fbtn" data-f="단폴">단폴</button>
+    <header class="sec" data-tone="violet">
+      <div class="sec-hd">
+        <i class="sec-bar" aria-hidden="true"></i><span class="sec-ic" aria-hidden="true">🔍</span>
+        <h2>정밀 후보 · 직접 조합</h2>
+        <span class="cnt" id="candCount">0</span>
+      </div>
+      <span class="sub">해외 라인 대비 괴리 후보 — 눌러서 슬립에 담기</span>
+    </header>
+    <div class="candwrap">
+      <div class="filters" id="filters">
+        <button type="button" class="fbtn on" data-f="all">전체</button>
+        <button type="button" class="fbtn" data-f="농구">농구</button>
+        <button type="button" class="fbtn" data-f="축구">축구</button>
+        <button type="button" class="fbtn" data-f="단폴">단폴</button>
+      </div>
+      <div class="card" id="candList"></div>
     </div>
-    <div class="card" id="candList"></div>
 
     <details class="allg" id="allGames">
-      <summary><span>전체 경기 <span id="gameCount">0</span></span><span class="ch">▾</span></summary>
+      <summary class="sec" data-tone="teal">
+        <div class="sec-hd">
+          <i class="sec-bar" aria-hidden="true"></i><span class="sec-ic" aria-hidden="true">📋</span>
+          <h2>전체 경기</h2>
+          <span class="cnt" id="gameCount">0경기</span>
+          <span class="ch" aria-hidden="true">▾</span>
+        </div>
+        <span class="sub">회차 전체 목록 — 발매 마감 전 배당 확인</span>
+      </summary>
       <div class="body" id="gameList"></div>
     </details>
   </section>
 
   <section class="tabpanel" id="tab2">
-    <div class="sec"><h2>자금 · 한도</h2><span id="balSrc"></span></div>
+    <header class="sec" data-tone="teal">
+      <div class="sec-hd">
+        <i class="sec-bar" aria-hidden="true"></i><span class="sec-ic" aria-hidden="true">💰</span>
+        <h2>자금 · 한도</h2>
+        <span class="cnt" id="balSrc"></span>
+      </div>
+      <span class="sub">예치금 잔액 · 시스템 한도 · 개인 목표</span>
+    </header>
     <div class="card" id="bankrollCard" style="padding:0 12px"></div>
-    <div class="sec"><h2>진행 중</h2><span id="liveCount">0</span></div>
+
+    <header class="sec" data-tone="blue">
+      <div class="sec-hd">
+        <i class="sec-bar" aria-hidden="true"></i><span class="sec-ic" aria-hidden="true">⏳</span>
+        <h2>진행 중</h2>
+        <span class="cnt" id="liveCount">0</span>
+      </div>
+      <span class="sub">발매중 티켓 — 정산 대기</span>
+    </header>
     <div id="liveTickets"></div>
-    <div class="sec"><h2>정산 완료</h2><span id="settledCount">0</span></div>
+
+    <header class="sec" data-tone="muted">
+      <div class="sec-hd">
+        <i class="sec-bar" aria-hidden="true"></i><span class="sec-ic" aria-hidden="true">✅</span>
+        <h2>정산 완료</h2>
+        <span class="cnt" id="settledCount">0</span>
+      </div>
+      <span class="sub">적중 · 낙첨 정산 내역</span>
+    </header>
     <div id="settledTickets"></div>
   </section>
 
   <section class="tabpanel" id="tab3">
-    <div class="sec"><h2>실전 성적</h2><span>정산 기준</span></div>
+    <header class="sec" data-tone="amber">
+      <div class="sec-hd">
+        <i class="sec-bar" aria-hidden="true"></i><span class="sec-ic" aria-hidden="true">📊</span>
+        <h2>실전 성적</h2>
+        <span class="cnt">정산 기준</span>
+      </div>
+      <span class="sub">정산된 티켓 누적 성적</span>
+    </header>
     <div class="card" id="liveSummary" style="padding:0 12px"></div>
-    <div class="sec"><h2>관찰 후보</h2><span>페이퍼</span></div>
+
+    <header class="sec" data-tone="violet">
+      <div class="sec-hd">
+        <i class="sec-bar" aria-hidden="true"></i><span class="sec-ic" aria-hidden="true">👀</span>
+        <h2>관찰 후보</h2>
+        <span class="cnt">페이퍼</span>
+      </div>
+      <span class="sub">실제 베팅 없이 추적 중인 픽</span>
+    </header>
     <div class="card" id="paperSummary" style="padding:0 12px"></div>
-    <div class="sec"><h2>세그먼트</h2><span id="segTarget">표본 30</span></div>
+
+    <header class="sec" data-tone="teal">
+      <div class="sec-hd">
+        <i class="sec-bar" aria-hidden="true"></i><span class="sec-ic" aria-hidden="true">📈</span>
+        <h2>세그먼트별 정확도</h2>
+        <span class="cnt" id="segTarget">표본 30</span>
+      </div>
+      <span class="sub">유형별 적중률 · CLV</span>
+    </header>
     <div class="card" id="segList" style="padding:0 12px"></div>
   </section>
 </main>
