@@ -325,7 +325,7 @@ function renderPicks(){
       + '<div class="hd"><span class="tagline">' + esc(head) + '</span>' + tierBadge(p.tier) + '</div>'
       + '<div class="ttl">' + esc(stripOdds(p.selection_summary)) + '</div>'
       + '<div class="nums">'
-      +   '<div class="c"><div class="l">배당</div><div class="v mono amb">' + p.combined_odds.toFixed(2) + '배</div></div>'
+      +   '<div class="c"><div class="l">배당</div><div class="v mono amb">' + Number(p.combined_odds||0).toFixed(2) + '배</div></div>'
       +   '<div class="c"><div class="l">예상 적중</div><div class="v mono" data-payout="' + esc(p.id) + '">' + fmtWon(payoutOf(p,stake)) + '</div></div>'
       +   '<div class="c"><div class="l">기대값</div><div class="v mono ' + evCls(p.verified_ev) + '">' + evTxt(p.verified_ev) + '</div></div>'
       + '</div>'
@@ -438,7 +438,7 @@ function renderTickets(){
     return '<div class="tk ' + cls + '"><div class="tkrow"><span class="tno mono">' + esc(t.ticket_no) + '</span>'
       + '<span class="st ' + cls + '">' + txt + '</span></div>'
       + '<div class="tks">' + esc(stripOdds(t.summary)) + '</div>'
-      + '<div class="tknums"><span>배당<b>' + t.odds.toFixed(2) + '배</b></span>'
+      + '<div class="tknums"><span>배당<b>' + Number(t.odds||0).toFixed(2) + '배</b></span>'
       + '<span>베팅<b>' + fmtWon(t.stake) + '</b></span>'
       + '<span>적중금<b>' + ret + '</b></span></div></div>';
   };
