@@ -14,7 +14,7 @@
 :root{
   --bg:#0A0C12; --card:#12151f; --card2:#171b28; --card3:#181c28;
   --line:#232838; --line2:#2b3145;
-  --text:#e8eaf0; --muted:#9aa3b2; --faint:#6b7386;
+  --text:#e8eaf0; --muted:#9aa3b2; --faint:#8B95A8;
   --amber:#FFB020; --teal:#4FD1C5; --coral:#F0616D; --violet:#9C8CFF; --blue:#6BA3F5;
   --tabh:56px;
 }
@@ -28,9 +28,32 @@ button{font-family:inherit; cursor:pointer; border:none; background:none; color:
 input{font-family:inherit}
 .pos{color:var(--teal)} .neg{color:var(--coral)}
 
+/* ================= v9: 승·패·무·핸디·언더오버 컬러 칩 ================= */
+.chip{display:inline-flex; align-items:center; gap:3px; flex:0 0 auto; vertical-align:middle;
+  font-size:12.5px; font-weight:800; line-height:1.2; letter-spacing:-.02em;
+  padding:2px 7px; border-radius:7px; border:1px solid transparent; white-space:nowrap}
+.chip .n{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:700;
+  letter-spacing:-.04em; font-variant-numeric:tabular-nums}
+.chip .a{font-size:.86em; line-height:1; opacity:.95}
+.chip.sm{font-size:10.5px; padding:1px 5px; border-radius:5px; gap:2px}
+.chip.xs{font-size:9.5px; padding:1px 4px; border-radius:5px; gap:2px}
+.chip.hc{background:rgba(107,163,245,.16); color:#7FB5FF; border-color:rgba(107,163,245,.35)}
+.chip.win{background:rgba(79,209,197,.14); color:#4FD1C5; border-color:rgba(79,209,197,.34)}
+.chip.lose{background:rgba(240,97,109,.14); color:#F0616D; border-color:rgba(240,97,109,.34)}
+.chip.draw{background:rgba(255,176,32,.14); color:#FFB020; border-color:rgba(255,176,32,.34)}
+.chip.over{background:rgba(255,176,32,.14); color:#FFB020; border-color:rgba(255,176,32,.34)}
+.chip.under{background:rgba(107,163,245,.16); color:#6BA3F5; border-color:rgba(107,163,245,.35)}
+/* 조합 문장: 다리 단위로 끊고 × 는 옅은 구분자 (390px에서 줄바꿈 자연스럽게) */
+.segtext{display:flex; flex-wrap:wrap; align-items:center; gap:4px 7px; min-width:0}
+.segtext .part{display:inline-flex; align-items:center; gap:4px; min-width:0; max-width:100%; white-space:nowrap}
+.segtext .part .nm{min-width:0; overflow:hidden; text-overflow:ellipsis}
+.segtext .gno{flex:0 0 auto; font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:11px; font-weight:700; color:#8B95A8; letter-spacing:-.02em; font-variant-numeric:tabular-nums}
+.segtext .xsep{flex:0 0 auto; font-size:11px; font-weight:800; color:#6E7A92; line-height:1}
+
 /* ================= header (1줄, sticky) ================= */
 .hdr{position:sticky; top:0; z-index:30; background:rgba(10,12,18,.94); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
-  border-bottom:1px solid var(--line); padding-top:env(safe-area-inset-top)}
+  border-bottom:1px solid var(--line); padding-top:max(12px, env(safe-area-inset-top))}
 .hdr-in{max-width:672px; margin:0 auto; height:48px; display:flex; align-items:center; gap:10px; padding:0 14px}
 .hdr-l{flex:1; min-width:0; display:flex; align-items:baseline; gap:7px}
 .hdr-t{font-size:15px; font-weight:800; letter-spacing:-.02em; white-space:nowrap}
@@ -52,11 +75,14 @@ input{font-family:inherit}
 .status .in{height:26px; display:flex; align-items:center; gap:5px; font-size:11px; font-weight:600; color:#aeb6c6;
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis; border-bottom:1px solid var(--line)}
 .status .in b{color:#dfe4ee; font-weight:800}
-.status .in .sep{color:#3a4154}
+.status .in .sep{color:#5F6A82}
 .status[hidden]{display:none}
 
 /* ================= layout ================= */
-main{max-width:672px; margin:0 auto; padding:0 14px}
+html{scroll-padding-top:calc(max(12px, env(safe-area-inset-top)) + 58px)}
+main{max-width:672px; margin:0 auto; padding:4px 14px 0}
+/* 스크롤로 올라올 때 카드·섹션 윗부분이 스티키 헤더에 턱 걸리지 않게 */
+.pick,.cand,.card,.allg,#pickList,.tabpanel>.sec{scroll-margin-top:calc(max(12px, env(safe-area-inset-top)) + 58px)}
 .tabpanel{display:none}
 .tabpanel.active{display:block}
 
@@ -64,7 +90,7 @@ main{max-width:672px; margin:0 auto; padding:0 14px}
 .sec{position:relative; display:block; margin:26px 0 11px; padding:0 1px}
 .sec::before{content:""; position:absolute; left:0; right:0; top:-13px; height:1px;
   background:linear-gradient(90deg,rgba(30,36,51,0) 0%,#1E2433 13%,#1E2433 87%,rgba(30,36,51,0) 100%)}
-.tabpanel > .sec:first-child{margin-top:15px}
+.tabpanel > .sec:first-child{margin-top:18px}
 .tabpanel > .sec:first-child::before{display:none}
 .sec[data-tone="amber"]{--tone:#FFB020; --toneA:rgba(255,176,32,.13); --toneL:rgba(255,176,32,.38)}
 .sec[data-tone="violet"]{--tone:#9C8CFF; --toneA:rgba(156,140,255,.13); --toneL:rgba(156,140,255,.38)}
@@ -104,7 +130,7 @@ main{max-width:672px; margin:0 auto; padding:0 14px}
 .pk-tag.n{background:rgba(240,97,109,.12); color:#ff9aa1}
 .pk-tag.p{background:rgba(79,209,197,.12); color:var(--teal)}
 .pk-tag.v{background:rgba(156,140,255,.13); color:#c3b9ff}
-.pk-title{font-size:15.5px; font-weight:800; line-height:1.3; letter-spacing:-.025em; margin-top:4px; word-break:keep-all}
+.pk-title{display:flex; flex-wrap:wrap; align-items:center; gap:4px 7px; font-size:15.5px; font-weight:800; line-height:1.3; letter-spacing:-.025em; margin-top:5px; word-break:keep-all}
 .pk-why{display:flex; align-items:center; gap:8px; margin-top:4px; min-height:20px}
 .pk-why-t{flex:1; min-width:0; font-size:11.5px; color:#9aa3b2; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .pk-more{flex:0 0 auto; height:20px; padding:0 6px; border-radius:6px; border:1px solid var(--line2); background:#161a26;
@@ -147,7 +173,7 @@ main{max-width:672px; margin:0 auto; padding:0 14px}
 .pick.up .send{color:#0e0b18}
 .send:active{filter:brightness(.94)}
 .send.done{background:var(--teal); color:#07110f}
-.send:disabled{background:var(--card2); color:var(--faint); border:1px solid var(--line)}
+.send:disabled{background:#1B202E; color:#9AA5B8; border:1px solid #2D3548}
 
 /* 아주 좁은 화면(≤360px)에서는 금액줄을 두 줄로 — 전송 버튼 글자가 잘리지 않게 */
 @media (max-width:360px){
@@ -178,7 +204,7 @@ main{max-width:672px; margin:0 auto; padding:0 14px}
 .cand-mt{min-width:0; flex:1}
 .cand-tm{display:block; font-size:13.5px; font-weight:800; letter-spacing:-.015em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .cand-sub{display:block; font-size:10.5px; color:var(--faint); font-weight:600; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.cand-sub .sp{color:#3c4459; margin:0 3px}
+.cand-sub .sp{color:#5F6A82; margin:0 3px}
 .cand-tag{flex:0 0 auto; font-size:10px; font-weight:800; padding:3px 6px; border-radius:6px; white-space:nowrap; letter-spacing:-.02em; margin-top:1px}
 .cand-tag.star{background:rgba(255,176,32,.12); color:var(--amber)}
 .cand-tag.plain{background:#191d2a; color:#9aa3b2}
@@ -186,18 +212,19 @@ main{max-width:672px; margin:0 auto; padding:0 14px}
 .ob-grid{display:grid; gap:6px; margin-top:8px}
 .ob-grid.c2{grid-template-columns:repeat(2,minmax(0,1fr))}
 .ob-grid.c3{grid-template-columns:repeat(3,minmax(0,1fr))}
-.ob-grid.c3 .ob{flex-direction:column; align-items:stretch; justify-content:center; gap:1px; height:50px; padding:0 9px}
-.ob-grid.c3 .ob .ol{font-size:11px; line-height:1.2}
+.ob-grid.c3 .ob{flex-direction:column; align-items:stretch; justify-content:center; gap:2px; height:54px; padding:0 8px}
+.ob-grid.c3 .ob .ol{font-size:11px; line-height:1.2; gap:3px}
 .ob-grid.c3 .ob .op{align-self:flex-end; font-size:13px}
 .ob{display:flex; align-items:center; justify-content:space-between; gap:5px; height:44px; padding:0 10px; min-width:0;
   border-radius:10px; background:var(--card3); border:1px solid #272d3e; color:#dfe4ee;
   transition:background .12s ease, border-color .12s ease, color .12s ease}
-.ob .ol{font-size:12px; font-weight:700; letter-spacing:-.03em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
+.ob .ol{display:flex; align-items:center; gap:4px; font-size:12px; font-weight:700; letter-spacing:-.03em; white-space:nowrap; overflow:hidden; min-width:0}
 .ob .op{flex:0 0 auto; font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace; font-size:14.5px; font-weight:800;
   letter-spacing:-.03em; color:#fff; font-variant-numeric:tabular-nums}
 .ob.on{background:var(--violet); border-color:var(--violet); color:#0d0b16}
 .ob.on .ol,.ob.on .op{color:#0d0b16}
 .ob.on .ol{font-weight:800}
+.ob.on .chip{background:rgba(255,255,255,.3); border-color:rgba(13,11,22,.28); color:#141020}
 .ob:active{filter:brightness(1.12)}
 
 /* 전체 경기 (접힘) — 섹션 헤더가 곧 토글 */
@@ -242,7 +269,7 @@ details.setrow summary::-webkit-details-marker{display:none}
 .st.live{background:rgba(107,163,245,.14); color:var(--blue)}
 .st.hit{background:rgba(79,209,197,.14); color:var(--teal)}
 .st.miss{background:rgba(240,97,109,.14); color:var(--coral)}
-.tks{font-size:13px; font-weight:800; margin-top:3px; line-height:1.35; letter-spacing:-.01em}
+.tks{display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px; font-size:13px; font-weight:800; margin-top:4px; line-height:1.35; letter-spacing:-.01em}
 .tkn{display:flex; gap:12px; margin-top:5px; font-size:10.5px; color:var(--faint)}
 .tkn b{color:#dfe4ee; font-weight:800; margin-left:3px}
 
@@ -269,7 +296,7 @@ details.setrow summary::-webkit-details-marker{display:none}
 .tabbar{position:fixed; left:0; right:0; bottom:0; z-index:20; background:rgba(10,12,18,.97);
   -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); border-top:1px solid var(--line)}
 .tabbar .in{max-width:672px; margin:0 auto; display:flex; gap:4px; padding:5px 8px calc(5px + env(safe-area-inset-bottom))}
-.tabbar button{flex:1; padding:4px 2px; border-radius:10px; font-size:10.5px; font-weight:700; color:#8d96a8}
+.tabbar button{flex:1; padding:4px 2px; border-radius:10px; font-size:10.5px; font-weight:700; color:#949EAE}
 .tabbar button .ic{display:block; font-size:16px; line-height:1.25; margin-bottom:1px; opacity:.9}
 .tabbar button.active{color:#fff; background:#181c28}
 .tabbar button.active .ic{opacity:1}
@@ -310,7 +337,7 @@ details.setrow summary::-webkit-details-marker{display:none}
 .leg:last-child{border-bottom:none}
 .leg .info{flex:1; min-width:0}
 .leg .mu{display:block; font-size:10px; color:var(--faint); font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.leg .sel{display:block; font-size:13px; font-weight:800; letter-spacing:-.02em; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.leg .sel{display:flex; flex-wrap:wrap; align-items:center; gap:4px 6px; font-size:13px; font-weight:800; letter-spacing:-.02em; margin-top:2px; min-width:0}
 .leg .od{flex:0 0 auto; font-size:13px; font-weight:800; color:var(--amber); letter-spacing:-.02em}
 .leg .lx{flex:0 0 auto; width:26px; height:26px; border-radius:8px; background:#1a1e2b; border:1px solid var(--line2);
   color:#8d96a8; font-size:12px; font-weight:800; line-height:1}
@@ -339,8 +366,8 @@ details.setrow summary::-webkit-details-marker{display:none}
   font-size:15px; font-weight:900; letter-spacing:-.03em}
 .cta:active{filter:brightness(.95)}
 .cta.done{background:var(--teal); color:#07110f}
-.cta:disabled{background:#1a1e2b; color:var(--faint); border:1px solid var(--line2)}
-.sh-ft{margin-top:8px; text-align:center; font-size:9.5px; color:#4d5568; font-weight:600; word-break:keep-all}
+.cta:disabled,.slip-send:disabled{background:#1B202E; color:#9AA5B8; border:1px solid #2D3548}
+.sh-ft{margin-top:8px; text-align:center; font-size:9.5px; color:#8B95A8; font-weight:600; word-break:keep-all}
 
 /* 기준 시트 */
 .rules{padding:2px 0 4px}
@@ -579,6 +606,51 @@ function fmtDT(iso){ const p = dtParts(iso); return p ? (parseInt(p.month,10) + 
 function fmtHM(iso){ const p = dtParts(iso); return p ? (p.hour + ":" + p.minute) : "—"; }
 function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function stripOdds(s){ return String(s==null?"":s).replace(/\s*\([0-9.]+\)/g,"").replace(/\s+/g," ").trim(); }
+
+// ---- v9: 승·패·무·핸디·언더오버 컬러 칩 포맷 (추천 조합·정밀 후보·슬립·티켓 공통) ----
+const CHIP_ARROW = { win:"▲", lose:"▼", draw:"●", over:"▲", under:"▼" };
+const CHIP_KIND = { "승":"win", "패":"lose", "무":"draw", "오버":"over", "언더":"under" };
+function chipTag(kind, inner, size, arrow){
+  const ar = (arrow && CHIP_ARROW[kind]) ? '<span class="a">' + CHIP_ARROW[kind] + '</span>' : "";
+  return '<span class="chip ' + (kind === "hc" ? "hc" : kind) + (size ? " " + size : "") + '">' + ar + inner + '</span>';
+}
+function badgeLegHtml(leg, size, arrow){
+  let s = String(leg == null ? "" : leg).replace(/\s*\([0-9.]+\)/g, " ").replace(/\s+/g, " ").trim();
+  if(!s) return "";
+  let gno = "";
+  const gm = s.match(/^(\d{3,5})\s+/);
+  if(gm){ gno = gm[1]; s = s.slice(gm[0].length).trim(); }
+  let out = "", kind = "";
+  const om = s.match(/(오버|언더|승|패|무)$/);
+  if(om){ out = om[1]; s = s.slice(0, -out.length).trim(); kind = CHIP_KIND[out]; }
+  let line = "";
+  if(kind === "over" || kind === "under"){
+    const lm = s.match(/(-?\d+(?:\.\d+)?)$/);
+    if(lm){ line = lm[1]; s = s.slice(0, -line.length).trim(); }
+  }else{
+    const lm = s.match(/([+-]\d+(?:\.\d+)?)$/);
+    if(lm){ line = lm[1]; s = s.slice(0, -line.length).trim(); }
+  }
+  const name = s;
+  let html = gno ? '<span class="gno">' + esc(gno) + '</span>' : "";
+  if(name) html += '<span class="nm">' + esc(name) + '</span>';
+  const numHtml = line ? '<span class="n">' + esc(line) + '</span>' : "";
+  if(line){
+    if(kind === "over" || kind === "under") html += chipTag(kind, numHtml + " " + out, size, arrow);
+    else html += chipTag("hc", numHtml, size, false);
+  }
+  if(kind && kind !== "over" && kind !== "under") html += chipTag(kind, out, size, arrow);
+  return html;
+}
+// opt: {size: ""|"sm"|"xs", arrow: bool}
+function formatPickBadgeHtml(text, opt){
+  opt = opt || {};
+  const size = opt.size || "";
+  const arrow = opt.arrow !== false;
+  const legs = String(text == null ? "" : text).split(/\s*×\s*/).map(t => t.trim()).filter(Boolean);
+  return legs.map((leg, i) => (i ? '<span class="xsep" aria-hidden="true">×</span>' : "")
+    + '<span class="part">' + badgeLegHtml(leg, size, arrow) + '</span>').join("");
+}
 // 등급 표기: Tier S/A/Pass/Upset 어느 표기로 와도 같은 뜻으로 읽는다
 function tierKind(t){
   const s = String(t==null?"":t).toUpperCase().replace(/\s+/g,"");
@@ -845,7 +917,7 @@ function renderPicks(){
       +   '<div class="pk-meta"><span class="pk-l">' + esc(pickTopLabel(p)) + '</span>' + evMini + tierBadge(p.tier) + '</div>'
       +   '<div class="pk-nums"><span class="pk-odds mono">' + odds.toFixed(2) + '배</span>' + tag + '</div>'
       + '</div>'
-      + '<div class="pk-title">' + esc(stripOdds(p.selection_summary)) + '</div>'
+      + '<div class="pk-title segtext">' + formatPickBadgeHtml(p.selection_summary) + '</div>'
       + '<div class="pk-why"><span class="pk-why-t">' + esc(why) + '</span>' + dt.btn + '</div>'
       + dt.panel
       + '<div class="pk-buy">'
@@ -1023,7 +1095,7 @@ function renderCandidates(){
     const cells = opts.map(o => {
       const on = SLIP.some(x => x.game_no === o.game_no && x.side === o.side);
       return '<button type="button" class="ob' + (on ? " on" : "") + '" data-game="' + esc(o.game_no) + '" data-side="' + esc(o.side) + '">'
-        + '<span class="ol">' + esc(o.chip) + '</span><span class="op">' + o.odds.toFixed(2) + '</span></button>';
+        + '<span class="ol segtext">' + formatPickBadgeHtml(o.chip, {size:"xs"}) + '</span><span class="op">' + o.odds.toFixed(2) + '</span></button>';
     }).join("");
     return '<div class="cand" data-game="' + esc(c.game_no) + '">'
       + '<div class="cand-hd">'
@@ -1119,7 +1191,7 @@ function renderSlipSheet(){
     const t = splitTeams(o.matchup);
     return '<div class="leg" data-i="' + i + '">'
       + '<div class="info"><span class="mu">' + esc(o.game_no + " · " + t[0] + " vs " + t[1]) + '</span>'
-      + '<span class="sel">' + esc(o.chip) + '</span></div>'
+      + '<span class="sel segtext">' + formatPickBadgeHtml(o.chip, {size:"sm"}) + '</span></div>'
       + '<span class="od mono">' + o.odds.toFixed(2) + '</span>'
       + '<button type="button" class="lx" data-del="' + i + '" aria-label="' + esc(o.chip) + ' 삭제">✕</button>'
       + '</div>';
@@ -1210,7 +1282,7 @@ function renderTickets(){
     const ret = miss ? "0원" : (hit ? fmtWon(t.expected_payout) : "—");
     return '<div class="tk ' + cls + '"><div class="tkrow"><span class="tno mono">' + esc(t.ticket_no) + '</span>'
       + '<span class="st ' + cls + '">' + txt + '</span></div>'
-      + '<div class="tks">' + esc(stripOdds(t.summary)) + '</div>'
+      + '<div class="tks segtext">' + formatPickBadgeHtml(t.summary, {size:"sm"}) + '</div>'
       + '<div class="tkn"><span>배당<b>' + Number(t.odds||0).toFixed(2) + '배</b></span>'
       + '<span>베팅<b>' + fmtWon(t.stake) + '</b></span>'
       + '<span>적중금<b>' + ret + '</b></span></div></div>';
