@@ -1,0 +1,389 @@
+{
+  "meta": {
+    "round": "260141",
+    "round_label": "프로토 승부식 141회차",
+    "total_games_count": 47,
+    "generated_at": "2026-11-29T20:42:00+09:00",
+    "next_update_at": "2026-11-29T21:45:00+09:00",
+    "update_schedule": ["08:30", "21:45", "22:45", "경기종료"],
+    "data_status": "ok",
+    "data_source_note": "베트맨 141회차 실측(18:50·19:15) + 해외 샤프 라인 대조",
+    "betting_deadline": "2026-11-29T23:00:00+09:00",
+    "tier_rules": {
+      "tier_s": "verified_ev > 0% OR (line_diff >= 2.0 AND verified_ev >= -2.0%)",
+      "tier_a_single": "-5.0% <= verified_ev <= 0%",
+      "tier_a_parlay2": "-10.0% <= verified_ev < -2.0%",
+      "pass": "Below Tier A thresholds"
+    }
+  },
+  "bankroll": {
+    "balance": 20000,
+    "system_limit": 100000,
+    "system_used": 73600,
+    "system_remaining": 26400,
+    "personal_target": 25000,
+    "personal_used": 40000,
+    "today_settled_bet": 33600,
+    "today_settled_return": 43600,
+    "today_net_profit": 10000,
+    "balance_source": "베트맨 직접 확인",
+    "balance_checked_at": "2026-11-29T19:15:00+09:00"
+  },
+  "picks": [
+    {
+      "id": "pick_141_1",
+      "label": "1안 (진행 중)",
+      "combo_type": "2폴더",
+      "games": ["6756", "6813"],
+      "selection_summary": "스페인 -14.5 승 (1.71) × 마이애미 +1.5 패 (1.74)",
+      "combined_odds": 2.98,
+      "recommended_stake": 20000,
+      "expected_payout": 60000,
+      "claimed_ev": -3.7,
+      "verified_ev": -11.0,
+      "tier": "Pass",
+      "tier_reason": "브리프 추정 EV -3.7%였으나 교차검증(마이애미 출처 혼재) 기준 2폴더 -11%로 Pass 구간",
+      "verification_status": "corrected",
+      "correction_history": [
+        {
+          "original": "마이애미 +1.5 단일 +EV(+0.9%~+2.7%) · 조합 -3.7%",
+          "corrected": "해외 일부 소스 클리블랜드 -1.5 유지로 방향 미확정, 조합 검증 EV 약 -11%",
+          "source": "뮤즈 교차검증 (2026-11-29 17:43)",
+          "at": "2026-11-29T17:43:00+09:00"
+        }
+      ],
+      "key_variables": [
+        "스페인 아발데·프라디야·유스타 합류 vs 그리스 야니스·슬루카스 외 6명 결장",
+        "클리블랜드 모블리 Out · 마이애미 라인 출처 혼재(방향 미확정)"
+      ],
+      "reasons": [
+        "스페인 최정예 12인 vs 그리스 주전 6명 이탈",
+        "피너클 스페인 -16.0 대비 베트맨 -14.5 (1.5점 유리)",
+        "마이애미 10경기 8승 2패 상승세"
+      ],
+      "copy_text_for_pickle": "6756 스페인 -14.5 (1.71) × 6813 마이애미 +1.5 (1.74) · 20,000원",
+      "deadline": "2026-11-29T23:00:00+09:00",
+      "price_checked_at": "2026-11-29T17:27:00+09:00"
+    },
+    {
+      "id": "pick_141_2",
+      "label": "분산안 (진행 중)",
+      "combo_type": "2폴더",
+      "games": ["6756", "6829"],
+      "selection_summary": "스페인 -14.5 승 (1.71) × 포틀랜드 -8.5 승 (1.69)",
+      "combined_odds": 2.89,
+      "recommended_stake": 10000,
+      "expected_payout": 29000,
+      "claimed_ev": -11.0,
+      "verified_ev": -11.0,
+      "tier": "Pass",
+      "tier_reason": "포틀랜드 2점 유리하나 저배당(1.69)으로 2폴더 합산 EV -11.0%",
+      "verification_status": "corrected",
+      "correction_history": [
+        {
+          "original": "최근 맞대결 두 자릿수 승 5회",
+          "corrected": "2025-11-12 경기 125-117(+8점) 정정 → 두 자릿수 승 4회",
+          "source": "뮤즈 교차검증",
+          "at": "2026-11-29T17:43:00+09:00"
+        }
+      ],
+      "key_variables": [
+        "포틀랜드 홈 5승 2패·3연승 vs 뉴올리언스 최근 10경기 2승 8패",
+        "그리스 저득점 템포 늪 농구 시 스페인 핸디 커버 리스크"
+      ],
+      "reasons": [
+        "해외 -10.5 대비 베트맨 -8.5 (2.0점 유리 기준점)",
+        "마이애미 변수 완전 분리된 분산 조합",
+        "스페인 + 포틀랜드 양쪽 팩트체크 완료"
+      ],
+      "copy_text_for_pickle": "6756 스페인 -14.5 (1.71) × 6829 포틀랜드 -8.5 (1.69) · 10,000원",
+      "deadline": "2026-11-29T23:00:00+09:00",
+      "price_checked_at": "2026-11-29T17:27:00+09:00"
+    },
+    {
+      "id": "pick_141_3",
+      "label": "단폴 역배 ① (진행 중)",
+      "combo_type": "단폴",
+      "games": ["6735"],
+      "selection_summary": "아스널 vs 맨체스터 시티 무 (3.45)",
+      "combined_odds": 3.45,
+      "recommended_stake": 5000,
+      "expected_payout": 17250,
+      "claimed_ev": -9.1,
+      "verified_ev": -9.1,
+      "tier": "Pass",
+      "tier_reason": "단폴 가능 역배 소액 재미 픽 (공정 26.4%, 맨시티 승 -20.1% 대비 무승부 -9.1% 압도적 유리)",
+      "verification_status": "verified",
+      "correction_history": [],
+      "key_variables": [
+        "아스널 사카·수비멘디 Out, 라야 불투명",
+        "최근 맞대결 5경기 중 3무, 양팀 직전 2연속 무승부"
+      ],
+      "reasons": [
+        "베트맨 3.45 vs 해외 3.60 (맨시티 승 3.20 대비 훨씬 유리)",
+        "단폴(한경기) 가능 종목"
+      ],
+      "copy_text_for_pickle": "6735 아스널 vs 맨시티 무 (3.45) · 5,000원",
+      "deadline": "2026-11-29T23:00:00+09:00",
+      "price_checked_at": "2026-11-29T19:10:00+09:00"
+    },
+    {
+      "id": "pick_141_4",
+      "label": "단폴 역배 ② (진행 중)",
+      "combo_type": "단폴",
+      "games": ["6840"],
+      "selection_summary": "골든스테이트 vs LA 클리퍼스 패 (2.03)",
+      "combined_odds": 2.03,
+      "recommended_stake": 5000,
+      "expected_payout": 10150,
+      "claimed_ev": -11.2,
+      "verified_ev": -11.2,
+      "tier": "Pass",
+      "tier_reason": "단폴 가능 부상 변수 픽 (골스 주전 4명 Out)",
+      "verification_status": "verified",
+      "correction_history": [],
+      "key_variables": [
+        "골스 커리·버틀러·포르징기스·무디 4명 Out",
+        "골스 최근 9경기 넷 레이팅 -14.1"
+      ],
+      "reasons": [
+        "단폴(한경기) 가능 종목",
+        "주전 대거 결장에 따른 홈팀 전력 급감"
+      ],
+      "copy_text_for_pickle": "6840 골스 vs 클리퍼스 패 (2.03) · 5,000원",
+      "deadline": "2026-11-29T23:00:00+09:00",
+      "price_checked_at": "2026-11-29T18:50:00+09:00"
+    }
+  ],
+  "candidates": [
+    {
+      "game_no": "6756",
+      "sport": "농구",
+      "league": "FIBA 월드컵 예선",
+      "matchup": "스페인 vs 그리스",
+      "start_time": "2026-11-30T02:00:00+09:00",
+      "deadline": "2026-11-29T23:00:00+09:00",
+      "single_eligible": false,
+      "filter_reason": "브리프 shortlist + 스캔 상위 후보 (피너클 대비 1.5점 유리)",
+      "betman_odds": {"market": "핸디캡 -14.5", "home": 1.71, "away": 1.79},
+      "overseas_odds": {"source": "Pinnacle", "line": "-16.0", "fair_prob_home": 0.557},
+      "line_diff": 1.5,
+      "line_direction": "confirmed",
+      "claimed_ev": -4.8,
+      "verified_ev": -4.8,
+      "tier": "Tier A",
+      "verification_status": "verified",
+      "price_checked_at": "2026-11-29T17:27:00+09:00"
+    },
+    {
+      "game_no": "6813",
+      "sport": "농구",
+      "league": "NBA",
+      "matchup": "클리블랜드 vs 마이애미",
+      "start_time": "2026-11-30T05:30:00+09:00",
+      "deadline": "2026-11-29T23:00:00+09:00",
+      "single_eligible": false,
+      "filter_reason": "브리프 shortlist (라인 괴리 소스 혼재)",
+      "betman_odds": {"market": "핸디캡 -1.5", "home": 1.74, "away": 1.74},
+      "overseas_odds": {"source": "DraftKings/BetMGM", "line": "소스별 -1.5 방향 혼재", "fair_prob_away": 0.535},
+      "line_diff": 3.0,
+      "line_direction": "방향 미확정",
+      "claimed_ev": 1.5,
+      "verified_ev": -6.9,
+      "tier": "Pass",
+      "verification_status": "corrected",
+      "price_checked_at": "2026-11-29T17:27:00+09:00"
+    },
+    {
+      "game_no": "6829",
+      "sport": "농구",
+      "league": "NBA",
+      "matchup": "포틀랜드 vs 뉴올리언스",
+      "start_time": "2026-11-30T08:00:00+09:00",
+      "deadline": "2026-11-29T23:00:00+09:00",
+      "single_eligible": false,
+      "filter_reason": "브리프 shortlist + 라인 괴리 2점+",
+      "betman_odds": {"market": "핸디캡 -8.5", "home": 1.69, "away": 1.79},
+      "overseas_odds": {"source": "FanDuel", "line": "-10.5", "fair_prob_home": 0.553},
+      "line_diff": 2.0,
+      "line_direction": "confirmed",
+      "claimed_ev": -6.5,
+      "verified_ev": -6.5,
+      "tier": "Pass",
+      "verification_status": "corrected",
+      "price_checked_at": "2026-11-29T18:02:00+09:00"
+    },
+    {
+      "game_no": "6735",
+      "sport": "축구",
+      "league": "EPL",
+      "matchup": "아스널 vs 맨체스터 시티",
+      "start_time": "2026-11-30T01:30:00+09:00",
+      "deadline": "2026-11-29T23:00:00+09:00",
+      "single_eligible": true,
+      "filter_reason": "수동 추가 (단폴 역배 스캔)",
+      "betman_odds": {"market": "승무패", "home": 1.78, "draw": 3.45, "away": 3.20},
+      "overseas_odds": {"source": "bet365", "home": 1.95, "draw": 3.60, "away": 3.80, "fair_prob_draw": 0.264},
+      "line_diff": 0.0,
+      "line_direction": "confirmed",
+      "claimed_ev": -9.1,
+      "verified_ev": -9.1,
+      "tier": "Pass",
+      "verification_status": "verified",
+      "price_checked_at": "2026-11-29T19:10:00+09:00"
+    },
+    {
+      "game_no": "6840",
+      "sport": "농구",
+      "league": "NBA",
+      "matchup": "골든스테이트 vs LA 클리퍼스",
+      "start_time": "2026-11-30T10:30:00+09:00",
+      "deadline": "2026-11-29T23:00:00+09:00",
+      "single_eligible": true,
+      "filter_reason": "수동 추가 (단폴 부상 변수)",
+      "betman_odds": {"market": "승패", "home": 1.54, "away": 2.03},
+      "overseas_odds": {"source": "DraftKings", "fair_prob_away": 0.437},
+      "line_diff": 0.0,
+      "line_direction": "confirmed",
+      "claimed_ev": -11.2,
+      "verified_ev": -11.2,
+      "tier": "Pass",
+      "verification_status": "verified",
+      "price_checked_at": "2026-11-29T18:50:00+09:00"
+    },
+    {
+      "game_no": "6801",
+      "sport": "농구",
+      "league": "NBA",
+      "matchup": "샌안토니오 vs 보스턴",
+      "start_time": "2026-11-30T05:00:00+09:00",
+      "deadline": "2026-11-29T23:00:00+09:00",
+      "single_eligible": false,
+      "filter_reason": "스캔 상위 후보 (해외 +4.5 대비 +5.5, 로빈슨 결장 보류)",
+      "betman_odds": {"market": "핸디캡 -5.5", "home": 1.74, "away": 1.70},
+      "overseas_odds": {"source": "DraftKings", "line": "-4.5", "fair_prob_away": 0.515},
+      "line_diff": 1.0,
+      "line_direction": "confirmed",
+      "claimed_ev": -12.4,
+      "verified_ev": -12.4,
+      "tier": "Pass",
+      "verification_status": "verified",
+      "price_checked_at": "2026-11-29T17:27:00+09:00"
+    }
+  ],
+  "games": [
+    {"game_no": "6735", "sport": "축구", "league": "EPL", "matchup": "아스널 vs 맨체스터 시티", "start_time": "2026-11-30T01:30:00+09:00", "single_eligible": true, "odds_summary": "1.78 / 3.45 / 3.20"},
+    {"game_no": "6756", "sport": "농구", "league": "FIBA", "matchup": "스페인 vs 그리스 (-14.5)", "start_time": "2026-11-30T02:00:00+09:00", "single_eligible": false, "odds_summary": "1.71 / 1.79"},
+    {"game_no": "6801", "sport": "농구", "league": "NBA", "matchup": "샌안토니오 vs 보스턴 (-5.5)", "start_time": "2026-11-30T05:00:00+09:00", "single_eligible": false, "odds_summary": "1.74 / 1.70"},
+    {"game_no": "6813", "sport": "농구", "league": "NBA", "matchup": "클리블랜드 vs 마이애미 (-1.5)", "start_time": "2026-11-30T05:30:00+09:00", "single_eligible": false, "odds_summary": "1.74 / 1.74"},
+    {"game_no": "6829", "sport": "농구", "league": "NBA", "matchup": "포틀랜드 vs 뉴올리언스 (-8.5)", "start_time": "2026-11-30T08:00:00+09:00", "single_eligible": false, "odds_summary": "1.69 / 1.79"},
+    {"game_no": "6840", "sport": "농구", "league": "NBA", "matchup": "골든스테이트 vs LA 클리퍼스", "start_time": "2026-11-30T10:30:00+09:00", "single_eligible": true, "odds_summary": "1.54 / 2.03"}
+  ],
+  "tickets": [
+    {
+      "ticket_no": "C20A-FA9A-9619-D4C0",
+      "purchased_at": "2026-11-29T19:12:19+09:00",
+      "summary": "6735 아스널 vs 맨시티 무 (단폴)",
+      "odds": 3.45,
+      "stake": 5000,
+      "expected_payout": 17250,
+      "status": "발매중",
+      "next_kickoff": "2026-11-30T01:30:00+09:00",
+      "source": "베트맨 직접 확인"
+    },
+    {
+      "ticket_no": "9202-FE03-D721-D0A0",
+      "purchased_at": "2026-11-29T17:35:00+09:00",
+      "summary": "6756 스페인 -14.5 × 6813 마이애미 +1.5",
+      "odds": 3.0,
+      "stake": 20000,
+      "expected_payout": 60000,
+      "status": "발매중",
+      "next_kickoff": "2026-11-30T02:00:00+09:00",
+      "source": "베트맨 직접 확인"
+    },
+    {
+      "ticket_no": "AA02-FBC6-5739-D360",
+      "purchased_at": "2026-11-29T17:46:00+09:00",
+      "summary": "6756 스페인 -14.5 × 6829 포틀랜드 -8.5",
+      "odds": 2.9,
+      "stake": 10000,
+      "expected_payout": 29000,
+      "status": "발매중",
+      "next_kickoff": "2026-11-30T02:00:00+09:00",
+      "source": "베트맨 직접 확인"
+    },
+    {
+      "ticket_no": "9202-FBDB-1601-D0C0",
+      "purchased_at": "2026-11-29T19:14:24+09:00",
+      "summary": "6840 골스 vs 클리퍼스 패 (단폴)",
+      "odds": 2.03,
+      "stake": 5000,
+      "expected_payout": 10150,
+      "status": "발매중",
+      "next_kickoff": "2026-11-30T10:30:00+09:00",
+      "source": "베트맨 직접 확인"
+    },
+    {
+      "ticket_no": "F202-EAAA-F711-D250",
+      "purchased_at": "2026-11-29T13:32:50+09:00",
+      "summary": "6619 삼성생명 +1.5 × 6623 도로공사 -1.5",
+      "odds": 2.1,
+      "stake": 8600,
+      "expected_payout": 0,
+      "status": "적중안됨",
+      "next_kickoff": "2026-11-29T16:00:00+09:00",
+      "source": "베트맨 직접 확인"
+    },
+    {
+      "ticket_no": "921A-DE55-5771-DAC0",
+      "purchased_at": "2026-11-29T09:44:00+09:00",
+      "summary": "6502 시카고 231.5 언더",
+      "odds": 1.75,
+      "stake": 10000,
+      "expected_payout": 17500,
+      "status": "적중",
+      "next_kickoff": "2026-11-29T09:00:00+09:00",
+      "source": "베트맨 직접 확인"
+    },
+    {
+      "ticket_no": "9A02-D9B2-7741-DEF0",
+      "purchased_at": "2026-11-29T09:31:00+09:00",
+      "summary": "6514 휴스턴 -12.5 승",
+      "odds": 1.74,
+      "stake": 15000,
+      "expected_payout": 26100,
+      "status": "적중",
+      "next_kickoff": "2026-11-29T09:00:00+09:00",
+      "source": "베트맨 직접 확인"
+    }
+  ],
+  "stats": {
+    "target_sample_per_segment": 30,
+    "target_sample_total": 100,
+    "live_summary": {
+      "settled_count": 3,
+      "wins": 2,
+      "losses": 1,
+      "hit_rate": 0.667,
+      "total_staked": 33600,
+      "total_return": 43600,
+      "roi_pct": 29.8
+    },
+    "paper_summary": {
+      "tracked_count": 5,
+      "pending_count": 5,
+      "wins": 0,
+      "losses": 0,
+      "hit_rate": null
+    },
+    "segments": [
+      {"key": "gap_2plus", "label": "해외 괴리 2점+", "samples": 2, "wins": 1, "losses": 0, "pending": 1, "hit_rate": 1.0, "clv_beat_rate": 1.0, "roi_pct": 74.0},
+      {"key": "gap_1_to_1_5", "label": "해외 괴리 1~1.5점", "samples": 3, "wins": 0, "losses": 0, "pending": 3, "hit_rate": null, "clv_beat_rate": 0.67, "roi_pct": null},
+      {"key": "same_line", "label": "동일 라인 (변수 승부)", "samples": 4, "wins": 1, "losses": 1, "pending": 2, "hit_rate": 0.5, "clv_beat_rate": 0.25, "roi_pct": -6.0},
+      {"key": "nba_handi", "label": "NBA 핸디캡", "samples": 5, "wins": 1, "losses": 0, "pending": 4, "hit_rate": 1.0, "clv_beat_rate": 0.8, "roi_pct": 74.0},
+      {"key": "nba_ou", "label": "NBA 언오버", "samples": 2, "wins": 1, "losses": 0, "pending": 1, "hit_rate": 1.0, "clv_beat_rate": 1.0, "roi_pct": 75.0},
+      {"key": "low_odds_trap", "label": "초저배당 함정(1.01~1.20)", "samples": 1, "wins": 0, "losses": 1, "pending": 0, "hit_rate": 0.0, "clv_beat_rate": 0.0, "roi_pct": -100.0}
+    ]
+  }
+}

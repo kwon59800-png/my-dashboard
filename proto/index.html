@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0A0C12">
+<meta name="description" content="프로토 승부식 어시스턴트 — 오늘의 픽, 자금 현황, 복기">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>프로토 어시스턴트</title>
+<style>
+:root{
+  --bg:#0A0C12; --card:#12151f; --card2:#171b28; --line:#232838;
+  --text:#e8eaf0; --muted:#9aa3b2; --faint:#6b7386;
+  --amber:#FFB020; --teal:#4FD1C5; --coral:#F0616D; --violet:#9C8CFF; --blue:#6BA3F5;
+  --radius:14px;
+}
+*{box-sizing:border-box; margin:0; padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--bg); color:var(--text); font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR",sans-serif; font-size:15px; line-height:1.55; padding-bottom:96px;}
+.mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+a{color:var(--blue)}
+button{font-family:inherit; cursor:pointer; border:none; background:none; color:inherit}
+input{font-family:inherit}
+
+/* header */
+header{padding:18px 16px 10px; max-width:640px; margin:0 auto}
+header h1{font-size:20px; font-weight:800; letter-spacing:-.02em}
+header h1 span{color:var(--amber)}
+header .sub{color:var(--muted); font-size:12.5px; margin-top:2px}
+.fresh{display:inline-flex; align-items:center; gap:6px; margin-top:8px; font-size:12px; color:var(--muted); background:var(--card); border:1px solid var(--line); padding:5px 10px; border-radius:99px}
+.fresh .dot{width:8px; height:8px; border-radius:50%; background:var(--teal)}
+.fresh.stale .dot{background:var(--amber)}
+.fresh.offline .dot{background:var(--coral)}
+
+/* deadline bar */
+#deadlineBar{max-width:640px; margin:6px auto 0; padding:0 16px}
+.deadline{display:flex; justify-content:space-between; align-items:center; background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:12px 14px}
+.deadline .lbl{font-size:12px; color:var(--muted)}
+.deadline .time{font-size:20px; font-weight:800; font-family:"IBM Plex Mono",ui-monospace,monospace; letter-spacing:.02em}
+.deadline.urgent{border-color:var(--coral)}
+.deadline.urgent .time{color:var(--coral)}
+.deadline.done{border-color:var(--line)}
+.deadline.done .time{color:var(--muted); font-size:15px}
+#deadlineBanner{display:none; max-width:640px; margin:8px auto 0; padding:0 16px}
+#deadlineBanner .inner{background:rgba(240,97,109,.12); border:1px solid var(--coral); color:#ffb3b8; border-radius:var(--radius); padding:10px 14px; font-size:13px; font-weight:600}
+
+/* pass banner */
+#passBanner{display:none; max-width:640px; margin:12px auto 0; padding:0 16px}
+#passBanner .inner{background:var(--card); border:1px dashed var(--faint); border-radius:var(--radius); padding:14px; text-align:center}
+#passBanner .big{font-size:16px; font-weight:800}
+#passBanner .small{font-size:12.5px; color:var(--muted); margin-top:4px}
+#passBanner .best{margin-top:8px; font-size:13px; color:var(--blue); font-weight:700}
+
+/* tabs */
+nav.tabs{position:fixed; left:0; right:0; bottom:0; z-index:20; background:rgba(10,12,18,.96); border-top:1px solid var(--line); backdrop-filter:blur(8px)}
+nav.tabs .row{max-width:640px; margin:0 auto; display:flex; padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+nav.tabs button{flex:1; padding:8px 4px; font-size:12px; color:var(--muted); border-radius:10px; font-weight:600}
+nav.tabs button .ic{display:block; font-size:18px; line-height:1.2}
+nav.tabs button.active{color:var(--amber); background:var(--card)}
+
+main{max-width:640px; margin:0 auto; padding:12px 16px 0}
+.tabpanel{display:none}
+.tabpanel.active{display:block}
+h2.sec{font-size:13px; color:var(--muted); font-weight:700; letter-spacing:.04em; margin:18px 0 8px; text-transform:uppercase}
+h2.sec:first-child{margin-top:6px}
+
+/* cards */
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:14px; margin-bottom:12px}
+.card .top{display:flex; justify-content:space-between; align-items:flex-start; gap:8px}
+.card .label{font-size:13px; font-weight:700; color:var(--muted)}
+.card .sel{font-size:16.5px; font-weight:800; line-height:1.4; margin-top:4px}
+.card .meta{font-size:12.5px; color:var(--muted); margin-top:6px}
+.badges{display:flex; gap:6px; flex-wrap:wrap; flex-shrink:0}
+.badge{font-size:11px; font-weight:800; padding:3px 8px; border-radius:99px; white-space:nowrap}
+.badge.tierS{background:rgba(255,176,32,.16); color:var(--amber); border:1px solid var(--amber)}
+.badge.tierA{background:rgba(107,163,245,.14); color:var(--blue); border:1px solid var(--blue)}
+.badge.tierPass{background:rgba(154,163,178,.12); color:var(--muted); border:1px solid var(--faint)}
+.badge.verified{background:rgba(79,209,197,.12); color:var(--teal); border:1px solid var(--teal)}
+.badge.corrected{background:rgba(255,176,32,.12); color:var(--amber); border:1px solid var(--amber)}
+.badge.unverified{background:rgba(154,163,178,.10); color:var(--muted); border:1px solid var(--faint)}
+.badge.undetermined{background:rgba(240,97,109,.12); color:var(--coral); border:1px solid var(--coral)}
+.evrow{display:flex; gap:16px; margin-top:10px; font-size:13px}
+.evrow b{font-size:15px}
+.evrow .neg{color:var(--coral)}
+.evrow .pos{color:var(--teal)}
+.evrow .lbl{font-size:11px; color:var(--muted)}
+.vars{margin-top:10px; border-top:1px solid var(--line); padding-top:10px}
+.vars li{list-style:none; font-size:13px; color:var(--text); padding-left:16px; position:relative; margin-bottom:4px}
+.vars li::before{content:"•"; position:absolute; left:2px; color:var(--amber)}
+.reasons{margin-top:8px}
+.reasons li{list-style:none; font-size:12.5px; color:var(--muted); padding-left:16px; position:relative; margin-bottom:3px}
+.reasons li::before{content:"✓"; position:absolute; left:0; color:var(--teal); font-size:11px}
+.corr{margin-top:10px; border:1px dashed var(--amber); border-radius:10px; padding:10px 12px; font-size:12.5px; background:rgba(255,176,32,.05)}
+.corr .o{color:var(--muted); text-decoration:line-through}
+.corr .c{color:var(--amber); font-weight:700; margin-top:2px}
+.corr .src{color:var(--faint); font-size:11.5px; margin-top:4px}
+
+/* stepper + payout */
+.stake{display:flex; align-items:center; gap:10px; margin-top:12px}
+.stake .btn{width:38px; height:38px; border-radius:10px; background:var(--card2); border:1px solid var(--line); font-size:20px; font-weight:700; color:var(--text)}
+.stake .btn:active{background:var(--line)}
+.stake .amt{flex:1; text-align:center; font-size:17px; font-weight:800; font-family:"IBM Plex Mono",ui-monospace,monospace}
+.stake .amt small{display:block; font-size:11px; color:var(--muted); font-weight:600; font-family:inherit}
+.payout{display:flex; justify-content:space-between; margin-top:8px; font-size:13.5px; background:var(--card2); border-radius:10px; padding:10px 12px}
+.payout b{font-size:16px; color:var(--amber); font-family:"IBM Plex Mono",ui-monospace,monospace}
+.copybtn{width:100%; margin-top:10px; padding:11px; border-radius:10px; background:var(--amber); color:#111; font-weight:800; font-size:14px}
+.copybtn:active{opacity:.85}
+.copybtn.copied{background:var(--teal)}
+.copybtn:disabled{background:var(--card2); color:var(--faint)}
+
+/* swipe carousel */
+.swipe{display:flex; gap:12px; overflow-x:auto; scroll-snap-type:x mandatory; -webkit-overflow-scrolling:touch; padding-bottom:6px; scrollbar-width:none}
+.swipe::-webkit-scrollbar{display:none}
+.swipe .card{flex:0 0 88%; scroll-snap-align:start; margin-bottom:0}
+.swipeHint{text-align:center; font-size:11.5px; color:var(--faint); margin:4px 0 0}
+.dots{display:flex; justify-content:center; gap:6px; margin:8px 0 0}
+.dots i{width:7px; height:7px; border-radius:50%; background:var(--line)}
+.dots i.on{background:var(--amber)}
+
+/* candidate / game rows */
+.rowitem{display:flex; justify-content:space-between; gap:10px; padding:12px 0; border-bottom:1px solid var(--line)}
+.rowitem:last-child{border-bottom:none}
+.rowitem .l{flex:1; min-width:0}
+.rowitem .t{font-size:14px; font-weight:700}
+.rowitem .s{font-size:12px; color:var(--muted); margin-top:2px}
+.rowitem .r{text-align:right; flex-shrink:0}
+.rowitem .r .odds{font-size:15px; font-weight:800; font-family:"IBM Plex Mono",ui-monospace,monospace}
+.rowitem .r .ev{font-size:12px; margin-top:2px}
+.rowitem .r .ev.neg{color:var(--coral)}
+.rowitem .r .ev.pos{color:var(--teal)}
+.tagrow{display:flex; gap:5px; flex-wrap:wrap; margin-top:6px}
+.tag{font-size:10.5px; font-weight:700; padding:2px 7px; border-radius:99px; background:var(--card2); color:var(--muted); border:1px solid var(--line)}
+.tag.hl{color:var(--blue); border-color:var(--blue)}
+
+/* gauges */
+.gauge{margin-top:8px}
+.gauge .bar{height:10px; border-radius:99px; background:var(--line); overflow:hidden}
+.gauge .fill{height:100%; border-radius:99px; background:var(--teal); transition:width .3s}
+.gauge .fill.warn{background:var(--amber)}
+.gauge .fill.over{background:var(--coral)}
+.gauge .nums{display:flex; justify-content:space-between; font-size:12.5px; color:var(--muted); margin-top:5px}
+.gauge .nums b{color:var(--text)}
+.gauge .nums .over{color:var(--coral); font-weight:800}
+.kv{display:flex; justify-content:space-between; font-size:13.5px; padding:7px 0; border-bottom:1px solid var(--line)}
+.kv:last-child{border-bottom:none}
+.kv .k{color:var(--muted)}
+.kv .v{font-weight:700}
+.kv .v.good{color:var(--teal)}
+.kv .v.bad{color:var(--coral)}
+.setrow{display:flex; align-items:center; gap:8px}
+.setrow input{width:110px; background:var(--card2); border:1px solid var(--line); color:var(--text); border-radius:8px; padding:7px 10px; font-size:14px; text-align:right; font-family:"IBM Plex Mono",ui-monospace,monospace}
+.setrow button{padding:7px 12px; border-radius:8px; background:var(--card2); border:1px solid var(--line); font-weight:700; font-size:13px}
+
+/* tickets */
+.ticket{border-left:3px solid var(--blue)}
+.ticket.hit{border-left-color:var(--teal)}
+.ticket.miss{border-left-color:var(--coral)}
+.ticket .st{font-size:11px; font-weight:800; padding:3px 8px; border-radius:99px}
+.ticket .st.live{background:rgba(107,163,245,.14); color:var(--blue)}
+.ticket .st.hit{background:rgba(79,209,197,.14); color:var(--teal)}
+.ticket .st.miss{background:rgba(240,97,109,.14); color:var(--coral)}
+
+/* stats */
+.bignum{font-size:30px; font-weight:800; font-family:"IBM Plex Mono",ui-monospace,monospace; line-height:1.1}
+.bignum small{font-size:14px; color:var(--muted)}
+.statgrid{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.statcell{background:var(--card2); border-radius:10px; padding:12px}
+.statcell .n{font-size:20px; font-weight:800; font-family:"IBM Plex Mono",ui-monospace,monospace}
+.statcell .n.good{color:var(--teal)}
+.statcell .n.bad{color:var(--coral)}
+.statcell .l{font-size:11.5px; color:var(--muted); margin-top:2px}
+.segbar{display:flex; align-items:center; gap:10px; margin:9px 0}
+.segbar .nm{width:118px; font-size:12.5px; flex-shrink:0}
+.segbar .tr{flex:1; height:9px; border-radius:99px; background:var(--line); overflow:hidden}
+.segbar .fl{height:100%; border-radius:99px; background:var(--blue)}
+.segbar .vl{width:64px; text-align:right; font-size:12px; font-family:"IBM Plex Mono",ui-monospace,monospace; flex-shrink:0}
+.empty{color:var(--faint); font-size:13px; text-align:center; padding:22px 10px}
+.note{font-size:12px; color:var(--faint); margin-top:8px; line-height:1.5}
+details{margin-top:10px; font-size:12.5px; color:var(--muted)}
+details summary{cursor:pointer; color:var(--blue); font-weight:700}
+</style>
+</head>
+<body>
+<header>
+  <h1>프로토 <span>어시스턴트</span></h1>
+  <div class="sub" id="roundLabel">프로토 승부식</div>
+  <div class="fresh" id="freshBadge"><span class="dot"></span><span id="freshText">데이터 불러오는 중…</span></div>
+</header>
+
+<div id="deadlineBar">
+  <div class="deadline" id="deadlineBox">
+    <div><div class="lbl">구매 마감까지</div><div class="time" id="countdown">--:--:--</div></div>
+    <div class="lbl" style="text-align:right" id="deadlineDate">23:00 마감</div>
+  </div>
+</div>
+<div id="deadlineBanner"><div class="inner" id="deadlineBannerText"></div></div>
+
+<div id="passBanner"><div class="inner">
+  <div class="big">오늘은 살 만한 픽 없음</div>
+  <div class="small">Tier S·A 기준을 만족하는 픽이 없어. 쉬는 날이야.</div>
+  <div class="best" id="passBest"></div>
+</div></div>
+
+<nav class="tabs"><div class="row">
+  <button data-tab="tab1" class="active"><span class="ic">🎯</span>오늘의 픽</button>
+  <button data-tab="tab2"><span class="ic">🎫</span>내 베팅·한도</button>
+  <button data-tab="tab3"><span class="ic">📊</span>복기·학습</button>
+</div></nav>
+
+<main>
+  <section class="tabpanel active" id="tab1">
+    <h2 class="sec">추천 픽</h2>
+    <div class="swipe" id="pickSwipe"></div>
+    <div class="dots" id="pickDots"></div>
+    <div class="swipeHint">← 좌우로 밀어서 픽을 넘겨봐</div>
+    <h2 class="sec">정밀 후보 (<span id="candCount">0</span>)</h2>
+    <div class="card" style="padding-top:6px;padding-bottom:6px"><div id="candList"></div></div>
+    <h2 class="sec">전체 경기 (<span id="gameCount">0</span>)</h2>
+    <div class="card" style="padding-top:6px;padding-bottom:6px"><div id="gameList"></div></div>
+    <p class="note" id="gameNote"></p>
+  </section>
+
+  <section class="tabpanel" id="tab2">
+    <h2 class="sec">자금 · 한도</h2>
+    <div class="card" id="bankrollCard"></div>
+    <h2 class="sec">진행 중 투표권 (<span id="liveCount">0</span>)</h2>
+    <div id="liveTickets"></div>
+    <h2 class="sec">정산 완료 (<span id="settledCount">0</span>)</h2>
+    <div id="settledTickets"></div>
+  </section>
+
+  <section class="tabpanel" id="tab3">
+    <h2 class="sec">실전 요약</h2>
+    <div class="card" id="liveSummary"></div>
+    <h2 class="sec">관찰 후보 (Paper Tracking)</h2>
+    <div class="card" id="paperSummary"></div>
+    <h2 class="sec">세그먼트별 성적 (표본 <span id="segTarget">30</span>경기 목표)</h2>
+    <div class="card" id="segList"></div>
+    <h2 class="sec">CLV · ROI</h2>
+    <div class="card" id="clvChart"></div>
+    <p class="note">표본이 30경기에 못 미치면 적중률·ROI는 참고만 해. CLV(마감 라인 승률)가 먼저 쌓여야 해.</p>
+  </section>
+</main>
+<script>
+// ---- embedded fallback (sample proto-data.json, 2026-11-29 20:42) ----
+const FALLBACK_DATA = {"meta":{"round":"260141","round_label":"프로토 승부식 141회차","total_games_count":47,"generated_at":"2026-11-29T20:42:00+09:00","next_update_at":"2026-11-29T21:45:00+09:00","update_schedule":["08:30","21:45","22:45","경기종료"],"data_status":"ok","data_source_note":"베트맨 141회차 실측(18:50·19:15) + 해외 샤프 라인 대조","betting_deadline":"2026-11-29T23:00:00+09:00","tier_rules":{"tier_s":"verified_ev > 0% OR (line_diff >= 2.0 AND verified_ev >= -2.0%)","tier_a_single":"-5.0% <= verified_ev <= 0%","tier_a_parlay2":"-10.0% <= verified_ev < -2.0%","pass":"Below Tier A thresholds"}},"bankroll":{"balance":20000,"system_limit":100000,"system_used":73600,"system_remaining":26400,"personal_target":25000,"personal_used":40000,"today_settled_bet":33600,"today_settled_return":43600,"today_net_profit":10000,"balance_source":"베트맨 직접 확인","balance_checked_at":"2026-11-29T19:15:00+09:00"},"picks":[{"id":"pick_141_1","label":"1안 (진행 중)","combo_type":"2폴더","games":["6756","6813"],"selection_summary":"스페인 -14.5 승 (1.71) × 마이애미 +1.5 패 (1.74)","combined_odds":2.98,"recommended_stake":20000,"expected_payout":60000,"claimed_ev":-3.7,"verified_ev":-11.0,"tier":"Pass","tier_reason":"브리프 추정 EV -3.7%였으나 교차검증(마이애미 출처 혼재) 기준 2폴더 -11%로 Pass 구간","verification_status":"corrected","correction_history":[{"original":"마이애미 +1.5 단일 +EV(+0.9%~+2.7%) · 조합 -3.7%","corrected":"해외 일부 소스 클리블랜드 -1.5 유지로 방향 미확정, 조합 검증 EV 약 -11%","source":"뮤즈 교차검증 (2026-11-29 17:43)","at":"2026-11-29T17:43:00+09:00"}],"key_variables":["스페인 아발데·프라디야·유스타 합류 vs 그리스 야니스·슬루카스 외 6명 결장","클리블랜드 모블리 Out · 마이애미 라인 출처 혼재(방향 미확정)"],"reasons":["스페인 최정예 12인 vs 그리스 주전 6명 이탈","피너클 스페인 -16.0 대비 베트맨 -14.5 (1.5점 유리)","마이애미 10경기 8승 2패 상승세"],"copy_text_for_pickle":"6756 스페인 -14.5 (1.71) × 6813 마이애미 +1.5 (1.74) · 20,000원","deadline":"2026-11-29T23:00:00+09:00","price_checked_at":"2026-11-29T17:27:00+09:00"},{"id":"pick_141_2","label":"분산안 (진행 중)","combo_type":"2폴더","games":["6756","6829"],"selection_summary":"스페인 -14.5 승 (1.71) × 포틀랜드 -8.5 승 (1.69)","combined_odds":2.89,"recommended_stake":10000,"expected_payout":29000,"claimed_ev":-11.0,"verified_ev":-11.0,"tier":"Pass","tier_reason":"포틀랜드 2점 유리하나 저배당(1.69)으로 2폴더 합산 EV -11.0%","verification_status":"corrected","correction_history":[{"original":"최근 맞대결 두 자릿수 승 5회","corrected":"2025-11-12 경기 125-117(+8점) 정정 → 두 자릿수 승 4회","source":"뮤즈 교차검증","at":"2026-11-29T17:43:00+09:00"}],"key_variables":["포틀랜드 홈 5승 2패·3연승 vs 뉴올리언스 최근 10경기 2승 8패","그리스 저득점 템포 늪 농구 시 스페인 핸디 커버 리스크"],"reasons":["해외 -10.5 대비 베트맨 -8.5 (2.0점 유리 기준점)","마이애미 변수 완전 분리된 분산 조합","스페인 + 포틀랜드 양쪽 팩트체크 완료"],"copy_text_for_pickle":"6756 스페인 -14.5 (1.71) × 6829 포틀랜드 -8.5 (1.69) · 10,000원","deadline":"2026-11-29T23:00:00+09:00","price_checked_at":"2026-11-29T17:27:00+09:00"},{"id":"pick_141_3","label":"단폴 역배 ① (진행 중)","combo_type":"단폴","games":["6735"],"selection_summary":"아스널 vs 맨체스터 시티 무 (3.45)","combined_odds":3.45,"recommended_stake":5000,"expected_payout":17250,"claimed_ev":-9.1,"verified_ev":-9.1,"tier":"Pass","tier_reason":"단폴 가능 역배 소액 재미 픽 (공정 26.4%, 맨시티 승 -20.1% 대비 무승부 -9.1% 압도적 유리)","verification_status":"verified","correction_history":[],"key_variables":["아스널 사카·수비멘디 Out, 라야 불투명","최근 맞대결 5경기 중 3무, 양팀 직전 2연속 무승부"],"reasons":["베트맨 3.45 vs 해외 3.60 (맨시티 승 3.20 대비 훨씬 유리)","단폴(한경기) 가능 종목"],"copy_text_for_pickle":"6735 아스널 vs 맨시티 무 (3.45) · 5,000원","deadline":"2026-11-29T23:00:00+09:00","price_checked_at":"2026-11-29T19:10:00+09:00"},{"id":"pick_141_4","label":"단폴 역배 ② (진행 중)","combo_type":"단폴","games":["6840"],"selection_summary":"골든스테이트 vs LA 클리퍼스 패 (2.03)","combined_odds":2.03,"recommended_stake":5000,"expected_payout":10150,"claimed_ev":-11.2,"verified_ev":-11.2,"tier":"Pass","tier_reason":"단폴 가능 부상 변수 픽 (골스 주전 4명 Out)","verification_status":"verified","correction_history":[],"key_variables":["골스 커리·버틀러·포르징기스·무디 4명 Out","골스 최근 9경기 넷 레이팅 -14.1"],"reasons":["단폴(한경기) 가능 종목","주전 대거 결장에 따른 홈팀 전력 급감"],"copy_text_for_pickle":"6840 골스 vs 클리퍼스 패 (2.03) · 5,000원","deadline":"2026-11-29T23:00:00+09:00","price_checked_at":"2026-11-29T18:50:00+09:00"}],"candidates":[{"game_no":"6756","sport":"농구","league":"FIBA 월드컵 예선","matchup":"스페인 vs 그리스","start_time":"2026-11-30T02:00:00+09:00","deadline":"2026-11-29T23:00:00+09:00","single_eligible":false,"filter_reason":"브리프 shortlist + 스캔 상위 후보 (피너클 대비 1.5점 유리)","betman_odds":{"market":"핸디캡 -14.5","home":1.71,"away":1.79},"overseas_odds":{"source":"Pinnacle","line":"-16.0","fair_prob_home":0.557},"line_diff":1.5,"line_direction":"confirmed","claimed_ev":-4.8,"verified_ev":-4.8,"tier":"Tier A","verification_status":"verified","price_checked_at":"2026-11-29T17:27:00+09:00"},{"game_no":"6813","sport":"농구","league":"NBA","matchup":"클리블랜드 vs 마이애미","start_time":"2026-11-30T05:30:00+09:00","deadline":"2026-11-29T23:00:00+09:00","single_eligible":false,"filter_reason":"브리프 shortlist (라인 괴리 소스 혼재)","betman_odds":{"market":"핸디캡 -1.5","home":1.74,"away":1.74},"overseas_odds":{"source":"DraftKings/BetMGM","line":"소스별 -1.5 방향 혼재","fair_prob_away":0.535},"line_diff":3.0,"line_direction":"방향 미확정","claimed_ev":1.5,"verified_ev":-6.9,"tier":"Pass","verification_status":"corrected","price_checked_at":"2026-11-29T17:27:00+09:00"},{"game_no":"6829","sport":"농구","league":"NBA","matchup":"포틀랜드 vs 뉴올리언스","start_time":"2026-11-30T08:00:00+09:00","deadline":"2026-11-29T23:00:00+09:00","single_eligible":false,"filter_reason":"브리프 shortlist + 라인 괴리 2점+","betman_odds":{"market":"핸디캡 -8.5","home":1.69,"away":1.79},"overseas_odds":{"source":"FanDuel","line":"-10.5","fair_prob_home":0.553},"line_diff":2.0,"line_direction":"confirmed","claimed_ev":-6.5,"verified_ev":-6.5,"tier":"Pass","verification_status":"corrected","price_checked_at":"2026-11-29T18:02:00+09:00"},{"game_no":"6735","sport":"축구","league":"EPL","matchup":"아스널 vs 맨체스터 시티","start_time":"2026-11-30T01:30:00+09:00","deadline":"2026-11-29T23:00:00+09:00","single_eligible":true,"filter_reason":"수동 추가 (단폴 역배 스캔)","betman_odds":{"market":"승무패","home":1.78,"draw":3.45,"away":3.2},"overseas_odds":{"source":"bet365","home":1.95,"draw":3.6,"away":3.8,"fair_prob_draw":0.264},"line_diff":0.0,"line_direction":"confirmed","claimed_ev":-9.1,"verified_ev":-9.1,"tier":"Pass","verification_status":"verified","price_checked_at":"2026-11-29T19:10:00+09:00"},{"game_no":"6840","sport":"농구","league":"NBA","matchup":"골든스테이트 vs LA 클리퍼스","start_time":"2026-11-30T10:30:00+09:00","deadline":"2026-11-29T23:00:00+09:00","single_eligible":true,"filter_reason":"수동 추가 (단폴 부상 변수)","betman_odds":{"market":"승패","home":1.54,"away":2.03},"overseas_odds":{"source":"DraftKings","fair_prob_away":0.437},"line_diff":0.0,"line_direction":"confirmed","claimed_ev":-11.2,"verified_ev":-11.2,"tier":"Pass","verification_status":"verified","price_checked_at":"2026-11-29T18:50:00+09:00"},{"game_no":"6801","sport":"농구","league":"NBA","matchup":"샌안토니오 vs 보스턴","start_time":"2026-11-30T05:00:00+09:00","deadline":"2026-11-29T23:00:00+09:00","single_eligible":false,"filter_reason":"스캔 상위 후보 (해외 +4.5 대비 +5.5, 로빈슨 결장 보류)","betman_odds":{"market":"핸디캡 -5.5","home":1.74,"away":1.7},"overseas_odds":{"source":"DraftKings","line":"-4.5","fair_prob_away":0.515},"line_diff":1.0,"line_direction":"confirmed","claimed_ev":-12.4,"verified_ev":-12.4,"tier":"Pass","verification_status":"verified","price_checked_at":"2026-11-29T17:27:00+09:00"}],"games":[{"game_no":"6735","sport":"축구","league":"EPL","matchup":"아스널 vs 맨체스터 시티","start_time":"2026-11-30T01:30:00+09:00","single_eligible":true,"odds_summary":"1.78 / 3.45 / 3.20"},{"game_no":"6756","sport":"농구","league":"FIBA","matchup":"스페인 vs 그리스 (-14.5)","start_time":"2026-11-30T02:00:00+09:00","single_eligible":false,"odds_summary":"1.71 / 1.79"},{"game_no":"6801","sport":"농구","league":"NBA","matchup":"샌안토니오 vs 보스턴 (-5.5)","start_time":"2026-11-30T05:00:00+09:00","single_eligible":false,"odds_summary":"1.74 / 1.70"},{"game_no":"6813","sport":"농구","league":"NBA","matchup":"클리블랜드 vs 마이애미 (-1.5)","start_time":"2026-11-30T05:30:00+09:00","single_eligible":false,"odds_summary":"1.74 / 1.74"},{"game_no":"6829","sport":"농구","league":"NBA","matchup":"포틀랜드 vs 뉴올리언스 (-8.5)","start_time":"2026-11-30T08:00:00+09:00","single_eligible":false,"odds_summary":"1.69 / 1.79"},{"game_no":"6840","sport":"농구","league":"NBA","matchup":"골든스테이트 vs LA 클리퍼스","start_time":"2026-11-30T10:30:00+09:00","single_eligible":true,"odds_summary":"1.54 / 2.03"}],"tickets":[{"ticket_no":"C20A-FA9A-9619-D4C0","purchased_at":"2026-11-29T19:12:19+09:00","summary":"6735 아스널 vs 맨시티 무 (단폴)","odds":3.45,"stake":5000,"expected_payout":17250,"status":"발매중","next_kickoff":"2026-11-30T01:30:00+09:00","source":"베트맨 직접 확인"},{"ticket_no":"9202-FE03-D721-D0A0","purchased_at":"2026-11-29T17:35:00+09:00","summary":"6756 스페인 -14.5 × 6813 마이애미 +1.5","odds":3.0,"stake":20000,"expected_payout":60000,"status":"발매중","next_kickoff":"2026-11-30T02:00:00+09:00","source":"베트맨 직접 확인"},{"ticket_no":"AA02-FBC6-5739-D360","purchased_at":"2026-11-29T17:46:00+09:00","summary":"6756 스페인 -14.5 × 6829 포틀랜드 -8.5","odds":2.9,"stake":10000,"expected_payout":29000,"status":"발매중","next_kickoff":"2026-11-30T02:00:00+09:00","source":"베트맨 직접 확인"},{"ticket_no":"9202-FBDB-1601-D0C0","purchased_at":"2026-11-29T19:14:24+09:00","summary":"6840 골스 vs 클리퍼스 패 (단폴)","odds":2.03,"stake":5000,"expected_payout":10150,"status":"발매중","next_kickoff":"2026-11-30T10:30:00+09:00","source":"베트맨 직접 확인"},{"ticket_no":"F202-EAAA-F711-D250","purchased_at":"2026-11-29T13:32:50+09:00","summary":"6619 삼성생명 +1.5 × 6623 도로공사 -1.5","odds":2.1,"stake":8600,"expected_payout":0,"status":"적중안됨","next_kickoff":"2026-11-29T16:00:00+09:00","source":"베트맨 직접 확인"},{"ticket_no":"921A-DE55-5771-DAC0","purchased_at":"2026-11-29T09:44:00+09:00","summary":"6502 시카고 231.5 언더","odds":1.75,"stake":10000,"expected_payout":17500,"status":"적중","next_kickoff":"2026-11-29T09:00:00+09:00","source":"베트맨 직접 확인"},{"ticket_no":"9A02-D9B2-7741-DEF0","purchased_at":"2026-11-29T09:31:00+09:00","summary":"6514 휴스턴 -12.5 승","odds":1.74,"stake":15000,"expected_payout":26100,"status":"적중","next_kickoff":"2026-11-29T09:00:00+09:00","source":"베트맨 직접 확인"}],"stats":{"target_sample_per_segment":30,"target_sample_total":100,"live_summary":{"settled_count":3,"wins":2,"losses":1,"hit_rate":0.667,"total_staked":33600,"total_return":43600,"roi_pct":29.8},"paper_summary":{"tracked_count":5,"pending_count":5,"wins":0,"losses":0,"hit_rate":null},"segments":[{"key":"gap_2plus","label":"해외 괴리 2점+","samples":2,"wins":1,"losses":0,"pending":1,"hit_rate":1.0,"clv_beat_rate":1.0,"roi_pct":74.0},{"key":"gap_1_to_1_5","label":"해외 괴리 1~1.5점","samples":3,"wins":0,"losses":0,"pending":3,"hit_rate":null,"clv_beat_rate":0.67,"roi_pct":null},{"key":"same_line","label":"동일 라인 (변수 승부)","samples":4,"wins":1,"losses":1,"pending":2,"hit_rate":0.5,"clv_beat_rate":0.25,"roi_pct":-6.0},{"key":"nba_handi","label":"NBA 핸디캡","samples":5,"wins":1,"losses":0,"pending":4,"hit_rate":1.0,"clv_beat_rate":0.8,"roi_pct":74.0},{"key":"nba_ou","label":"NBA 언오버","samples":2,"wins":1,"losses":0,"pending":1,"hit_rate":1.0,"clv_beat_rate":1.0,"roi_pct":75.0},{"key":"low_odds_trap","label":"초저배당 함정(1.01~1.20)","samples":1,"wins":0,"losses":1,"pending":0,"hit_rate":0.0,"clv_beat_rate":0.0,"roi_pct":-100.0}]}};
+
+// ---- helpers ----
+const $ = s => document.querySelector(s);
+const fmt = n => (n==null||isNaN(n)) ? "—" : Math.round(n).toLocaleString("ko-KR");
+const fmtWon = n => fmt(n) + "원";
+const evTxt = v => (v==null) ? "—" : (v>0?"+":"") + v.toFixed(1) + "%";
+const evCls = v => (v==null) ? "" : (v>0 ? "pos" : "neg");
+function parseKST(iso){ return new Date(iso); }
+function fmtDT(iso){ const d=parseKST(iso); return (d.getMonth()+1)+"/"+d.getDate()+" "+String(d.getHours()).padStart(2,"0")+":"+String(d.getMinutes()).padStart(2,"0"); }
+function timeAgo(iso){
+  const ms = Date.now() - parseKST(iso).getTime();
+  if(ms<0) return "방금";
+  const m = Math.floor(ms/60000);
+  if(m<1) return "방금";
+  if(m<60) return m+"분 전";
+  const h = Math.floor(m/60);
+  if(h<24) return h+"시간 전";
+  return Math.floor(h/24)+"일 전";
+}
+function tierBadge(t){
+  if(t==="Tier S") return '<span class="badge tierS">Tier S · 주력</span>';
+  if(t==="Tier A") return '<span class="badge tierA">Tier A · 관찰/소액</span>';
+  return '<span class="badge tierPass">Pass · 쉼</span>';
+}
+function verBadge(s){
+  if(s==="verified") return '<span class="badge verified">확인됨</span>';
+  if(s==="corrected") return '<span class="badge corrected">정정됨</span>';
+  return '<span class="badge unverified">미확인</span>';
+}
+function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+
+// ---- state ----
+let DATA = null;
+let usingFallback = false;
+const stakeStore = JSON.parse(localStorage.getItem("proto_stakes")||"{}");
+function getStake(p){ return stakeStore[p.id] || p.recommended_stake; }
+function setStake(p, v){
+  v = Math.max(1000, Math.min(100000, Math.round(v/1000)*1000));
+  stakeStore[p.id]=v; localStorage.setItem("proto_stakes", JSON.stringify(stakeStore));
+  return v;
+}
+function getPersonalTarget(){
+  const v = localStorage.getItem("proto_personal_target");
+  return v ? parseInt(v,10) : (DATA && DATA.bankroll ? DATA.bankroll.personal_target : 25000);
+}
+function setPersonalTarget(v){
+  v = Math.max(5000, Math.min(100000, Math.round(v/1000)*1000));
+  localStorage.setItem("proto_personal_target", String(v));
+  renderBankroll();
+}
+
+// ---- data load (stale-while-revalidate) ----
+async function loadData(){
+  try{
+    const r = await fetch("./proto-data.json", {cache:"no-store"});
+    if(!r.ok) throw new Error("http "+r.status);
+    const j = await r.json();
+    if(!j || !j.meta) throw new Error("bad json");
+    DATA = j; usingFallback = false;
+  }catch(e){
+    DATA = FALLBACK_DATA; usingFallback = true;
+  }
+  renderAll();
+  startCountdown();
+}
+
+// ---- render ----
+function renderAll(){
+  const m = DATA.meta, b = DATA.bankroll;
+  $("#roundLabel").textContent = (m.round_label||"프로토 승부식") + " · 전체 " + (m.total_games_count||"—") + "경기";
+  const fb = $("#freshBadge");
+  if(usingFallback){
+    fb.classList.add("offline"); fb.classList.remove("stale");
+    $("#freshText").textContent = "로컬 샘플 데이터 · " + timeAgo(m.generated_at) + " 생성";
+  }else{
+    const mins = (Date.now() - parseKST(m.generated_at).getTime())/60000;
+    fb.classList.toggle("stale", mins>30);
+    fb.classList.remove("offline");
+    $("#freshText").textContent = timeAgo(m.generated_at) + " 갱신 · 다음 " + (m.next_update_at ? fmtDT(m.next_update_at) : "—");
+  }
+  $("#deadlineDate").textContent = "마감 " + fmtDT(m.betting_deadline);
+  renderPicks(); renderCandidates(); renderGames();
+  renderBankroll(); renderTickets(); renderStats();
+}
+
+function renderPicks(){
+  const picks = DATA.picks || [];
+  const hasSA = picks.some(p => p.tier==="Tier S" || p.tier==="Tier A");
+  const pb = $("#passBanner");
+  if(!hasSA && picks.length){
+    pb.style.display = "block";
+    // best available single candidate
+    const cands = (DATA.candidates||[]).slice().sort((a,b)=>(b.verified_ev||-99)-(a.verified_ev||-99));
+    const best = cands.find(c=>c.tier==="Tier A") || cands[0];
+    $("#passBest").textContent = best ? ("단일 최선: " + best.matchup + " · " + best.tier + " · 검증 EV " + evTxt(best.verified_ev)) : "";
+  }else{
+    pb.style.display = "none";
+  }
+  const wrap = $("#pickSwipe");
+  if(!picks.length){ wrap.innerHTML = '<div class="empty">추천 픽이 없어.</div>'; $("#pickDots").innerHTML=""; return; }
+  wrap.innerHTML = picks.map((p,i)=>{
+    const stake = getStake(p);
+    const payout = Math.round(stake * p.combined_odds / 10) * 10;
+    const corr = (p.correction_history||[]).map(c=>
+      '<div class="corr"><div class="o">원래: '+esc(c.original)+'</div><div class="c">정정: '+esc(c.corrected)+'</div><div class="src">'+esc(c.source||"")+(c.at?" · "+fmtDT(c.at):"")+'</div></div>'
+    ).join("");
+    return '<article class="card" data-pick="'+esc(p.id)+'">'
+      + '<div class="top"><div><div class="label">'+esc(p.label)+' · '+esc(p.combo_type)+'</div>'
+      + '<div class="sel">'+esc(p.selection_summary)+'</div></div>'
+      + '<div class="badges">'+tierBadge(p.tier)+verBadge(p.verification_status)+'</div></div>'
+      + '<div class="meta">'+esc(p.tier_reason||"")+'</div>'
+      + '<div class="evrow"><div><div class="lbl">주장 EV</div><b class="'+evCls(p.claimed_ev)+'">'+evTxt(p.claimed_ev)+'</b></div>'
+      + '<div><div class="lbl">검증 EV</div><b class="'+evCls(p.verified_ev)+'">'+evTxt(p.verified_ev)+'</b></div>'
+      + '<div><div class="lbl">배당</div><b class="mono">'+p.combined_odds.toFixed(2)+'배</b></div>'
+      + '<div><div class="lbl">가격 확인</div><b>'+fmtDT(p.price_checked_at)+'</b></div></div>'
+      + (p.key_variables && p.key_variables.length ? '<ul class="vars">'+p.key_variables.map(v=>'<li>'+esc(v)+'</li>').join("")+'</ul>' : "")
+      + (p.reasons && p.reasons.length ? '<ul class="reasons">'+p.reasons.map(v=>'<li>'+esc(v)+'</li>').join("")+'</ul>' : "")
+      + corr
+      + '<div class="stake"><button class="btn" data-act="minus" data-id="'+esc(p.id)+'">−</button>'
+      + '<div class="amt"><span data-stake="'+esc(p.id)+'">'+fmtWon(stake)+'</span><small>권장 '+fmtWon(p.recommended_stake)+'</small></div>'
+      + '<button class="btn" data-act="plus" data-id="'+esc(p.id)+'">+</button></div>'
+      + '<div class="payout"><span>예상 적중금</span><b data-payout="'+esc(p.id)+'">'+fmtWon(payout)+'</b></div>'
+      + '<button class="copybtn" data-copy="'+esc(p.copy_text_for_pickle||"")+'" data-id="'+esc(p.id)+'">피클에게 보낼 한 줄 복사</button>'
+      + '<div class="meta" style="margin-top:8px">마감 '+fmtDT(p.deadline)+' · 경기 '+esc((p.games||[]).join(" · "))+'</div>'
+      + '</article>';
+  }).join("");
+  $("#pickDots").innerHTML = picks.map((_,i)=>'<i class="'+(i===0?"on":"")+'"></i>').join("");
+  wrap.onscroll = ()=>{
+    const idx = Math.round(wrap.scrollLeft / (wrap.firstElementChild ? wrap.firstElementChild.offsetWidth+12 : 1));
+    document.querySelectorAll("#pickDots i").forEach((d,i)=>d.classList.toggle("on", i===idx));
+  };
+  // stepper + copy handlers
+  wrap.querySelectorAll("[data-act]").forEach(btn=>{
+    btn.onclick = ()=>{
+      const p = picks.find(x=>x.id===btn.dataset.id); if(!p) return;
+      const cur = getStake(p);
+      const nv = setStake(p, btn.dataset.act==="plus" ? cur+5000 : cur-5000);
+      const st = wrap.querySelector('[data-stake="'+p.id+'"]');
+      const po = wrap.querySelector('[data-payout="'+p.id+'"]');
+      if(st) st.textContent = fmtWon(nv);
+      if(po) po.textContent = fmtWon(Math.round(nv*p.combined_odds/10)*10);
+      const cp = wrap.querySelector('[data-copy][data-id="'+p.id+'"]');
+      if(cp) cp.dataset.copy = p.copy_text_for_pickle.replace(/· [\d,]+원$/, "· "+fmtWon(nv));
+    };
+  });
+  wrap.querySelectorAll(".copybtn").forEach(btn=>{
+    btn.onclick = async ()=>{
+      const txt = btn.dataset.copy;
+      try{ await navigator.clipboard.writeText(txt); }
+      catch(e){
+        const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select();
+        try{document.execCommand("copy");}catch(_){} ta.remove();
+      }
+      btn.classList.add("copied"); btn.textContent = "복사됨 ✓";
+      setTimeout(()=>{ btn.classList.remove("copied"); btn.textContent="피클에게 보낼 한 줄 복사"; }, 1800);
+    };
+  });
+}
+
+function renderCandidates(){
+  const cands = DATA.candidates || [];
+  $("#candCount").textContent = cands.length;
+  const el = $("#candList");
+  if(!cands.length){ el.innerHTML='<div class="empty">정밀 후보가 없어.</div>'; return; }
+  el.innerHTML = cands.map(c=>{
+    const odds = c.betman_odds || {};
+    const od = [odds.home, odds.draw, odds.away].filter(v=>v!=null).join(" / ");
+    const und = (c.line_direction && c.line_direction.indexOf("미확정")>=0)
+      ? '<span class="badge undetermined">방향 미확정</span>' : "";
+    return '<div class="rowitem"><div class="l"><div class="t">'+esc(c.game_no)+' · '+esc(c.matchup)+'</div>'
+      + '<div class="s">'+esc(c.sport)+' · '+esc(c.league)+' · '+fmtDT(c.start_time)+' 시작'+(c.single_eligible?" · 단폴 가능":"")+'</div>'
+      + '<div class="tagrow">'+tierBadge(c.tier)+verBadge(c.verification_status)+und
+      + '<span class="tag">'+esc(c.filter_reason||"")+'</span>'
+      + (c.line_diff ? '<span class="tag hl">라인 괴리 '+c.line_diff+'점</span>' : "")
+      + '</div></div>'
+      + '<div class="r"><div class="odds">'+esc(od)+'</div>'
+      + '<div class="ev '+evCls(c.verified_ev)+'">검증 EV '+evTxt(c.verified_ev)+'</div>'
+      + '<div class="s" style="font-size:11px;color:var(--faint)">가격 '+fmtDT(c.price_checked_at)+'</div></div></div>';
+  }).join("");
+}
+
+function renderGames(){
+  const games = DATA.games || [];
+  $("#gameCount").textContent = (DATA.meta.total_games_count||games.length);
+  const el = $("#gameList");
+  if(!games.length){ el.innerHTML='<div class="empty">경기 목록이 없어.</div>'; return; }
+  el.innerHTML = games.map(g=>'<div class="rowitem"><div class="l"><div class="t">'+esc(g.game_no)+' · '+esc(g.matchup)+'</div>'
+    + '<div class="s">'+esc(g.sport)+' · '+esc(g.league)+' · '+fmtDT(g.start_time)+(g.single_eligible?" · 단폴 가능":"")+'</div></div>'
+    + '<div class="r"><div class="odds">'+esc(g.odds_summary||"")+'</div></div></div>').join("");
+  const total = DATA.meta.total_games_count||0;
+  $("#gameNote").textContent = total>games.length
+    ? "이 샘플의 경기 목록은 정밀 수집 "+games.length+"경기만 담고 있어. 전체 "+total+"경기는 다음 JSON 푸시에서 채워질 예정이야."
+    : "";
+}
+
+function gaugeHTML(label, used, limit, unit){
+  const pctUsed = limit>0 ? Math.round(used/limit*100) : 0;
+  const over = used>limit;
+  const cls = over ? "over" : (pctUsed>=80 ? "warn" : "");
+  const width = Math.min(100, pctUsed);
+  return '<div style="margin-top:12px"><div style="display:flex;justify-content:space-between;font-size:13px"><span style="color:var(--muted)">'+label+'</span><b>'+(over?'<span class="over">'+pctUsed+'% 초과</span>':pctUsed+'%')+'</b></div>'
+    + '<div class="gauge"><div class="bar"><div class="fill '+cls+'" style="width:'+width+'%"></div></div>'
+    + '<div class="nums"><span>사용 <b>'+fmtWon(used)+'</b></span><span>한도 <b>'+fmtWon(limit)+'</b></span><span>남음 <b>'+fmtWon(Math.max(0,limit-used))+'</b></span></div></div></div>';
+}
+
+function renderBankroll(){
+  const b = DATA.bankroll;
+  const pt = getPersonalTarget();
+  const el = $("#bankrollCard");
+  el.innerHTML = '<div class="kv"><span class="k">예치금 잔액</span><span class="v mono">'+fmtWon(b.balance)+'</span></div>'
+    + '<div class="kv"><span class="k">잔액 출처</span><span class="v">'+esc(b.balance_source||"")+' · '+fmtDT(b.balance_checked_at)+'</span></div>'
+    + '<div class="kv"><span class="k">오늘 정산</span><span class="v '+(b.today_net_profit>=0?"good":"bad")+'">베팅 '+fmtWon(b.today_settled_bet)+' · 회수 '+fmtWon(b.today_settled_return)+' · 순익 '+(b.today_net_profit>=0?"+":"")+fmtWon(b.today_net_profit)+'</span></div>'
+    + gaugeHTML("회차 시스템 한도", b.system_used, b.system_limit)
+    + gaugeHTML("개인 목표 한도 (주간)", b.personal_used, pt)
+    + '<div style="margin-top:12px"><div style="font-size:12.5px;color:var(--muted);margin-bottom:6px">개인 목표 한도 변경 (앱 설정)</div>'
+    + '<div class="setrow"><input id="ptInput" type="number" step="1000" min="5000" max="100000" value="'+pt+'"><span style="font-size:13px;color:var(--muted)">원 / 주</span><button id="ptSave">저장</button></div>'
+    + '<div class="note">시스템 한도 100,000원은 회차당 베트맨 한도야. 개인 목표는 네가 정하는 주간 상한이야.</div></div>';
+  $("#ptSave").onclick = ()=>{
+    const v = parseInt($("#ptInput").value,10);
+    if(!isNaN(v)) setPersonalTarget(v);
+  };
+}
+
+function renderTickets(){
+  const tks = DATA.tickets || [];
+  const live = tks.filter(t=>t.status==="발매중");
+  const done = tks.filter(t=>t.status!=="발매중");
+  $("#liveCount").textContent = live.length;
+  $("#settledCount").textContent = done.length;
+  const html = t => {
+    const stCls = t.status==="적중" ? "hit" : (t.status==="적중안됨" ? "miss" : "live");
+    const stTxt = t.status==="적중" ? "적중" : (t.status==="적중안됨" ? "적중안됨" : "발매중");
+    const ret = t.status==="적중" ? fmtWon(t.expected_payout) : (t.status==="적중안됨" ? "0원" : "대기 중");
+    return '<div class="card ticket '+stCls+'"><div class="top"><div><div class="label mono" style="font-size:11.5px">'+esc(t.ticket_no)+'</div>'
+      + '<div class="sel" style="font-size:15px">'+esc(t.summary)+'</div></div>'
+      + '<span class="st '+stCls+'">'+stTxt+'</span></div>'
+      + '<div class="evrow"><div><div class="lbl">배당</div><b class="mono">'+t.odds.toFixed(2)+'배</b></div>'
+      + '<div><div class="lbl">베팅금</div><b class="mono">'+fmtWon(t.stake)+'</b></div>'
+      + '<div><div class="lbl">적중금</div><b class="mono">'+ret+'</b></div></div>'
+      + '<div class="meta">구매 '+fmtDT(t.purchased_at)+' · 다음 경기 '+fmtDT(t.next_kickoff)+' · 출처 '+esc(t.source||"")+'</div></div>';
+  };
+  $("#liveTickets").innerHTML = live.length ? live.map(html).join("") : '<div class="empty">진행 중인 투표권이 없어.</div>';
+  $("#settledTickets").innerHTML = done.length ? done.map(html).join("") : '<div class="empty">정산된 투표권이 없어.</div>';
+}
+
+function renderStats(){
+  const s = DATA.stats || {};
+  const live = s.live_summary || {}, paper = s.paper_summary || {};
+  const segs = s.segments || [];
+  $("#segTarget").textContent = s.target_sample_per_segment||30;
+  const hr = live.hit_rate!=null ? Math.round(live.hit_rate*1000)/10+"%" : "—";
+  const roi = live.roi_pct!=null ? (live.roi_pct>0?"+":"")+live.roi_pct.toFixed(1)+"%" : "—";
+  $("#liveSummary").innerHTML = '<div style="display:flex;justify-content:space-between;align-items:flex-end"><div><div class="bignum '+(live.roi_pct>=0?"":"")+'" style="color:'+(live.roi_pct>=0?"var(--teal)":"var(--coral)")+'">'+roi+'<small> ROI</small></div><div style="font-size:12.5px;color:var(--muted)">정산 '+live.settled_count+'건 · '+live.wins+'승 '+live.losses+'패 · 적중률 '+hr+'</div></div>'
+    + '<div style="text-align:right;font-size:12.5px;color:var(--muted)">베팅 '+fmtWon(live.total_staked)+'<br>회수 '+fmtWon(live.total_return)+'</div></div>'
+    + '<div class="note">실전 표본이 적어 ROI는 아직 의미가 작아. 아래 Paper Tracking이 주 학습 데이터야.</div>';
+  const phr = paper.hit_rate!=null ? Math.round(paper.hit_rate*1000)/10+"%" : "—";
+  $("#paperSummary").innerHTML = '<div class="statgrid">'
+    + '<div class="statcell"><div class="n">'+paper.tracked_count+'</div><div class="l">관찰 중 (대기 '+paper.pending_count+'건)</div></div>'
+    + '<div class="statcell"><div class="n">'+paper.wins+'승 '+paper.losses+'패</div><div class="l">적중률 '+phr+' · 아직 정산 없음</div></div></div>'
+    + '<div class="note">실전 구매가 드물어서, 관찰 후보를 종이에 적어두는 Paper Tracking이 학습의 본체야.</div>';
+  $("#segList").innerHTML = segs.length ? segs.map(g=>{
+    const target = s.target_sample_per_segment||30;
+    const pctS = Math.min(100, Math.round(g.samples/target*100));
+    const hr2 = g.hit_rate!=null ? Math.round(g.hit_rate*100)+"%": "—";
+    const roi2 = g.roi_pct!=null ? (g.roi_pct>0?"+":"")+g.roi_pct.toFixed(0)+"%" : "—";
+    const clv = g.clv_beat_rate!=null ? Math.round(g.clv_beat_rate*100)+"%" : "—";
+    return '<div style="padding:10px 0;border-bottom:1px solid var(--line)"><div style="display:flex;justify-content:space-between;font-size:13.5px"><b>'+esc(g.label)+'</b><span style="color:var(--muted)">표본 '+g.samples+'/'+target+' · '+g.wins+'승 '+g.losses+'패 · 대기 '+g.pending+'</span></div>'
+      + '<div class="gauge"><div class="bar"><div class="fill" style="width:'+pctS+'%"></div></div></div>'
+      + '<div style="display:flex;gap:16px;margin-top:6px;font-size:12.5px;color:var(--muted)"><span>적중률 <b style="color:var(--text)">'+hr2+'</b></span><span>CLV 승률 <b style="color:var(--text)">'+clv+'</b></span><span>ROI <b class="'+(g.roi_pct!=null&&g.roi_pct>=0?"pos":"neg")+'">'+roi2+'</b></span></div></div>';
+  }).join("") : '<div class="empty">세그먼트 데이터가 없어.</div>';
+  // CLV bar chart (CSS bars, no external lib so it works offline)
+  $("#clvChart").innerHTML = segs.length ? segs.map(g=>{
+    const clv = g.clv_beat_rate!=null ? Math.round(g.clv_beat_rate*100) : null;
+    const w = clv==null ? 0 : clv;
+    const bar = clv==null ? "background:var(--line)" : (clv>=67 ? "background:var(--teal)" : clv>=50 ? "background:var(--blue)" : "background:var(--coral)");
+    return '<div class="segbar"><div class="nm">'+esc(g.label)+'</div><div class="tr"><div class="fl" style="width:'+w+'%;'+bar+'"></div></div><div class="vl">'+(clv==null?"—":clv+"%")+'</div></div>';
+  }).join("") + '<div class="note">CLV 승률 = 마감 라인보다 유리한 가격에 산 비율. 50% 위면 라인을 이기고 있다는 뜻이야.</div>'
+    : '<div class="empty">CLV 데이터가 없어.</div>';
+}
+
+// ---- countdown ----
+let cdTimer = null;
+function startCountdown(){
+  if(cdTimer) clearInterval(cdTimer);
+  const dl = parseKST(DATA.meta.betting_deadline).getTime();
+  const box = $("#deadlineBox"), cd = $("#countdown"), banner = $("#deadlineBanner");
+  function tick(){
+    const diff = dl - Date.now();
+    if(diff<=0){
+      cd.textContent = "마감됨";
+      box.classList.add("done"); box.classList.remove("urgent");
+      banner.style.display = "none";
+      document.querySelectorAll(".copybtn").forEach(b=>{ b.disabled = true; b.textContent = "마감됨"; });
+      return;
+    }
+    const h = Math.floor(diff/3600000), m = Math.floor(diff%3600000/60000), s = Math.floor(diff%60000/1000);
+    cd.textContent = String(h).padStart(2,"0")+":"+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+    const minsLeft = diff/60000;
+    if(minsLeft<=60){
+      box.classList.add("urgent");
+      banner.style.display = "block";
+      const un = (DATA.picks||[]).filter(p=>p.tier==="Tier S"||p.tier==="Tier A").length;
+      $("#deadlineBannerText").textContent = "마감 " + Math.ceil(minsLeft) + "분 전 — 미구매 픽 " + (DATA.picks||[]).length + "개. 피클에게 전달할 건 지금 보내.";
+    }else{
+      box.classList.remove("urgent");
+      banner.style.display = "none";
+    }
+  }
+  tick(); cdTimer = setInterval(tick, 1000);
+}
+
+// ---- tabs ----
+document.querySelectorAll("nav.tabs button").forEach(b=>{
+  b.onclick = ()=>{
+    document.querySelectorAll("nav.tabs button").forEach(x=>x.classList.remove("active"));
+    b.classList.add("active");
+    document.querySelectorAll(".tabpanel").forEach(p=>p.classList.remove("active"));
+    document.getElementById(b.dataset.tab).classList.add("active");
+    window.scrollTo({top:0});
+  };
+});
+
+// ---- service worker ----
+if("serviceWorker" in navigator){
+  window.addEventListener("load", ()=>{
+    navigator.serviceWorker.register("./sw.js").catch(()=>{});
+  });
+}
+
+loadData();
+</script>
+</body>
+</html>
