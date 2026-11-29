@@ -363,6 +363,10 @@ function injuryText(e){
   });
   return txt.replace(/\u0001(\d+)\u0002/g, (m,k) => "<strong>" + toks[+k] + "</strong>");
 }
+function setDetailLabel(btn, open){
+  const lbl = btn.querySelector("span:not(.ch)");
+  if(lbl) lbl.textContent = open ? "상세 분석 접기" : "상세 분석 보기 (결장·해외추세)";
+}
 function detailHTML(p){
   const d = p.analysis_detail;
   if(!d) return "";
@@ -547,10 +551,12 @@ function renderPicks(){
         box.style.maxHeight = "0px";
         box.classList.remove("open");
         btn.setAttribute("aria-expanded", "false");
+        setDetailLabel(btn, false);
       }else{
         box.style.maxHeight = box.scrollHeight + "px";
         box.classList.add("open");
         btn.setAttribute("aria-expanded", "true");
+        setDetailLabel(btn, true);
       }
     };
   });
