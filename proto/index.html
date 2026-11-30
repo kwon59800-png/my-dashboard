@@ -1593,8 +1593,13 @@ function protoGamesList(){
   });
   return rows.sort((a, b) => a.ts - b.ts);
 }
+function teamBadgeFallback(name, size){
+  const n = String(name || "").replace(/\s+/g, "").replace(/\([^)]*\)/g, "");
+  return '<span class="tb fb s' + size + '" style="background:#233451"><span class="ti">' + esc(n.slice(0, 2)) + '</span></span>';
+}
 function protoCard(g){
-  const names = splitTeams(g.matchup);
+  const raw = splitTeams(g.matchup).map(s => s.replace(/\s*\([^)]*\)\s*$/, "").trim());
+  const names = [raw[0] || "—", raw[1] || "—"];
   const lineM = String(g.matchup || "").match(/\(([^)]*)\)\s*$/);
   const line = lineM ? lineM[1] : "";
   const ts = new Date(g.start_time).getTime();
@@ -1603,9 +1608,9 @@ function protoCard(g){
   return '<button type="button" class="sb proto' + (pre ? "" : " live") + '" data-gno="' + esc(g.game_no) + '">'
     + '<div class="sbh"><span class="lg">' + esc(g.league || g.sport || "프로토") + '</span>'
     + '<span class="gno">' + esc(g.game_no) + '</span>'
-    + '<span class="stt' + (pre ? "" : " live") + '">' + (pre ? (fmtDT(g.start_time) + " " + fmtHM(g.start_time) + " 예정") : "진행 · 스코어 미연동") + '</span></div>'
-    + '<div class="sbt">' + (t0 ? teamBadgeHtml(t0, {size:22}) : "") + '<span class="nm">' + esc(names[0]) + '</span></div>'
-    + '<div class="sbt">' + (t1 ? teamBadgeHtml(t1, {size:22}) : "") + '<span class="nm">' + esc(names[1]) + '</span></div>'
+    + '<span class="stt' + (pre ? "" : " live") + '">' + (pre ? (fmtDT(g.start_time) + " 예정") : "진행 · 스코어 미연동") + '</span></div>'
+    + '<div class="sbt">' + (t0 ? teamBadgeHtml(t0, {size:22}) : teamBadgeFallback(names[0], 22)) + '<span class="nm">' + esc(names[0]) + '</span></div>'
+    + '<div class="sbt">' + (t1 ? teamBadgeHtml(t1, {size:22}) : teamBadgeFallback(names[1], 22)) + '<span class="nm">' + esc(names[1]) + '</span></div>'
     + '<div class="sbf"><span>' + (line ? '라인 <b>' + esc(line) + '</b> · ' : '') + '베트맨 <b>' + esc(g.odds_summary || "—") + '</b></span>'
     + '<span class="go">탭 → 상세</span></div>'
     + '</button>';
