@@ -1411,8 +1411,22 @@ function findEventForGameNo(gno){
 }
 // ── v15: 내가 배팅한 경기만 골라내는 매칭 ──
 function ticketShort(t){
-  return String((t && t.summary) || "").replace(/^\s*\d{3,5}\s*/, "").replace(/\s*\([^)]*\)\s*/g, " ")
-    .replace(/\s+/g, " ").trim();
+  const s = String(typeof t === "string" ? t : ((t && t.summary) || ""));
+  return s.replace(/\([^)]*\)/g, " ").replace(/\s+/g, " ").trim().replace(/^\d{3,5}\s+/, "");
+}
+// 이 경기에 걸린 다리만 뽑아 짧게 — 조합 티켓이면 해당 경기 선택만
+function evBetLabel(ev, bets){
+  if(!bets || !bets.length) return "";
+  if(bets.length > 1) return "내 배팅 " + bets.length + "건";
+  const t = bets[0];
+  const lg = String(ev.lg).toLowerCase();
+  const names = [ev.home.abbr, ev.away.abbr].map(a => String(a).toUpperCase());
+  const picks = [];
+  String(t.summary || "").split(/\s*×\s*/).forEach(leg => {
+    const teams = extractTeams(leg);
+    if(teams.some(x => x.lg === lg && names.indexOf(String(x.abbr).toUpperCase()) >= 0)) picks.push(ticketShort(leg));
+  });
+  return picks.length ? picks.join(" + ") : ticketShort(t);
 }
 function findEventForTicket(t){
   if(!t || !LIVE.length) return null;
@@ -1552,7 +1566,7 @@ function sbRow(ev, side){
 function sbCard(ev, bets){
   const mine = !!(bets && bets.length);
   const cls = "sb" + (mine ? " mine" : "") + (ev.state === "in" ? " live" : (ev.state === "post" ? " fin" : " pre"));
-  const betTxt = mine ? (bets.length > 1 ? "내 배팅 " + bets.length + "건" : ticketShort(bets[0])) : "";
+  const betTxt = mine ? evBetLabel(ev, bets) : "";
   const stCls = ev.state === "in" ? " live" : (ev.state === "post" ? " fin" : "");
   return '<button type="button" class="' + cls + '" data-ev="' + esc(ev.id) + '" data-elg="' + esc(ev.lg) + '">'
     + '<div class="sbh"><span class="lg">' + esc(ev.lg) + '</span>'
