@@ -1826,30 +1826,49 @@ function myTeams(){
   (DATA.games || []).forEach(g => add(extractTeams(g.matchup)));
   return out;
 }
-function eventHasTeams(ev, teams){
-  const lg = String(ev.lg || "").toLowerCase();
-  return teams.some(t => t.lg === lg && (String(t.abbr).toUpperCase() === String(ev.home.abbr).toUpperCase()
-    || String(t.abbr).toUpperCase() === String(ev.away.abbr).toUpperCase()));
+/* v18 — 라이브 스코어 매칭: 한 팀이 아니라 홈·원정 두 팀이 모두 맞고,
+   경기 시각도 해당 경기 기준 ±18시간 안에 있어야 스코어를 붙인다.
+   (어제·다른 날 같은 팀 경기 스코어가 내일 경기 카드에 붙던 오매칭 차단) */
+const LIVE_MATCH_WINDOW = 18 * 3600 * 1000;
+function eventTimeMs(ev){
+  const t = new Date(ev && ev.date ? ev.date : "").getTime();
+  return isFinite(t) ? t : NaN;
+}
+function matchupPair(matchup){
+  const t = splitTeams(matchup);
+  const a = findTeamByName(t[0]), b = findTeamByName(t[1]);
+  if(!a || !b || a.lg !== b.lg) return null;
+  return {lg:a.lg, key:[String(a.abbr).toUpperCase(), String(b.abbr).toUpperCase()].sort().join("|"), teams:[a, b]};
+}
+function eventMatchesPair(ev, pair, refMs){
+  if(!ev || !pair) return false;
+  if(String(ev.lg).toLowerCase() !== pair.lg) return false;
+  const key = [String(ev.home.abbr).toUpperCase(), String(ev.away.abbr).toUpperCase()].sort().join("|");
+  if(key !== pair.key) return false;                      /* 두 팀 모두 일치해야 함 */
+  if(!isFinite(refMs)) return false;                      /* 경기 시각 근거 없는 매칭은 하지 않음 */
+  const t = eventTimeMs(ev);
+  return isFinite(t) && Math.abs(t - refMs) <= LIVE_MATCH_WINDOW;
 }
 function eventScoreText(ev){
   return ev.away.abbr + " " + ev.away.score + " : " + ev.home.score + " " + ev.home.abbr;
 }
-function findEventForTeams(names){
-  const teams = extractTeams(names).filter(t => t.lg === "nba" || t.lg === "epl");
-  if(!teams.length || !LIVE.length) return null;
-  let best = null, bestHit = 0;
+function findEventForTeams(matchup, refTime){
+  const pair = matchupPair(matchup);
+  if(!pair || !LIVE.length) return null;
+  const ref = (refTime == null || refTime === "") ? NaN : new Date(refTime).getTime();
+  if(!isFinite(ref)) return null;
+  let best = null, bestD = Infinity;
   LIVE.forEach(ev => {
-    const lg = ev.lg.toLowerCase();
-    let hit = 0;
-    teams.forEach(t => { if(t.lg === lg && (t.abbr === ev.home.abbr || t.abbr === ev.away.abbr)) hit++; });
-    if(hit > bestHit){ bestHit = hit; best = ev; }
+    if(!eventMatchesPair(ev, pair, ref)) return;
+    const d = Math.abs(eventTimeMs(ev) - ref);
+    if(d < bestD){ bestD = d; best = ev; }
   });
   return best;
 }
 function findEventForGameNo(gno){
   const c = (DATA.candidates || []).filter(x => String(x.game_no) === String(gno))[0];
   if(!c) return null;
-  return findEventForTeams(c.matchup);
+  return findEventForTeams(c.matchup, c.start_time);
 }
 // ── v15: 내가 배팅한 경기만 골라내는 매칭 ──
 function ticketShort(t){
@@ -1886,13 +1905,15 @@ function findEventForTicket(t){
       if(a === String(ev.home.abbr).toUpperCase() || a === String(ev.away.abbr).toUpperCase()) hit++;
     });
     if(!hit) return;
-    // 두 팀이 다 걸리면 그 경기로 확정. 한 팀만 걸리면 킥오프 시각이 가까운 경우에만 인정(다른 경기 오매칭 방지)
+    // 두 팀이 다 걸려도 경기 날짜가 다르면 제외(전날 같은 팀 경기 오매칭).
+    // 한 팀만 걸리면 킥오프 시각이 ±18시간 안일 때만 인정한다.
     let score = hit * 10;
-    if(hit === 1){
-      if(!isFinite(kick)) return;
+    if(isFinite(kick)){
       const d = Math.abs(new Date(ev.date).getTime() - kick);
-      if(!isFinite(d) || d > 20 * 3600 * 1000) return;
+      if(!isFinite(d) || d > LIVE_MATCH_WINDOW) return;
       score -= d / (2 * 3600 * 1000);
+    } else if(hit < 2){
+      return;
     }
     if(score > bestScore){ bestScore = score; best = ev; }
   });
@@ -2025,7 +2046,15 @@ function applyLiveBadges(){
       const t = (DATA.tickets || []).filter(x => String(x.ticket_no) === id)[0];
       if(t) ev = findEventForTicket(t);
     }
-    if(!ev){ slot.innerHTML = ""; return; }
+    if(!ev){
+      /* v18 — 매칭된 라이브 경기가 없으면 후보 경기의 예정 시각만 표시(다른 날 스코어를 붙이지 않음) */
+      if(kind === "cand"){
+        const c = (DATA.candidates || []).filter(x => String(x.game_no) === id)[0];
+        slot.innerHTML = (c && c.start_time)
+          ? '<span class="cand-live pre">예정 · ' + esc(fmtDT(c.start_time)) + '</span>' : "";
+      } else slot.innerHTML = "";
+      return;
+    }
     const cls = (kind === "cand" ? "cand-live" : "tk-live") + (ev.state === "post" ? " post" : (ev.state === "pre" ? " pre" : ""));
     let txt = "";
     if(ev.state === "in") txt = '<b>● ' + esc(ev.detail || "진행") + '</b> ' + esc(eventScoreText(ev));
@@ -3279,18 +3308,14 @@ function injuriesFor(gameNo, matchup){
 function openMatch(gameNo){
   const c = (DATA.candidates || []).filter(x => String(x.game_no) === String(gameNo))[0];
   if(!c) return;
-  matchCtx = {c:c, ev:findEventForTeams(c.matchup)};
+  matchCtx = {c:c, ev:findEventForTeams(c.matchup, c.start_time)};
   renderMatchBody();
   openSheet("matchSheet");
 }
 function openMatchByEvent(ev){
   if(!ev) return;
-  const c = (DATA.candidates || []).filter(x => {
-    const teams = extractTeams(x.matchup);
-    return teams.some(t => t.lg === String(ev.lg).toLowerCase()
-      && (String(t.abbr).toUpperCase() === String(ev.home.abbr).toUpperCase()
-        || String(t.abbr).toUpperCase() === String(ev.away.abbr).toUpperCase()));
-  })[0];
+  const c = (DATA.candidates || []).filter(x =>
+    eventMatchesPair(ev, matchupPair(x.matchup), new Date(x.start_time).getTime()))[0];
   if(c){ openMatch(c.game_no); return; }
   matchCtx = {c:null, ev:ev};
   renderMatchBody();
