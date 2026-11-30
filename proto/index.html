@@ -150,6 +150,21 @@ main{max-width:672px; margin:0 auto; padding:4px 14px 0}
 .pk-why{display:flex; align-items:center; gap:8px; margin-top:4px; min-height:20px}
 .pk-why-t{flex:1; min-width:0; font-size:11.5px; color:#9aa3b2; line-height:1.4; word-break:keep-all;
   display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+/* v21 — 경기 시작 시각 배지 */
+.ktag{display:inline-flex; align-items:center; gap:4px; flex:0 0 auto; padding:2px 6px; border-radius:6px;
+  font-size:10px; font-weight:800; letter-spacing:-.02em; white-space:nowrap; font-variant-numeric:tabular-nums;
+  color:#9FE9FF; background:rgba(56,189,248,.10); border:1px solid rgba(56,189,248,.30)}
+.ktag::before{content:""; width:3px; height:3px; border-radius:50%; background:#38BDF8; flex:0 0 auto}
+.ktag.dl{color:#FFC46B; background:rgba(255,176,32,.10); border-color:rgba(255,176,32,.32)}
+.ktag.dl::before{background:#FFB020}
+.pk-kick{display:flex; align-items:center; flex-wrap:wrap; gap:5px; margin-top:5px}
+.cand-why{font-size:11px; color:#9aa3b2; line-height:1.4; word-break:keep-all; margin:1px 0 6px;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
+.cand-meta .ktag{font-size:9.5px; padding:1px 5px}
+.tk-kick{display:flex; flex-wrap:wrap; gap:5px; margin-top:5px}
+.msched{display:flex; justify-content:center; flex-wrap:wrap; gap:6px; margin:2px 0 10px}
+.gsep{color:#4F5F79; margin:0 5px}
+.msec .mp.strong{color:#eef3ff; font-weight:700}
 .pk-more{flex:0 0 auto; height:20px; padding:0 6px; border-radius:6px; border:1px solid var(--line2); background:#152039;
   color:#aeb6c6; font-size:10.5px; font-weight:800; white-space:nowrap}
 .pk-more[aria-expanded="true"]{color:var(--acc); border-color:rgba(255,176,32,.45); background:rgba(255,176,32,.08)}
@@ -1389,6 +1404,23 @@ function dtParts(iso){
 }
 function fmtDT(iso){ const p = dtParts(iso); return p ? (parseInt(p.month,10) + "/" + parseInt(p.day,10) + " " + p.hour + ":" + p.minute) : "—"; }
 function fmtHM(iso){ const p = dtParts(iso); return p ? (p.hour + ":" + p.minute) : "—"; }
+/* v21 — 경기 시작 시각을 날짜·요일까지 한 덩어리로: "12/1(화) 10:00" */
+function kickLabel(iso){
+  const p = dtParts(iso); if(!p) return "";
+  let wd = "";
+  try{ wd = new Intl.DateTimeFormat("ko-KR",{timeZone:KST,weekday:"short"}).format(new Date(iso)).replace("요일",""); }catch(e){ wd = ""; }
+  return parseInt(p.month,10) + "/" + parseInt(p.day,10) + (wd ? "(" + wd + ")" : "") + " " + p.hour + ":" + p.minute;
+}
+function kickBadge(iso, opt){
+  const t = kickLabel(iso); if(!t) return "";
+  const o = opt || {};
+  return '<span class="ktag' + (o.deadline ? ' dl' : '') + '">' + (o.noPrefix ? '' : '경기 ') + esc(t) + '</span>';
+}
+function kickRow(start, deadline){
+  const a = kickBadge(start); if(!a) return "";
+  const b = (deadline && String(deadline) !== String(start)) ? kickBadge(deadline, {deadline:true, noPrefix:false}).replace("경기 ", "마감 ") : "";
+  return a + b;
+}
 function esc(s){ return String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
 function stripOdds(s){ return String(s==null?"":s).replace(/\s*\([0-9.]+\)/g,"").replace(/\s+/g," ").trim(); }
 
@@ -2350,6 +2382,7 @@ function detailParts(p){
   }
   inj = Array.isArray(inj) ? inj : [];
   const secs = [];
+  if(d.matchup) secs.push('<div class="sec2"><div class="sh">경기 분석</div><div class="p">' + esc(d.matchup) + '</div></div>');
   if(inj.length){
     secs.push('<div class="sec2"><div class="sh">결장 · 포함</div>' + inj.map(e => {
       const st = INJ_LABEL[e.state] ? e.state : "note";
@@ -2729,7 +2762,7 @@ function renderPicks(){
     const isUp = tierKind(p.tier) === "upset";
     const odds = Number(p.combined_odds) || 0;
     const pts = keyPoints(p);
-    const why = pts[0] || "";
+    const why = p.summary || pts[0] || "";
     const fp = (p.fair_win_prob != null) ? Number(p.fair_win_prob) : null;
     const ev = (p.verified_ev != null) ? Number(p.verified_ev) : null;
     const tag = (isUp && fp != null)
@@ -2743,6 +2776,7 @@ function renderPicks(){
       +   '<div class="pk-nums"><span class="pk-odds mono">' + odds.toFixed(2) + '배</span>' + tag + '</div>'
       + '</div>'
       + '<div class="pk-title segtext">' + formatPickBadgeHtml(p.selection_summary) + '</div>'
+      + '<div class="pk-kick">' + kickRow(p.kickoff || p.start_time, p.deadline) + '</div>'
       + '<div class="pk-why"><span class="pk-why-t">' + esc(why) + '</span>' + dt.btn + '</div>'
       + dt.panel
       + '<div class="pk-buy">'
@@ -2944,8 +2978,9 @@ function renderCandidates(){
     const ld = Math.abs(Number(c.line_diff) || 0);
     const oc = ld >= 1.5 && c.line_direction === "confirmed";
     const evTxt2 = (c.verified_ev != null) ? "EV " + evTxt(c.verified_ev) : "";
-    const sub = [c.league || c.sport, fmtDT(c.start_time)].filter(Boolean).join(" · ")
+    const sub = [c.league || c.sport].filter(Boolean).join(" · ")
       + (c.single_eligible ? " · 단폴" : "");
+    const note = (c.analysis && c.analysis.summary) ? c.analysis.summary : "";
     const cells = opts.map(o => {
       const on = SLIP.some(x => x.game_no === o.game_no && x.side === o.side);
       return '<button type="button" class="ob' + (on ? " on" : "") + '" data-ck="' + esc(o.ck) + '" data-game="' + esc(o.game_no) + '" data-side="' + esc(o.side) + '">'
@@ -2957,8 +2992,8 @@ function renderCandidates(){
     return '<div class="cand" data-game="' + esc(c.game_no) + '">'
       + '<div class="cand-hd">'
       +   '<div class="cand-mt">'
-      +     '<div class="cand-meta"><span class="mt">' + esc(sub).replace(/ · /g, '<span class="sp">·</span>')
-      +       (oc && evTxt2 ? '<span class="sp">·</span>' + esc(evTxt2) : '') + '</span>'
+      +     '<div class="cand-meta"><span class="mt">' + esc(sub).replace(/ · /g, '<span class="sp">·</span>') + '</span>'
+      +       kickBadge(c.kickoff || c.start_time, {noPrefix:true})
       +       '<button type="button" class="cdet" data-act="match" aria-label="' + esc(c.matchup) + ' 비교">비교</button></div>'
       +     '<button type="button" class="cand-tm tmline first" data-act="match" aria-label="' + esc(c.matchup) + ' 상세">'
       +       teamBadgeHtml(teams[0], {size:18}) + '<span class="nm">' + esc(teams[0]) + '</span>' + formSlot(teams[0])
@@ -2970,6 +3005,7 @@ function renderCandidates(){
       +   '</div>'
       +   tagHtml
       + '</div>'
+      + (note ? '<div class="cand-why">' + esc(note) + '</div>' : '')
       + '<div class="ob-grid ' + (opts.length >= 3 ? "c3" : "c2") + '">' + cells + '</div>'
       + '</div>';
   }).join("");
@@ -3018,7 +3054,7 @@ function renderGames(){
     const sum = (!cells && g.odds_summary) ? '<div class="o mono">' + esc(g.odds_summary) + '</div>' : "";
     return '<div class="gwrap"><div class="grow"><div style="min-width:0">'
       + '<div class="t">' + esc(gamesTeamTitle(g)) + ' ' + gamesLineHtml(g) + '</div>'
-      + '<div class="s">' + esc(g.league || g.sport || "") + ' · ' + fmtDT(g.start_time) + (g.single_eligible ? " · 단폴" : "") + '</div></div>'
+      + '<div class="s">' + kickBadge(g.kickoff || g.start_time) + '<span class="gsep">·</span>' + esc(g.league || g.sport || "") + (g.single_eligible ? " · 단폴" : "") + '</div></div>'
       + sum + '</div>' + cells + '</div>';
   }).join("");
   el.querySelectorAll(".ob").forEach(b => {
@@ -3195,6 +3231,7 @@ function renderTickets(){
     return '<div class="tk ' + cls + '" data-ticket="' + esc(t.ticket_no) + '"><div class="tkrow"><span class="tno mono">' + esc(t.ticket_no) + '</span>'
       + '<span class="st ' + cls + '">' + txt + '</span></div>'
       + '<div class="tks segtext">' + formatPickBadgeHtml(t.summary, {size:"sm"}) + '</div>'
+      + '<div class="tk-kick">' + kickBadge(t.kickoff || t.next_kickoff) + '</div>'
       + '<div class="liveSlot" data-slot="ticket:' + esc(t.ticket_no) + '"></div>'
       + '<div class="tkn"><span>배당<b>' + Number(t.odds||0).toFixed(2) + '배</b></span>'
       + '<span>베팅<b>' + fmtWon(t.stake) + '</b></span>'
@@ -3390,7 +3427,7 @@ function renderMatchBody(){
   const scCls = ev ? (ev.state === "in" ? " live" : (ev.state === "post" ? " fin" : "")) : "";
   const scoreHtml = s => (s && s.score !== "" && s.score != null && !(ev && ev.state === "pre")) ? '<div class="sc' + scCls + '">' + esc(s.score) + '</div>' : '';
   const midTxt = ev ? (ev.state === "in" ? (ev.detail || "진행") : (ev.state === "post" ? "종료" : fmtHM(ev.date) + " 예정"))
-    : (c && c.start_time ? fmtDT(c.start_time) : "예정");
+    : (c && c.start_time ? kickLabel(c.start_time) + " 시작" : "예정");
   const midCls = ev ? (ev.state === "in" ? "" : (ev.state === "post" ? " post" : " pre")) : " pre";
 
   let html = '<div class="mhero">'
@@ -3401,6 +3438,15 @@ function renderMatchBody(){
     + '<div class="mteam">' + teamBadgeHtml(t1 || names[1], {size:42})
     +   '<div class="nm">' + esc(names[1]) + '</div>' + formSlot(names[1]) + scoreHtml(s1) + '</div>'
     + '</div>';
+  if(c){
+    html += '<div class="msched">' + kickRow(c.kickoff || c.start_time, c.deadline) + '</div>';
+    const an = c.analysis || {};
+    if(an.summary || an.matchup){
+      html += '<div class="msec"><div class="sh"><span>분석</span>경기 구도</div>'
+        + (an.summary ? '<div class="mp strong">' + esc(an.summary) + '</div>' : '')
+        + (an.matchup ? '<div class="mp">' + esc(an.matchup) + '</div>' : '') + '</div>';
+    }
+  }
 
   const hasDraw = !!(c && c.betman_odds && c.betman_odds.draw != null);
   const hasTot = !!(c && c.betman_odds && c.betman_odds.draw == null && (c.betman_odds.over != null || c.betman_odds.under != null));
@@ -3459,7 +3505,12 @@ function renderMatchBody(){
       + (c.weather.checked_at ? ' · ' + esc(dtParts(c.weather.checked_at) ? fmtDT(c.weather.checked_at) : c.weather.checked_at) + ' 확인' : '') + '</div>';
     html += '</div>';
 
-    const inj = injuriesFor(c.game_no, c.matchup);
+    const inj = (function(){
+      const a = injuriesFor(c.game_no, c.matchup);
+      if(a.length) return a;
+      const an = c.analysis || {};
+      return Array.isArray(an.injuries) ? an.injuries : [];
+    })();
     if(inj.length){
       html += '<div class="msec"><div class="sh"><span>부상</span>결장 · 포함</div>'
         + inj.map(e => {
@@ -3472,6 +3523,8 @@ function renderMatchBody(){
 
     const trend = [], form = [];
     if(c.trend_note) trend.push(c.trend_note);
+    if(c.analysis && c.analysis.overseas_trend && trend.indexOf(c.analysis.overseas_trend) < 0) trend.push(c.analysis.overseas_trend);
+    if(c.analysis && c.analysis.recent_form) form.push(c.analysis.recent_form);
     (DATA.picks || []).forEach(p => {
       if((p.games || []).map(String).indexOf(String(c.game_no)) < 0) return;
       const d = p.analysis_detail || {};
