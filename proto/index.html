@@ -915,28 +915,225 @@ body{background:radial-gradient(1100px 520px at 50% -14%,#0B1A30 0%,#08101E 44%,
 /* ── 팀 엠블럼 이니셜: 2글자 한글도 원 안에 들어오게 ── */
 .tb .ti{font-size:.5em; letter-spacing:-.03em; white-space:nowrap}
 .tb .ti.k2{font-size:.42em; letter-spacing:-.07em; font-weight:900}
+/* ==========================================================================
+   ✨ v17 — 상단 히어로(오로라 모션) · 글래스 하이라이트 카드 · 적재적소 모션
+   · 모든 모션은 transform / opacity 만 사용 (60fps)
+   · body.hdr-min = 스크롤 시 히어로 카드가 접힌 압축 상태
+   ========================================================================== */
+
+/* ── 히어로 셸 ── */
+.hdr.hero{position:sticky; top:0; z-index:30; overflow:hidden; padding-top:max(10px, env(safe-area-inset-top));
+  background:linear-gradient(180deg,#0A1628 0%,#091221 48%,#070D19 100%);
+  border-bottom:1px solid #182742; box-shadow:0 16px 36px -30px rgba(0,0,0,.95);
+  -webkit-backdrop-filter:none; backdrop-filter:none}
+/* 오로라: 블러 필터 대신 방사형 그라데이션 + transform 만 (GPU 합성) */
+.hdr.hero .aura{position:absolute; inset:0; z-index:0; pointer-events:none; overflow:hidden}
+.hdr.hero .aura i{position:absolute; display:block; border-radius:50%; will-change:transform,opacity}
+.hdr.hero .aura .a1{width:300px; height:300px; left:-84px; top:-152px;
+  background:radial-gradient(circle at 50% 50%,rgba(56,189,248,.52) 0%,rgba(56,189,248,.16) 42%,rgba(56,189,248,0) 72%);
+  animation:aurA 17s ease-in-out infinite alternate}
+.hdr.hero .aura .a2{width:340px; height:340px; right:-132px; top:-164px;
+  background:radial-gradient(circle at 50% 50%,rgba(156,140,255,.42) 0%,rgba(156,140,255,.12) 44%,rgba(156,140,255,0) 72%);
+  animation:aurB 23s ease-in-out infinite alternate}
+.hdr.hero .aura .a3{width:240px; height:240px; left:24%; top:-46px;
+  background:radial-gradient(circle at 50% 50%,rgba(79,209,197,.30) 0%,rgba(79,209,197,.08) 46%,rgba(79,209,197,0) 74%);
+  animation:aurC 29s ease-in-out infinite alternate}
+.hdr.hero .aura .ag{position:absolute; inset:0; border-radius:0;
+  background-image:linear-gradient(90deg,rgba(125,170,220,.055) 1px,transparent 1px),
+                   linear-gradient(0deg,rgba(125,170,220,.055) 1px,transparent 1px);
+  background-size:24px 24px; opacity:.6;
+  -webkit-mask-image:radial-gradient(130% 100% at 50% 0%,#000 0%,rgba(0,0,0,.4) 58%,transparent 100%);
+  mask-image:radial-gradient(130% 100% at 50% 0%,#000 0%,rgba(0,0,0,.4) 58%,transparent 100%)}
+@keyframes aurA{from{transform:translate3d(0,0,0) scale(1); opacity:.65} to{transform:translate3d(28px,16px,0) scale(1.16); opacity:1}}
+@keyframes aurB{from{transform:translate3d(0,0,0) scale(1.08); opacity:.5} to{transform:translate3d(-32px,20px,0) scale(.95); opacity:.92}}
+@keyframes aurC{from{transform:translate3d(-14px,4px,0) scale(.94); opacity:.38} to{transform:translate3d(20px,-12px,0) scale(1.18); opacity:.76}}
+
+.hdr.hero .hdr-in{position:relative; z-index:1; min-height:0; gap:0; padding:2px 14px 0}
+.hdr.hero .hrow-top{height:22px; align-items:center}
+.hdr.hero .hdr-r{gap:6px}
+.hdr.hero .kick{display:inline-flex; align-items:center; gap:5px; padding-left:1px;
+  font-size:9px; font-weight:800; letter-spacing:.16em; color:#7FA7D9; white-space:nowrap}
+.hdr.hero .kick::before{content:""; width:4px; height:4px; border-radius:50%; background:#38BDF8;
+  box-shadow:0 0 9px rgba(56,189,248,.95); animation:beat 2.6s ease-in-out infinite}
+.hdr.hero .rbtn{width:26px; height:26px; background:rgba(255,255,255,.06); border-color:rgba(125,170,220,.3); color:#D3E4FB;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
+.hdr.hero .rbtn:active{background:rgba(56,189,248,.16)}
+.hdr.hero .qbtn{height:26px; background:rgba(255,255,255,.05); border-color:rgba(125,170,220,.26); color:#BCD1EB;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.07)}
+.hdr.hero .qbtn .qm{background:rgba(56,189,248,.16); color:#D3ECFF; border:1px solid rgba(56,189,248,.3); box-sizing:border-box}
+
+/* ── 회차 타이포 (글자 스태거) ── */
+.hdr.hero .hrow-main{margin-top:1px; align-items:center}
+.hdr.hero .hdr-t{font-size:29px; line-height:1.08; letter-spacing:-.05em; color:#F4F8FF; font-weight:800; white-space:nowrap;
+  text-shadow:0 8px 26px rgba(56,189,248,.22)}
+.hdr.hero .hdr-t b{font-weight:800; color:#F4F8FF}
+.hdr.hero .hdr-t .num{display:inline-block; font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace; font-variant-numeric:tabular-nums}
+.hdr.hero .hdr-t .unit{font-size:13.5px; font-weight:800; color:#9CC6EE; margin-left:3px; letter-spacing:-.02em}
+.hdr.hero .hdr-t .ch{display:inline-block; animation:chUp .64s cubic-bezier(.34,1.56,.64,1) backwards;
+  animation-delay:calc(var(--i,0) * 44ms)}
+@keyframes chUp{from{opacity:0; transform:translate3d(0,16px,0)} to{opacity:1; transform:none}}
+
+/* ── 상태 칩 (쉬머 + 글로우) ── */
+.stchip{position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:4px; height:20px; padding:0 8px;
+  border-radius:999px; font-size:10px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; vertical-align:middle;
+  border:1px solid rgba(255,176,32,.44); background:rgba(255,176,32,.1); color:#FFD37A;
+  box-shadow:0 0 18px -8px rgba(255,176,32,.95)}
+.stchip i{flex:0 0 auto; width:5px; height:5px; border-radius:50%; background:#FFB020; box-shadow:0 0 7px #FFB020;
+  animation:beat 2s ease-in-out infinite}
+.stchip.go{border-color:rgba(79,209,197,.5); background:rgba(79,209,197,.12); color:#9FF3E8;
+  box-shadow:0 0 18px -8px rgba(79,209,197,.95)}
+.stchip.go i{background:#4FD1C5; box-shadow:0 0 7px #4FD1C5}
+.stchip::after{content:""; position:absolute; top:0; bottom:0; left:0; width:44%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.3),transparent);
+  transform:translate3d(-180%,0,0); animation:shine 5.4s ease-in-out infinite}
+@keyframes shine{0%,70%{transform:translate3d(-180%,0,0)} 86%,100%{transform:translate3d(340%,0,0)}}
+
+/* ── 글래스 하이라이트 카드 ── */
+.hdr.hero .hcard{position:relative; overflow:hidden; margin-top:7px; padding:9px 11px 10px; border-radius:16px;
+  background:linear-gradient(158deg,rgba(27,48,80,.78) 0%,rgba(13,23,41,.82) 58%,rgba(10,18,33,.88) 100%);
+  border:1px solid rgba(125,170,220,.2);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.075), 0 20px 44px -34px rgba(0,0,0,.95);
+  max-height:190px; opacity:1; transform:none;
+  transition:max-height .38s cubic-bezier(.22,.9,.3,1), opacity .22s ease, transform .36s cubic-bezier(.22,.9,.3,1),
+             margin-top .38s ease, padding-top .38s ease, padding-bottom .38s ease, border-color .3s ease}
+.hdr.hero .hcard::before{content:""; position:absolute; left:16px; right:16px; top:0; height:1px;
+  background:linear-gradient(90deg,transparent,rgba(120,205,255,.7),rgba(156,140,255,.5),transparent)}
+/* 카드 상단 테두리를 타고 흐르는 빛 한 줄 (GPU transform) */
+.hdr.hero .hcard::after{content:""; position:absolute; top:0; left:0; width:84px; height:1px; border-radius:1px;
+  background:linear-gradient(90deg,transparent,rgba(170,235,255,.95),transparent);
+  transform:translate3d(-90px,0,0); animation:beam 7.6s ease-in-out infinite; pointer-events:none}
+@keyframes beam{0%,58%{transform:translate3d(-90px,0,0); opacity:0} 66%{opacity:1} 86%,100%{transform:translate3d(370px,0,0); opacity:0}}
+body.hdr-min .hdr.hero .hcard{max-height:0; opacity:0; transform:translate3d(0,-10px,0); margin-top:0;
+  padding-top:0; padding-bottom:0; border-color:transparent; pointer-events:none}
+
+/* ── 카운트다운 (라이브 틱 · 펄스) ── */
+.hdr.hero .cdrow{display:flex; align-items:flex-end; justify-content:space-between; gap:10px}
+.hdr.hero .cdlab{display:inline-flex; align-items:center; gap:6px; padding-bottom:6px; white-space:nowrap;
+  font-size:10.5px; font-weight:700; color:#93A9C8; letter-spacing:-.01em}
+.hdr.hero .cddot{flex:0 0 auto; width:6px; height:6px; border-radius:50%; background:#4FD1C5;
+  box-shadow:0 0 10px rgba(79,209,197,.95); animation:beat 1.7s ease-in-out infinite}
+@keyframes beat{0%,100%{transform:scale(1); opacity:1} 50%{transform:scale(.6); opacity:.42}}
+.hdr.hero .cdbig{display:inline-flex; align-items:baseline; white-space:nowrap;
+  font-size:30px; line-height:1; font-weight:800; letter-spacing:-.055em; color:#FFC24D;
+  font-variant-numeric:tabular-nums; text-shadow:0 0 26px rgba(255,194,77,.3);
+  transition:color .3s ease, text-shadow .3s ease}
+.hdr.hero .cdbig b{font:inherit; letter-spacing:inherit}
+.hdr.hero .cdbig.urgent{color:#FF7C86; text-shadow:0 0 26px rgba(240,97,109,.5); animation:urgentPulse 1.7s ease-in-out infinite}
+@keyframes urgentPulse{0%,100%{transform:scale(1)} 50%{transform:scale(1.025)}}
+.hdr.hero .cdbig.done{font-size:21px; color:#9FB0C9; text-shadow:none; animation:none}
+.hdr.hero .cdmeta{margin-top:5px; font-size:10.5px; font-weight:600; color:#8196B5; letter-spacing:-.005em;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.hdr.hero .cd.mini{display:none; align-items:center; gap:4px; font-size:14px; font-weight:800; color:#FFC24D;
+  letter-spacing:-.05em; white-space:nowrap; font-variant-numeric:tabular-nums}
+.hdr.hero .cd.mini .ic{font-size:10px; opacity:.7; display:flex}
+.hdr.hero .cd.mini b{font:inherit; letter-spacing:inherit}
+.hdr.hero .cd.mini.urgent{color:#FF7C86}
+.hdr.hero .cd.mini.done{font-size:12px; color:#9FB0C9}
+body.hdr-min .hdr.hero .cd.mini{display:inline-flex}
+body.hdr-min .hdr.hero .hrow-main{min-height:34px}
+
+/* ── 4지표 스트립 (헤더 안) ── */
+.hdr.hero .slate{grid-template-columns:1.06fr 1fr .96fr 1.14fr; gap:5px; margin-top:8px}
+.hdr.hero .sl{padding:6px 7px 7px; border-radius:10px; min-width:0;
+  background:rgba(255,255,255,.05); border:1px solid rgba(125,170,220,.17);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.05); animation:slUp .52s cubic-bezier(.22,.9,.3,1) backwards}
+.hdr.hero .sl:nth-child(1){animation-delay:.08s}
+.hdr.hero .sl:nth-child(2){animation-delay:.15s}
+.hdr.hero .sl:nth-child(3){animation-delay:.22s}
+.hdr.hero .sl:nth-child(4){animation-delay:.29s}
+@keyframes slUp{from{opacity:0; transform:translate3d(0,10px,0)} to{opacity:1; transform:none}}
+.hdr.hero .sl::after{width:40px; height:40px; right:-16px; top:-16px}
+.hdr.hero .sl .k{font-size:9px; gap:3px; color:#8CA4C6; overflow:hidden; text-overflow:ellipsis}
+.hdr.hero .sl .k .ico{width:10px; height:10px; opacity:.8}
+.hdr.hero .sl .v{font-size:15px; line-height:1.15; margin-top:2px; letter-spacing:-.045em; white-space:nowrap}
+.hdr.hero .sl .v small{font-size:8.5px; margin-left:1px}
+@media (max-width:339px){
+  .hdr.hero .sl .v{font-size:12.5px}
+  .hdr.hero .cdbig{font-size:26px}
+  .hdr.hero .hdr-t{font-size:25px}
+}
+
+/* ── MY BET 티커: 히어로 하단에 자연스럽게 이어짐 ── */
+.hdr.hero .ticker{position:relative; z-index:1; margin-top:7px;
+  background:linear-gradient(180deg,rgba(56,189,248,.09) 0%,rgba(56,189,248,.012) 100%);
+  border-top:1px solid rgba(56,189,248,.2); border-bottom:1px solid #17253C;
+  transition:margin-top .38s cubic-bezier(.22,.9,.3,1)}
+body.hdr-min .hdr.hero .ticker{margin-top:3px}
+.ltag:not(.off){animation:ltb 2.6s ease-in-out infinite}
+@keyframes ltb{0%,100%{box-shadow:0 0 0 0 rgba(240,97,109,0)} 50%{box-shadow:0 0 0 3px rgba(240,97,109,.08)}}
+
+/* ── 상태 스트립 ── */
+.status .in::before{content:""; flex:0 0 auto; width:5px; height:5px; border-radius:50%; background:#FFB020;
+  box-shadow:0 0 8px rgba(255,176,32,.85); animation:beat 2.4s ease-in-out infinite}
+
+/* ── 탭 전환 ── */
+.tabpanel.active{animation:tabIn .38s cubic-bezier(.22,.9,.3,1) both}
+@keyframes tabIn{from{opacity:0; transform:translate3d(0,12px,0)} to{opacity:1; transform:none}}
+
+/* ── 바텀시트 · 모달: 스프링 슬라이드 ── */
+.sheet{transition:transform .42s cubic-bezier(.16,1.04,.3,1), box-shadow .3s ease;
+  box-shadow:0 -22px 60px -30px rgba(0,0,0,.95)}
+.sheet.on{transform:none}
+.scrim{transition:opacity .3s ease}
+
+/* ── 터치 피드백 ── */
+.ob,.fbtn,.tkc,.send,.qs button,.rbtn,.qbtn,.lrbtn,.pill .pb,.sh-hd .x,.tabbar button{
+  transition:transform .13s cubic-bezier(.3,.8,.4,1), background-color .18s ease, color .18s ease,
+             border-color .18s ease, filter .18s ease}
+.ob:active,.fbtn:active,.tkc:active,.send:active,.qs button:active,.rbtn:active,.qbtn:active,
+.lrbtn:active,.pill .pb:active,.sh-hd .x:active,.tabbar button:active{transform:scale(.96)}
+.tabbar button:active{transform:scale(.94)}
+
+/* ── 스크롤 진입 스태거 (JS가 .rv 부여 + IO가 .in 토글) ── */
+.rv{opacity:0; transform:translate3d(0,16px,0);
+  transition:opacity .5s cubic-bezier(.22,.8,.3,1) var(--d,0ms), transform .56s cubic-bezier(.22,.85,.3,1) var(--d,0ms)}
+.rv:not(.in){will-change:opacity,transform}
+.rv.in{opacity:1; transform:none}
+
+@media (prefers-reduced-motion:reduce){
+  .hdr.hero .aura i,.hdr.hero .kick::before,.hdr.hero .cddot,.stchip::after,.stchip i,
+  .ltag:not(.off),.status .in::before{animation:none !important}
+  .hdr.hero .hdr-t .ch,.hdr.hero .sl,.tabpanel.active{animation:none !important}
+  .hdr.hero .cdbig.urgent{animation:none !important}
+  .rv{opacity:1 !important; transform:none !important; transition:none !important}
+  .sheet{transition:transform .2s ease}
+  .hdr.hero .hcard{transition:none}
+  .hdr.hero .hcard::after{animation:none; opacity:0}
+}
 </style>
 </head>
 <body>
 
-<header class="hdr">
+<header class="hdr hero" id="hdr">
+  <div class="aura" aria-hidden="true"><i class="a1"></i><i class="a2"></i><i class="a3"></i><i class="ag"></i></div>
   <div class="hdr-in">
-    <div class="hdr-row">
+    <div class="hdr-row hrow-top">
       <div class="hdr-l">
-        <span class="hdr-t">프로토 <b id="roundNo">—</b></span>
+        <span class="kick">프로토 승부식</span>
       </div>
       <div class="hdr-r">
-        <span class="cd mono" id="deadlineBox"><span class="ic" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.2V12l3.2 2.1"/></svg></span><b id="countdown">--:--:--</b></span>
-      </div>
-    </div>
-    <div class="hdr-row">
-      <div class="hdr-l">
-        <span class="hdr-s" id="roundSub">—</span>
-      </div>
-      <div class="hdr-r">
-        <button type="button" class="rbtn" id="refreshBtn" aria-label="새로고침" title="새로고침"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path d="M20.2 11.2a8.2 8.2 0 1 0-2.4 5.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M20.4 4.4v6.8h-6.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="rbtn" id="refreshBtn" aria-label="새로고침" title="새로고침"><svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true" focusable="false"><path d="M20.2 11.2a8.2 8.2 0 1 0-2.4 5.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M20.4 4.4v6.8h-6.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
         <button type="button" class="qbtn" id="basisBtn" aria-label="등급 기준 보기"><span class="qm">?</span>기준</button>
       </div>
+    </div>
+    <div class="hdr-row hrow-main">
+      <div class="hdr-l">
+        <span class="hdr-t"><b id="roundNo">—</b></span>
+        <span class="stchip pass" id="heroState"><i aria-hidden="true"></i><span id="heroStateTxt">관망</span></span>
+      </div>
+      <div class="hdr-r">
+        <span class="cd mini mono" id="deadlineMini" aria-hidden="true"><span class="ic" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" focusable="false"><circle cx="12" cy="12" r="8.4"/><path d="M12 7.2V12l3.2 2.1"/></svg></span><b id="countdownMini">--:--:--</b></span>
+      </div>
+    </div>
+    <div class="hcard" id="hcard">
+      <div class="cdwrap">
+        <div class="cdrow">
+          <span class="cdlab"><i class="cddot" aria-hidden="true"></i>발매 마감까지</span>
+          <span class="cdbig mono" id="deadlineBox"><b id="countdown">--:--:--</b></span>
+        </div>
+        <div class="cdmeta" id="roundSub">—</div>
+      </div>
+      <div class="slate" id="slateTiles" aria-label="오늘의 현황"></div>
     </div>
   </div>
   <div class="ticker" id="tickerBar" aria-label="내 배팅 실시간 스코어 티커">
@@ -951,8 +1148,6 @@ body{background:radial-gradient(1100px 520px at 50% -14%,#0B1A30 0%,#08101E 44%,
 
 <main>
   <section class="tabpanel active" id="tab1">
-    <div class="slate" id="slateTiles" aria-label="오늘의 현황"></div>
-
     <header class="sec" data-tone="teal">
       <div class="sec-hd">
         <i class="sec-bar" aria-hidden="true"></i><span class="sec-ic" aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 13.5h3.6L9 6.5l4 11 2.4-6.5H21"/></svg></span>
@@ -1987,6 +2182,7 @@ function renderLiveTab(){
   if(box){
     box.querySelectorAll("[data-gno]").forEach(b => { b.onclick = () => openGameInfo(b.dataset.gno); });
   }
+  queueReveal();
 }
 function syncLiveFilterUI(){
   document.querySelectorAll("#liveFilters [data-lf]").forEach(x => {
@@ -2028,6 +2224,7 @@ function switchTab(id){
     refreshLive(false);
   }
   try{ window.scrollTo({top:0}); }catch(e){}
+  queueReveal();
 }
 async function openLiveFromTicker(ev){
   switchTab("tab4");
@@ -2269,6 +2466,85 @@ async function refreshQuiet(){
   }catch(e){}
 }
 
+// ---- v17: 히어로 헤더 · 모션 ----
+const RM_QUERY = (typeof window.matchMedia === "function") ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+function reduceMotion(){ return !!(RM_QUERY && RM_QUERY.matches); }
+function setRoundText(txt){
+  const el = $("#roundNo"); if(!el) return;
+  const t = String(txt || "승부식");
+  if(el.dataset.txt === t) return;   /* 같은 회차면 재애니메이션 없음 */
+  el.dataset.txt = t;
+  const m = t.match(/^(\d+)([\s\S]*)$/);
+  const num = m ? m[1] : t, unit = m ? m[2] : "";
+  const chars = Array.prototype.map.call(num, (c, i) =>
+    '<span class="ch" style="--i:' + i + '">' + esc(c) + '</span>').join("");
+  el.innerHTML = '<span class="num">' + chars + '</span>' + (unit ? '<span class="unit">' + esc(unit) + '</span>' : "");
+}
+function fmtMDW(iso){
+  const d = new Date(iso);
+  if(!d || isNaN(d.getTime())) return "";
+  try{
+    const f = new Intl.DateTimeFormat("ko-KR", {timeZone:KST, month:"2-digit", day:"2-digit", weekday:"short"});
+    const o = {}; f.formatToParts(d).forEach(p => o[p.type] = p.value);
+    const wd = String(o.weekday || "").replace(/요일$/, "");
+    return (o.month || "") + "." + (o.day || "") + (wd ? "(" + wd + ")" : "");
+  }catch(e){ return ""; }
+}
+function renderStateChip(){
+  const el = $("#heroState"); if(!el) return;
+  const m = DATA.meta || {};
+  const picks = (DATA.picks || []).length;
+  const st = String(m.recommendation_state || "").toLowerCase();
+  const pass = st ? (st === "pass") : (picks === 0);
+  el.classList.toggle("pass", pass);
+  el.classList.toggle("go", !pass);
+  const t = $("#heroStateTxt");
+  if(t) t.textContent = (pass ? "관망" : "추천") + (picks ? " · 픽 " + picks : "");
+  el.title = pass ? (m.no_pick_banner || "관망") : "추천 픽 " + picks + "건";
+}
+
+/* 스크롤하면 히어로 카드가 접혀 상단은 v16처럼 압축 (경계 흔들림 방지 히스테리시스) */
+(function heroCollapse(){
+  let mini = false, raf = 0;
+  function apply(){
+    const y = window.pageYOffset || document.documentElement.scrollTop || 0;
+    if(!mini && y > 64){ mini = true; document.body.classList.add("hdr-min"); }
+    else if(mini && y < 18){ mini = false; document.body.classList.remove("hdr-min"); }
+  }
+  window.addEventListener("scroll", function(){
+    if(raf) return;
+    raf = requestAnimationFrame(function(){ raf = 0; apply(); });
+  }, {passive:true});
+  apply();
+})();
+
+/* 스크롤 진입 스태거: 새로 그려진 카드/섹션만 관붤 */
+let revealIO = null;
+const REVEAL_SEL = "main .sec, main .pick, main .mvc, main .cand, main .tk, main .card, main .lbar, main #liveBoard > *, main #liveProto > *";
+if(!reduceMotion() && ("IntersectionObserver" in window)){
+  revealIO = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){ e.target.classList.add("in"); revealIO.unobserve(e.target); }
+    });
+  }, {rootMargin:"0px 0px -6% 0px", threshold:0.06});
+}
+function queueReveal(){
+  if(!revealIO) return;
+  requestAnimationFrame(function(){
+    const els = document.querySelectorAll(REVEAL_SEL);
+    const counts = new Map();
+    for(let i = 0; i < els.length; i++){
+      const el = els[i];
+      if(el.classList.contains("rv")) continue;
+      el.classList.add("rv");
+      const p = el.parentElement || document.body;
+      const n = counts.get(p) || 0; counts.set(p, n + 1);
+      el.style.setProperty("--d", Math.min(n, 7) * 38 + "ms");
+      revealIO.observe(el);
+    }
+  });
+}
+
 // ---- render ----
 function renderAll(){
   renderHeader();
@@ -2279,6 +2555,7 @@ function renderAll(){
   renderLiveTab();
   applyLiveBadges();
   ensureForms();
+  queueReveal();
 }
 function renderSlate(){
   const el = $("#slateTiles");
@@ -2339,11 +2616,13 @@ function renderMovement(){
 }
 function renderHeader(){
   const m = DATA.meta || {};
-  $("#roundNo").textContent = roundNoText() || "승부식";
+  setRoundText(roundNoText() || "승부식");
   const sub = [];
-  if(m.total_games_count) sub.push(m.total_games_count + "경기");
-  if(m.betting_deadline) sub.push(fmtHM(m.betting_deadline) + " 마감");
-  $("#roundSub").textContent = sub.join(" · ");
+  if(m.betting_deadline) sub.push(fmtMDW(m.betting_deadline) + " " + fmtHM(m.betting_deadline) + " 마감");
+  if(m.total_games_count) sub.push(fmt(m.total_games_count) + "경기 발매");
+  const rs = $("#roundSub");
+  if(rs) rs.textContent = sub.join(" · ") || "—";
+  renderStateChip();
   renderStatus();
 }
 function renderStatus(){
@@ -2883,12 +3162,15 @@ function startCountdown(){
   if(cdTimer) clearInterval(cdTimer);
   const dl = DATA && DATA.meta && DATA.meta.betting_deadline ? new Date(DATA.meta.betting_deadline).getTime() : NaN;
   const box = $("#deadlineBox"), cd = $("#countdown");
+  const mini = $("#deadlineMini"), mcd = $("#countdownMini");
+  function paint(txt){ if(cd) cd.textContent = txt; if(mcd) mcd.textContent = txt; }
+  function mark(cls, on){ [box, mini].forEach(b => { if(b) b.classList.toggle(cls, on); }); }
   function tick(){
-    if(isNaN(dl)){ cd.textContent = "—"; return; }
+    if(isNaN(dl)){ paint("—"); return; }
     const diff = dl - Date.now();
     if(diff <= 0){
-      cd.textContent = "마감";
-      box.classList.add("done"); box.classList.remove("urgent");
+      paint("마감");
+      mark("done", true); mark("urgent", false);
       DEADLINE_PASSED = true;
       document.querySelectorAll(".send").forEach(b => { b.disabled = true; b.textContent = "마감됨"; });
       const cta = $("#slipSend");
@@ -2896,8 +3178,8 @@ function startCountdown(){
       return;
     }
     const h = Math.floor(diff/3600000), m = Math.floor(diff%3600000/60000), s = Math.floor(diff%60000/1000);
-    cd.textContent = String(h).padStart(2,"0") + ":" + String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0");
-    box.classList.toggle("urgent", diff <= 3600000);
+    paint(String(h).padStart(2,"0") + ":" + String(m).padStart(2,"0") + ":" + String(s).padStart(2,"0"));
+    mark("urgent", diff <= 3600000);
   }
   tick(); cdTimer = setInterval(tick, 1000);
 }
