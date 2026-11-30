@@ -1999,9 +1999,10 @@ function renderTicker(){
   if(bar) bar.classList.toggle("min", !evs.length);
   if(!evs.length){
     rail.classList.remove("rolling");
+    /* v17: 히어로 안에서 비어 보이지 않게 상태를 구분해 표시 */
     rail.innerHTML = '<span class="none">' + (LIVE_OK
       ? "★ 내 배팅 경기는 지금 스코어 피드에 없어 — 실시간 탭에서 확인"
-      : "내 배팅 스코어 확인 중…") + '</span>';
+      : (LIVE_AT ? "스코어 피드 연결 실패 — 상단 ⟳로 재시도" : "내 배팅 스코어 확인 중…")) + '</span>';
     return;
   }
   const phase = tickerPhase(rail);
