@@ -2438,7 +2438,7 @@ function swUpdateCheck(budget){
     if(!("serviceWorker" in navigator)) return resolve(false);
     let done = false;
     const finish = v => { if(done) return; done = true; resolve(v); };
-    setTimeout(() => finish(false), budget || 1500);
+    setTimeout(() => finish(false), budget || 1200);
     navigator.serviceWorker.getRegistration().then(reg => {
       if(!reg){ finish(false); return; }
       reg.addEventListener("updatefound", () => {
@@ -2464,7 +2464,7 @@ async function manualRefresh(){
   let updated = false, dataOk = false;
   try{
     const res = await Promise.all([
-      swUpdateCheck(1500),
+      swUpdateCheck(1200),
       fetchFreshData().then(() => { dataOk = true; }).catch(() => {}),
       (async () => { try{ await refreshLive(true); }catch(e){} })()
     ]);
