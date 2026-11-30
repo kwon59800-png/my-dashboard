@@ -2386,6 +2386,24 @@ function optsForGameNo(gno){
   const c = (DATA.candidates || []).filter(x => String(x.game_no) === String(gno))[0];
   return optsOf(c);
 }
+// 경기 목록 행 — 행에 적힌 라인(-2.5 등)과 같은 시장의 선택지를 고른다(승패 보당이 핸디 라인 밑에 붙지 않게)
+function optsForGameRow(g){
+  const title = String(g.matchup || "").replace(/\s*\(([+-]?\d+(?:\.\d+)?)\)\s*$/, "");
+  const all = (DATA.candidates || []).filter(x => String(x.matchup) === title);
+  if(!all.length) return {opts: [], c: null};
+  const mm = String(g.matchup || "").match(/\(([+-]?\d+(?:\.\d+)?)\)\s*$/);
+  if(mm){
+    const want = toNum(mm[1]);
+    const lineOf = c => {
+      const lr = String(((c.betman_odds || {}).market) || "").match(/([+-]?\d+(?:\.\d+)?)/);
+      return lr ? toNum(lr[1]) : null;
+    };
+    const pick = all.filter(c => lineOf(c) === want && /핸디/.test(String((c.betman_odds || {}).market || "")))[0]
+      || all.filter(c => lineOf(c) === want)[0];
+    if(pick) return {opts: optsOf(pick), c: pick};
+  }
+  return {opts: optsOf(all[0]), c: all[0]};
+}
 let FILTER = "all";
 const SLIP_STAKE_KEY = "proto_combo_stake";
 const PICK_STAKE_KEY = "proto_pick_stakes";
@@ -2972,8 +2990,8 @@ function gamesLineHtml(g){
   return mm ? chipTag("hc", '<span class="n">' + esc(mm[1]) + '</span>', "xs", false) : "";
 }
 function gameOddsCells(g){
-  // 경기 행은 그 경기번호를 실제로 쓰는 시장의 선택지만 보여준다(승패·핸디·언오버가 서로 덮이지 않게)
-  const opts = optsForGameNo(g.game_no);
+  // 경기 행은 그 행에 적힌 라인을 쓰는 시장의 선택지만 보여준다(승패·핸디·언오버가 서로 덮이지 않게)
+  const opts = optsForGameRow(g).opts;
   if(!opts.length) return "";
   return '<div class="ob-grid ' + (opts.length >= 3 ? "c3" : "c2") + '">' + opts.map(o => {
     const on = SLIP.some(x => x.game_no === o.game_no && x.side === o.side);
