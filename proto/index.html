@@ -2402,7 +2402,10 @@ function optsForGameRow(g){
       || all.filter(c => lineOf(c) === want)[0];
     if(pick) return {opts: optsOf(pick), c: pick};
   }
-  return {opts: optsOf(all[0]), c: all[0]};
+  // 라인이 맞는 시장이 없으면 숫자 라인이 없는 기본 시장(승패·승무패)을 쓴다 — 총득점 선택지가 핸디 라인 밑에 끼지 않게
+  const noLine = all.filter(c => !/\d/.test(String((c.betman_odds || {}).market || "")));
+  const base = noLine[0] || all[0];
+  return {opts: optsOf(base), c: base};
 }
 let FILTER = "all";
 const SLIP_STAKE_KEY = "proto_combo_stake";
