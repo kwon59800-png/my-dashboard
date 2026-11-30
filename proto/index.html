@@ -73,6 +73,15 @@ input{font-family:inherit}
 .qbtn .qm{display:inline-flex; align-items:center; justify-content:center; width:15px; height:15px; border-radius:50%;
   background:#22314F; color:#e5ecf8; font-size:10px; font-weight:900; line-height:1}
 .qbtn:active{background:#1A2942}
+.rbtn{display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; padding:0; flex:0 0 auto;
+  border-radius:99px; border:1px solid var(--line2); background:#131E36; color:#C7D3E6;
+  -webkit-tap-highlight-color:transparent; transition:background .15s ease, border-color .15s ease, color .15s ease}
+.rbtn svg{display:block; transform-origin:50% 50%}
+.rbtn:active{background:#1A2942}
+.rbtn.spin{color:var(--amber); border-color:rgba(255,176,32,.5)}
+.rbtn.spin svg{animation:rspin .7s linear infinite}
+@keyframes rspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){ .rbtn.spin svg{animation-duration:1.8s} }
 
 /* 1줄 상태 스트립 (주력 없음) */
 .status{max-width:672px; margin:0 auto; padding:0 14px}
@@ -604,6 +613,7 @@ button.tkc{cursor:pointer}
     </div>
     <div class="hdr-r">
       <span class="cd mono" id="deadlineBox"><span class="ic">⏱</span><b id="countdown">--:--:--</b></span>
+      <button type="button" class="rbtn" id="refreshBtn" aria-label="새로고침" title="새로고침"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path d="M20.2 11.2a8.2 8.2 0 1 0-2.4 5.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M20.4 4.4v6.8h-6.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       <button type="button" class="qbtn" id="basisBtn" aria-label="등급 기준 보기"><span class="qm">?</span>기준</button>
     </div>
   </div>
@@ -2410,6 +2420,82 @@ function renderMatchBody(){
     if(row) row.innerHTML = '<td>DraftKings</td><td colspan="' + spanCols + '" class="dim">경기 전 · 해외 배당 없음</td>';
   }
 }
+
+// ---- 새로고침 버튼: 데이터 강제 재조회 + SW(앱 버전) 업데이트 확인 ----
+async function fetchFreshData(){
+  const r = await fetch("./proto-data.json?ts=" + Date.now(), {cache:"no-store"});
+  if(!r.ok) throw new Error("http " + r.status);
+  const j = await r.json();
+  if(!j || !j.meta) throw new Error("bad json");
+  const keepY = window.scrollY;          // 새로고침해도 보던 위치를 유지한다
+  DATA = j; DEADLINE_PASSED = false;
+  renderAll(); startCountdown();
+  if(Math.abs(window.scrollY - keepY) > 4) window.scrollTo(0, keepY);
+}
+// 등록된 SW가 새 버전을 받아오는지 확인 — 예산(budget) 안에서만 기다린다.
+function swUpdateCheck(budget){
+  return new Promise(resolve => {
+    if(!("serviceWorker" in navigator)) return resolve(false);
+    let done = false;
+    const finish = v => { if(done) return; done = true; resolve(v); };
+    setTimeout(() => finish(false), budget || 1500);
+    navigator.serviceWorker.getRegistration().then(reg => {
+      if(!reg){ finish(false); return; }
+      reg.addEventListener("updatefound", () => {
+        const w = reg.installing || reg.waiting;
+        if(!w){ finish(true); return; }
+        if(w.state === "installed" || w.state === "activated"){ finish(true); return; }
+        w.addEventListener("statechange", () => {
+          if(w.state === "installed" || w.state === "activated") finish(true);
+        });
+        setTimeout(() => finish(true), 2200);
+      });
+      try{ Promise.resolve(reg.update()).catch(() => {}); }catch(e){}
+    }).catch(() => finish(false));
+  });
+}
+let refreshing = false;
+async function manualRefresh(){
+  if(refreshing) return;
+  refreshing = true;
+  const btn = document.getElementById("refreshBtn");
+  const t0 = Date.now();
+  if(btn){ btn.classList.add("spin"); btn.setAttribute("aria-busy", "true"); }
+  let updated = false, dataOk = false;
+  try{
+    const res = await Promise.all([
+      swUpdateCheck(1500),
+      fetchFreshData().then(() => { dataOk = true; }).catch(() => {}),
+      (async () => { try{ await refreshLive(true); }catch(e){} })()
+    ]);
+    updated = res[0] === true;
+  }catch(e){}
+  const wait = Math.max(0, 700 - (Date.now() - t0));
+  if(wait) await new Promise(r => setTimeout(r, wait));
+  if(btn){ btn.classList.remove("spin"); btn.removeAttribute("aria-busy"); }
+  refreshing = false;
+  if(updated){
+    try{ sessionStorage.setItem("proto_updated", "1"); }catch(e){}
+    showToast("새 버전이 있어요 — 화면을 새로 불러옵니다");
+    setTimeout(() => { try{ location.reload(); }catch(e){} }, 600);
+    return;
+  }
+  if(navigator.onLine === false){
+    showToast("오프라인이에요 — 저장된 화면을 보여드려요");
+    return;
+  }
+  showToast(dataOk ? "최신 데이터로 새로고침했어요" : "데이터를 못 받았어요 — 연결 확인 후 다시 눌러 주세요");
+}
+(function(){
+  const btn = document.getElementById("refreshBtn");
+  if(btn) btn.addEventListener("click", e => { e.preventDefault(); manualRefresh(); });
+  try{
+    if(sessionStorage.getItem("proto_updated")){
+      sessionStorage.removeItem("proto_updated");
+      window.addEventListener("load", () => setTimeout(() => showToast("새 버전으로 업데이트했어요"), 400));
+    }
+  }catch(e){}
+})();
 
 // ---- service worker ----
 if("serviceWorker" in navigator){
