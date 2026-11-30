@@ -1215,7 +1215,7 @@ body.hdr-min .hdr.hero .ticker{margin-top:3px}
           <span class="cnt" id="gameCount">0경기</span>
           <span class="ch" aria-hidden="true">▾</span>
         </div>
-        <span class="sub">회차 전체 목록 — 발매 마감 전 배당 확인</span>
+        <span class="sub"><span id="allgKick"></span>회차 전체 목록 — 발매 마감 전 배당 확인</span>
       </summary>
       <div class="body" id="gameList"></div>
     </details>
@@ -3059,6 +3059,12 @@ function renderGames(){
   const games = DATA.games || [];
   const total = (DATA.meta && DATA.meta.total_games_count) || games.length;
   $("#gameCount").textContent = total + "경기";
+  // v22 — 접힌 '전체 경기' 요약줄에도 첫 경기 시각을 바로 보이게
+  const agk = $("#allgKick");
+  if(agk){
+    const times = games.map(g => g.kickoff || g.start_time).filter(Boolean).sort();
+    agk.innerHTML = times.length ? kickBadge(times[0]) + '<span class="gsep">·</span>' : '';
+  }
   const el = $("#gameList");
   if(!games.length){ el.innerHTML = '<div class="empty">경기 목록이 없어.</div>'; return; }
   el.innerHTML = games.map(g => {
