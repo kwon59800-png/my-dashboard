@@ -2831,7 +2831,7 @@ function renderMatchBody(){
     }
   }else if(ev){
     html += '<div class="msec"><div class="sh"><span>스코어</span>' + esc(ev.lg) + ' · ' + esc(ev.detail || "") + '</div>'
-      + '<div class="mp">' + esc(eventScoreText(ev)) + ' · ' + fmtDT(ev.date) + ' ' + fmtHM(ev.date) + '</div></div>';
+      + '<div class="mp">' + esc(eventScoreText(ev)) + ' · ' + fmtDT(ev.date) + '</div></div>';
   }
 
   body.innerHTML = html;
