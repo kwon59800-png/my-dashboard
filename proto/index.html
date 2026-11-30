@@ -2888,6 +2888,11 @@ function candidateOptions(c){
   }else if(line != null && b.draw == null){
     push("home", home + " " + fmtL(line), c.game_no + " " + home + " " + fmtL(line), "handi");
     push("away", away + " " + fmtL(-line), c.game_no + " " + away + " " + fmtL(-line), "handi");
+  }else if(line != null && b.draw != null){
+    // 축구 3지선다 핸디(승·무·패) — 무는 '핸디 정확히 한 골 차' 선택지라 함께 보여줘야 한다
+    push("home", home + " " + fmtL(line), c.game_no + " " + home + " " + fmtL(line), "handi");
+    push("draw", "무", c.game_no + " " + c.matchup + " 무", "3way");
+    push("away", away + " " + fmtL(-line), c.game_no + " " + away + " " + fmtL(-line), "handi");
   }else{
     push("home", home + " 승", c.game_no + " " + c.matchup + " " + home + " 승", "2way");
     push("away", away + " 승", c.game_no + " " + c.matchup + " " + away + " 승", "2way");
