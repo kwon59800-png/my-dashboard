@@ -3127,7 +3127,9 @@ function drawMap(key, extraId){
       L.polyline(line2, { color:DAY[parseInt(state.mapFilter,10)].color, weight:3, opacity:.55, dashArray:'5,7' }).addTo(M.group);
     }
   }
-  if(pts.length) M.map.fitBounds(L.latLngBounds(pts).pad(0.18), { maxZoom:15 });
+  /* fitBounds는 애니메이션 없이 — 애니메이션이 도는 중에 특정 장소로 이동하면
+     끝나던 확대 애니메이션이 예전 화면으로 되돌리는 문제가 있었다 */
+  if(pts.length) M.map.fitBounds(L.latLngBounds(pts).pad(0.18), { maxZoom:15, animate:false });
   setTimeout(function(){ if(M.map) M.map.invalidateSize(); }, 80);
   setTimeout(function(){ if(M.map) M.map.invalidateSize(); }, 360);
 }
@@ -3173,8 +3175,11 @@ function focusSpot(id, scroll){
     M.map.invalidateSize();
     var mk = M.markers[id];
     if(mk){
-      M.map.setView([s.lat, s.lng], Math.max(M.map.getZoom(), 15), { animate:true });
-      mk.openPopup();
+      /* 애니메이션 중에 팝업을 열면 Leaflet의 자동 패닝이 확대를 되돌려(줌 15 → 원래 줌)
+         제자리로 못 가는 경우가 있어, reset으로 즉시 이동한 뒤 팝업을 연다 */
+      M.map.stop();
+      M.map.setView([s.lat, s.lng], Math.max(M.map.getZoom(), 15), { animate:false, reset:true });
+      setTimeout(function(){ try{ mk.openPopup(); }catch(e){} }, 60);
     } else { toast('이 장소는 지도에 표시되지 않아요'); }
   }, needDraw ? 260 : 90);
   if(scroll && key === 'mini'){
