@@ -3439,7 +3439,9 @@ function renderMatchBody(){
     +   '<div class="nm">' + esc(names[1]) + '</div>' + formSlot(names[1]) + scoreHtml(s1) + '</div>'
     + '</div>';
   if(c){
-    html += '<div class="msched">' + kickRow(c.kickoff || c.start_time, c.deadline) + '</div>';
+    const dlBadge = (c.deadline && String(c.deadline) !== String(c.start_time))
+      ? kickBadge(c.deadline, {deadline:true}).replace("경기 ", "마감 ") : "";
+    if(dlBadge) html += '<div class="msched">' + kickBadge(c.kickoff || c.start_time) + dlBadge + '</div>';
     const an = c.analysis || {};
     if(an.summary || an.matchup){
       html += '<div class="msec"><div class="sh"><span>분석</span>경기 구도</div>'
