@@ -2371,8 +2371,21 @@ function detailParts(p){
 // ---- state ----
 let DATA = null;
 let SLIP = [];             // 슬립: 경기당 1선택, 최대 3경기
-let OPT = {};              // game_no → 선택지 배열
+let OPT = {};              // 후보키(game_no|시장) → 선택지 배열 — 후보 카드·경기 행과 1:1
 let DEADLINE_PASSED = false;
+// v19 — 한 경기의 승패·핸디·언오버는 게임번호가 서로 다르다. 후보는 game_no+시장으로 구분하고,
+// 같은 번호가 다시 겹치더라도 선택지가 서로 덮이지 않게 후보 단위 키를 쓴다.
+function optKey(c){ return String(c.game_no) + "|" + String(((c.betman_odds || {}).market) || ""); }
+function sameMatch(a, b){
+  const ma = String((a && a.matchup) || ""), mb = String((b && b.matchup) || "");
+  if(ma && mb) return ma === mb;
+  return String(a && a.game_no) === String(b && b.game_no);
+}
+function optsOf(c){ return (c && OPT[optKey(c)]) || []; }
+function optsForGameNo(gno){
+  const c = (DATA.candidates || []).filter(x => String(x.game_no) === String(gno))[0];
+  return optsOf(c);
+}
 let FILTER = "all";
 const SLIP_STAKE_KEY = "proto_combo_stake";
 const PICK_STAKE_KEY = "proto_pick_stakes";
@@ -2838,7 +2851,7 @@ function candidateOptions(c){
     if(odds == null) return;
     if(p === undefined) p = probs[side];
     out.push({
-      game_no: c.game_no, side: side, chip: chip, copy: copy, kind: kind,
+      ck: optKey(c), game_no: c.game_no, side: side, chip: chip, copy: copy, kind: kind,
       odds: odds, matchup: c.matchup,
       prob: (p == null ? null : p * 100),
       ev: (p == null ? null : (p * odds - 1) * 100)
@@ -2887,8 +2900,9 @@ function renderCandidates(){
   const all = DATA.candidates || [];
   renderFilters();
   OPT = {};
-  all.forEach(c => { OPT[c.game_no] = candidateOptions(c); });
-  SLIP = SLIP.map(o => (OPT[o.game_no] || []).find(x => x.side === o.side) || null).filter(Boolean);
+  all.forEach(c => { OPT[optKey(c)] = candidateOptions(c); });
+  const allOpts = Object.keys(OPT).reduce((a, k) => a.concat(OPT[k]), []);
+  SLIP = SLIP.map(o => allOpts.find(x => x.game_no === o.game_no && x.side === o.side) || null).filter(Boolean);
 
   const cands = all.filter(passFilter);
   $("#candCount").textContent = cands.length + "건";
@@ -2898,7 +2912,7 @@ function renderCandidates(){
     renderSlip(); return;
   }
   el.innerHTML = cands.map(c => {
-    const opts = OPT[c.game_no] || [];
+    const opts = optsOf(c);
     const tg = candTag(c);
     const teams = splitTeams(c.matchup);
     const ld = Math.abs(Number(c.line_diff) || 0);
@@ -2908,7 +2922,7 @@ function renderCandidates(){
       + (c.single_eligible ? " · 단폴" : "");
     const cells = opts.map(o => {
       const on = SLIP.some(x => x.game_no === o.game_no && x.side === o.side);
-      return '<button type="button" class="ob' + (on ? " on" : "") + '" data-game="' + esc(o.game_no) + '" data-side="' + esc(o.side) + '">'
+      return '<button type="button" class="ob' + (on ? " on" : "") + '" data-ck="' + esc(o.ck) + '" data-game="' + esc(o.game_no) + '" data-side="' + esc(o.side) + '">'
         + '<span class="ol segtext">' + formatPickBadgeHtml(o.chip, {size:"xs"}) + '</span><span class="op">' + o.odds.toFixed(2) + '</span></button>';
     }).join("");
     const tagHtml = oc
@@ -2936,7 +2950,7 @@ function renderCandidates(){
 
   el.querySelectorAll(".ob").forEach(b => {
     b.addEventListener("click", () => {
-      const o = (OPT[b.dataset.game] || []).find(x => x.side === b.dataset.side);
+      const o = (OPT[b.dataset.ck] || []).find(x => x.side === b.dataset.side);
       if(o) toggleSlip(o);
     });
   });
@@ -2958,11 +2972,12 @@ function gamesLineHtml(g){
   return mm ? chipTag("hc", '<span class="n">' + esc(mm[1]) + '</span>', "xs", false) : "";
 }
 function gameOddsCells(g){
-  const opts = OPT[g.game_no] || [];
+  // 경기 행은 그 경기번호를 실제로 쓰는 시장의 선택지만 보여준다(승패·핸디·언오버가 서로 덮이지 않게)
+  const opts = optsForGameNo(g.game_no);
   if(!opts.length) return "";
   return '<div class="ob-grid ' + (opts.length >= 3 ? "c3" : "c2") + '">' + opts.map(o => {
     const on = SLIP.some(x => x.game_no === o.game_no && x.side === o.side);
-    return '<button type="button" class="ob' + (on ? " on" : "") + '" data-game="' + esc(o.game_no) + '" data-side="' + esc(o.side) + '">'
+    return '<button type="button" class="ob' + (on ? " on" : "") + '" data-ck="' + esc(o.ck) + '" data-game="' + esc(o.game_no) + '" data-side="' + esc(o.side) + '">'
       + '<span class="ol segtext">' + formatPickBadgeHtml(o.chip, {size:"xs"}) + '</span><span class="op">' + o.odds.toFixed(2) + '</span></button>';
   }).join("") + '</div>';
 }
@@ -2982,7 +2997,7 @@ function renderGames(){
   }).join("");
   el.querySelectorAll(".ob").forEach(b => {
     b.addEventListener("click", () => {
-      const o = (OPT[b.dataset.game] || []).find(x => x.side === b.dataset.side);
+      const o = (OPT[b.dataset.ck] || []).find(x => x.side === b.dataset.side);
       if(o) toggleSlip(o);
     });
   });
@@ -3008,7 +3023,8 @@ function slipCalc(stake){
 function slipSelText(){ return SLIP.map(o => o.copy).join(" × "); }
 function slipLegWord(){ return SLIP.length === 1 ? "단폴" : SLIP.length + "폴더"; }
 function toggleSlip(opt){
-  const i = SLIP.findIndex(o => o.game_no === opt.game_no);
+  // 한 경기 안의 다른 시장(승패·핸디·언오버)을 동시에 담을 수는 없다 — 경기 단위로 교체한다
+  const i = SLIP.findIndex(o => sameMatch(o, opt));
   if(i >= 0){
     if(SLIP[i].side === opt.side) SLIP.splice(i, 1);
     else SLIP[i] = opt;
@@ -3441,7 +3457,7 @@ function renderMatchBody(){
     if(form.length) html += '<div class="msec"><div class="sh"><span>흐름</span>최근 경기 메모</div>'
       + form.map(t => '<div class="mp">' + esc(t) + '</div>').join("") + '</div>';
 
-    const opts = OPT[c.game_no] || [];
+    const opts = optsOf(c);
     if(opts.length){
       html += '<div class="mact">' + opts.map(o => {
         const on = SLIP.some(x => x.game_no === o.game_no && x.side === o.side);
@@ -3459,7 +3475,7 @@ function renderMatchBody(){
   ensureForms();
   body.querySelectorAll('[data-add]').forEach(b => {
     b.onclick = () => {
-      const o = (OPT[c.game_no] || []).filter(x => x.side === b.dataset.add)[0];
+      const o = optsOf(c).filter(x => x.side === b.dataset.add)[0];
       if(o){ toggleSlip(o); renderMatchBody(); }
     };
   });

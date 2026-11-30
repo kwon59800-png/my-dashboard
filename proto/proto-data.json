@@ -261,7 +261,7 @@
    "id": "watch_142_2",
    "label": "관전용 2순위 (조합 전용 · 단폴 불가)",
    "combo_type": "조합 2폴더 축",
-   "selection_summary": "6900 샬럿 vs 워싱턴 — 샬럿 -2.5",
+   "selection_summary": "6901 샬럿 vs 워싱턴 — 샬럿 -2.5",
    "combined_odds": 1.79,
    "verified_ev": -5.5,
    "fair_win_prob": 52.8,
@@ -269,7 +269,7 @@
    "single_eligible": false,
    "recommended_stake": 5000,
    "games": [
-    "6900"
+    "6901"
    ],
    "key_variables": [
     "베트맨 -2.5 vs 샤프 컨센서스 -3.5 — 1.0점 유리, DK는 오픈 -2.5→현재 -3.5",
@@ -311,7 +311,7 @@
  ],
  "candidates": [
   {
-   "game_no": "6900",
+   "game_no": "6901",
    "sport": "농구",
    "league": "NBA",
    "matchup": "샬럿 vs 워싱턴",
@@ -365,7 +365,7 @@
    "price_checked_at": "2026-11-30T19:45:00+09:00"
   },
   {
-   "game_no": "6920",
+   "game_no": "6921",
    "sport": "농구",
    "league": "NBA",
    "matchup": "밀워키 vs 샌안토니오",
@@ -416,7 +416,7 @@
    "price_checked_at": "2026-11-30T19:45:00+09:00"
   },
   {
-   "game_no": "6904",
+   "game_no": "6905",
    "sport": "농구",
    "league": "NBA",
    "matchup": "디트로이트 vs 덴버",
@@ -442,7 +442,7 @@
    "price_checked_at": "2026-11-30T19:45:00+09:00"
   },
   {
-   "game_no": "6908",
+   "game_no": "6910",
    "sport": "농구",
    "league": "NBA",
    "matchup": "브루클린 vs 오클라호마시티",
@@ -544,7 +544,7 @@
    "price_checked_at": "2026-11-30T19:45:00+09:00"
   },
   {
-   "game_no": "6900",
+   "game_no": "6902",
    "sport": "농구",
    "league": "NBA",
    "matchup": "샬럿 vs 워싱턴",
@@ -570,7 +570,7 @@
    "price_checked_at": "2026-11-30T19:45:00+09:00"
   },
   {
-   "game_no": "6912",
+   "game_no": "6913",
    "sport": "농구",
    "league": "NBA",
    "matchup": "휴스턴 vs LA레이커스",
