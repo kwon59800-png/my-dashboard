@@ -1,903 +1,797 @@
 {
-  "meta": {
-    "round": "260142",
-    "round_label": "프로토 승부식 142회차",
-    "total_games_count": 65,
-    "generated_at": "2026-11-30T10:25:00+09:00",
-    "next_update_at": "2026-11-30T21:45:00+09:00",
-    "update_schedule": [
-      "08:30",
-      "21:45",
-      "22:45",
-      "경기종료"
-    ],
-    "data_status": "ok",
-    "data_source_note": "베트맨 142회차 발매중 15경기·65게임 실측(08:38) + 해외 라인·부상 리포트 대조 · 10:25 단폴 오표기 정정 후 2폴더 추천으로 재구성",
-    "betting_deadline": "2026-12-01T23:00:00+09:00",
-    "tier_rules": {
-      "tier_s": "verified_ev > 0% OR (line_diff >= 2.0 AND verified_ev >= -2.0%)",
-      "tier_a_single": "-5.0% <= verified_ev <= 0%",
-      "tier_a_parlay2": "-10.0% <= verified_ev < -2.0%",
-      "pass": "Below Tier A thresholds",
-      "upset": "배당 2.00배 이상 + 결장/상성 근거 (5,000원 소액)"
-    }
+ "meta": {
+  "round": "260142",
+  "round_label": "프로토 승부식 142회차",
+  "total_games_count": 65,
+  "generated_at": "2026-11-30T10:30:00+09:00",
+  "next_update_at": "2026-11-30T21:45:00+09:00",
+  "update_schedule": [
+   "08:30",
+   "21:45",
+   "22:45",
+   "경기종료"
+  ],
+  "data_status": "ok",
+  "data_source_note": "10:29~10:30 베트맨 실시간 재확인(발매중 14경기 — 6836은 09:10 시작으로 마감, 발매전 36경기는 전부 배당 미공지 그대로) + 해외 라인 재대조. 6876 해외 총득점 오픈 175.5 → 현재 172.5(Oddspedia 메인 173.5), 6855 해외 메인 166.5(Bet365 1.83/1.83)로 괴리 소멸 → 1안·2안 모두 Pass 전환, 142회차 관망",
+  "betting_deadline": "2026-12-01T23:00:00+09:00",
+  "tier_rules": {
+   "tier_s": "verified_ev > 0% OR (line_diff >= 2.0 AND verified_ev >= -2.0%)",
+   "tier_a_single": "-5.0% <= verified_ev <= 0%",
+   "tier_a_parlay2": "-10.0% <= verified_ev < -2.0%",
+   "pass": "Below Tier A thresholds",
+   "upset": "배당 2.00배 이상 + 결장/상성 근거 (5,000원 소액)"
   },
-  "bankroll": {
-    "balance": 20000,
-    "system_limit": 100000,
-    "system_used": 73600,
-    "system_remaining": 26400,
-    "personal_target": 25000,
-    "personal_used": 40000,
-    "today_settled_bet": 33600,
-    "today_settled_return": 43600,
-    "today_net_profit": 10000,
-    "balance_source": "베트맨 마이페이지 확인(11-29 19:15 기준)",
-    "balance_checked_at": "2026-11-29T19:15:00+09:00"
+  "recommendation_state": "pass",
+  "no_pick_banner": "오늘은 살 만한 픽 없음 (관망)",
+  "no_pick_note": "10:30 해외 라인 재검증 결과 1안(6876 오버 172.5 × 6855 언더 166.5, 3.01배) 합산 EV -17~-20%, 2안(6848 우리은행 승 1.92) EV -7.6%로 전 후보가 Tier A 기준 미달. 초저배당 대체안 금지 룰에 따라 오늘은 구매 없이 관망.",
+  "recommendation_history": [
+   {
+    "id": "pick_142_1",
+    "label": "1안 (2폴더) — 10:30 폐기",
+    "summary": "6876 크로아티아 오버 172.5 (1.72) × 6855 핀란드 언더 166.5 (1.75)",
+    "combined_odds": 3.01,
+    "ev_at_08_38": -3.6,
+    "ev_at_10_30": -18.5,
+    "void_reason": "6876 해외 총득점이 175.5(오픈)→172.5(현재)로 하락해 괴리 소멸, 6855 해외 메인도 166.5로 동일 라인 — 두 다리 모두 마이너스 EV"
+   },
+   {
+    "id": "pick_142_2",
+    "label": "2안 (단폴) — 10:30 Pass 유지",
+    "summary": "6848 우리은행 우리WON 승 (1.92)",
+    "combined_odds": 1.92,
+    "ev_at_08_38": -7.6,
+    "ev_at_10_30": -7.6,
+    "void_reason": "해외 1.94~1.95/1.77~1.80 그대로, 베트맨 1.92/1.59 동일 — 공정 48.1% × 1.92 = EV -7.6%"
+   }
+  ]
+ },
+ "bankroll": {
+  "balance": 20000,
+  "system_limit": 100000,
+  "system_used": 73600,
+  "system_remaining": 26400,
+  "personal_target": 25000,
+  "personal_used": 40000,
+  "today_settled_bet": 33600,
+  "today_settled_return": 43600,
+  "today_net_profit": 10000,
+  "balance_source": "베트맨 마이페이지 확인(11-29 19:15 기준)",
+  "balance_checked_at": "2026-11-29T19:15:00+09:00"
+ },
+ "picks": [],
+ "candidates": [
+  {
+   "game_no": "6876",
+   "sport": "농구",
+   "league": "FIBA 월드컵예선",
+   "matchup": "크로아티아 vs 네덜란드",
+   "start_time": "2026-12-01T04:00:00+09:00",
+   "deadline": "2026-11-30T23:00:00+09:00",
+   "single_eligible": false,
+   "filter_reason": "총득점 괴리 소멸 (오버)",
+   "trend_note": "해외 오픈 175.5 → 현재 172.5(Oddspedia 메인 173.5) · 베트맨 172.5",
+   "betman_odds": {
+    "market": "언더오버 172.5",
+    "under": 1.76,
+    "over": 1.72
+   },
+   "overseas_odds": {
+    "source": "OddsSafari 라인 무브먼트·Oddspedia",
+    "line_open": "175.5",
+    "line": "172.5~173.5",
+    "fair_prob_over": 0.525
+   },
+   "line_diff": 0.5,
+   "line_direction": "베트맨이 0~1.0점 낮음 (괴리 소멸)",
+   "verified_ev": -9.5,
+   "tier": "Pass",
+   "price_checked_at": "2026-11-30T10:30:00+09:00"
   },
-  "picks": [
-    {
-      "id": "pick_142_1",
-      "label": "1안 (추천 · 2폴더)",
-      "combo_type": "2폴더",
-      "games": [
-        "6876",
-        "6855"
-      ],
-      "selection_summary": "크로아티아 오버 172.5 (1.72) × 핀란드 언더 166.5 (1.75)",
-      "combined_odds": 3.01,
-      "recommended_stake": 5000,
-      "expected_payout": 15050,
-      "verified_ev": -3.6,
-      "tier": "Tier A",
-      "tier_reason": "두 경기 모두 해외 기준선 대비 2점+ 유리(6876 오버 기준점 2.5점 낮음·6855 언더 기준점 2.0점 높음)로 합산 적중률 약 32%(0.571×0.561). 3.01배 기준 EV -3.6%로 2폴더 Tier A 기준(-10% 이내)을 여유 있게 통과 — 안정성과 기대수익률을 함께 맞춘 현재 열린 경기 기준 최선 2폴더",
-      "key_variables": [
-        "6876 크로아티아 홈 평균 98.8득점(유럽 예선 최다) vs 네덜란드 실점 86.2",
-        "6855 핀란드·에스토니아 모두 주득점 자원 이탈(마르카넨 포함 6명·코차르·얼래사르 결장)",
-        "두 경기 12-01 01:30·04:00 시작, 마감은 11-30 23:00 동일"
-      ],
-      "reasons": [
-        "6876 해외 174.5~175.5 대비 베트맨 172.5 — 오버 기준점 2.0~3.0점 유리",
-        "6855 해외 메인 164.5 대비 베트맨 166.5 — 언더 기준점 2.0점 유리, 1차전 96-67(총 163점)",
-        "한쪽이 흔들려도 다른 한쪽 라인 우위가 남는 2폴더 구조 — 단폴 불가 두 경기를 조합으로만 엮음"
-      ],
-      "analysis_detail": {
-        "injuries": [
-          {
-            "team": "크로아티아",
-            "state": "out",
-            "players": [
-              "마리오 헤조냐",
-              "이비차 주바츠",
-              "카를로 마토비치",
-              "미하엘 루지치"
-            ],
-            "text": "헤조냐·주바츠·마토비치 NBA 소속으로 불참, 루지치도 명단 제외 — 샤리치·브란코비치 중심으로 가동"
-          },
-          {
-            "team": "네덜란드",
-            "state": "note",
-            "players": [
-              "리엔크 마스트",
-              "루카스 크루이트호프",
-              "쿤 스톨크",
-              "찰론 클루프"
-            ],
-            "text": "직전 경기 마스트·크루이트호프·스톨크·클루프 결장 — 골밑 수비 약화 지속"
-          },
-          {
-            "team": "핀란드",
-            "state": "out",
-            "players": [
-              "라우리 마르카넨",
-              "미카엘 얀투넨",
-              "사수 살린",
-              "알렉산더 마드센",
-              "페르투 블롬그렌",
-              "제이콥 그랜디슨"
-            ],
-            "text": "마르카넨 NBA 소속 불참 포함 6명 결장 — 암질·은캄후아 중심으로 득점 자원 축소"
-          },
-          {
-            "team": "에스토니아",
-            "state": "out",
-            "players": [
-              "마이크 코차르",
-              "야나리 얼래사르"
-            ],
-            "text": "코차르·얼래사르 결장 — 골밑 득점력과 리바운드 손실"
-          }
-        ],
-        "overseas_trend": "6876 총득점 해외 174.5~175.5(동치우디 6개 북 중 2곳 174.5, bball 175.5) vs 베트맨 172.5로 2.0~3.0점 낮게 형성 / 6855 해외 메인 164.5(일부 북 166.5) vs 베트맨 166.5로 2.0점 높게 형성",
-        "recent_form": "크로아티아 최근 9경기 8승1패·직전 폴란드 원정 80-69 승 / 네덜란드 6연패·직전 이스라엘전 84-90 · 핀란드 직전 슬로베니아 원정 107-92 승 / 에스토니아 직전 프랑스전 73-81 패(4쿼터 27-9 반격)"
-      },
-      "copy_text_for_pickle": "6876 크로아티아 오버 172.5 (1.72) × 6855 핀란드 언더 166.5 (1.75) · 5,000원",
-      "deadline": "2026-11-30T23:00:00+09:00",
-      "price_checked_at": "2026-11-30T08:38:00+09:00"
-    },
-    {
-      "id": "pick_142_2",
-      "label": "2안 (단폴 관찰)",
-      "combo_type": "단폴",
-      "games": [
-        "6848"
-      ],
-      "selection_summary": "우리은행 우리WON 승 (1.92)",
-      "combined_odds": 1.92,
-      "recommended_stake": 5000,
-      "expected_payout": 9600,
-      "verified_ev": -7.6,
-      "tier": "Pass",
-      "tier_reason": "해외 메디안 우리은행 1.94·신한은행 1.80 → 공정 48.1%. 베트맨 1.92는 해외 현재가와 거의 같아 EV -7.6%, 단폴 Tier A 기준(-5% 이상) 미달 — 마감 라인 재확인 전 보류",
-      "key_variables": [
-        "해외 라인 무브먼트 2.31 → 1.94 (홈 우리은행으로 0.37 급변)",
-        "우리은행 4연패·평균 56.9득점 vs 신한은행 6승2패·평균 65.1득점",
-        "단폴 가능 경기(single_eligible) — 19:00 마감"
-      ],
-      "reasons": [
-        "해외 7개 북 메디안 우리은행 1.94 vs 베트맨 1.92",
-        "베트맨 신한은행 1.59는 해외 1.80 대비 과소 — 반대편(우리은행)만 가격 메리트"
-      ],
-      "analysis_detail": {
-        "injuries": [
-          {
-            "team": "우리은행",
-            "state": "in",
-            "players": [
-              "강이슬"
-            ],
-            "text": "강이슬 복귀 — 외곽 옵션 확보, 김단비 의존도 완화 여부가 관건"
-          },
-          {
-            "team": "신한은행",
-            "state": "in",
-            "players": [
-              "노구치 사쿠라",
-              "신지현"
-            ],
-            "text": "주력 정상 가동 — 원정 3승1패"
-          }
-        ],
-        "overseas_trend": "해외 7개 북 메디안 우리은행 1.94 / 신한은행 1.80 · 핸디 +1.5(우리 1.85/신한 1.90) · 총득점 127.5",
-        "recent_form": "우리은행 최근 5경기 전패(11-28 하나은행 65-73) / 신한은행 최근 5경기 4승1패"
-      },
-      "copy_text_for_pickle": "6848 우리은행 우리WON 승 (1.92) · 5,000원",
-      "deadline": "2026-11-30T19:00:00+09:00",
-      "price_checked_at": "2026-11-30T08:38:00+09:00"
-    }
-  ],
-  "candidates": [
-    {
-      "game_no": "6876",
-      "sport": "농구",
-      "league": "FIBA 월드컵예선",
-      "matchup": "크로아티아 vs 네덜란드",
-      "start_time": "2026-12-01T04:00:00+09:00",
-      "deadline": "2026-11-30T23:00:00+09:00",
-      "single_eligible": false,
-      "filter_reason": "총득점 기준점 괴리 2점+ (오버)",
-      "trend_note": "해외 174.5~175.5 · 베트맨 172.5",
-      "betman_odds": {
-        "market": "언더오버 172.5",
-        "under": 1.76,
-        "over": 1.72
-      },
-      "overseas_odds": {
-        "source": "해외 기준선(다중 북)",
-        "line": "174.5~175.5",
-        "fair_prob_over": 0.571
-      },
-      "line_diff": 2.5,
-      "line_direction": "베트맨이 2.5점 낮음",
-      "verified_ev": -1.8,
-      "tier": "Tier S",
-      "price_checked_at": "2026-11-30T08:38:00+09:00"
-    },
-    {
-      "game_no": "6855",
-      "sport": "농구",
-      "league": "FIBA 월드컵예선",
-      "matchup": "핀란드 vs 에스토니아",
-      "start_time": "2026-12-01T01:30:00+09:00",
-      "deadline": "2026-11-30T23:00:00+09:00",
-      "single_eligible": false,
-      "filter_reason": "총득점 기준점 2점 괴리 (언더)",
-      "trend_note": "해외 164.5(일부 166.5) · 베트맨 166.5",
-      "betman_odds": {
-        "market": "언더오버 166.5",
-        "under": 1.75,
-        "over": 1.73
-      },
-      "overseas_odds": {
-        "source": "해외 메인 기준선",
-        "line": "164.5",
-        "fair_prob_under": 0.561
-      },
-      "line_diff": 2.0,
-      "line_direction": "베트맨이 2.0점 높음",
-      "verified_ev": -1.8,
-      "tier": "Tier A",
-      "price_checked_at": "2026-11-30T08:38:00+09:00"
-    },
-    {
-      "game_no": "6875",
-      "sport": "농구",
-      "league": "FIBA 월드컵예선",
-      "matchup": "크로아티아 vs 네덜란드",
-      "start_time": "2026-12-01T04:00:00+09:00",
-      "deadline": "2026-11-30T23:00:00+09:00",
-      "single_eligible": false,
-      "filter_reason": "핸디캡 기준점 1점 괴리 (네덜란드 +17.5)",
-      "trend_note": "해외 -16.5 · 베트맨 -17.5",
-      "betman_odds": {
-        "market": "핸디캡 -17.5",
-        "home": 1.74,
-        "away": 1.74
-      },
-      "overseas_odds": {
-        "source": "해외 메인(동치우디 6북 중 3곳)",
-        "line": "-16.5",
-        "fair_prob_away": 0.53
-      },
-      "line_diff": 1.0,
-      "line_direction": "베트맨이 1.0점 높음",
-      "verified_ev": -7.8,
-      "tier": "Pass",
-      "price_checked_at": "2026-11-30T08:38:00+09:00"
-    },
-    {
-      "game_no": "6872",
-      "sport": "농구",
-      "league": "FIBA 월드컵예선",
-      "matchup": "독일 vs 폴란드",
-      "start_time": "2026-12-01T03:30:00+09:00",
-      "deadline": "2026-11-30T23:00:00+09:00",
-      "single_eligible": false,
-      "filter_reason": "총득점 기준점 1점 괴리 (언더)",
-      "trend_note": "해외 169.5 · 베트맨 170.5",
-      "betman_odds": {
-        "market": "언더오버 170.5",
-        "under": 1.75,
-        "over": 1.73
-      },
-      "overseas_odds": {
-        "source": "Kalshi·해외 북",
-        "line": "169.5",
-        "fair_prob_under": 0.529
-      },
-      "line_diff": 1.0,
-      "line_direction": "베트맨이 1.0점 높음",
-      "verified_ev": -7.4,
-      "tier": "Pass",
-      "price_checked_at": "2026-11-30T08:38:00+09:00"
-    },
-    {
-      "game_no": "6880",
-      "sport": "농구",
-      "league": "FIBA 월드컵예선",
-      "matchup": "프랑스 vs 스웨덴",
-      "start_time": "2026-12-01T04:30:00+09:00",
-      "deadline": "2026-11-30T23:00:00+09:00",
-      "single_eligible": false,
-      "filter_reason": "총득점 기준점 1점 괴리 (언더)",
-      "trend_note": "해외 164.5 · 베트맨 165.5",
-      "betman_odds": {
-        "market": "언더오버 165.5",
-        "under": 1.75,
-        "over": 1.73
-      },
-      "overseas_odds": {
-        "source": "네덜란드 토토·해외 북",
-        "line": "164.5",
-        "fair_prob_under": 0.532
-      },
-      "line_diff": 1.0,
-      "line_direction": "베트맨이 1.0점 높음",
-      "verified_ev": -6.9,
-      "tier": "Pass",
-      "price_checked_at": "2026-11-30T08:38:00+09:00"
-    },
-    {
-      "game_no": "6868",
-      "sport": "농구",
-      "league": "FIBA 월드컵예선",
-      "matchup": "이스라엘 vs 라트비아",
-      "start_time": "2026-12-01T02:30:00+09:00",
-      "deadline": "2026-11-30T23:00:00+09:00",
-      "single_eligible": false,
-      "filter_reason": "총득점 기준점 1점 괴리 (언더)",
-      "trend_note": "해외 169.5 · 베트맨 170.5",
-      "betman_odds": {
-        "market": "언더오버 170.5",
-        "under": 1.74,
-        "over": 1.74
-      },
-      "overseas_odds": {
-        "source": "해외 메인 기준선",
-        "line": "169.5",
-        "fair_prob_under": 0.529
-      },
-      "line_diff": 1.0,
-      "line_direction": "베트맨이 1.0점 높음",
-      "verified_ev": -7.9,
-      "tier": "Pass",
-      "price_checked_at": "2026-11-30T08:38:00+09:00"
-    },
-    {
-      "game_no": "6858",
-      "sport": "농구",
-      "league": "FIBA 월드컵예선",
-      "matchup": "헝가리 vs 슬로베니아",
-      "start_time": "2026-12-01T02:00:00+09:00",
-      "deadline": "2026-11-30T23:00:00+09:00",
-      "single_eligible": false,
-      "filter_reason": "핸디캡 라인 동일 (주요 북 -3.5)",
-      "trend_note": "해외 -3.5 · 베트맨 -3.5 (일부 북 -1.5 병존)",
-      "betman_odds": {
-        "market": "핸디캡 -3.5",
-        "home": 1.72,
-        "away": 1.76
-      },
-      "overseas_odds": {
-        "source": "해외 메인 기준선",
-        "line": "-3.5",
-        "fair_prob_away": 0.5
-      },
-      "line_diff": 0.0,
-      "line_direction": "동일 라인",
-      "verified_ev": -12.0,
-      "tier": "Pass",
-      "price_checked_at": "2026-11-30T08:38:00+09:00"
-    },
-    {
-      "game_no": "6848",
-      "sport": "농구",
-      "league": "WKBL",
-      "matchup": "우리은행 vs 신한은행",
-      "start_time": "2026-11-30T19:00:00+09:00",
-      "deadline": "2026-11-30T19:00:00+09:00",
-      "single_eligible": true,
-      "filter_reason": "승패 라인 무브먼트 (홈으로 급변)",
-      "trend_note": "해외 1.94/1.80 · 베트맨 1.92/1.59",
-      "betman_odds": {
-        "market": "승패",
-        "home": 1.92,
-        "away": 1.59
-      },
-      "overseas_odds": {
-        "source": "해외 7개 북 메디안",
-        "home": 1.94,
-        "away": 1.8,
-        "fair_prob_home": 0.481
-      },
-      "line_diff": 0.0,
-      "line_direction": "동일 (가격만 상이)",
-      "verified_ev": -7.6,
-      "tier": "Pass",
-      "price_checked_at": "2026-11-30T08:38:00+09:00"
-    },
-    {
-      "game_no": "6851",
-      "sport": "농구",
-      "league": "WKBL",
-      "matchup": "우리은행 vs 신한은행",
-      "start_time": "2026-11-30T19:00:00+09:00",
-      "deadline": "2026-11-30T19:00:00+09:00",
-      "single_eligible": true,
-      "filter_reason": "총득점 기준점 1점 괴리 (오버)",
-      "trend_note": "해외 127.5 · 베트맨 126.5",
-      "betman_odds": {
-        "market": "언더오버 126.5",
-        "under": 1.76,
-        "over": 1.72
-      },
-      "overseas_odds": {
-        "source": "해외 다중 북",
-        "line": "127.5",
-        "fair_prob_over": 0.535
-      },
-      "line_diff": 1.0,
-      "line_direction": "베트맨이 1.0점 낮음",
-      "verified_ev": -8.0,
-      "tier": "Pass",
-      "price_checked_at": "2026-11-30T08:38:00+09:00"
-    },
-    {
-      "game_no": "6842",
-      "sport": "농구",
-      "league": "NBA",
-      "matchup": "골든스테이트 vs LA 클리퍼스",
-      "start_time": "2026-11-30T10:30:00+09:00",
-      "deadline": "2026-11-30T23:00:00+09:00",
-      "single_eligible": true,
-      "filter_reason": "총득점 기준점 1점 괴리 (언더)",
-      "trend_note": "해외 215.5 · 베트맨 216.5",
-      "betman_odds": {
-        "market": "언더오버 216.5",
-        "under": 1.74,
-        "over": 1.74
-      },
-      "overseas_odds": {
-        "source": "DraftKings·FanDuel",
-        "line": "215.5",
-        "fair_prob_under": 0.536
-      },
-      "line_diff": 1.0,
-      "line_direction": "베트맨이 1.0점 높음",
-      "verified_ev": -6.7,
-      "tier": "Pass",
-      "price_checked_at": "2026-11-30T08:38:00+09:00"
-    },
-    {
-      "game_no": "6841",
-      "sport": "농구",
-      "league": "NBA",
-      "matchup": "골든스테이트 vs LA 클리퍼스",
-      "start_time": "2026-11-30T10:30:00+09:00",
-      "deadline": "2026-11-30T23:00:00+09:00",
-      "single_eligible": true,
-      "filter_reason": "핸디캡 라인 동일",
-      "trend_note": "해외 -2.5(오픈 -3.5) · 베트맨 -2.5",
-      "betman_odds": {
-        "market": "핸디캡 -2.5",
-        "home": 1.71,
-        "away": 1.77
-      },
-      "overseas_odds": {
-        "source": "10북 컨센서스",
-        "line": "-2.5",
-        "fair_prob_home": 0.5
-      },
-      "line_diff": 0.0,
-      "line_direction": "동일 라인",
-      "verified_ev": -14.5,
-      "tier": "Pass",
-      "price_checked_at": "2026-11-30T08:38:00+09:00"
-    },
-    {
-      "game_no": "6845",
-      "sport": "농구",
-      "league": "NBA",
-      "matchup": "새크라멘토 vs 미네소타",
-      "start_time": "2026-11-30T11:00:00+09:00",
-      "deadline": "2026-11-30T23:00:00+09:00",
-      "single_eligible": true,
-      "filter_reason": "핸디캡 라인 동일",
-      "trend_note": "해외 -9.5 · 베트맨 +9.5",
-      "betman_odds": {
-        "market": "핸디캡 +9.5",
-        "home": 1.74,
-        "away": 1.74
-      },
-      "overseas_odds": {
-        "source": "11북 컨센서스",
-        "line": "-9.5",
-        "fair_prob_home": 0.5
-      },
-      "line_diff": 0.0,
-      "line_direction": "동일 라인",
-      "verified_ev": -13.0,
-      "tier": "Pass",
-      "price_checked_at": "2026-11-30T08:38:00+09:00"
-    },
-    {
-      "game_no": "6861",
-      "sport": "축구",
-      "league": "세리에A",
-      "matchup": "US레체 vs 아탈란타",
-      "start_time": "2026-12-01T02:30:00+09:00",
-      "deadline": "2026-11-30T23:00:00+09:00",
-      "single_eligible": true,
-      "filter_reason": "승무패 3지선다 (해외 공정 대비 열위)",
-      "trend_note": "해외 아탈란타 1.89(공정 54%) · 베트맨 1.62",
-      "betman_odds": {
-        "market": "승무패",
-        "home": 3.65,
-        "draw": 3.7,
-        "away": 1.62
-      },
-      "overseas_odds": {
-        "source": "해외 최고배당·Polymarket",
-        "home": 4.25,
-        "draw": 4.12,
-        "away": 1.89,
-        "fair_prob_away": 0.54
-      },
-      "line_diff": 0.0,
-      "line_direction": "동일",
-      "verified_ev": -12.5,
-      "tier": "Pass",
-      "price_checked_at": "2026-11-30T08:38:00+09:00"
-    },
-    {
-      "game_no": "6887",
-      "sport": "축구",
-      "league": "라리가",
-      "matchup": "RCD에스파뇰 vs 헤타페",
-      "start_time": "2026-12-01T05:00:00+09:00",
-      "deadline": "2026-11-30T23:00:00+09:00",
-      "single_eligible": true,
-      "filter_reason": "승무패 3지선다 (해외 공정 대비 열위)",
-      "trend_note": "해외 에스파뇰 2.10(공정 49%) · 베트맨 1.78",
-      "betman_odds": {
-        "market": "승무패",
-        "home": 1.78,
-        "draw": 3.05,
-        "away": 3.65
-      },
-      "overseas_odds": {
-        "source": "1xBet·모델 공정확률",
-        "home": 2.1,
-        "draw": 3.41,
-        "away": 4.42,
-        "fair_prob_home": 0.49
-      },
-      "line_diff": 0.0,
-      "line_direction": "동일",
-      "verified_ev": -12.8,
-      "tier": "Pass",
-      "price_checked_at": "2026-11-30T08:38:00+09:00"
-    },
-    {
-      "game_no": "6977",
-      "sport": "축구",
-      "league": "EPL",
-      "matchup": "코번트리 시티 vs 입스위치 타운",
-      "start_time": "2026-12-02T05:00:00+09:00",
-      "deadline": "2026-12-01T23:00:00+09:00",
-      "single_eligible": true,
-      "filter_reason": "승무패 3지선다 (핀들 공정확률 일치)",
-      "trend_note": "핀들 2.36/3.43/3.17 · 베트맨 2.01/3.40/2.70",
-      "betman_odds": {
-        "market": "승무패",
-        "home": 2.01,
-        "draw": 3.4,
-        "away": 2.7
-      },
-      "overseas_odds": {
-        "source": "Pinnacle",
-        "home": 2.36,
-        "draw": 3.43,
-        "away": 3.17,
-        "fair_prob_home": 0.421,
-        "fair_prob_draw": 0.263,
-        "fair_prob_away": 0.316
-      },
-      "line_diff": 0.0,
-      "line_direction": "동일",
-      "verified_ev": -15.6,
-      "tier": "Pass",
-      "price_checked_at": "2026-11-30T08:38:00+09:00"
-    },
-    {
-      "game_no": "6986",
-      "sport": "축구",
-      "league": "FA컵",
-      "matchup": "인테르 vs 제노아",
-      "start_time": "2026-12-02T05:00:00+09:00",
-      "deadline": "2026-12-01T23:00:00+09:00",
-      "single_eligible": true,
-      "filter_reason": "총득점 언더 (해외 대비 열위)",
-      "trend_note": "해외 3.25 기준 · 베트맨 3.5",
-      "betman_odds": {
-        "market": "언더오버 3.5",
-        "under": 1.57,
-        "over": 1.95
-      },
-      "overseas_odds": {
-        "source": "해외 기준선",
-        "line": "3.25",
-        "fair_prob_under": 0.52
-      },
-      "line_diff": 0.0,
-      "line_direction": "라인 상이",
-      "verified_ev": -18.0,
-      "tier": "Pass",
-      "price_checked_at": "2026-11-30T08:38:00+09:00"
-    }
-  ],
-  "games": [
-    {
-      "game_no": "6836",
-      "sport": "농구",
-      "league": "FIBA 월드컵예선",
-      "matchup": "푸에르토리코 vs 우루과이 (-2.5)",
-      "start_time": "2026-11-30T09:10:00+09:00",
-      "single_eligible": false,
-      "odds_summary": "1.53 / 2.02"
-    },
-    {
-      "game_no": "6840",
-      "sport": "농구",
-      "league": "NBA",
-      "matchup": "골든스테이트 vs LA 클리퍼스 (-2.5)",
-      "start_time": "2026-11-30T10:30:00+09:00",
-      "single_eligible": true,
-      "odds_summary": "1.52 / 2.03"
-    },
-    {
-      "game_no": "6844",
-      "sport": "농구",
-      "league": "NBA",
-      "matchup": "새크라멘토 vs 미네소타 (+9.5)",
-      "start_time": "2026-11-30T11:00:00+09:00",
-      "single_eligible": true,
-      "odds_summary": "3.57 / 1.15"
-    },
-    {
-      "game_no": "6848",
-      "sport": "농구",
-      "league": "WKBL",
-      "matchup": "우리은행 vs 신한은행 (+1.5)",
-      "start_time": "2026-11-30T19:00:00+09:00",
-      "single_eligible": true,
-      "odds_summary": "1.92 / 1.59"
-    },
-    {
-      "game_no": "6853",
-      "sport": "농구",
-      "league": "FIBA 월드컵예선",
-      "matchup": "핀란드 vs 에스토니아 (-7.5)",
-      "start_time": "2026-12-01T01:30:00+09:00",
-      "single_eligible": false,
-      "odds_summary": "1.19 / 3.24"
-    },
-    {
-      "game_no": "6857",
-      "sport": "농구",
-      "league": "FIBA 월드컵예선",
-      "matchup": "헝가리 vs 슬로베니아 (-3.5)",
-      "start_time": "2026-12-01T02:00:00+09:00",
-      "single_eligible": false,
-      "odds_summary": "1.43 / 2.22"
-    },
-    {
-      "game_no": "6861",
-      "sport": "축구",
-      "league": "세리에A",
-      "matchup": "US레체 vs 아탈란타 (+1.0)",
-      "start_time": "2026-12-01T02:30:00+09:00",
-      "single_eligible": true,
-      "odds_summary": "3.65 / 3.70 / 1.62"
-    },
-    {
-      "game_no": "6866",
-      "sport": "농구",
-      "league": "FIBA 월드컵예선",
-      "matchup": "이스라엘 vs 라트비아 (+3.5)",
-      "start_time": "2026-12-01T02:30:00+09:00",
-      "single_eligible": false,
-      "odds_summary": "2.11 / 1.48"
-    },
-    {
-      "game_no": "6870",
-      "sport": "농구",
-      "league": "FIBA 월드컵예선",
-      "matchup": "독일 vs 폴란드 (-9.5)",
-      "start_time": "2026-12-01T03:30:00+09:00",
-      "single_eligible": false,
-      "odds_summary": "1.08 / 4.47"
-    },
-    {
-      "game_no": "6875",
-      "sport": "농구",
-      "league": "FIBA 월드컵예선",
-      "matchup": "크로아티아 vs 네덜란드 (-17.5)",
-      "start_time": "2026-12-01T04:00:00+09:00",
-      "single_eligible": false,
-      "odds_summary": "1.74 / 1.74"
-    },
-    {
-      "game_no": "6879",
-      "sport": "농구",
-      "league": "FIBA 월드컵예선",
-      "matchup": "프랑스 vs 스웨덴 (-20.5)",
-      "start_time": "2026-12-01T04:30:00+09:00",
-      "single_eligible": false,
-      "odds_summary": "1.76 / 1.72"
-    },
-    {
-      "game_no": "6882",
-      "sport": "축구",
-      "league": "세리에A",
-      "matchup": "칼리아리 vs AC밀란 (+1.0)",
-      "start_time": "2026-12-01T04:45:00+09:00",
-      "single_eligible": true,
-      "odds_summary": "4.30 / 3.55 / 1.54"
-    },
-    {
-      "game_no": "6887",
-      "sport": "축구",
-      "league": "라리가",
-      "matchup": "RCD에스파뇰 vs 헤타페 (-1.0)",
-      "start_time": "2026-12-01T05:00:00+09:00",
-      "single_eligible": true,
-      "odds_summary": "1.78 / 3.05 / 3.65"
-    },
-    {
-      "game_no": "6982",
-      "sport": "축구",
-      "league": "FA컵",
-      "matchup": "인테르 vs 제노아 (-1.0)",
-      "start_time": "2026-12-02T05:00:00+09:00",
-      "single_eligible": true,
-      "odds_summary": "1.15 / 5.40 / 9.30"
-    },
-    {
-      "game_no": "6977",
-      "sport": "축구",
-      "league": "EPL",
-      "matchup": "코번트리 시티 vs 입스위치 타운 (-1.0)",
-      "start_time": "2026-12-02T05:00:00+09:00",
-      "single_eligible": true,
-      "odds_summary": "2.01 / 3.40 / 2.70"
-    }
-  ],
-  "tickets": [
-    {
-      "ticket_no": "C20A-FA9A-9619-D4C0",
-      "purchased_at": "2026-11-29T19:12:19+09:00",
-      "summary": "6735 아스널 vs 맨시티 무 (단폴)",
-      "odds": 3.45,
-      "stake": 5000,
-      "expected_payout": 17250,
-      "status": "발매중",
-      "next_kickoff": "2026-11-30T01:30:00+09:00",
-      "source": "베트맨 직접 확인"
-    },
-    {
-      "ticket_no": "9202-FE03-D721-D0A0",
-      "purchased_at": "2026-11-29T17:35:00+09:00",
-      "summary": "6756 스페인 -14.5 × 6813 마이애미 +1.5",
-      "odds": 3.0,
-      "stake": 20000,
-      "expected_payout": 60000,
-      "status": "발매중",
-      "next_kickoff": "2026-11-30T02:00:00+09:00",
-      "source": "베트맨 직접 확인"
-    },
-    {
-      "ticket_no": "AA02-FBC6-5739-D360",
-      "purchased_at": "2026-11-29T17:46:00+09:00",
-      "summary": "6756 스페인 -14.5 × 6829 포틀랜드 -8.5",
-      "odds": 2.9,
-      "stake": 10000,
-      "expected_payout": 29000,
-      "status": "발매중",
-      "next_kickoff": "2026-11-30T02:00:00+09:00",
-      "source": "베트맨 직접 확인"
-    },
-    {
-      "ticket_no": "9202-FBDB-1601-D0C0",
-      "purchased_at": "2026-11-29T19:14:24+09:00",
-      "summary": "6840 골스 vs 클리퍼스 패 (단폴)",
-      "odds": 2.03,
-      "stake": 5000,
-      "expected_payout": 10150,
-      "status": "발매중",
-      "next_kickoff": "2026-11-30T10:30:00+09:00",
-      "source": "베트맨 직접 확인"
-    },
-    {
-      "ticket_no": "F202-EAAA-F711-D250",
-      "purchased_at": "2026-11-29T13:32:50+09:00",
-      "summary": "6619 삼성생명 +1.5 × 6623 도로공사 -1.5",
-      "odds": 2.1,
-      "stake": 8600,
-      "expected_payout": 0,
-      "status": "적중안됨",
-      "next_kickoff": "2026-11-29T16:00:00+09:00",
-      "source": "베트맨 직접 확인"
-    },
-    {
-      "ticket_no": "921A-DE55-5771-DAC0",
-      "purchased_at": "2026-11-29T09:44:00+09:00",
-      "summary": "6502 시카고 231.5 언더",
-      "odds": 1.75,
-      "stake": 10000,
-      "expected_payout": 17500,
-      "status": "적중",
-      "next_kickoff": "2026-11-29T09:00:00+09:00",
-      "source": "베트맨 직접 확인"
-    },
-    {
-      "ticket_no": "9A02-D9B2-7741-DEF0",
-      "purchased_at": "2026-11-29T09:31:00+09:00",
-      "summary": "6514 휴스턴 -12.5 승",
-      "odds": 1.74,
-      "stake": 15000,
-      "expected_payout": 26100,
-      "status": "적중",
-      "next_kickoff": "2026-11-29T09:00:00+09:00",
-      "source": "베트맨 직접 확인"
-    }
-  ],
-  "stats": {
-    "target_sample_per_segment": 30,
-    "target_sample_total": 100,
-    "live_summary": {
-      "settled_count": 3,
-      "wins": 2,
-      "losses": 1,
-      "hit_rate": 0.667,
-      "total_staked": 33600,
-      "total_return": 43600,
-      "roi_pct": 29.8
-    },
-    "paper_summary": {
-      "tracked_count": 8,
-      "pending_count": 8,
-      "wins": 0,
-      "losses": 0,
-      "hit_rate": null
-    },
-    "segments": [
-      {
-        "key": "gap_2plus",
-        "label": "해외 괴리 2점+",
-        "samples": 2,
-        "wins": 1,
-        "losses": 0,
-        "pending": 1,
-        "hit_rate": 1.0,
-        "clv_beat_rate": 1.0,
-        "roi_pct": 74.0
-      },
-      {
-        "key": "gap_1_to_1_5",
-        "label": "해외 괴리 1~1.5점",
-        "samples": 3,
-        "wins": 0,
-        "losses": 0,
-        "pending": 3,
-        "hit_rate": null,
-        "clv_beat_rate": 0.67,
-        "roi_pct": null
-      },
-      {
-        "key": "same_line",
-        "label": "동일 라인 (변수 승부)",
-        "samples": 4,
-        "wins": 1,
-        "losses": 1,
-        "pending": 2,
-        "hit_rate": 0.5,
-        "clv_beat_rate": 0.25,
-        "roi_pct": -6.0
-      },
-      {
-        "key": "nba_handi",
-        "label": "NBA 핸디캡",
-        "samples": 5,
-        "wins": 1,
-        "losses": 0,
-        "pending": 4,
-        "hit_rate": 1.0,
-        "clv_beat_rate": 0.8,
-        "roi_pct": 74.0
-      },
-      {
-        "key": "nba_ou",
-        "label": "NBA 언오버",
-        "samples": 2,
-        "wins": 1,
-        "losses": 0,
-        "pending": 1,
-        "hit_rate": 1.0,
-        "clv_beat_rate": 1.0,
-        "roi_pct": 75.0
-      },
-      {
-        "key": "low_odds_trap",
-        "label": "초저배당 함정(1.01~1.20)",
-        "samples": 1,
-        "wins": 0,
-        "losses": 1,
-        "pending": 0,
-        "hit_rate": 0.0,
-        "clv_beat_rate": 0.0,
-        "roi_pct": -100.0
-      }
-    ]
+  {
+   "game_no": "6855",
+   "sport": "농구",
+   "league": "FIBA 월드컵예선",
+   "matchup": "핀란드 vs 에스토니아",
+   "start_time": "2026-12-01T01:30:00+09:00",
+   "deadline": "2026-11-30T23:00:00+09:00",
+   "single_eligible": false,
+   "filter_reason": "언더 괴리 소멸 · 배당만 열위",
+   "trend_note": "해외 메인 166.5 (Bet365 1.83/1.83 · Betimate 모델 166.3) · 베트맨 166.5",
+   "betman_odds": {
+    "market": "언더오버 166.5",
+    "under": 1.75,
+    "over": 1.73
+   },
+   "overseas_odds": {
+    "source": "Bet365·Betimate·vbr.ru",
+    "line": "166.5",
+    "fair_prob_under": 0.5
+   },
+   "line_diff": 0.0,
+   "line_direction": "동일 라인 (베트맨 배당 1.75 < 해외 1.83)",
+   "verified_ev": -12.5,
+   "tier": "Pass",
+   "price_checked_at": "2026-11-30T10:30:00+09:00"
+  },
+  {
+   "game_no": "6875",
+   "sport": "농구",
+   "league": "FIBA 월드컵예선",
+   "matchup": "크로아티아 vs 네덜란드",
+   "start_time": "2026-12-01T04:00:00+09:00",
+   "deadline": "2026-11-30T23:00:00+09:00",
+   "single_eligible": false,
+   "filter_reason": "핸디캡 기준점 1점 괴리 (네덜란드 +17.5)",
+   "trend_note": "해외 -16.5 · 베트맨 -17.5",
+   "betman_odds": {
+    "market": "핸디캡 -17.5",
+    "home": 1.74,
+    "away": 1.74
+   },
+   "overseas_odds": {
+    "source": "해외 메인(동치우디 6북 중 3곳)",
+    "line": "-16.5",
+    "fair_prob_away": 0.53
+   },
+   "line_diff": 1.0,
+   "line_direction": "베트맨이 1.0점 높음",
+   "verified_ev": -7.8,
+   "tier": "Pass",
+   "price_checked_at": "2026-11-30T10:30:00+09:00"
+  },
+  {
+   "game_no": "6872",
+   "sport": "농구",
+   "league": "FIBA 월드컵예선",
+   "matchup": "독일 vs 폴란드",
+   "start_time": "2026-12-01T03:30:00+09:00",
+   "deadline": "2026-11-30T23:00:00+09:00",
+   "single_eligible": false,
+   "filter_reason": "총득점 기준점 1점 괴리 (언더)",
+   "trend_note": "해외 169.5 · 베트맨 170.5",
+   "betman_odds": {
+    "market": "언더오버 170.5",
+    "under": 1.75,
+    "over": 1.73
+   },
+   "overseas_odds": {
+    "source": "Kalshi·해외 북",
+    "line": "169.5",
+    "fair_prob_under": 0.529
+   },
+   "line_diff": 1.0,
+   "line_direction": "베트맨이 1.0점 높음",
+   "verified_ev": -7.4,
+   "tier": "Pass",
+   "price_checked_at": "2026-11-30T10:30:00+09:00"
+  },
+  {
+   "game_no": "6880",
+   "sport": "농구",
+   "league": "FIBA 월드컵예선",
+   "matchup": "프랑스 vs 스웨덴",
+   "start_time": "2026-12-01T04:30:00+09:00",
+   "deadline": "2026-11-30T23:00:00+09:00",
+   "single_eligible": false,
+   "filter_reason": "총득점 기준점 1점 괴리 (언더)",
+   "trend_note": "해외 164.5 · 베트맨 165.5",
+   "betman_odds": {
+    "market": "언더오버 165.5",
+    "under": 1.75,
+    "over": 1.73
+   },
+   "overseas_odds": {
+    "source": "네덜란드 토토·해외 북",
+    "line": "164.5",
+    "fair_prob_under": 0.532
+   },
+   "line_diff": 1.0,
+   "line_direction": "베트맨이 1.0점 높음",
+   "verified_ev": -6.9,
+   "tier": "Pass",
+   "price_checked_at": "2026-11-30T10:30:00+09:00"
+  },
+  {
+   "game_no": "6868",
+   "sport": "농구",
+   "league": "FIBA 월드컵예선",
+   "matchup": "이스라엘 vs 라트비아",
+   "start_time": "2026-12-01T02:30:00+09:00",
+   "deadline": "2026-11-30T23:00:00+09:00",
+   "single_eligible": false,
+   "filter_reason": "총득점 기준점 1점 괴리 (언더)",
+   "trend_note": "해외 169.5 · 베트맨 170.5",
+   "betman_odds": {
+    "market": "언더오버 170.5",
+    "under": 1.74,
+    "over": 1.74
+   },
+   "overseas_odds": {
+    "source": "해외 메인 기준선",
+    "line": "169.5",
+    "fair_prob_under": 0.529
+   },
+   "line_diff": 1.0,
+   "line_direction": "베트맨이 1.0점 높음",
+   "verified_ev": -7.9,
+   "tier": "Pass",
+   "price_checked_at": "2026-11-30T10:30:00+09:00"
+  },
+  {
+   "game_no": "6858",
+   "sport": "농구",
+   "league": "FIBA 월드컵예선",
+   "matchup": "헝가리 vs 슬로베니아",
+   "start_time": "2026-12-01T02:00:00+09:00",
+   "deadline": "2026-11-30T23:00:00+09:00",
+   "single_eligible": false,
+   "filter_reason": "핸디캡 라인 동일 (주요 북 -3.5)",
+   "trend_note": "해외 -3.5 · 베트맨 -3.5 (일부 북 -1.5 병존)",
+   "betman_odds": {
+    "market": "핸디캡 -3.5",
+    "home": 1.72,
+    "away": 1.76
+   },
+   "overseas_odds": {
+    "source": "해외 메인 기준선",
+    "line": "-3.5",
+    "fair_prob_away": 0.5
+   },
+   "line_diff": 0.0,
+   "line_direction": "동일 라인",
+   "verified_ev": -12.0,
+   "tier": "Pass",
+   "price_checked_at": "2026-11-30T10:30:00+09:00"
+  },
+  {
+   "game_no": "6848",
+   "sport": "농구",
+   "league": "WKBL",
+   "matchup": "우리은행 vs 신한은행",
+   "start_time": "2026-11-30T19:00:00+09:00",
+   "deadline": "2026-11-30T19:00:00+09:00",
+   "single_eligible": true,
+   "filter_reason": "승패 라인 무브먼트 (홈으로 급변)",
+   "trend_note": "해외 1.94~1.95/1.77~1.80 · 베트맨 1.92/1.59 (변동 없음)",
+   "betman_odds": {
+    "market": "승패",
+    "home": 1.92,
+    "away": 1.59
+   },
+   "overseas_odds": {
+    "source": "해외 7개 북 메디안",
+    "home": 1.94,
+    "away": 1.8,
+    "fair_prob_home": 0.481
+   },
+   "line_diff": 0.0,
+   "line_direction": "동일 (가격만 상이)",
+   "verified_ev": -7.6,
+   "tier": "Pass",
+   "price_checked_at": "2026-11-30T10:30:00+09:00"
+  },
+  {
+   "game_no": "6851",
+   "sport": "농구",
+   "league": "WKBL",
+   "matchup": "우리은행 vs 신한은행",
+   "start_time": "2026-11-30T19:00:00+09:00",
+   "deadline": "2026-11-30T19:00:00+09:00",
+   "single_eligible": true,
+   "filter_reason": "총득점 기준점 1점 괴리 (오버)",
+   "trend_note": "해외 127.5 · 베트맨 126.5",
+   "betman_odds": {
+    "market": "언더오버 126.5",
+    "under": 1.76,
+    "over": 1.72
+   },
+   "overseas_odds": {
+    "source": "해외 다중 북",
+    "line": "127.5",
+    "fair_prob_over": 0.535
+   },
+   "line_diff": 1.0,
+   "line_direction": "베트맨이 1.0점 낮음",
+   "verified_ev": -8.0,
+   "tier": "Pass",
+   "price_checked_at": "2026-11-30T10:30:00+09:00"
+  },
+  {
+   "game_no": "6842",
+   "sport": "농구",
+   "league": "NBA",
+   "matchup": "골든스테이트 vs LA 클리퍼스",
+   "start_time": "2026-11-30T10:30:00+09:00",
+   "deadline": "2026-11-30T23:00:00+09:00",
+   "single_eligible": true,
+   "filter_reason": "총득점 기준점 1점 괴리 (언더)",
+   "trend_note": "해외 215.5 · 베트맨 216.5",
+   "betman_odds": {
+    "market": "언더오버 216.5",
+    "under": 1.74,
+    "over": 1.74
+   },
+   "overseas_odds": {
+    "source": "DraftKings·FanDuel",
+    "line": "215.5",
+    "fair_prob_under": 0.536
+   },
+   "line_diff": 1.0,
+   "line_direction": "베트맨이 1.0점 높음",
+   "verified_ev": -6.7,
+   "tier": "Pass",
+   "price_checked_at": "2026-11-30T10:30:00+09:00"
+  },
+  {
+   "game_no": "6841",
+   "sport": "농구",
+   "league": "NBA",
+   "matchup": "골든스테이트 vs LA 클리퍼스",
+   "start_time": "2026-11-30T10:30:00+09:00",
+   "deadline": "2026-11-30T23:00:00+09:00",
+   "single_eligible": true,
+   "filter_reason": "핸디캡 라인 동일",
+   "trend_note": "해외 -2.5(오픈 -3.5) · 베트맨 -2.5",
+   "betman_odds": {
+    "market": "핸디캡 -2.5",
+    "home": 1.71,
+    "away": 1.77
+   },
+   "overseas_odds": {
+    "source": "10북 컨센서스",
+    "line": "-2.5",
+    "fair_prob_home": 0.5
+   },
+   "line_diff": 0.0,
+   "line_direction": "동일 라인",
+   "verified_ev": -14.5,
+   "tier": "Pass",
+   "price_checked_at": "2026-11-30T10:30:00+09:00"
+  },
+  {
+   "game_no": "6845",
+   "sport": "농구",
+   "league": "NBA",
+   "matchup": "새크라멘토 vs 미네소타",
+   "start_time": "2026-11-30T11:00:00+09:00",
+   "deadline": "2026-11-30T23:00:00+09:00",
+   "single_eligible": true,
+   "filter_reason": "핸디캡 라인 동일",
+   "trend_note": "해외 -9.5 · 베트맨 +9.5",
+   "betman_odds": {
+    "market": "핸디캡 +9.5",
+    "home": 1.74,
+    "away": 1.74
+   },
+   "overseas_odds": {
+    "source": "11북 컨센서스",
+    "line": "-9.5",
+    "fair_prob_home": 0.5
+   },
+   "line_diff": 0.0,
+   "line_direction": "동일 라인",
+   "verified_ev": -13.0,
+   "tier": "Pass",
+   "price_checked_at": "2026-11-30T10:30:00+09:00"
+  },
+  {
+   "game_no": "6861",
+   "sport": "축구",
+   "league": "세리에A",
+   "matchup": "US레체 vs 아탈란타",
+   "start_time": "2026-12-01T02:30:00+09:00",
+   "deadline": "2026-11-30T23:00:00+09:00",
+   "single_eligible": true,
+   "filter_reason": "승무패 3지선다 (해외 공정 대비 열위)",
+   "trend_note": "해외 아탈란타 1.89(공정 54%) · 베트맨 1.62",
+   "betman_odds": {
+    "market": "승무패",
+    "home": 3.65,
+    "draw": 3.7,
+    "away": 1.62
+   },
+   "overseas_odds": {
+    "source": "해외 최고배당·Polymarket",
+    "home": 4.25,
+    "draw": 4.12,
+    "away": 1.89,
+    "fair_prob_away": 0.54
+   },
+   "line_diff": 0.0,
+   "line_direction": "동일",
+   "verified_ev": -12.5,
+   "tier": "Pass",
+   "price_checked_at": "2026-11-30T10:30:00+09:00"
+  },
+  {
+   "game_no": "6887",
+   "sport": "축구",
+   "league": "라리가",
+   "matchup": "RCD에스파뇰 vs 헤타페",
+   "start_time": "2026-12-01T05:00:00+09:00",
+   "deadline": "2026-11-30T23:00:00+09:00",
+   "single_eligible": true,
+   "filter_reason": "승무패 3지선다 (해외 공정 대비 열위)",
+   "trend_note": "해외 에스파뇰 2.10(공정 49%) · 베트맨 1.78",
+   "betman_odds": {
+    "market": "승무패",
+    "home": 1.78,
+    "draw": 3.05,
+    "away": 3.65
+   },
+   "overseas_odds": {
+    "source": "1xBet·모델 공정확률",
+    "home": 2.1,
+    "draw": 3.41,
+    "away": 4.42,
+    "fair_prob_home": 0.49
+   },
+   "line_diff": 0.0,
+   "line_direction": "동일",
+   "verified_ev": -12.8,
+   "tier": "Pass",
+   "price_checked_at": "2026-11-30T10:30:00+09:00"
+  },
+  {
+   "game_no": "6977",
+   "sport": "축구",
+   "league": "EPL",
+   "matchup": "코번트리 시티 vs 입스위치 타운",
+   "start_time": "2026-12-02T05:00:00+09:00",
+   "deadline": "2026-12-01T23:00:00+09:00",
+   "single_eligible": true,
+   "filter_reason": "승무패 3지선다 (핀들 공정확률 일치)",
+   "trend_note": "핀들 2.36/3.43/3.17 · 베트맨 2.01/3.40/2.70",
+   "betman_odds": {
+    "market": "승무패",
+    "home": 2.01,
+    "draw": 3.4,
+    "away": 2.7
+   },
+   "overseas_odds": {
+    "source": "Pinnacle",
+    "home": 2.36,
+    "draw": 3.43,
+    "away": 3.17,
+    "fair_prob_home": 0.421,
+    "fair_prob_draw": 0.263,
+    "fair_prob_away": 0.316
+   },
+   "line_diff": 0.0,
+   "line_direction": "동일",
+   "verified_ev": -15.6,
+   "tier": "Pass",
+   "price_checked_at": "2026-11-30T10:30:00+09:00"
+  },
+  {
+   "game_no": "6986",
+   "sport": "축구",
+   "league": "FA컵",
+   "matchup": "인테르 vs 제노아",
+   "start_time": "2026-12-02T05:00:00+09:00",
+   "deadline": "2026-12-01T23:00:00+09:00",
+   "single_eligible": true,
+   "filter_reason": "총득점 언더 (해외 대비 열위)",
+   "trend_note": "해외 3.25 기준 · 베트맨 3.5",
+   "betman_odds": {
+    "market": "언더오버 3.5",
+    "under": 1.57,
+    "over": 1.95
+   },
+   "overseas_odds": {
+    "source": "해외 기준선",
+    "line": "3.25",
+    "fair_prob_under": 0.52
+   },
+   "line_diff": 0.0,
+   "line_direction": "라인 상이",
+   "verified_ev": -18.0,
+   "tier": "Pass",
+   "price_checked_at": "2026-11-30T10:30:00+09:00"
   }
+ ],
+ "games": [
+  {
+   "game_no": "6836",
+   "sport": "농구",
+   "league": "FIBA 월드컵예선",
+   "matchup": "푸에르토리코 vs 우루과이 (-2.5)",
+   "start_time": "2026-11-30T09:10:00+09:00",
+   "single_eligible": false,
+   "odds_summary": "1.53 / 2.02"
+  },
+  {
+   "game_no": "6840",
+   "sport": "농구",
+   "league": "NBA",
+   "matchup": "골든스테이트 vs LA 클리퍼스 (-2.5)",
+   "start_time": "2026-11-30T10:30:00+09:00",
+   "single_eligible": true,
+   "odds_summary": "1.57 / 1.95"
+  },
+  {
+   "game_no": "6844",
+   "sport": "농구",
+   "league": "NBA",
+   "matchup": "새크라멘토 vs 미네소타 (+9.5)",
+   "start_time": "2026-11-30T11:00:00+09:00",
+   "single_eligible": true,
+   "odds_summary": "3.31 / 1.18"
+  },
+  {
+   "game_no": "6848",
+   "sport": "농구",
+   "league": "WKBL",
+   "matchup": "우리은행 vs 신한은행 (+1.5)",
+   "start_time": "2026-11-30T19:00:00+09:00",
+   "single_eligible": true,
+   "odds_summary": "1.92 / 1.59"
+  },
+  {
+   "game_no": "6853",
+   "sport": "농구",
+   "league": "FIBA 월드컵예선",
+   "matchup": "핀란드 vs 에스토니아 (-7.5)",
+   "start_time": "2026-12-01T01:30:00+09:00",
+   "single_eligible": false,
+   "odds_summary": "1.19 / 3.24"
+  },
+  {
+   "game_no": "6857",
+   "sport": "농구",
+   "league": "FIBA 월드컵예선",
+   "matchup": "헝가리 vs 슬로베니아 (-3.5)",
+   "start_time": "2026-12-01T02:00:00+09:00",
+   "single_eligible": false,
+   "odds_summary": "1.43 / 2.22"
+  },
+  {
+   "game_no": "6861",
+   "sport": "축구",
+   "league": "세리에A",
+   "matchup": "US레체 vs 아탈란타 (+1.0)",
+   "start_time": "2026-12-01T02:30:00+09:00",
+   "single_eligible": true,
+   "odds_summary": "3.65 / 3.70 / 1.62"
+  },
+  {
+   "game_no": "6866",
+   "sport": "농구",
+   "league": "FIBA 월드컵예선",
+   "matchup": "이스라엘 vs 라트비아 (+3.5)",
+   "start_time": "2026-12-01T02:30:00+09:00",
+   "single_eligible": false,
+   "odds_summary": "2.11 / 1.48"
+  },
+  {
+   "game_no": "6870",
+   "sport": "농구",
+   "league": "FIBA 월드컵예선",
+   "matchup": "독일 vs 폴란드 (-9.5)",
+   "start_time": "2026-12-01T03:30:00+09:00",
+   "single_eligible": false,
+   "odds_summary": "1.08 / 4.47"
+  },
+  {
+   "game_no": "6875",
+   "sport": "농구",
+   "league": "FIBA 월드컵예선",
+   "matchup": "크로아티아 vs 네덜란드 (-17.5)",
+   "start_time": "2026-12-01T04:00:00+09:00",
+   "single_eligible": false,
+   "odds_summary": "1.74 / 1.74"
+  },
+  {
+   "game_no": "6879",
+   "sport": "농구",
+   "league": "FIBA 월드컵예선",
+   "matchup": "프랑스 vs 스웨덴 (-20.5)",
+   "start_time": "2026-12-01T04:30:00+09:00",
+   "single_eligible": false,
+   "odds_summary": "1.76 / 1.72"
+  },
+  {
+   "game_no": "6882",
+   "sport": "축구",
+   "league": "세리에A",
+   "matchup": "칼리아리 vs AC밀란 (+1.0)",
+   "start_time": "2026-12-01T04:45:00+09:00",
+   "single_eligible": true,
+   "odds_summary": "4.30 / 3.55 / 1.54"
+  },
+  {
+   "game_no": "6887",
+   "sport": "축구",
+   "league": "라리가",
+   "matchup": "RCD에스파뇰 vs 헤타페 (-1.0)",
+   "start_time": "2026-12-01T05:00:00+09:00",
+   "single_eligible": true,
+   "odds_summary": "1.78 / 3.05 / 3.65"
+  },
+  {
+   "game_no": "6982",
+   "sport": "축구",
+   "league": "FA컵",
+   "matchup": "인테르 vs 제노아 (-1.0)",
+   "start_time": "2026-12-02T05:00:00+09:00",
+   "single_eligible": true,
+   "odds_summary": "1.15 / 5.40 / 9.30"
+  },
+  {
+   "game_no": "6977",
+   "sport": "축구",
+   "league": "EPL",
+   "matchup": "코번트리 시티 vs 입스위치 타운 (-1.0)",
+   "start_time": "2026-12-02T05:00:00+09:00",
+   "single_eligible": true,
+   "odds_summary": "2.01 / 3.40 / 2.70"
+  }
+ ],
+ "tickets": [
+  {
+   "ticket_no": "C20A-FA9A-9619-D4C0",
+   "purchased_at": "2026-11-29T19:12:19+09:00",
+   "summary": "6735 아스널 vs 맨시티 무 (단폴)",
+   "odds": 3.45,
+   "stake": 5000,
+   "expected_payout": 17250,
+   "status": "발매중",
+   "next_kickoff": "2026-11-30T01:30:00+09:00",
+   "source": "베트맨 직접 확인"
+  },
+  {
+   "ticket_no": "9202-FE03-D721-D0A0",
+   "purchased_at": "2026-11-29T17:35:00+09:00",
+   "summary": "6756 스페인 -14.5 × 6813 마이애미 +1.5",
+   "odds": 3.0,
+   "stake": 20000,
+   "expected_payout": 60000,
+   "status": "발매중",
+   "next_kickoff": "2026-11-30T02:00:00+09:00",
+   "source": "베트맨 직접 확인"
+  },
+  {
+   "ticket_no": "AA02-FBC6-5739-D360",
+   "purchased_at": "2026-11-29T17:46:00+09:00",
+   "summary": "6756 스페인 -14.5 × 6829 포틀랜드 -8.5",
+   "odds": 2.9,
+   "stake": 10000,
+   "expected_payout": 29000,
+   "status": "발매중",
+   "next_kickoff": "2026-11-30T02:00:00+09:00",
+   "source": "베트맨 직접 확인"
+  },
+  {
+   "ticket_no": "9202-FBDB-1601-D0C0",
+   "purchased_at": "2026-11-29T19:14:24+09:00",
+   "summary": "6840 골스 vs 클리퍼스 패 (단폴)",
+   "odds": 2.03,
+   "stake": 5000,
+   "expected_payout": 10150,
+   "status": "발매중",
+   "next_kickoff": "2026-11-30T10:30:00+09:00",
+   "source": "베트맨 직접 확인"
+  },
+  {
+   "ticket_no": "F202-EAAA-F711-D250",
+   "purchased_at": "2026-11-29T13:32:50+09:00",
+   "summary": "6619 삼성생명 +1.5 × 6623 도로공사 -1.5",
+   "odds": 2.1,
+   "stake": 8600,
+   "expected_payout": 0,
+   "status": "적중안됨",
+   "next_kickoff": "2026-11-29T16:00:00+09:00",
+   "source": "베트맨 직접 확인"
+  },
+  {
+   "ticket_no": "921A-DE55-5771-DAC0",
+   "purchased_at": "2026-11-29T09:44:00+09:00",
+   "summary": "6502 시카고 231.5 언더",
+   "odds": 1.75,
+   "stake": 10000,
+   "expected_payout": 17500,
+   "status": "적중",
+   "next_kickoff": "2026-11-29T09:00:00+09:00",
+   "source": "베트맨 직접 확인"
+  },
+  {
+   "ticket_no": "9A02-D9B2-7741-DEF0",
+   "purchased_at": "2026-11-29T09:31:00+09:00",
+   "summary": "6514 휴스턴 -12.5 승",
+   "odds": 1.74,
+   "stake": 15000,
+   "expected_payout": 26100,
+   "status": "적중",
+   "next_kickoff": "2026-11-29T09:00:00+09:00",
+   "source": "베트맨 직접 확인"
+  }
+ ],
+ "stats": {
+  "target_sample_per_segment": 30,
+  "target_sample_total": 100,
+  "live_summary": {
+   "settled_count": 3,
+   "wins": 2,
+   "losses": 1,
+   "hit_rate": 0.667,
+   "total_staked": 33600,
+   "total_return": 43600,
+   "roi_pct": 29.8
+  },
+  "paper_summary": {
+   "tracked_count": 8,
+   "pending_count": 8,
+   "wins": 0,
+   "losses": 0,
+   "hit_rate": null
+  },
+  "segments": [
+   {
+    "key": "gap_2plus",
+    "label": "해외 괴리 2점+",
+    "samples": 2,
+    "wins": 1,
+    "losses": 0,
+    "pending": 1,
+    "hit_rate": 1.0,
+    "clv_beat_rate": 1.0,
+    "roi_pct": 74.0
+   },
+   {
+    "key": "gap_1_to_1_5",
+    "label": "해외 괴리 1~1.5점",
+    "samples": 3,
+    "wins": 0,
+    "losses": 0,
+    "pending": 3,
+    "hit_rate": null,
+    "clv_beat_rate": 0.67,
+    "roi_pct": null
+   },
+   {
+    "key": "same_line",
+    "label": "동일 라인 (변수 승부)",
+    "samples": 4,
+    "wins": 1,
+    "losses": 1,
+    "pending": 2,
+    "hit_rate": 0.5,
+    "clv_beat_rate": 0.25,
+    "roi_pct": -6.0
+   },
+   {
+    "key": "nba_handi",
+    "label": "NBA 핸디캡",
+    "samples": 5,
+    "wins": 1,
+    "losses": 0,
+    "pending": 4,
+    "hit_rate": 1.0,
+    "clv_beat_rate": 0.8,
+    "roi_pct": 74.0
+   },
+   {
+    "key": "nba_ou",
+    "label": "NBA 언오버",
+    "samples": 2,
+    "wins": 1,
+    "losses": 0,
+    "pending": 1,
+    "hit_rate": 1.0,
+    "clv_beat_rate": 1.0,
+    "roi_pct": 75.0
+   },
+   {
+    "key": "low_odds_trap",
+    "label": "초저배당 함정(1.01~1.20)",
+    "samples": 1,
+    "wins": 0,
+    "losses": 1,
+    "pending": 0,
+    "hit_rate": 0.0,
+    "clv_beat_rate": 0.0,
+    "roi_pct": -100.0
+   }
+  ]
+ }
 }
