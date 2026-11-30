@@ -55,15 +55,17 @@ input{font-family:inherit}
 .segtext .xsep{flex:0 0 auto; font-size:11px; font-weight:800; color:#7D889F; line-height:1}
 .segtext .note{flex:0 0 auto; font-size:10px; font-weight:700; color:#8B95A8; letter-spacing:-.02em}
 
-/* ================= header (1줄, sticky) ================= */
+/* ================= header (2행, sticky) ================= */
 .hdr{position:sticky; top:0; z-index:30; background:rgba(7,13,25,.95); -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px);
   border-bottom:1px solid var(--line); padding-top:max(12px, env(safe-area-inset-top))}
-.hdr-in{max-width:672px; margin:0 auto; height:48px; display:flex; align-items:center; gap:10px; padding:0 14px}
-.hdr-l{flex:1; min-width:0; display:flex; align-items:baseline; gap:7px}
+/* 2줄 구성(v14): 1행 회차 + 카운트다운, 2행 마감 메타 + 버튼 — 390px는 물론 320px에서도 말줄임 없이 전부 보이게 */
+.hdr-in{max-width:672px; margin:0 auto; min-height:48px; display:flex; flex-direction:column; justify-content:center; gap:2px; padding:5px 14px}
+.hdr-row{display:flex; align-items:center; gap:10px; min-width:0}
+.hdr-l{flex:1 1 auto; min-width:0; display:flex; align-items:baseline; gap:7px}
 .hdr-t{font-size:15px; font-weight:800; letter-spacing:-.02em; white-space:nowrap}
 .hdr-t b{font-weight:800; color:#fff}
-.hdr-s{font-size:11px; font-weight:600; color:var(--faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-.hdr-r{flex:0 0 auto; display:flex; align-items:center; gap:7px}
+.hdr-s{font-size:10.5px; font-weight:600; color:var(--faint); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; letter-spacing:-.01em}
+.hdr-r{flex:0 0 auto; display:flex; align-items:center; gap:6px}
 .cd{display:flex; align-items:center; gap:4px; font-size:14.5px; font-weight:800; color:var(--amber); letter-spacing:-.01em; white-space:nowrap}
 .cd .ic{font-size:11px; opacity:.8}
 .cd.urgent{color:var(--coral)}
@@ -92,10 +94,10 @@ input{font-family:inherit}
 .status[hidden]{display:none}
 
 /* ================= layout ================= */
-html{scroll-padding-top:calc(max(12px, env(safe-area-inset-top)) + 96px)}
+html{scroll-padding-top:calc(max(12px, env(safe-area-inset-top)) + 112px)}
 main{max-width:672px; margin:0 auto; padding:4px 14px 0}
 /* 스크롤로 올라올 때 카드·섹션 윗부분이 스티키 헤더에 턱 걸리지 않게 */
-.pick,.cand,.card,.allg,#pickList,.tabpanel>.sec{scroll-margin-top:calc(max(12px, env(safe-area-inset-top)) + 96px)}
+.pick,.cand,.card,.allg,#pickList,.tabpanel>.sec{scroll-margin-top:calc(max(12px, env(safe-area-inset-top)) + 112px)}
 .tabpanel{display:none}
 .tabpanel.active{display:block}
 
@@ -122,6 +124,7 @@ main{max-width:672px; margin:0 auto; padding:4px 14px 0}
 .sec .cnt:empty{display:none}
 .sec .sub{display:block; font-size:11px; font-weight:600; color:var(--muted); margin-top:5px; padding-left:11.5px;
   white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.sec .src-note{padding-left:11.5px}
 .sec .ch{flex:0 0 auto; font-size:10px; color:var(--faint); margin-left:2px; transition:transform .2s ease}
 
 /* ================= 추천 조합 — 콤팩트 셀 ================= */
@@ -145,7 +148,8 @@ main{max-width:672px; margin:0 auto; padding:4px 14px 0}
 .pk-tag.v{background:rgba(156,140,255,.13); color:#c3b9ff}
 .pk-title{display:flex; flex-wrap:wrap; align-items:center; gap:4px 7px; font-size:15.5px; font-weight:800; line-height:1.3; letter-spacing:-.025em; margin-top:5px; word-break:keep-all}
 .pk-why{display:flex; align-items:center; gap:8px; margin-top:4px; min-height:20px}
-.pk-why-t{flex:1; min-width:0; font-size:11.5px; color:#9aa3b2; line-height:1.35; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.pk-why-t{flex:1; min-width:0; font-size:11.5px; color:#9aa3b2; line-height:1.4; word-break:keep-all;
+  display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden}
 .pk-more{flex:0 0 auto; height:20px; padding:0 6px; border-radius:6px; border:1px solid var(--line2); background:#152039;
   color:#aeb6c6; font-size:10.5px; font-weight:800; white-space:nowrap}
 .pk-more[aria-expanded="true"]{color:var(--acc); border-color:rgba(255,176,32,.45); background:rgba(255,176,32,.08)}
@@ -420,26 +424,33 @@ body.sheet-open #toast.show{transform:translateX(-50%) translateY(0)}
 /* ── 라이브 스코어 티커 ── */
 .ticker{background:linear-gradient(90deg,rgba(56,189,248,.07) 0%,rgba(56,189,248,.015) 45%,rgba(56,189,248,.07) 100%);
   border-bottom:1px solid var(--line)}
-.ticker .tin{max-width:672px; margin:0 auto; display:flex; align-items:center; gap:8px; height:36px; padding-left:14px}
-.ltag{flex:0 0 auto; display:inline-flex; align-items:center; gap:4px; height:17px; padding:0 6px; border-radius:5px;
+.ticker .tin{max-width:672px; margin:0 auto; display:flex; align-items:center; gap:8px; height:38px; padding-left:14px}
+.ltag{flex:0 0 auto; display:inline-flex; align-items:center; gap:4px; height:18px; padding:0 6px; border-radius:5px;
   background:rgba(240,97,109,.16); border:1px solid rgba(240,97,109,.45); color:#FF9098;
   font-size:8.5px; font-weight:900; letter-spacing:.08em}
 .ltag i{width:4px; height:4px; border-radius:50%; background:var(--coral); box-shadow:0 0 7px var(--coral); animation:lpulse 1.8s ease-in-out infinite}
 @keyframes lpulse{0%,100%{opacity:1}50%{opacity:.18}}
 .ltag.off{background:rgba(148,163,184,.1); border-color:#2A3F60; color:#93A5C1}
 .ltag.off i{display:none}
-.trail{flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:6px; overflow-x:auto; overflow-y:hidden;
-  scrollbar-width:none; -webkit-overflow-scrolling:touch; padding:0 14px 0 0}
+.trail{flex:1 1 auto; min-width:0; display:flex; align-items:center; gap:7px; overflow-x:auto; overflow-y:hidden;
+  scrollbar-width:none; -webkit-overflow-scrolling:touch; padding:0 20px 0 0;
+  scroll-snap-type:x proximity;
+  -webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),rgba(0,0,0,0) 100%);
+  mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),rgba(0,0,0,0) 100%)}
 .trail::-webkit-scrollbar{display:none}
-.tkc{flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; height:25px; padding:0 7px; border-radius:7px;
-  background:#0C1830; border:1px solid #1C2C4A; color:#CBD6E8; font-size:10px; font-weight:700; white-space:nowrap}
-button.tkc{cursor:pointer}
-.tkc .lg{font-size:8px; font-weight:900; letter-spacing:.06em; color:#6E8FBE}
-.tkc .sc{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace; font-size:10.5px; font-weight:800;
+/* 칩: 절대 줄어들지 않고(flex-shrink:0) 한 줄 고정 — 어느 칩도 내부에서 겹치거나 잘리지 않게 */
+.tkc{flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; height:27px; padding:0 9px; border-radius:8px;
+  background:#0C1830; border:1px solid #1C2C4A; color:#CBD6E8; font-size:10.5px; font-weight:700;
+  white-space:nowrap; line-height:1; scroll-snap-align:start; -webkit-appearance:none; appearance:none}
+.tkc > span{flex:0 0 auto; white-space:nowrap; line-height:1; background:none; padding:0; border:0; border-radius:0}
+button.tkc{cursor:pointer; font-family:inherit; font-size:10.5px; line-height:1; -webkit-appearance:none; appearance:none}
+.tkc .lg{font-size:8.5px; font-weight:900; letter-spacing:.05em; color:#6E8FBE}
+/* 스코어는 .sc(현황 카드 클래스)와 섞이지 않게 .sv 로 분리 — 카드 배경·패딩 상속 금지 */
+.tkc .sv{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace; font-size:11px; font-weight:800;
   color:#EAF1FB; letter-spacing:-.03em; font-variant-numeric:tabular-nums}
-.tkc .st{font-size:8.5px; font-weight:800; color:#8FA0BC}
+.tkc .st{font-size:9px; font-weight:800; color:#8FA0BC}
 .tkc.mine{border-color:rgba(255,176,32,.5); background:rgba(255,176,32,.09)}
-.tkc .star{font-size:9px; color:var(--amber); line-height:1}
+.tkc .star{font-size:9.5px; color:var(--amber); line-height:1}
 .tkc.live .st{color:#FF8B96}
 .tkc.live{border-color:rgba(240,97,109,.42)}
 .tkc.pre{opacity:.72}
@@ -486,6 +497,9 @@ button.tkc{cursor:pointer}
 .mvc .gain{margin-left:auto; flex:0 0 auto; padding:1px 5px; border-radius:5px; font-size:9.5px; font-weight:900; white-space:nowrap;
   color:var(--teal); background:rgba(79,209,197,.12); border:1px solid rgba(79,209,197,.35)}
 .mvc .src{margin-top:4px; font-size:9px; font-weight:600; color:#7E90AC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+/* 움직임 없음 안내 카드: 폭을 화면에 맞춰 늘리고 문구는 2줄까지 온전히 */
+.mvc.wide{flex:0 0 auto; width:auto; max-width:calc(100vw - 42px)}
+.mvc.wide .src{white-space:normal; line-height:1.45; word-break:keep-all; overflow:visible; text-overflow:clip}
 
 /* ── 팀 엠블럼 ── */
 .tb{position:relative; flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; overflow:hidden;
@@ -548,7 +562,7 @@ button.tkc{cursor:pointer}
 .mteam{flex:1 1 0; min-width:0; display:flex; flex-direction:column; align-items:center; gap:5px; text-align:center}
 .mteam .nm{max-width:100%; font-size:12px; font-weight:800; color:#EAF1FB; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .mteam .sc{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace; font-size:27px; font-weight:800; letter-spacing:-.05em;
-  line-height:1; color:#8FA0BC; font-variant-numeric:tabular-nums}
+  line-height:1; color:#8FA0BC; font-variant-numeric:tabular-nums; background:none; padding:0; border-radius:0}
 .mteam .sc.live{color:#FFB35C}
 .mteam .sc.fin{color:#fff}
 .mmid{flex:0 0 auto; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; min-width:66px; padding-top:14px}
@@ -607,14 +621,22 @@ button.tkc{cursor:pointer}
 
 <header class="hdr">
   <div class="hdr-in">
-    <div class="hdr-l">
-      <span class="hdr-t">프로토 <b id="roundNo">—</b></span>
-      <span class="hdr-s" id="roundSub">—</span>
+    <div class="hdr-row">
+      <div class="hdr-l">
+        <span class="hdr-t">프로토 <b id="roundNo">—</b></span>
+      </div>
+      <div class="hdr-r">
+        <span class="cd mono" id="deadlineBox"><span class="ic">⏱</span><b id="countdown">--:--:--</b></span>
+      </div>
     </div>
-    <div class="hdr-r">
-      <span class="cd mono" id="deadlineBox"><span class="ic">⏱</span><b id="countdown">--:--:--</b></span>
-      <button type="button" class="rbtn" id="refreshBtn" aria-label="새로고침" title="새로고침"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path d="M20.2 11.2a8.2 8.2 0 1 0-2.4 5.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M20.4 4.4v6.8h-6.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-      <button type="button" class="qbtn" id="basisBtn" aria-label="등급 기준 보기"><span class="qm">?</span>기준</button>
+    <div class="hdr-row">
+      <div class="hdr-l">
+        <span class="hdr-s" id="roundSub">—</span>
+      </div>
+      <div class="hdr-r">
+        <button type="button" class="rbtn" id="refreshBtn" aria-label="새로고침" title="새로고침"><svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true" focusable="false"><path d="M20.2 11.2a8.2 8.2 0 1 0-2.4 5.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M20.4 4.4v6.8h-6.8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="qbtn" id="basisBtn" aria-label="등급 기준 보기"><span class="qm">?</span>기준</button>
+      </div>
     </div>
   </div>
   <div class="ticker" aria-label="실시간 스코어 티커">
@@ -691,6 +713,7 @@ button.tkc{cursor:pointer}
         <span class="cnt" id="balSrc"></span>
       </div>
       <span class="sub">예치금 잔액 · 시스템 한도 · 개인 목표</span>
+      <div class="src-note" id="balSrcNote" hidden></div>
     </header>
     <div class="card" id="bankrollCard" style="padding:0 12px"></div>
 
@@ -1308,8 +1331,8 @@ function renderTicker(){
   rail.innerHTML = sorted.slice(0, 16).map(ev => {
     const mine = eventHasTeams(ev, teams);
     const cls = "tkc" + (mine ? " mine" : "") + (ev.state === "in" ? " live" : "") + (ev.state === "pre" ? " pre" : "");
-    const sc = ev.state === "pre" ? '<span class="sc">' + esc(ev.away.abbr) + " v " + esc(ev.home.abbr) + '</span>'
-      : '<span class="sc">' + esc(ev.away.abbr) + " " + esc(ev.away.score) + "-" + esc(ev.home.score) + " " + esc(ev.home.abbr) + '</span>';
+    const sc = ev.state === "pre" ? '<span class="sv">' + esc(ev.away.abbr) + " v " + esc(ev.home.abbr) + '</span>'
+      : '<span class="sv">' + esc(ev.away.abbr) + " " + esc(ev.away.score) + "-" + esc(ev.home.score) + " " + esc(ev.home.abbr) + '</span>';
     const stt = ev.state === "pre" ? (fmtHM(ev.date) + " 예정")
       : (ev.state === "post" ? "종료" : (ev.detail || "진행"));
     const inner = (mine ? '<span class="star">★</span>' : "")
@@ -1573,7 +1596,7 @@ function renderMovement(){
   const cnt = $("#mvCount");
   if(cnt) cnt.textContent = cands.length ? cands.length + "건" : "";
   if(!cands.length){
-    el.innerHTML = '<div class="mvc"><div class="top"><span class="lg">라인</span><span class="gno">–</span></div>'
+    el.innerHTML = '<div class="mvc wide"><div class="top"><span class="lg">라인</span><span class="gno">–</span></div>'
       + '<div class="tm"><b>움직임 포착 없음</b></div><div class="src">해외와 베트맨 라인이 같아 — 괴리가 생기면 자동으로 뜬다</div></div>';
     return;
   }
@@ -2066,6 +2089,14 @@ function renderBankroll(){
   const pt = getPersonalTarget();
   const net = b.today_net_profit;
   $("#balSrc").textContent = b.balance_source || "";
+  const bsn = $("#balSrcNote");
+  if(bsn){
+    const full = String(b.balance_source || "").trim();
+    const head = full.split(/\s*[—–]\s*/)[0].trim();
+    bsn.textContent = full;
+    bsn.hidden = !full;
+    $("#balSrc").textContent = (full && head && head !== full) ? head : "";
+  }
   $("#bankrollCard").innerHTML = '<div class="bal">'
     + '<div><div class="k">예치금 잔액</div><div class="v mono">' + fmtWon(b.balance) + '</div></div>'
     + '<div class="r"><div class="k">오늘 정산</div><div class="v mono ' + (net>=0?"pos":"neg") + '">' + (net>0?"+":"") + fmtWon(net) + '</div></div>'
