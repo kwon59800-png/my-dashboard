@@ -40,12 +40,12 @@ input{font-family:inherit}
 .chip .a{font-size:.86em; line-height:1; opacity:.95}
 .chip.sm{font-size:10.5px; padding:1px 5px; border-radius:5px; gap:2px}
 .chip.xs{font-size:9.5px; padding:1px 4px; border-radius:5px; gap:2px}
-.chip.hc{background:rgba(107,163,245,.16); color:#7FB5FF; border-color:rgba(107,163,245,.35)}
-.chip.win{background:rgba(79,209,197,.14); color:#4FD1C5; border-color:rgba(79,209,197,.34)}
-.chip.lose{background:rgba(240,97,109,.14); color:#F0616D; border-color:rgba(240,97,109,.34)}
-.chip.draw{background:rgba(255,176,32,.14); color:#FFB020; border-color:rgba(255,176,32,.34)}
-.chip.over{background:rgba(255,176,32,.14); color:#FFB020; border-color:rgba(255,176,32,.34)}
-.chip.under{background:rgba(107,163,245,.16); color:#6BA3F5; border-color:rgba(107,163,245,.35)}
+.chip.hc{background:rgba(127,181,255,.16); color:#7FB5FF; border-color:rgba(127,181,255,.38)}
+.chip.win{background:rgba(79,209,197,.15); color:#4FD1C5; border-color:rgba(79,209,197,.36)}
+.chip.lose{background:rgba(240,97,109,.15); color:#F0616D; border-color:rgba(240,97,109,.36)}
+.chip.draw{background:rgba(255,176,32,.15); color:#FFB020; border-color:rgba(255,176,32,.36)}
+.chip.over{background:rgba(255,138,61,.16); color:#FF8A3D; border-color:rgba(255,138,61,.38)}
+.chip.under{background:rgba(56,189,248,.15); color:#38BDF8; border-color:rgba(56,189,248,.36)}
 /* 조합 문장: 다리 단위로 끊고 × 는 옅은 구분자 (390px에서 줄바꿈 자연스럽게) */
 .segtext{display:flex; flex-wrap:wrap; align-items:center; gap:4px 7px; min-width:0}
 .segtext .part{display:inline-flex; align-items:center; gap:4px; min-width:0; max-width:100%; white-space:nowrap}
@@ -240,6 +240,13 @@ main{max-width:672px; margin:0 auto; padding:4px 14px 0}
 .allg .body{margin-top:2px; border:1px solid var(--line); border-radius:14px; background:var(--card); padding:0 13px; overflow:hidden}
 .grow{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:9px 0; border-bottom:1px solid var(--line)}
 .grow:last-child{border-bottom:none}
+.gwrap{padding:9px 0; border-bottom:1px solid var(--line)}
+.gwrap:last-child{border-bottom:none}
+.gwrap .grow{padding:0; border-bottom:none}
+.gwrap .ob-grid{margin-top:7px}
+.gwrap .ob{height:38px}
+.gwrap .ob .ol{font-size:10.5px}
+.gwrap .ob .op{font-size:13px}
 .grow .t{font-size:12.5px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; min-width:0}
 .grow .s{font-size:10px; color:var(--faint); margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
 .grow .o{flex:0 0 auto; font-size:11.5px; font-weight:800; color:#c3cad8}
@@ -559,7 +566,13 @@ button.tkc{cursor:pointer}
 .env.g{background:rgba(79,209,197,.11); border-color:rgba(79,209,197,.34); color:#8FF0E6}
 .mact{display:flex; gap:6px; margin-top:12px}
 .mact button{flex:1 1 0; min-width:0; height:38px; border-radius:10px; font-size:11.5px; font-weight:900; letter-spacing:-.03em;
+  display:flex; align-items:center; justify-content:center; gap:5px;
   background:var(--card2); border:1px solid var(--line2); color:#DCE6F5; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.mact .mv{flex:0 1 auto; overflow:hidden; justify-content:center}
+.mact .mv .part{max-width:100%; overflow:hidden}
+.mact .mv .nm{font-size:11px; max-width:72px}
+.mact .mono{flex:0 0 auto; font-size:12px; font-weight:800}
+.mact button.on .chip{background:rgba(255,255,255,.3); border-color:rgba(13,11,22,.28); color:#141020}
 .mact button.on{background:var(--violet); border-color:var(--violet); color:#0d0b16}
 .mact button:disabled{background:#16233A; color:#7E90AC; border-color:#24395C}
 .mvc{text-align:left}
@@ -843,16 +856,32 @@ function badgeLegHtml(leg, size, arrow){
   let gno = "";
   const gm = s.match(/^(\d{3,5})\s+/);
   if(gm){ gno = gm[1]; s = s.slice(gm[0].length).trim(); }
-  let out = "", kind = "";
-  const om = s.match(/(오버|언더|승|패|무)$/);
-  if(om){ out = om[1]; s = s.slice(0, -out.length).trim(); kind = CHIP_KIND[out]; }
-  let line = "";
-  if(kind === "over" || kind === "under"){
-    const lm = s.match(/(-?\d+(?:\.\d+)?)$/);
-    if(lm){ line = lm[1]; s = s.slice(0, -line.length).trim(); }
-  }else{
-    const lm = s.match(/([+-]\d+(?:\.\d+)?)$/);
-    if(lm){ line = lm[1]; s = s.slice(0, -line.length).trim(); }
+  let out = "", kind = "", line = "", mm = null;
+  // ① 언더오버 + 기준점: "오버 172.5" · "172.5 오버" · "오버172.5"
+  mm = s.match(/(?:^|\s)(오버|언더)\s*([+-]?\d+(?:\.\d+)?)\s*$/);
+  if(mm){ out = mm[1]; line = mm[2]; kind = CHIP_KIND[out]; s = s.slice(0, s.length - mm[0].length).trim(); }
+  else {
+    mm = s.match(/(?:^|\s)([+-]?\d+(?:\.\d+)?)\s*(오버|언더)\s*$/);
+    if(mm){ out = mm[2]; line = mm[1]; kind = CHIP_KIND[out]; s = s.slice(0, s.length - mm[0].length).trim(); }
+  }
+  // ② 핸디캡 + 승·패·무: "휴스턴 -12.5" · "-14.5 승" · "크로아티아 +17.5 패" · "스페인 -1.5 핸디캡"
+  if(!kind){
+    mm = s.match(/(?:^|\s)([+-]\d+(?:\.\d+)?)\s*(?:(승|패|무)\s*)?(?:핸디(?:캡)?\s*)?$/);
+    if(mm){
+      line = mm[1];
+      if(mm[2]){ out = mm[2]; kind = CHIP_KIND[out]; }
+      s = s.slice(0, s.length - mm[0].length).trim();
+    }
+  }
+  // ③ 결과만: "아스널 승" · "무"
+  if(!kind){
+    mm = s.match(/(?:^|\s)(승|패|무)\s*$/);
+    if(mm){ out = mm[1]; kind = CHIP_KIND[out]; s = s.slice(0, s.length - mm[0].length).trim(); }
+  }
+  // ④ 오버·언더만: "오버"
+  if(!kind){
+    mm = s.match(/(?:^|\s)(오버|언더)\s*$/);
+    if(mm){ out = mm[1]; kind = CHIP_KIND[out]; s = s.slice(0, s.length - mm[0].length).trim(); }
   }
   const name = s;
   const bs = size === "sm" ? 16 : 18;
@@ -867,11 +896,12 @@ function badgeLegHtml(leg, size, arrow){
     }
   }
   const numHtml = line ? '<span class="n">' + esc(line) + '</span>' : "";
-  if(line){
-    if(kind === "over" || kind === "under") html += chipTag(kind, numHtml + " " + out, size, arrow);
-    else html += chipTag("hc", numHtml, size, false);
+  if(kind === "over" || kind === "under"){
+    html += chipTag(kind, (line ? numHtml + " " : "") + out, size, arrow);
+  }else{
+    if(line) html += chipTag("hc", numHtml, size, false);
+    if(kind) html += chipTag(kind, out, size, arrow);
   }
-  if(kind && kind !== "over" && kind !== "under") html += chipTag(kind, out, size, arrow);
   notes.forEach(n => { if(n) html += '<span class="note">' + esc(n) + '</span>'; });
   return html;
 }
@@ -1720,17 +1750,33 @@ function noVigProbs(c){
 }
 function candidateOptions(c){
   const b = c.betman_odds || {};
+  const ov = c.overseas_odds || {};
   const t = splitTeams(c.matchup), home = t[0], away = t[1];
   const market = String(b.market || "");
   const probs = noVigProbs(c);
-  const lr = market.match(/(-?\+?\d+(?:\.\d+)?)/);
+  const lr = market.match(/([+-]?\d+(?:\.\d+)?)/);
   const line = lr ? toNum(lr[1]) : null;
   const fmtL = v => (v > 0 ? "+" : "") + v;
+  // 총득점(언더오버) 시장은 home/away 대신 over/under 배당을 쓴다
+  const isTotal = b.draw == null && (b.over != null || b.under != null || /오버|언더/.test(market));
+  const deVig = (a, z) => {
+    const x = toNum(a), y = toNum(z);
+    if(!x || !y) return null;
+    const sum = 1/x + 1/y;
+    return sum > 0 ? (1/x)/sum : null;
+  };
+  const totalProb = side => {
+    const f = toNum(ov["fair_prob_" + side]);
+    if(f != null) return f;
+    const po = deVig(b.over, b.under);
+    if(po == null) return null;
+    return side === "over" ? po : 1 - po;
+  };
   const out = [];
-  const push = (side, chip, copy, kind) => {
+  const push = (side, chip, copy, kind, p) => {
     const odds = toNum(b[side]);
     if(odds == null) return;
-    const p = probs[side];
+    if(p === undefined) p = probs[side];
     out.push({
       game_no: c.game_no, side: side, chip: chip, copy: copy, kind: kind,
       odds: odds, matchup: c.matchup,
@@ -1738,7 +1784,10 @@ function candidateOptions(c){
       ev: (p == null ? null : (p * odds - 1) * 100)
     });
   };
-  if(b.draw != null && line == null){
+  if(isTotal && line != null){
+    push("over", "오버 " + line, c.game_no + " " + c.matchup + " 오버 " + line, "total", totalProb("over"));
+    push("under", "언더 " + line, c.game_no + " " + c.matchup + " 언더 " + line, "total", totalProb("under"));
+  }else if(b.draw != null && line == null){
     push("home", home + " 승", c.game_no + " " + c.matchup + " " + home + " 승", "3way");
     push("draw", "무", c.game_no + " " + c.matchup + " 무", "3way");
     push("away", away + " 승", c.game_no + " " + c.matchup + " " + away + " 승", "3way");
@@ -1841,16 +1890,42 @@ function renderCandidates(){
   ensureForms();
 }
 
+function gamesTeamTitle(g){
+  return String(g.matchup || "").replace(/\s*\(([+-]\d+(?:\.\d+)?)\)\s*$/, "");
+}
+function gamesLineHtml(g){
+  const mm = String(g.matchup || "").match(/\(([+-]\d+(?:\.\d+)?)\)\s*$/);
+  return mm ? chipTag("hc", '<span class="n">' + esc(mm[1]) + '</span>', "xs", false) : "";
+}
+function gameOddsCells(g){
+  const opts = OPT[g.game_no] || [];
+  if(!opts.length) return "";
+  return '<div class="ob-grid ' + (opts.length >= 3 ? "c3" : "c2") + '">' + opts.map(o => {
+    const on = SLIP.some(x => x.game_no === o.game_no && x.side === o.side);
+    return '<button type="button" class="ob' + (on ? " on" : "") + '" data-game="' + esc(o.game_no) + '" data-side="' + esc(o.side) + '">'
+      + '<span class="ol segtext">' + formatPickBadgeHtml(o.chip, {size:"xs"}) + '</span><span class="op">' + o.odds.toFixed(2) + '</span></button>';
+  }).join("") + '</div>';
+}
 function renderGames(){
   const games = DATA.games || [];
   const total = (DATA.meta && DATA.meta.total_games_count) || games.length;
   $("#gameCount").textContent = total + "경기";
   const el = $("#gameList");
   if(!games.length){ el.innerHTML = '<div class="empty">경기 목록이 없어.</div>'; return; }
-  el.innerHTML = games.map(g => '<div class="grow"><div style="min-width:0">'
-    + '<div class="t">' + esc(g.matchup) + '</div>'
-    + '<div class="s">' + esc(g.league || g.sport || "") + ' · ' + fmtDT(g.start_time) + (g.single_eligible ? " · 단폴" : "") + '</div></div>'
-    + '<div class="o mono">' + esc(g.odds_summary || "") + '</div></div>').join("");
+  el.innerHTML = games.map(g => {
+    const cells = gameOddsCells(g);
+    const sum = (!cells && g.odds_summary) ? '<div class="o mono">' + esc(g.odds_summary) + '</div>' : "";
+    return '<div class="gwrap"><div class="grow"><div style="min-width:0">'
+      + '<div class="t">' + esc(gamesTeamTitle(g)) + ' ' + gamesLineHtml(g) + '</div>'
+      + '<div class="s">' + esc(g.league || g.sport || "") + ' · ' + fmtDT(g.start_time) + (g.single_eligible ? " · 단폴" : "") + '</div></div>'
+      + sum + '</div>' + cells + '</div>';
+  }).join("");
+  el.querySelectorAll(".ob").forEach(b => {
+    b.addEventListener("click", () => {
+      const o = (OPT[b.dataset.game] || []).find(x => x.side === b.dataset.side);
+      if(o) toggleSlip(o);
+    });
+  });
 }
 
 // ---- 슬립 상태 · 알약 · 시트 ----
@@ -1886,7 +1961,7 @@ function toggleSlip(opt){
   if(!SLIP.length) closeSheets();
 }
 function syncSlipSel(){
-  document.querySelectorAll("#candList .ob").forEach(b => {
+  document.querySelectorAll("#candList .ob, #gameList .ob").forEach(b => {
     b.classList.toggle("on", SLIP.some(o => o.game_no === b.dataset.game && o.side === b.dataset.side));
   });
 }
@@ -2220,25 +2295,41 @@ function renderMatchBody(){
     + '</div>';
 
   const hasDraw = !!(c && c.betman_odds && c.betman_odds.draw != null);
-  const spanCols = hasDraw ? 4 : 3;
+  const hasTot = !!(c && c.betman_odds && c.betman_odds.draw == null && (c.betman_odds.over != null || c.betman_odds.under != null));
+  const spanCols = hasTot ? 2 : (hasDraw ? 4 : 3);
 
   if(c){
     const bm = c.betman_odds || {}, o = c.overseas_odds || {};
     const bl = lineNum(bm.market);
     const bmLine = (bl != null) ? bl.toFixed(1) : "—";
+    const cols = s => hasTot
+      ? '<td>' + fmtOdds(bm.over) + '</td><td>' + fmtOdds(bm.under) + '</td>'
+      : '<td>' + fmtOdds(bm.home) + '</td>' + (hasDraw ? '<td>' + fmtOdds(bm.draw) + '</td>' : '') + '<td>' + fmtOdds(bm.away) + '</td>';
+    const colsO = s => hasTot
+      ? '<td>' + fmtOdds(o.over) + '</td><td>' + fmtOdds(o.under) + '</td>'
+      : '<td>' + fmtOdds(o.home) + '</td>' + (hasDraw ? '<td>' + fmtOdds(o.draw) + '</td>' : '') + '<td>' + fmtOdds(o.away) + '</td>';
     html += '<div class="msec"><div class="sh"><span>비교</span>베트맨 vs 해외</div>'
-      + '<table class="cmp"><thead><tr><th>소스</th><th>라인</th><th>홈</th>' + (hasDraw ? '<th>무</th>' : '') + '<th>원정</th></tr></thead><tbody>'
-      + '<tr class="bm"><td>베트맨</td><td>' + esc(bmLine) + '</td><td>' + fmtOdds(bm.home) + '</td>'
-      + (hasDraw ? '<td>' + fmtOdds(bm.draw) + '</td>' : '') + '<td>' + fmtOdds(bm.away) + '</td></tr>'
-      + '<tr><td>' + esc(o.source || "해외") + '</td><td>' + esc(o.line || "—") + '</td><td>' + fmtOdds(o.home) + '</td>'
-      + (hasDraw ? '<td>' + fmtOdds(o.draw) + '</td>' : '') + '<td>' + fmtOdds(o.away) + '</td></tr>'
-      + '<tr id="dkRow"><td>DraftKings</td><td colspan="' + spanCols + '" class="dim">불러오는 중…</td></tr>'
+      + '<table class="cmp"><thead><tr><th>소스</th><th>라인</th>'
+      + (hasTot ? '<th>오버</th><th>언더</th>' : '<th>홈</th>' + (hasDraw ? '<th>무</th>' : '') + '<th>원정</th>')
+      + '</tr></thead><tbody>'
+      + '<tr class="bm"><td>베트맨</td><td>' + esc(bmLine) + '</td>' + cols() + '</tr>'
+      + '<tr><td>' + esc(o.source || "해외") + '</td><td>' + esc(o.line || "—") + '</td>' + colsO() + '</tr>'
+      + (hasTot ? '' : '<tr id="dkRow"><td>DraftKings</td><td colspan="' + spanCols + '" class="dim">불러오는 중…</td></tr>')
       + '</tbody></table>';
     const probs = noVigProbs(c);
     const pr = [];
-    if(probs.home != null) pr.push("홈 " + (probs.home * 100).toFixed(1) + "%");
-    if(probs.draw != null) pr.push("무 " + (probs.draw * 100).toFixed(1) + "%");
-    if(probs.away != null) pr.push("원정 " + (probs.away * 100).toFixed(1) + "%");
+    if(hasTot){
+      const dv = (a, z) => { const x = toNum(a), y = toNum(z); if(!x || !y) return null; const s = 1/x + 1/y; return s > 0 ? (1/x)/s : null; };
+      let po = toNum(o.fair_prob_over), pu = toNum(o.fair_prob_under);
+      if(po == null) po = dv(bm.over, bm.under);
+      if(pu == null && po != null) pu = 1 - po;
+      if(po != null) pr.push("오버 " + (po * 100).toFixed(1) + "%");
+      if(pu != null) pr.push("언더 " + (pu * 100).toFixed(1) + "%");
+    }else{
+      if(probs.home != null) pr.push("홈 " + (probs.home * 100).toFixed(1) + "%");
+      if(probs.draw != null) pr.push("무 " + (probs.draw * 100).toFixed(1) + "%");
+      if(probs.away != null) pr.push("원정 " + (probs.away * 100).toFixed(1) + "%");
+    }
     if(pr.length) html += '<div class="src-note">무마진 공정확률 · ' + esc(pr.join(" · ")) + '</div>';
     const ld = Math.abs(Number(c.line_diff) || 0);
     if(ld >= 1.5 && c.line_direction === "confirmed"){
@@ -2289,7 +2380,7 @@ function renderMatchBody(){
       html += '<div class="mact">' + opts.map(o => {
         const on = SLIP.some(x => x.game_no === o.game_no && x.side === o.side);
         return '<button type="button" class="' + (on ? "on" : "") + '" data-add="' + esc(o.side) + '"' + (DEADLINE_PASSED ? " disabled" : "") + '>'
-          + esc(o.chip) + ' <span class="mono">' + o.odds.toFixed(2) + '</span></button>';
+          + '<span class="mv segtext">' + formatPickBadgeHtml(o.chip, {size:"xs"}) + '</span><span class="mono">' + o.odds.toFixed(2) + '</span></button>';
       }).join("") + '</div>';
       if(DEADLINE_PASSED) html += '<div class="sh-ft">이번 회차는 마감됐어 — 조합만 담아두고 다음 회차에 쓰자</div>';
     }
