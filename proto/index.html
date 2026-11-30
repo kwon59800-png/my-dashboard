@@ -2712,7 +2712,7 @@ function renderMatchBody(){
   if(!body || !ctx) return;
   if(ctx.g){ renderProtoSheet(ctx.g); return; }
   const c = ctx.c, ev = ctx.ev;
-  const names = c ? splitTeams(c.matchup) : [(ev.away.name || ev.away.abbr), (ev.home.name || ev.home.abbr)];
+  const names = c ? splitTeams(c.matchup) : [(ev ? evTeamName(ev, ev.away) : ""), (ev ? evTeamName(ev, ev.home) : "")];
   const t0 = findTeamByName(names[0]), t1 = findTeamByName(names[1]);
   const sub = $("#matchSub");
   if(sub) sub.textContent = c ? (c.league || c.sport || "") + " · " + c.game_no : (ev ? ev.lg + " · " + ev.away.abbr + " vs " + ev.home.abbr : "");
