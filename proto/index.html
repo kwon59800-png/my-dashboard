@@ -2086,9 +2086,7 @@ function applyLiveBadges(){
         if(c && c.start_time){
           const ts = new Date(c.start_time).getTime();
           const pre = isFinite(ts) ? ts > Date.now() : true;
-          slot.innerHTML = pre
-            ? '<span class="cand-live pre">예정 · ' + esc(fmtDT(c.start_time)) + '</span>'
-            : '<span class="cand-live">진행 · 스코어 미연동</span>';
+          slot.innerHTML = pre ? "" : '<span class="cand-live">진행 · 스코어 미연동</span>';
         } else slot.innerHTML = "";
       } else slot.innerHTML = "";
       return;
