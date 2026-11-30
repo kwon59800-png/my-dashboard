@@ -1,5 +1,5 @@
 /* 프로토 어시스턴트 서비스 워커 — 앱 셸 캐시 + JSON stale-while-revalidate */
-const CACHE = "proto-pwa-v14-header";
+const CACHE = "proto-pwa-v15-live-tab";
 const SHELL = ["./index.html", "./manifest.json", "./icon.svg", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png", "./proto-data.json"];
 
 self.addEventListener("install", (e) => {

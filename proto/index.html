@@ -615,6 +615,78 @@ button.tkc{cursor:pointer; font-family:inherit; font-size:10.5px; line-height:1;
 .minj .tx strong{font-weight:800; color:#fff}
 .vsd{font-size:8px; font-weight:800; color:#5E769B; margin:0 1px}
 .segtext .part .tb, .pk-title .tb, .tks .tb{margin-right:1px}
+
+/* =====================================================================
+   v15 — 실시간 스코어 탭 · 내 배팅 전용 티커
+   ===================================================================== */
+/* 하단 4탭: 390px에서도 라벨이 잘리지 않게 폭·자간을 조인다 */
+.tabbar .in{gap:3px; padding:5px 6px calc(5px + env(safe-area-inset-bottom))}
+.tabbar button{font-size:10px; letter-spacing:-.03em; white-space:nowrap; word-break:keep-all; overflow:hidden}
+.tabbar button .ic{font-size:15px}
+/* 티커: 내 배팅 경기만 / 없으면 숨김 */
+.ticker[hidden]{display:none}
+.ticker.min .tin{height:30px}
+/* 스코어 새로고침 바 */
+.lbar{display:flex; align-items:center; gap:9px; margin:2px 0 10px}
+.lrbtn{flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; height:33px; padding:0 12px; border-radius:9px;
+  background:var(--amber); color:#151004; font-size:11.5px; font-weight:900; letter-spacing:-.02em; white-space:nowrap;
+  -webkit-appearance:none; appearance:none; font-family:inherit}
+.lrbtn .ic{display:inline-block; font-size:13px; line-height:1}
+.lrbtn:active{filter:brightness(.94)}
+.lrbtn[disabled]{opacity:.55}
+.lrbtn.spin .ic{animation:rspin .9s linear infinite}
+.lmeta{flex:1 1 auto; min-width:0; display:flex; flex-direction:column; align-items:flex-end; gap:3px}
+.lmeta .upd{max-width:100%; font-size:10px; font-weight:700; color:#8FA0BC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.lmeta .upd b{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace; font-weight:800; color:#E6EDF8; letter-spacing:-.02em}
+.auto{display:inline-flex; align-items:center; gap:4px; padding:1px 6px; border-radius:99px; font-size:9px; font-weight:800;
+  color:var(--teal); background:rgba(79,209,197,.1); border:1px solid rgba(79,209,197,.35); white-space:nowrap}
+.auto i{width:4px; height:4px; border-radius:50%; background:currentColor; animation:lpulse 1.8s ease-in-out infinite}
+.auto.off{color:#FF9AA1; background:rgba(240,97,109,.1); border-color:rgba(240,97,109,.36)}
+.auto.off i{animation:none}
+/* 라이브 스코어보드 카드 */
+#liveBoard{display:flex; flex-direction:column; gap:8px}
+#liveProto{display:flex; flex-direction:column; gap:8px}
+#liveProto[hidden]{display:none}
+.lsec[hidden]{display:none}
+.lsec{display:flex; align-items:center; gap:6px; margin:14px 0 7px; font-size:11px; font-weight:800; color:#93A5C1}
+.lsec .ln{flex:1 1 auto; height:1px; background:linear-gradient(90deg,#1E2C47,rgba(30,44,71,0))}
+.lsec .c{flex:0 0 auto; font-size:9.5px; font-weight:800; color:#7E90AC}
+.sb{position:relative; display:block; width:100%; text-align:left; padding:9px 11px; border-radius:13px;
+  background:linear-gradient(160deg,#101E39 0%,#0C1527 100%); border:1px solid var(--line); overflow:hidden;
+  -webkit-appearance:none; appearance:none; font-family:inherit; color:inherit}
+.sb:active{filter:brightness(1.1)}
+.sb.mine{border-color:rgba(255,176,32,.5); background:linear-gradient(160deg,#1C2136 0%,#121A2C 100%)}
+.sb.mine::before{content:""; position:absolute; left:0; top:0; bottom:0; width:2.5px; background:var(--amber)}
+.sb.live{border-color:rgba(240,97,109,.45)}
+.sb.flash{animation:sbflash 1.6s ease}
+@keyframes sbflash{0%,100%{box-shadow:0 0 0 0 rgba(255,176,32,0)} 28%{box-shadow:0 0 0 3px rgba(255,176,32,.42)} 60%{box-shadow:0 0 0 1px rgba(255,176,32,.25)}}
+.sbh{display:flex; align-items:center; gap:6px; margin-bottom:5px; min-width:0}
+.sbh .lg{flex:0 0 auto; padding:1px 5px; border-radius:4px; font-size:8.5px; font-weight:900; letter-spacing:.05em;
+  color:#8FB6E4; background:rgba(56,189,248,.1); border:1px solid rgba(56,189,248,.26)}
+.sbh .mb{flex:0 1 auto; min-width:0; display:inline-flex; align-items:center; gap:3px; padding:1px 6px; border-radius:99px;
+  font-size:8.5px; font-weight:900; color:var(--amber); background:rgba(255,176,32,.1);
+  border:1px solid rgba(255,176,32,.4); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.sbh .gno{flex:0 0 auto; font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace; font-size:9.5px; font-weight:800; color:#7E90AC}
+.sbh .stt{flex:0 0 auto; margin-left:auto; font-size:9.5px; font-weight:800; color:#8FA0BC; white-space:nowrap}
+.sbh .stt.live{color:#FF8B96}
+.sbh .stt.fin{color:#7E90AC}
+.sbt{display:flex; align-items:center; gap:7px; padding:2.5px 0}
+.sbt .nm{flex:1 1 auto; min-width:0; font-size:12.5px; font-weight:700; color:#DCE5F3; letter-spacing:-.01em;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+.sbt .sc{flex:0 0 auto; min-width:24px; text-align:right; font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  font-size:15px; font-weight:800; color:#EAF1FB; font-variant-numeric:tabular-nums; letter-spacing:-.03em}
+.sbt .sc.dim{color:#59677F; font-size:12px}
+.sbt.win .nm{color:#fff; font-weight:800}
+.sbt.win .sc{color:var(--teal)}
+.sbt.lose .nm,.sbt.lose .sc{color:#8B96A8}
+.sbf{display:flex; align-items:center; gap:6px; margin-top:6px; padding-top:6px; border-top:1px solid rgba(255,255,255,.055);
+  font-size:9.5px; font-weight:700; color:#7E90AC; white-space:nowrap; overflow:hidden}
+.sbf b{color:#C9D6EA; font-weight:800}
+.sbf .go{margin-left:auto; color:#5E769B; font-weight:800}
+.sb.proto{background:linear-gradient(160deg,#0F1A2F 0%,#0B1322 100%)}
+.sb.proto .sbt .sc{color:#8FA0BC; font-size:12.5px}
+.live-empty{padding:16px 10px; text-align:center; font-size:11.5px; font-weight:700; color:#7E90AC;
+  line-height:1.5; background:var(--card); border:1px solid var(--line); border-radius:13px; word-break:keep-all}
 </style>
 </head>
 <body>
@@ -639,7 +711,7 @@ button.tkc{cursor:pointer; font-family:inherit; font-size:10.5px; line-height:1;
       </div>
     </div>
   </div>
-  <div class="ticker" aria-label="실시간 스코어 티커">
+  <div class="ticker" id="tickerBar" aria-label="내 배팅 실시간 스코어 티커">
     <div class="tin">
       <span class="ltag" id="liveTag"><i></i>LIVE</span>
       <div class="trail" id="scoreTicker"><span class="none">스코어 확인 중…</span></div>
@@ -769,6 +841,34 @@ button.tkc{cursor:pointer; font-family:inherit; font-size:10.5px; line-height:1;
     </header>
     <div class="card" id="segList" style="padding:0 12px"></div>
   </section>
+
+  <section class="tabpanel" id="tab4">
+    <header class="sec" data-tone="amber">
+      <div class="sec-hd">
+        <i class="sec-bar" aria-hidden="true"></i><span class="sec-ic" aria-hidden="true">📡</span>
+        <h2>실시간 스코어</h2>
+        <span class="cnt" id="liveTabCnt"></span>
+      </div>
+      <span class="sub">NBA·EPL 라이브 피드 · 내 배팅 경기 우선</span>
+    </header>
+    <div class="lbar">
+      <button type="button" class="lrbtn" id="liveRefreshBtn"><span class="ic" aria-hidden="true">⟳</span>스코어 새로고침</button>
+      <div class="lmeta">
+        <span class="upd" id="liveUpdated">스코어 확인 중…</span>
+        <span class="auto" id="liveAuto"><i></i>자동 60초</span>
+      </div>
+    </div>
+    <div class="filters" id="liveFilters">
+      <button type="button" class="fbtn on" data-lf="all">전체</button>
+      <button type="button" class="fbtn" data-lf="mine">★ 내 배팅</button>
+      <button type="button" class="fbtn" data-lf="NBA">NBA</button>
+      <button type="button" class="fbtn" data-lf="EPL">EPL</button>
+      <button type="button" class="fbtn" data-lf="proto">프로토</button>
+    </div>
+    <div id="liveBoard"></div>
+    <div class="lsec" id="liveProtoHead"><span>프로토 등록 경기</span><span class="ln"></span><span class="c" id="liveProtoCnt"></span></div>
+    <div id="liveProto"></div>
+  </section>
 </main>
 
 <div class="pill" id="slipPill" aria-hidden="true">
@@ -781,6 +881,7 @@ button.tkc{cursor:pointer; font-family:inherit; font-size:10.5px; line-height:1;
 
 <nav class="tabbar"><div class="in">
   <button type="button" data-tab="tab1" class="active"><span class="ic">🎯</span>오늘의 픽</button>
+  <button type="button" data-tab="tab4"><span class="ic">📡</span>실시간</button>
   <button type="button" data-tab="tab2"><span class="ic">🎫</span>내 베팅·한도</button>
   <button type="button" data-tab="tab3"><span class="ic">📊</span>복기·학습</button>
 </div></nav>
@@ -1259,6 +1360,7 @@ async function refreshLive(force){
   if(ok){ LIVE = [].concat.apply([], res); LIVE_OK = true; }
   renderTicker();
   applyLiveBadges();
+  renderLiveTab();
 }
 function extractTeams(text){
   const out = [];
@@ -1307,45 +1409,91 @@ function findEventForGameNo(gno){
   if(!c) return null;
   return findEventForTeams(c.matchup);
 }
+// ── v15: 내가 배팅한 경기만 골라내는 매칭 ──
+function ticketShort(t){
+  return String((t && t.summary) || "").replace(/^\s*\d{3,5}\s*/, "").replace(/\s*\([^)]*\)\s*/g, " ")
+    .replace(/\s+/g, " ").trim();
+}
+function findEventForTicket(t){
+  if(!t || !LIVE.length) return null;
+  const teams = extractTeams(t.summary).filter(x => x.lg === "nba" || x.lg === "epl");
+  if(!teams.length) return null;
+  const kick = t.next_kickoff ? new Date(t.next_kickoff).getTime() : NaN;
+  let best = null, bestScore = -1;
+  LIVE.forEach(ev => {
+    const lg = String(ev.lg).toLowerCase();
+    const mine = teams.filter(x => x.lg === lg);
+    if(!mine.length) return;
+    let hit = 0;
+    mine.forEach(x => {
+      const a = String(x.abbr).toUpperCase();
+      if(a === String(ev.home.abbr).toUpperCase() || a === String(ev.away.abbr).toUpperCase()) hit++;
+    });
+    if(!hit) return;
+    // 두 팀이 다 걸리면 그 경기로 확정. 한 팀만 걸리면 킥오프 시각이 가까운 경우에만 인정(다른 경기 오매칭 방지)
+    let score = hit * 10;
+    if(hit === 1){
+      if(!isFinite(kick)) return;
+      const d = Math.abs(new Date(ev.date).getTime() - kick);
+      if(!isFinite(d) || d > 20 * 3600 * 1000) return;
+      score -= d / (2 * 3600 * 1000);
+    }
+    if(score > bestScore){ bestScore = score; best = ev; }
+  });
+  return best;
+}
+function ticketLiveList(){
+  const out = [];
+  ((DATA && DATA.tickets) || []).forEach(t => {
+    const ev = findEventForTicket(t);
+    if(ev) out.push({t:t, ev:ev});
+  });
+  return out;
+}
+function tickerChip(ev){
+  const sc = ev.state === "pre"
+    ? '<span class="sv">' + esc(ev.away.abbr) + " v " + esc(ev.home.abbr) + '</span>'
+    : '<span class="sv">' + esc(ev.away.abbr) + " " + esc(ev.away.score) + "-" + esc(ev.home.score) + " " + esc(ev.home.abbr) + '</span>';
+  const stt = ev.state === "pre" ? (fmtHM(ev.date) + " 예정") : (ev.state === "post" ? "종료" : (ev.detail || "진행"));
+  const cls = "tkc mine" + (ev.state === "in" ? " live" : "") + (ev.state === "pre" ? " pre" : "");
+  const inner = '<span class="star">★</span><span class="lg">' + esc(ev.lg) + '</span>' + sc
+    + '<span class="st">' + esc(stt) + '</span>';
+  return '<button type="button" class="' + cls + '" data-live="' + esc(ev.id) + '" data-lg="' + esc(ev.lg) + '">' + inner + '</button>';
+}
 function renderTicker(){
   const rail = $("#scoreTicker");
   if(!rail) return;
+  const bar = $("#tickerBar");
   const tag = $("#liveTag");
-  const teams = myTeams();
-  const sorted = LIVE.slice().sort((a, b) => {
-    const am = eventHasTeams(a, teams) ? 0 : 1, bm = eventHasTeams(b, teams) ? 0 : 1;
-    if(am !== bm) return am - bm;
+  const tks = (DATA && DATA.tickets) || [];
+  if(!tks.length){ if(bar) bar.hidden = true; return; }   // 배팅한 경기가 없으면 티커 자체를 숨김
+  if(bar) bar.hidden = false;
+  const list = ticketLiveList();
+  const seen = {}, evs = [];
+  list.forEach(x => { const k = x.ev.id + ":" + x.ev.lg; if(!seen[k]){ seen[k] = 1; evs.push(x.ev); } });
+  evs.sort((a, b) => {
     const ord = {in:0, pre:1, post:2};
     if(ord[a.state] !== ord[b.state]) return ord[a.state] - ord[b.state];
     return String(a.date).localeCompare(String(b.date));
   });
-  const liveN = sorted.filter(e => e.state === "in").length;
+  const liveN = evs.filter(e => e.state === "in").length;
   if(tag){
-    tag.classList.toggle("off", !LIVE_OK || !liveN);
-    tag.lastChild.nodeValue = liveN ? ("LIVE " + liveN) : "SCORE";
+    tag.classList.toggle("off", !liveN);
+    if(tag.lastChild && tag.lastChild.nodeType === 3) tag.lastChild.nodeValue = liveN ? ("LIVE " + liveN) : "MY BET";
   }
-  if(!sorted.length){
-    rail.innerHTML = '<span class="none">' + (LIVE_OK ? "지금 진행·예정된 NBA·EPL 경기가 없어" : "스코어는 경기 시작과 함께 자동으로 떠") + '</span>';
+  if(bar) bar.classList.toggle("min", !evs.length);
+  if(!evs.length){
+    // 최소 상태 스트립만 남긴다
+    rail.innerHTML = '<span class="none">' + (LIVE_OK
+      ? "★ 내 배팅 경기는 지금 스코어 피드에 없어 — 실시간 탭에서 확인"
+      : "내 배팅 스코어 확인 중…") + '</span>';
     return;
   }
-  rail.innerHTML = sorted.slice(0, 16).map(ev => {
-    const mine = eventHasTeams(ev, teams);
-    const cls = "tkc" + (mine ? " mine" : "") + (ev.state === "in" ? " live" : "") + (ev.state === "pre" ? " pre" : "");
-    const sc = ev.state === "pre" ? '<span class="sv">' + esc(ev.away.abbr) + " v " + esc(ev.home.abbr) + '</span>'
-      : '<span class="sv">' + esc(ev.away.abbr) + " " + esc(ev.away.score) + "-" + esc(ev.home.score) + " " + esc(ev.home.abbr) + '</span>';
-    const stt = ev.state === "pre" ? (fmtHM(ev.date) + " 예정")
-      : (ev.state === "post" ? "종료" : (ev.detail || "진행"));
-    const inner = (mine ? '<span class="star">★</span>' : "")
-      + '<span class="lg">' + esc(ev.lg) + '</span>' + sc + '<span class="st">' + esc(stt) + '</span>';
-    if(mine){
-      return '<button type="button" class="' + cls + '" data-live="' + esc(ev.id) + '" data-lg="' + esc(ev.lg) + '">' + inner + '</button>';
-    }
-    return '<span class="' + cls + '">' + inner + '</span>';
-  }).join("");
+  rail.innerHTML = evs.map(tickerChip).join("");
   rail.querySelectorAll('button[data-live]').forEach(b => {
     b.onclick = () => {
       const ev = LIVE.filter(x => x.id === b.dataset.live && x.lg === b.dataset.lg)[0];
-      if(ev) openMatchByEvent(ev);
+      if(ev) openLiveFromTicker(ev);
     };
   });
 }
@@ -1358,7 +1506,7 @@ function applyLiveBadges(){
     if(kind === "cand") ev = findEventForGameNo(id);
     else if(kind === "ticket"){
       const t = (DATA.tickets || []).filter(x => String(x.ticket_no) === id)[0];
-      if(t) ev = findEventForTeams(t.summary);
+      if(t) ev = findEventForTicket(t);
     }
     if(!ev){ slot.innerHTML = ""; return; }
     const cls = (kind === "cand" ? "cand-live" : "tk-live") + (ev.state === "post" ? " post" : (ev.state === "pre" ? " pre" : ""));
@@ -1369,6 +1517,243 @@ function applyLiveBadges(){
     slot.innerHTML = '<span class="' + cls + '">' + txt + '</span>';
   });
 }
+/* =====================================================================
+   v15 — 실시간 스코어 탭 (라이브 보드 · 필터 · 수동/자동 갱신)
+   ===================================================================== */
+const LIVE_FILTER_KEY = "proto_live_filter";
+let LIVE_FILTER = "all";
+try{ const lf = localStorage.getItem(LIVE_FILTER_KEY); if(lf) LIVE_FILTER = lf; }catch(e){}
+function fmtHMS(ts){
+  if(!ts) return "—";
+  const d = new Date(ts);
+  if(isNaN(d.getTime())) return "—";
+  const f = new Intl.DateTimeFormat("en-GB",{timeZone:KST,hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
+  return f.format(d);
+}
+function evTeamName(ev, side){
+  const t = teamByIds(String(ev.lg).toLowerCase(), side.abbr);
+  return t ? t.ko : (side.name || side.abbr || "—");
+}
+function evStateTxt(ev){
+  if(ev.state === "in") return ev.detail || "진행";
+  if(ev.state === "post") return "종료";
+  return fmtHM(ev.date) + " 예정";
+}
+function sbRow(ev, side){
+  const t = teamByIds(String(ev.lg).toLowerCase(), side.abbr);
+  const done = ev.state === "post";
+  const win = done && side.winner === true;
+  const lose = done && (ev.home.winner || ev.away.winner) && side.winner !== true;
+  const sc = ev.state === "pre" ? '<span class="sc dim">–</span>' : '<span class="sc">' + esc(side.score || "0") + '</span>';
+  return '<div class="sbt' + (win ? " win" : (lose ? " lose" : "")) + '">'
+    + (t ? teamBadgeHtml(t, {size:22}) : "")
+    + '<span class="nm">' + esc(evTeamName(ev, side)) + '</span>' + sc + '</div>';
+}
+function sbCard(ev, bets){
+  const mine = !!(bets && bets.length);
+  const cls = "sb" + (mine ? " mine" : "") + (ev.state === "in" ? " live" : (ev.state === "post" ? " fin" : " pre"));
+  const betTxt = mine ? (bets.length > 1 ? "내 배팅 " + bets.length + "건" : ticketShort(bets[0])) : "";
+  const stCls = ev.state === "in" ? " live" : (ev.state === "post" ? " fin" : "");
+  return '<button type="button" class="' + cls + '" data-ev="' + esc(ev.id) + '" data-elg="' + esc(ev.lg) + '">'
+    + '<div class="sbh"><span class="lg">' + esc(ev.lg) + '</span>'
+    + (mine ? '<span class="mb">★ ' + esc(betTxt) + '</span>' : '')
+    + '<span class="stt' + stCls + '">' + esc(evStateTxt(ev)) + '</span></div>'
+    + sbRow(ev, ev.away) + sbRow(ev, ev.home)
+    + '<div class="sbf"><span>' + esc(ev.state === "pre" ? fmtDT(ev.date) + " 시작" : (ev.state === "in" ? "실시간 진행" : "경기 종료")) + '</span>'
+    + '<span>' + esc(ev.away.abbr) + " @ " + esc(ev.home.abbr) + '</span>'
+    + '<span class="go">탭 → 갱신·상세</span></div>'
+    + '</button>';
+}
+function protoGamesList(){
+  const now = Date.now();
+  const rows = [];
+  const seen = {};
+  ((DATA && DATA.games) || []).forEach(g => {
+    const ts = new Date(g.start_time).getTime();
+    if(!isFinite(ts)) return;
+    if(ts < now - 6 * 3600 * 1000 || ts > now + 36 * 3600 * 1000) return;
+    const key = String(g.matchup || "").replace(/\s*\([^)]*\)\s*$/, "").replace(/\s+/g, "") + "|" + ts;
+    if(seen[key]) return;
+    seen[key] = 1;
+    rows.push({g:g, ts:ts});
+  });
+  return rows.sort((a, b) => a.ts - b.ts);
+}
+function protoCard(g){
+  const names = splitTeams(g.matchup);
+  const lineM = String(g.matchup || "").match(/\(([^)]*)\)\s*$/);
+  const line = lineM ? lineM[1] : "";
+  const ts = new Date(g.start_time).getTime();
+  const pre = isFinite(ts) ? ts > Date.now() : true;
+  const t0 = findTeamByName(names[0]), t1 = findTeamByName(names[1]);
+  return '<button type="button" class="sb proto' + (pre ? "" : " live") + '" data-gno="' + esc(g.game_no) + '">'
+    + '<div class="sbh"><span class="lg">' + esc(g.league || g.sport || "프로토") + '</span>'
+    + '<span class="gno">' + esc(g.game_no) + '</span>'
+    + '<span class="stt' + (pre ? "" : " live") + '">' + (pre ? (fmtDT(g.start_time) + " " + fmtHM(g.start_time) + " 예정") : "진행 · 스코어 미연동") + '</span></div>'
+    + '<div class="sbt">' + (t0 ? teamBadgeHtml(t0, {size:22}) : "") + '<span class="nm">' + esc(names[0]) + '</span></div>'
+    + '<div class="sbt">' + (t1 ? teamBadgeHtml(t1, {size:22}) : "") + '<span class="nm">' + esc(names[1]) + '</span></div>'
+    + '<div class="sbf"><span>' + (line ? '라인 <b>' + esc(line) + '</b> · ' : '') + '베트맨 <b>' + esc(g.odds_summary || "—") + '</b></span>'
+    + '<span class="go">탭 → 상세</span></div>'
+    + '</button>';
+}
+function renderLiveTab(){
+  if(!DATA) return;
+  const upd = $("#liveUpdated");
+  const auto = $("#liveAuto");
+  const cnt = $("#liveTabCnt");
+  if(upd) upd.innerHTML = LIVE_AT ? '마지막 갱신 <b>' + fmtHMS(LIVE_AT) + '</b>' : '스코어 확인 중…';
+  if(auto){
+    auto.classList.toggle("off", !LIVE_OK);
+    if(auto.lastChild && auto.lastChild.nodeType === 3) auto.lastChild.nodeValue = LIVE_OK ? "자동 60초" : "피드 연결 실패";
+  }
+  const betBy = {};
+  ticketLiveList().forEach(x => { const k = x.ev.id + ":" + x.ev.lg; (betBy[k] = betBy[k] || []).push(x.t); });
+  const board = $("#liveBoard");
+  if(!board) return;
+  let evs = LIVE.slice();
+  if(LIVE_FILTER === "mine") evs = evs.filter(ev => betBy[ev.id + ":" + ev.lg]);
+  else if(LIVE_FILTER === "NBA" || LIVE_FILTER === "EPL") evs = evs.filter(ev => ev.lg === LIVE_FILTER);
+  else if(LIVE_FILTER === "proto") evs = [];
+  evs.sort((a, b) => {
+    const am = betBy[a.id + ":" + a.lg] ? 0 : 1, bm = betBy[b.id + ":" + b.lg] ? 0 : 1;
+    if(am !== bm) return am - bm;
+    const ord = {in:0, pre:1, post:2};
+    if(ord[a.state] !== ord[b.state]) return ord[a.state] - ord[b.state];
+    return String(a.date).localeCompare(String(b.date));
+  });
+  const liveN = LIVE.filter(e => e.state === "in").length;
+  if(cnt) cnt.textContent = liveN ? "LIVE " + liveN : (evs.length ? evs.length + "경기" : "");
+  const showEspn = LIVE_FILTER !== "proto";
+  board.innerHTML = !showEspn ? "" : (evs.length
+    ? evs.map(ev => sbCard(ev, betBy[ev.id + ":" + ev.lg])).join("")
+    : '<div class="live-empty">' + (LIVE_OK
+      ? (LIVE_FILTER === "mine"
+        ? "지금 스코어가 잠히는 내 배팅 경기가 없어.<br>배팅한 경기가 시작되면 이 목록 맨 위에 올라온다."
+        : "지금 진행·예정된 경기가 없어.")
+      : (LIVE_AT ? "라이브 피드에 연결하지 못했어.<br>스코어 새로고침을 눌러 다시 받아와 봐." : "스코어 불러오는 중…")) + '</div>');
+  const showProto = (LIVE_FILTER === "all" || LIVE_FILTER === "proto");
+  const head = $("#liveProtoHead"), box = $("#liveProto");
+  if(head) head.hidden = !showProto;
+  if(box){
+    box.hidden = !showProto;
+    if(showProto){
+      const gs = protoGamesList();
+      const cp = $("#liveProtoCnt");
+      if(cp) cp.textContent = gs.length ? gs.length + "경기" : "";
+      box.innerHTML = gs.length ? gs.map(x => protoCard(x.g)).join("")
+        : '<div class="live-empty">오늘·내일 프로토 등록 경기가 없어.</div>';
+    }
+  }
+  board.querySelectorAll("[data-ev]").forEach(b => {
+    b.onclick = async () => {
+      const ev = LIVE.filter(x => x.id === b.dataset.ev && x.lg === b.dataset.elg)[0];
+      if(!ev) return;
+      b.classList.add("flash");
+      const before = ev.away.score + "-" + ev.home.score;
+      try{ await refreshLive(true); }catch(e){}
+      renderLiveTab();
+      const again = LIVE.filter(x => x.id === b.dataset.ev && x.lg === b.dataset.elg)[0] || ev;
+      const after = again.away.score + "-" + again.home.score;
+      showToast(before === after ? "스코어 재조회 완료 · 변동 없음" : "스코어 갱신 · " + after);
+      openMatchByEvent(again);
+    };
+  });
+  if(box){
+    box.querySelectorAll("[data-gno]").forEach(b => { b.onclick = () => openGameInfo(b.dataset.gno); });
+  }
+}
+function syncLiveFilterUI(){
+  document.querySelectorAll("#liveFilters [data-lf]").forEach(x => {
+    x.classList.toggle("on", x.getAttribute("data-lf") === LIVE_FILTER);
+  });
+}
+function bindLiveFilters(){
+  document.querySelectorAll("#liveFilters [data-lf]").forEach(b => {
+    b.onclick = () => {
+      LIVE_FILTER = b.getAttribute("data-lf");
+      try{ localStorage.setItem(LIVE_FILTER_KEY, LIVE_FILTER); }catch(e){}
+      syncLiveFilterUI();
+      renderLiveTab();
+    };
+  });
+  syncLiveFilterUI();
+}
+async function liveTabRefresh(){
+  const btn = $("#liveRefreshBtn");
+  if(!btn || btn.disabled) return;
+  btn.disabled = true; btn.classList.add("spin");
+  const t0 = Date.now();
+  try{ await refreshLive(true); }catch(e){}
+  const wait = Math.max(0, 550 - (Date.now() - t0));
+  if(wait) await new Promise(r => setTimeout(r, wait));
+  if(btn){
+    btn.classList.remove("spin");
+    btn.disabled = false;
+  }
+  renderLiveTab();
+  showToast(LIVE_OK ? "스코어 새로고침 완료 · " + fmtHMS(LIVE_AT) : "라이브 피드에 연결하지 못했어 — 잠시 후 다시");
+}
+function switchTab(id){
+  document.querySelectorAll(".tabbar button").forEach(x => x.classList.toggle("active", x.getAttribute("data-tab") === id));
+  document.querySelectorAll(".tabpanel").forEach(p => p.classList.toggle("active", p.id === id));
+  closeSheets();
+  if(id === "tab4"){
+    renderLiveTab();
+    refreshLive(false);
+  }
+  try{ window.scrollTo({top:0}); }catch(e){}
+}
+async function openLiveFromTicker(ev){
+  switchTab("tab4");
+  LIVE_FILTER = "all";
+  syncLiveFilterUI();
+  renderLiveTab();
+  try{ await refreshLive(true); }catch(e){}
+  renderLiveTab();
+  const card = document.querySelector('#liveBoard [data-ev="' + ev.id + '"][data-elg="' + ev.lg + '"]');
+  if(card){
+    card.classList.add("flash");
+    try{ card.scrollIntoView({block:"center", behavior:"smooth"}); }catch(e){ try{ card.scrollIntoView(); }catch(e2){} }
+    setTimeout(() => card.classList.remove("flash"), 2800);
+  }
+  const sc = ev.state === "pre" ? (fmtHM(ev.date) + " 예정")
+    : ev.away.abbr + " " + ev.away.score + "-" + ev.home.score + " " + ev.home.abbr;
+  showToast("실시간 탭 · " + ev.lg + " " + sc);
+}
+function openGameInfo(gn){
+  const c = (DATA.candidates || []).filter(x => String(x.game_no) === String(gn))[0];
+  if(c){ openMatch(gn); return; }
+  const g = (DATA.games || []).filter(x => String(x.game_no) === String(gn))[0];
+  if(!g) return;
+  matchCtx = {c:null, ev:null, g:g};
+  renderMatchBody();
+  openSheet("matchSheet");
+}
+function renderProtoSheet(g){
+  const body = $("#matchBody");
+  if(!body) return;
+  const names = splitTeams(g.matchup);
+  const t0 = findTeamByName(names[0]), t1 = findTeamByName(names[1]);
+  const lineM = String(g.matchup || "").match(/\(([^)]*)\)\s*$/);
+  const line = lineM ? lineM[1] : "";
+  const ts = new Date(g.start_time).getTime();
+  const pre = isFinite(ts) ? ts > Date.now() : true;
+  const sub = $("#matchSub");
+  if(sub) sub.textContent = (g.league || g.sport || "프로토") + " · " + g.game_no;
+  let html = '<div class="mhero">'
+    + '<div class="mteam">' + teamBadgeHtml(t0 || names[0], {size:42}) + '<div class="nm">' + esc(names[0]) + '</div></div>'
+    + '<div class="mmid"><div class="stt' + (pre ? " pre" : "") + '">' + esc(pre ? fmtHM(g.start_time) + " 예정" : "시작됨") + '</div>'
+    + '<div class="vs">VS</div><div class="t">' + esc(g.league || g.sport || "") + '</div></div>'
+    + '<div class="mteam">' + teamBadgeHtml(t1 || names[1], {size:42}) + '<div class="nm">' + esc(names[1]) + '</div></div>'
+    + '</div>'
+    + '<div class="msec"><div class="sh"><span>일정</span>프로토 등록 경기</div>'
+    + '<div class="mp">시작 ' + esc(fmtDT(g.start_time)) + ' ' + esc(fmtHM(g.start_time)) + (line ? ' · 라인 ' + esc(line) : '') + '</div>'
+    + '<div class="mp">베트맨 배당 ' + esc(g.odds_summary || "—") + (g.single_eligible ? ' · 한경기 구매 가능' : ' · 조합 전용') + '</div>'
+    + '<div class="src-note">이 리그는 실시간 스코어 피드(NBA·EPL)에 없어 — 스코어는 베트맨·중계로 확인</div></div>';
+  body.innerHTML = html;
+  ensureForms();
+}
+
 // 내부 검증 문구는 화면에 내보내지 않는다 — 합의된 결론만
 const INTERNAL = /(출처|미확정|교차검증|정정|검증|주장|디버그)/;
 function keyPoints(p){
@@ -1565,6 +1950,7 @@ function renderAll(){
   renderPicks(); renderCandidates(); renderGames();
   renderBankroll(); renderTickets(); renderStats();
   renderSlip();
+  renderLiveTab();
   applyLiveBadges();
   ensureForms();
 }
@@ -2192,15 +2578,13 @@ function startCountdown(){
 
 // ---- events ----
 document.querySelectorAll(".tabbar button").forEach(b => {
-  b.onclick = () => {
-    document.querySelectorAll(".tabbar button").forEach(x => x.classList.remove("active"));
-    b.classList.add("active");
-    document.querySelectorAll(".tabpanel").forEach(p => p.classList.remove("active"));
-    document.getElementById(b.dataset.tab).classList.add("active");
-    closeSheets();
-    window.scrollTo({top:0});
-  };
+  b.onclick = () => switchTab(b.getAttribute("data-tab"));
 });
+(function(){
+  bindLiveFilters();
+  const lrb = $("#liveRefreshBtn");
+  if(lrb) lrb.addEventListener("click", e => { e.preventDefault(); liveTabRefresh(); });
+})();
 $("#basisBtn").onclick = () => openSheet("basisSheet");
 $("#pillOpen").onclick = () => { if(SLIP.length) openSheet("slipSheet"); };
 $("#scrim").onclick = closeSheets;
@@ -2307,6 +2691,7 @@ function renderMatchBody(){
   const body = $("#matchBody");
   const ctx = matchCtx;
   if(!body || !ctx) return;
+  if(ctx.g){ renderProtoSheet(ctx.g); return; }
   const c = ctx.c, ev = ctx.ev;
   const names = c ? splitTeams(c.matchup) : [(ev.away.name || ev.away.abbr), (ev.home.name || ev.home.abbr)];
   const t0 = findTeamByName(names[0]), t1 = findTeamByName(names[1]);
