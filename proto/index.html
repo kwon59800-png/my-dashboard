@@ -514,6 +514,10 @@ button.tkc{cursor:pointer; font-family:inherit; font-size:10.5px; line-height:1;
 .mvc .gain{margin-left:auto; flex:0 0 auto; padding:1px 5px; border-radius:5px; font-size:9.5px; font-weight:900; white-space:nowrap;
   color:var(--teal); background:rgba(79,209,197,.12); border:1px solid rgba(79,209,197,.35)}
 .mvc .src{margin-top:4px; font-size:9px; font-weight:600; color:#7E90AC; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+/* v22 — 라인 무브먼트 카드 경기 시각 배지 */
+.mvc .kick{display:flex; flex-wrap:wrap; gap:4px; margin-top:4px}
+.mvc .kick .ktag{font-size:8.5px; padding:1px 5px; gap:3px}
+.mvc .kick .ktag::before{width:2.5px; height:2.5px}
 /* 움직임 없음 안내 카드: 폭을 화면에 맞춰 늘리고 문구는 2줄까지 온전히 */
 .mvc.wide{flex:0 0 auto; width:auto; max-width:calc(100vw - 42px)}
 .mvc.wide .src{white-space:normal; line-height:1.45; word-break:keep-all; overflow:visible; text-overflow:clip}
@@ -805,6 +809,8 @@ body{background:radial-gradient(1100px 520px at 50% -14%,#0B1A30 0%,#08101E 44%,
 .mvc .frm{color:#8FA3C0}
 .mvc .gain{font-size:9px; padding:1px 4px; border-radius:4px}
 .mvc .src{font-size:8.5px; color:#7387A4; margin-top:3px}
+.mvc .kick{margin-top:3px}
+.mvc .kick .ktag{font-size:8px; padding:1px 4px}
 .mvc.oc{background:linear-gradient(158deg,rgba(56,189,248,.075) 0%,#0C1526 60%); border-color:rgba(56,189,248,.28)}
 
 /* ── 추천 조합 카드 ── */
@@ -2676,13 +2682,20 @@ function lineNum(s){
   const m = String(s == null ? "" : s).match(/-?\d+(?:\.\d+)?/);
   return m ? parseFloat(m[0]) : null;
 }
+/* v22 — 실제 데이터의 line_direction(한글)으로 라인 괴리 여부 판정.
+   (v21까지는 "confirmed" 문자열을 기다렸지만 생성 데이터에는 한 번도 쓰인 적이 없어 카드가 늘 비어 있었다) */
+function hasLineMove(c){
+  const ld = Number(c && c.line_diff);
+  if(!isFinite(ld) || Math.abs(ld) < 1) return false;
+  const dir = String((c && c.line_direction) || "");
+  if(/동일|보류|없음/.test(dir)) return false;
+  return /유리|불리|높음|낮음|상이/.test(dir);
+}
 function renderMovement(){
   const el = $("#mvStrip");
   if(!el) return;
-  const cands = (DATA.candidates || []).filter(c => {
-    const ld = Number(c.line_diff);
-    return isFinite(ld) && Math.abs(ld) >= 1 && c.line_direction === "confirmed";
-  }).sort((a, b) => Math.abs(Number(b.line_diff)) - Math.abs(Number(a.line_diff)));
+  const cands = (DATA.candidates || []).filter(hasLineMove)
+    .sort((a, b) => Math.abs(Number(b.line_diff)) - Math.abs(Number(a.line_diff)));
   const cnt = $("#mvCount");
   if(cnt) cnt.textContent = cands.length ? cands.length + "건" : "";
   if(!cands.length){
@@ -2691,26 +2704,26 @@ function renderMovement(){
     return;
   }
   el.innerHTML = cands.map(c => {
-    const teams = splitTeams(c.matchup);
     const o = c.overseas_odds || {}, bm = c.betman_odds || {};
-    // 어느 쪽에 유리한지: 해외 공정확률이 원정에 있으면 원정 기준
-    const side = (o.fair_prob_away != null && o.fair_prob_home == null) ? "away" : "home";
-    const t = side === "away" ? teams[1] : teams[0];
-    const sign = side === "away" ? -1 : 1;
-    const fr = lineNum(o.line), tr = lineNum(bm.market);
-    const from = fr != null ? fr * sign : null;
-    const to = tr != null ? tr * sign : null;
+    const mkt = String(bm.market || '');
+    const isOU = /언더오버|총득점|SUM|UO/i.test(mkt);
+    const bmv = lineNum(mkt);
+    let ovv = lineNum(o.line);
+    // 핸디캡은 부호 관점이 북마다 달라(예: -13.5 vs +14.5) 같은 쪽 기준으로 맞춘다
+    if(!isOU && ovv != null && bmv != null && (ovv < 0) !== (bmv < 0)) ovv = -ovv;
     const ld = Math.abs(Number(c.line_diff) || 0);
     const oc = ld >= 1.5;
-    const signTxt = v => (v == null) ? '—' : ((v > 0 ? '+' : '') + v.toFixed(1));
+    const signTxt = v => (v == null) ? '—' : ((!isOU && v > 0 ? '+' : '') + v.toFixed(1));
+    const mtxt = String(c.matchup || '');
     return '<button type="button" class="mvc' + (oc ? ' oc' : '') + '" data-mv="' + esc(c.game_no) + '">'
       + '<div class="top"><span class="lg">' + esc(c.league || c.sport || '') + '</span><span class="gno">' + esc(c.game_no) + '</span></div>'
+      + '<div class="kick">' + kickBadge(c.kickoff || c.start_time, {noPrefix:true}) + '</div>'
       + (oc ? '<span class="oct">OFF-CONSENSUS · +' + ld.toFixed(1) + '</span>' : '')
-      + '<div class="tm">' + teamBadgeHtml(t, {size:16}) + '<b>' + esc(t) + '</b></div>'
-      + '<div class="nums mono"><span class="frm">' + signTxt(from) + '</span>'
-      + '<span class="ar">→</span><span class="to">' + signTxt(to) + '</span>'
-      + '<span class="gain">+' + ld.toFixed(1) + '점 유리</span></div>'
-      + '<div class="src">' + esc(o.source || '해외') + ' → 베트맨</div>'
+      + '<div class="tm"><b>' + esc(mtxt) + '</b></div>'
+      + '<div class="nums mono"><span class="frm">' + signTxt(ovv) + '</span>'
+      + '<span class="ar">→</span><span class="to">' + signTxt(bmv) + '</span>'
+      + '<span class="gain">+' + ld.toFixed(1) + (isOU ? '점 차' : '점 유리') + '</span></div>'
+      + '<div class="src">' + (isOU ? (/총득점/.test(String(o.source || '')) ? '' : '총득점 ') : (/핸디/.test(String(o.source || '')) ? '' : '핸디 ')) + esc(o.source || '해외') + ' → 베트맨</div>'
       + '</button>';
   }).join("");
   el.querySelectorAll('[data-mv]').forEach(b => { b.onclick = () => openMatch(b.dataset.mv); });
@@ -2990,8 +3003,9 @@ function renderCandidates(){
     return '<div class="cand" data-game="' + esc(c.game_no) + '">'
       + '<div class="cand-hd">'
       +   '<div class="cand-mt">'
-      +     '<div class="cand-meta"><span class="mt">' + esc(sub).replace(/ · /g, '<span class="sp">·</span>') + '</span>'
+      +     '<div class="cand-meta">'
       +       kickBadge(c.kickoff || c.start_time, {noPrefix:true})
+      +       '<span class="mt">' + esc(sub).replace(/ · /g, '<span class="sp">·</span>') + '</span>'
       +       '<button type="button" class="cdet" data-act="match" aria-label="' + esc(c.matchup) + ' 비교">비교</button></div>'
       +     '<button type="button" class="cand-tm tmline first" data-act="match" aria-label="' + esc(c.matchup) + ' 상세">'
       +       teamBadgeHtml(teams[0], {size:18}) + '<span class="nm">' + esc(teams[0]) + '</span>' + formSlot(teams[0])
