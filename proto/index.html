@@ -2047,11 +2047,17 @@ function applyLiveBadges(){
       if(t) ev = findEventForTicket(t);
     }
     if(!ev){
-      /* v18 — 매칭된 라이브 경기가 없으면 후보 경기의 예정 시각만 표시(다른 날 스코어를 붙이지 않음) */
+      /* v18 — 매칭된 라이브 경기가 없으면 후보 경기의 예정 시각만 표시(다른 날 스코어를 붙이지 않음).
+         시작 시각이 지난 경기는 '진행 · 스코어 미연동'으로 구분한다. */
       if(kind === "cand"){
         const c = (DATA.candidates || []).filter(x => String(x.game_no) === id)[0];
-        slot.innerHTML = (c && c.start_time)
-          ? '<span class="cand-live pre">예정 · ' + esc(fmtDT(c.start_time)) + '</span>' : "";
+        if(c && c.start_time){
+          const ts = new Date(c.start_time).getTime();
+          const pre = isFinite(ts) ? ts > Date.now() : true;
+          slot.innerHTML = pre
+            ? '<span class="cand-live pre">예정 · ' + esc(fmtDT(c.start_time)) + '</span>'
+            : '<span class="cand-live">진행 · 스코어 미연동</span>';
+        } else slot.innerHTML = "";
       } else slot.innerHTML = "";
       return;
     }
