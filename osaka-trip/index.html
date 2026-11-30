@@ -160,6 +160,9 @@
     transition:transform .12s;
   }
   .pin:active{transform:scale(.9)}
+  /* 지도 좌표가 없는 일정(집 출발·공항 이동 등) — 누를 수 없는 자리 표시 */
+  .pin.nomap{background:transparent;color:var(--dim2);border:1.5px dashed var(--line2);box-shadow:none;font-size:10px;cursor:default}
+  .pin.nomap:active{transform:none}
   .card2{
     background:var(--paper);border:1px solid var(--line);border-radius:14px;
     padding:10px 11px 9px;margin:0 0 8px;cursor:pointer;transition:.14s;
@@ -320,6 +323,13 @@
     transition:transform .12s;
   }
   .pinmark.sel{transform:scale(1.18);box-shadow:0 0 0 3px #fff,0 0 0 5px var(--dc),0 4px 12px rgba(60,48,36,.35)}
+  .clusterpin{
+    display:flex;align-items:center;justify-content:center;gap:1px;min-width:40px;height:26px;padding:0 9px;border-radius:13px;
+    background:var(--cc,#3F3A34);color:#fff;font-size:10.5px;font-weight:800;
+    font-family:"IBM Plex Mono",monospace;letter-spacing:-.02em;white-space:nowrap;
+    box-shadow:0 0 0 2.5px #fff,0 3px 10px rgba(60,48,36,.4);cursor:pointer;
+  }
+  .clusterpin i{font-style:normal;font-family:inherit;font-size:9px;font-weight:700;opacity:.85}
 
   .spotrow{display:flex;gap:9px;align-items:center;padding:9px 10px;border-radius:12px;background:var(--card);border:1px solid var(--line);margin-bottom:7px;cursor:pointer}
   .spotrow .num{width:24px;height:24px;border-radius:50%;flex:none;display:grid;place-items:center;font-size:10px;font-weight:800;color:#fff;background:var(--c);font-family:"IBM Plex Mono",monospace}
@@ -2137,10 +2147,15 @@ function spotById(id){ return SPOTS.filter(function(s){ return s.id===id; })[0];
 /* 스팟 순번(_n) — DAY별 1,2,3… 을 앱이 뜰 때 한 번에 전부 부여합니다.
    renderDays()는 지금 열린 DAY만 그리므로(기본 DAY 1), 지도를 먼저 열거나
    '전체'·다른 DAY 필터로 넘어오면 그 DAY 스팟의 _n이 비어 핀·스팟 목록에
-   'undefined'가 찍혔습니다. 어느 탭·어느 필터에서도 항상 채워져 있게 합니다. */
+   'undefined'가 찍혔습니다. 어느 탭·어느 필터에서도 항상 채워져 있게 합니다.
+   지도에 찍히지 않는 곳(좌표 없음·map:false — 집 출발·공항 이동 등)은 번호를 비워
+   지도 핀·스팟 목록 번호가 1부터 이어지게 하고, 카드의 핀 자리도 누를 수 없는 점으로 둡니다. */
+function isMappable(s){ return !!(s && s.lat != null && s.lng != null && s.map !== false); }
 function assignSpotNums(){
   var seq = {};
   SPOTS.forEach(function(s){
+    /* 좌표가 없는 곳(집 출발·공항 이동 등)은 번호를 비워, 지도 핀·목록 번호가 1부터 이어지게 한다 */
+    if(!isMappable(s)){ s._n = null; return; }
     var d = s.day;
     seq[d] = (seq[d] || 0) + 1;
     s._n = seq[d];
@@ -2878,7 +2893,9 @@ function itemHTML(s){
   var leg = s.leg ? ('<div class="leg"><span class="lrail"><i></i></span>' +
       '<span class="legchip"><b>' + s.leg.ic + '</b>' + esc(s.leg.t) + '</span></div>') : '';
   return leg + '<div class="item">' +
-    '<div class="rail"><button class="pin" data-pin="' + s.id + '" aria-label="지도에서 보기">' + s._n + '</button></div>' +
+    '<div class="rail">' + (s._n != null
+        ? '<button class="pin" data-pin="' + s.id + '" aria-label="지도에서 보기">' + s._n + '</button>'
+        : '<span class="pin nomap" aria-hidden="true">·</span>') + '</div>' +
     '<div class="card2 ' + (s.badgeType==='warn'?'warn':'') + spotTimeClass(s) + '" data-open="' + s.id + '">' +
       '<div class="ctop"><span class="time">' + s.t + '</span>' + (isNowSpot(s) ? '<span class="nowdot" aria-label="지금 일정"></span>' : '') + '<span class="chip ' + s.kind + '">' + esc(s.tag) + '</span>' +
         (s.cuisine ? '<span class="cuis">' + esc(s.cuisine) + '</span>' : '') +
@@ -2991,18 +3008,31 @@ function ensureMap(key){
     attribution:'Tiles &copy; Esri &mdash; Esri, HERE, Garmin, &copy; OpenStreetMap contributors' }).addTo(m);
   L.tileLayer(TILE_B, { maxZoom:17, maxNativeZoom:16, pane:'overlayPane' }).addTo(m);
   var g = L.layerGroup().addTo(m);
-  MAPS[key] = { map:m, group:g, markers:{}, list:[] };
+  MAPS[key] = { map:m, group:g, markers:{}, list:[], clusters:[] };
   m.on('zoomend', function(){ spreadMarkers(MAPS[key]); });
   return MAPS[key];
 }
 
-/* 번호 핀이 겹치면 화면 픽셀 기준으로 부채꼴로 펼침 (확대/축소 시 재계산) */
+/* 번호 핀이 겹칠 때 — 확대(줌 13 이상)에서는 픽셀 기준으로 살짝 펼치고,
+   멀리서 보는 줌에서는 핀이 실제 위치를 벗어나지 않도록 한 자리에 모아 개수 배지로 보여준다.
+   (예전에는 줌 9에서도 반지름 30px 넘게 펼쳐 핀이 바다·다른 도시에 찍히는 문제가 있었다) */
+var CLUSTER_ZOOM = 13;
 function spreadMarkers(M){
   if(!M || !M.list || !M.list.length || !M.map) return;
+  if(M.clusters && M.clusters.length){
+    M.clusters.forEach(function(c){ try{ M.map.removeLayer(c); }catch(e){} });
+  }
+  M.clusters = [];
   var z = M.map.getZoom();
   var items = M.list.map(function(s){
     return { s:s, mk:M.markers[s.id], p:M.map.project([s.lat, s.lng], z) };
   }).filter(function(it){ return it.mk; });
+  /* 일단 모든 핀을 제자리로 */
+  items.forEach(function(it){
+    it.mk.setLatLng([it.s.lat, it.s.lng]);
+    var el = it.mk.getElement();
+    if(el){ el.style.display = ''; el.style.pointerEvents = ''; }
+  });
   var groups = [];
   items.forEach(function(it){
     var found = null;
@@ -3014,17 +3044,32 @@ function spreadMarkers(M){
   });
   groups.forEach(function(g){
     var n = g.items.length;
-    if(n < 2){
-      var it0 = g.items[0];
-      if(it0 && it0.mk) it0.mk.setLatLng([it0.s.lat, it0.s.lng]);
+    if(n < 2) return;
+    if(z >= CLUSTER_ZOOM){
+      var R = Math.max(15, (n * 26) / (2 * Math.PI) + 3);
+      g.items.forEach(function(it, i){
+        var a = -Math.PI/2 + i * 2 * Math.PI / n;
+        var pp = L.point(g.p.x + Math.cos(a) * R, g.p.y + Math.sin(a) * R);
+        it.mk.setLatLng(M.map.unproject(pp, z));
+      });
       return;
     }
-    var R = Math.max(18, (n * 27) / (2 * Math.PI) + 5);
-    g.items.forEach(function(it, i){
-      var a = -Math.PI/2 + i * 2 * Math.PI / n;
-      var pp = L.point(g.p.x + Math.cos(a) * R, g.p.y + Math.sin(a) * R);
-      it.mk.setLatLng(M.map.unproject(pp, z));
+    /* 줌이 낮으면 — 개별 핀은 숨기고 한 자리에 개수 배지 (누르면 확대) */
+    var ds = [];
+    g.items.forEach(function(it){ if(ds.indexOf(String(it.s.day)) < 0) ds.push(String(it.s.day)); });
+    var col = ds.length === 1 ? (ds[0] === '0' ? '#8C6A9B' : DAY[parseInt(ds[0],10)].color) : '#3F3A34';
+    g.items.forEach(function(it){
+      var el = it.mk.getElement();
+      if(el){ el.style.display = 'none'; el.style.pointerEvents = 'none'; }
+      else { it.mk.setOpacity(0); }
     });
+    var cm = L.marker(M.map.unproject(g.p, z), {
+      icon: L.divIcon({ className:'', iconSize:[44,26], iconAnchor:[22,13],
+        html:'<div class="clusterpin" style="--cc:' + col + '">' + n + '<i>곳</i></div>' }),
+      zIndexOffset: 600
+    }).addTo(M.map);
+    cm.on('click', function(){ M.map.setView(cm.getLatLng(), Math.min(16, Math.max(z + 3, CLUSTER_ZOOM + 1)), { animate:true }); });
+    M.clusters.push(cm);
   });
 }
 
@@ -3040,10 +3085,16 @@ function mapSpots(){
 }
 function dayColor(s){ return s.day === 0 ? '#8C6A9B' : DAY[s.day].color; }
 
-function drawMap(key){
+function drawMap(key, extraId){
   var M = ensureMap(key);
   if(!M) return;
   var list = mapSpots();
+  /* 지금 필터에 없는 장소를 콕 집어 열었을 때(다른 일차 카드의 핀 등) 그 장소도 함께 찍는다 */
+  if(extraId){
+    var hasEx = list.some(function(x){ return x.id === extraId; });
+    var ex = spotById(extraId);
+    if(ex && !hasEx && isMappable(ex)) list = list.concat([ex]);
+  }
   M.group.clearLayers();
   M.markers = {};
   M.list = list;
@@ -3065,7 +3116,7 @@ function drawMap(key){
 
   if(state.mapFilter === 'all'){
     [1,2,3].forEach(function(d){
-      var line = SPOTS.filter(function(s){ return s.day===d && s.lat; }).map(function(s){ return [s.lat, s.lng]; });
+      var line = SPOTS.filter(function(s){ return s.day===d && isMappable(s); }).map(function(s){ return [s.lat, s.lng]; });
       if(line.length > 1){
         L.polyline(line, { color:DAY[d].color, weight:2.5, opacity:.5, dashArray:'5,7', lineJoin:'round' }).addTo(M.group);
       }
@@ -3105,24 +3156,32 @@ function renderMapList(){
 function focusSpot(id, scroll){
   var s = spotById(id) || SHOPS.filter(function(x,i){ return 'shop-'+i === id; })[0];
   if(!s) return;
-  if(!isWide() && !state.mini){
+  if(s.lat == null || s.lng == null){ toast('이 장소는 지도 좌표가 없어요'); return; }
+  var mapOpen = $('#tab-map').classList.contains('on');
+  if(!isWide() && !mapOpen && !state.mini){
     state.mini = true; save();
     $('#mmToggle').classList.add('on');
     $('#mmWrap').classList.add('on');
   }
-  var key = isWide() ? 'desk' : 'mini';
+  /* 지도 탭을 보고 있으면 그 지도를, 아니면 데스크톱은 옆 지도·모바일은 일정 탭의 미니 지도를 움직인다 */
+  var key = mapOpen ? 'tab' : (isWide() ? 'desk' : 'mini');
   var M = ensureMap(key);
   if(!M){ toast('지도를 불러오지 못했어요'); return; }
-  var needDraw = !M.list || !M.list.length;
-  if(needDraw) drawMap(key);
+  var needDraw = !M.list || !M.list.length || !M.markers[id];
+  if(needDraw) drawMap(key, id);
   setTimeout(function(){
     M.map.invalidateSize();
     var mk = M.markers[id];
-    if(mk){ M.map.setView(mk.getLatLng(), Math.max(M.map.getZoom(), 15), { animate:true }); mk.openPopup(); }
-    else { toast('이 장소는 지도에 표시되지 않아요'); }
+    if(mk){
+      M.map.setView([s.lat, s.lng], Math.max(M.map.getZoom(), 15), { animate:true });
+      mk.openPopup();
+    } else { toast('이 장소는 지도에 표시되지 않아요'); }
   }, needDraw ? 260 : 90);
   if(scroll && key === 'mini'){
     setTimeout(function(){ $('#mmWrap').scrollIntoView({ behavior:'smooth', block:'center' }); }, 60);
+  }
+  if(scroll && key === 'tab'){
+    setTimeout(function(){ $('#map-tab').scrollIntoView({ behavior:'smooth', block:'center' }); }, 60);
   }
 }
 
@@ -4263,7 +4322,7 @@ document.addEventListener('click', function(e){
   var fo = e.target.closest('[data-focus]');
   if(fo && !e.target.closest('.go')){
     var id = fo.getAttribute('data-focus');
-    if(isWide() || $('#tab-map').classList.contains('on')) focusSpot(id);
+    if(isWide() || $('#tab-map').classList.contains('on')) focusSpot(id, true);
     else { openSpot(id); }
     return;
   }
