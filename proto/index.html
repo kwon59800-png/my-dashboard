@@ -3026,7 +3026,7 @@ function toggleSlip(opt){
   // 한 경기 안의 다른 시장(승패·핸디·언오버)을 동시에 담을 수는 없다 — 경기 단위로 교체한다
   const i = SLIP.findIndex(o => sameMatch(o, opt));
   if(i >= 0){
-    if(SLIP[i].side === opt.side) SLIP.splice(i, 1);
+    if(SLIP[i].game_no === opt.game_no && SLIP[i].side === opt.side) SLIP.splice(i, 1);
     else SLIP[i] = opt;
   }else{
     if(SLIP.length >= 3){ showToast("최대 3경기까지 담을 수 있어요"); return; }
