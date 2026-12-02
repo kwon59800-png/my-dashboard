@@ -278,22 +278,35 @@
   /* ---- 사진 위 번역 오버레이 (box_2d) ---- */
   .trpov{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:2}
   .trpov[hidden]{display:none}
-  .trpbx{position:absolute;display:block;padding:0;margin:0;border-radius:7px;border:1.5px solid rgba(255,176,32,0);background:transparent;pointer-events:auto;-webkit-tap-highlight-color:transparent;transition:border-color .18s,background .18s;line-height:0}
-  .trpov:not(.pvoff) .trpbx{border-color:rgba(255,176,32,.6);background:rgba(255,253,249,.10)}
-  .trpbx:active{background:rgba(255,176,32,.2)}
-  .trpbx.on{border-color:var(--coral);background:rgba(240,97,109,.14);animation:trpulse 1.1s ease-out 2}
-  @keyframes trpulse{0%{box-shadow:0 0 0 0 rgba(240,97,109,.6)}70%{box-shadow:0 0 0 9px rgba(240,97,109,0)}100%{box-shadow:0 0 0 0 rgba(240,97,109,0)}}
-  .trpchip{position:absolute;left:0;top:0;right:0;bottom:0;display:none;align-items:center;padding:0 4px;border-radius:5px;background:rgba(255,253,249,.91);color:#2A1F17;font-size:var(--u,10px);font-weight:800;letter-spacing:-.02em;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;box-shadow:inset 0 0 0 1px rgba(255,176,32,.35)}
-  .trpov:not(.pvoff) .trpchip{display:flex}
-  .trptip{position:absolute;z-index:3;max-width:88%;padding:7px 10px 8px;border-radius:12px;background:rgba(29,25,21,.95);color:#FFF6EC;box-shadow:0 14px 30px -12px rgba(10,6,2,.7);pointer-events:none;line-height:1.3;animation:trtipin .16s ease}
+  .trpbx{position:absolute;display:block;padding:0;margin:0;border-radius:6px;border:1px dashed rgba(240,97,109,0);background:transparent;pointer-events:auto;-webkit-tap-highlight-color:transparent;transition:border-color .18s,background .18s;line-height:0}
+  .trpov:not(.pvoff) .trpbx{border-color:rgba(240,97,109,.38)}
+  .trpbx:active{background:rgba(240,97,109,.1)}
+  .trpbx.on{border-style:solid;border-color:var(--coral);background:rgba(240,97,109,.1);animation:trpulse 1.1s ease-out 2}
+  @keyframes trpulse{0%{box-shadow:0 0 0 0 rgba(240,97,109,.5)}70%{box-shadow:0 0 0 8px rgba(240,97,109,0)}100%{box-shadow:0 0 0 0 rgba(240,97,109,0)}}
+  /* 번호 핀 — 일본어 글자는 가리지 않고 줄 왼쪽 여백에 붙는다 */
+  .trppin{position:absolute;z-index:2;display:inline-flex;align-items:center;justify-content:center;gap:1px;height:19px;min-width:17px;padding:0 4px;border-radius:999px;
+    background:var(--coral);color:#fff;font-size:11px;font-weight:800;line-height:1;letter-spacing:-.03em;
+    border:1.5px solid #fff;box-shadow:0 2px 6px rgba(70,12,8,.45);pointer-events:auto;-webkit-tap-highlight-color:transparent;
+    font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;
+    transition:transform .16s,background .16s,box-shadow .16s}
+  .trpov.pvoff .trppin{display:none}
+  .trppin .nu{display:block;line-height:1}
+  .trppin .ar{display:block;font-family:system-ui,-apple-system,sans-serif;font-size:9px;line-height:1;opacity:.85;transform:translateY(-.3px)}
+  .trppin:active{transform:scale(.94)}
+  .trppin.on{background:#D9413B;transform:scale(1.14);box-shadow:0 0 0 3px rgba(240,97,109,.3),0 3px 10px rgba(70,12,8,.5)}
+  .trppin.on .ar{opacity:1}
+  .trptip{position:absolute;z-index:4;max-width:min(236px,86%);padding:8px 11px 9px;border-radius:13px;background:#FFFDF9;color:#231F20;border:1px solid #E7DCC8;
+    box-shadow:0 16px 34px -14px rgba(20,14,8,.55);pointer-events:auto;cursor:pointer;line-height:1.3;animation:trtipin .16s ease}
   .trptip[hidden]{display:none}
   @keyframes trtipin{from{opacity:0;transform:translateY(3px)}to{opacity:1;transform:none}}
-  .trptip .jp{display:block;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif KR",serif;font-size:14.5px;font-weight:700;letter-spacing:-.01em;word-break:keep-all}
-  .trptip .kr{display:block;margin-top:2px;font-size:11px;font-weight:750;color:#FFCE8A;letter-spacing:-.02em;word-break:keep-all}
-  .trptip .ord{display:block;width:100%;margin-top:7px;padding:6px 8px;border-radius:9px;border:0;background:var(--coral);color:#fff;font-size:11px;font-weight:800;letter-spacing:-.02em;pointer-events:auto}
-  .trptip .ord:active{transform:scale(.98)}
-  .trptip:after{content:"";position:absolute;left:var(--ax,50%);bottom:-4.5px;width:9px;height:9px;background:inherit;transform:translateX(-50%) rotate(45deg);border-radius:1.5px}
-  .trptip.below:after{bottom:auto;top:-4.5px}
+  .trptip .jp{display:block;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif KR",serif;font-size:13.5px;font-weight:800;letter-spacing:-.01em;word-break:keep-all;color:#1D1915}
+  .trptip .kr{display:block;margin-top:3px;font-size:11px;font-weight:750;color:#B23A31;letter-spacing:-.02em;word-break:keep-all}
+  .trptip .ft{display:flex;align-items:center;gap:6px;margin-top:7px;padding-top:6px;border-top:1px dashed #E7DCC8}
+  .trptip .go{flex:1;min-width:0;font-size:10px;font-weight:800;color:var(--coral);letter-spacing:-.03em;white-space:nowrap}
+  .trptip .ord{flex:none;padding:4px 8px;border-radius:8px;border:1px solid #F4D8D0;background:#FDF0EC;color:#B23A31;font-size:9.5px;font-weight:800;letter-spacing:-.02em;line-height:1.2;pointer-events:auto}
+  .trptip .ord:active{transform:scale(.96)}
+  .trptip:after{content:"";position:absolute;left:var(--ax,50%);bottom:-5px;width:9px;height:9px;background:#FFFDF9;border-right:1px solid #E7DCC8;border-bottom:1px solid #E7DCC8;transform:translateX(-50%) rotate(45deg);border-radius:0 0 2px 0}
+  .trptip.below:after{bottom:auto;top:-5px;border-right:0;border-bottom:0;border-left:1px solid #E7DCC8;border-top:1px solid #E7DCC8;border-radius:2px 0 0 0}
   .trpvtg{display:flex;align-items:center;gap:7px;width:100%;padding:8px 11px;border:0;border-top:1px solid var(--line);background:linear-gradient(180deg,#FFFDF9,#FBF3E4);font-size:11px;font-weight:800;color:#7A4A17;letter-spacing:-.02em;text-align:left}
   .trpvtg[hidden]{display:none}
   .trpvtg .ic{font-size:12.5px;line-height:1}
@@ -303,6 +316,9 @@
   .trpvtg[aria-pressed="true"] .sw{background:var(--coral)}
   .trpvtg[aria-pressed="true"] .sw:after{left:15px}
   .tritem.sel{border-color:#E9B98F;box-shadow:0 0 0 2px rgba(255,176,32,.24),var(--sh)}
+  .tritem.hit{animation:trhit 1.5s ease-out}
+  @keyframes trhit{0%{background:#FDEBE8;border-color:var(--coral);box-shadow:0 0 0 0 rgba(240,97,109,.55)}55%{box-shadow:0 0 0 9px rgba(240,97,109,0)}100%{background:var(--card);border-color:var(--line);box-shadow:var(--sh)}}
+  .tritem .trnum{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;border-radius:999px;background:var(--coral);color:#fff;font-size:10.5px;font-weight:800;line-height:1;letter-spacing:-.03em;font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;transform:translateY(-1px)}
   .trstate{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:11.5px;color:var(--dim);font-weight:650;line-height:1.45}
   .trstate .sp{width:15px;height:15px;border-radius:50%;border:2px solid #E9DECD;border-top-color:var(--coral);animation:trspin .8s linear infinite;flex:none}
   @keyframes trspin{to{transform:rotate(360deg)}}
@@ -1876,9 +1892,9 @@ h1 .ch{display:inline-block;animation:h1rise .58s cubic-bezier(.34,1.56,.64,1) b
               <img id="trImg" alt="번역할 사진">
               <div class="trpov" id="trPov" hidden></div>
             </div>
-            <button type="button" class="trpvtg" id="trPvTg" aria-pressed="false" hidden>
-              <span class="ic" aria-hidden="true">🏷️</span>
-              <span class="tx" id="trPvTgTx">사진에 한국어 겹쳐보기</span>
+            <button type="button" class="trpvtg" id="trPvTg" aria-pressed="true" hidden>
+              <span class="ic" aria-hidden="true">📍</span>
+              <span class="tx" id="trPvTgTx">사진에 위치 핀 표시</span>
               <span class="sw" aria-hidden="true"></span>
             </button>
           </div>
@@ -1908,8 +1924,9 @@ h1 .ch{display:inline-block;animation:h1rise .58s cubic-bezier(.34,1.56,.64,1) b
             <li>글자가 <b>화면 가득</b> 오게, 정면에서 찍기</li>
             <li>손전등·그림자로 반사되면 한 번 더</li>
             <li>메뉴판은 <b>한 장에 다 담기</b>보다 반씩 나눠 찍으면 더 정확해요</li>
-            <li>메뉴 카드를 누르면 <b>사진 속 해당 글자가 반짝이며 표시</b>되고, 한 번 더 누르면 <b>「これをお願いします」</b> 주문 화면이 커져요</li>
-            <li>사진 아래 <b>🏷️ 사진에 한국어 겹쳐보기</b>를 켜면 사진만 보면서도 번역이 바로 읽혀요</li>
+            <li>메뉴 카드를 누르면 <b>사진 속 해당 줄이 화살표 핀과 함께 반짝이며 표시</b>되고, 한 번 더 누르면 <b>「これをお願いします」</b> 주문 화면이 커져요</li>
+            <li>사진의 <b>번호 핀(1 ▸)</b>을 누르면 말풍선이 뜨고, <b>말풍선을 누르면 아래 메뉴 카드로</b> 부드럽게 이동해요</li>
+            <li>사진 아래 <b>📍 사진에 위치 핀 표시</b>를 꺼 두면 사진만 깔끔하게 볼 수 있어요</li>
             <li>결과가 이상하면 아래 <b>파파고·구글 번역</b> 버튼으로 바로 넘어갈 수 있어요</li>
           </ul>
         </div>
@@ -5310,8 +5327,8 @@ if(isWide()){
   /* ---- 사진 위 번역 오버레이 (box_2d) ----
      좌표는 사진 기준 0~1000 정규화 값. <img>가 object-fit:contain 이라 실제 그려진
      영역이 요소보다 작을 수 있어서, 그려진 영역 크기를 계산해 레이어를 맞춘다. */
-  var PVKEY = 'osaka.translate.overlay.v1';
-  try{ pvOn = localStorage.getItem(PVKEY) === '1'; }catch(e){}
+  var PVKEY = 'osaka.translate.pins.v1';
+  try{ var _pvS = localStorage.getItem(PVKEY); pvOn = (_pvS === null) ? true : _pvS === '1'; }catch(e){ pvOn = true; }
 
   function pvRaw(i){
     var it = curItems[i];
@@ -5458,11 +5475,12 @@ if(isWide()){
     if(!layer) return;
     pvBuildYMap();
     layer.innerHTML = '';
-    var n = 0;
+    var n = 0, pins = [];
     for(var i = 0; i < curItems.length; i++){
       var b = pvBoxOf(i);
       if(!b) continue;
       var it = curItems[i];
+      /* 줄을 가볍게 감싸는 얇은 점선 가이드 (글자는 덮지 않음) */
       var d = document.createElement('button');
       d.type = 'button';
       d.className = 'trpbx';
@@ -5472,14 +5490,56 @@ if(isWide()){
       d.style.left = (b[1] / 10) + '%';
       d.style.width = ((b[3] - b[1]) / 10) + '%';
       d.style.height = ((b[2] - b[0]) / 10) + '%';
-      var chip = document.createElement('span');
-      chip.className = 'trpchip';
-      chip.textContent = (it.kr || it.jp || '') + (it.price ? '  ' + it.price : '');
-      d.appendChild(chip);
       layer.appendChild(d);
+      /* 줄 왼쪽 여백에 붙는 번호·화살표 핀 */
+      var p = document.createElement('button');
+      p.type = 'button';
+      p.className = 'trppin';
+      p.setAttribute('data-trbx', String(i));
+      p.setAttribute('aria-label', (i + 1) + '번 ' + (it.kr || it.jp || '') + ' 사진 속 위치');
+      var nu = document.createElement('span'); nu.className = 'nu'; nu.textContent = String(i + 1);
+      var ar = document.createElement('span'); ar.className = 'ar'; ar.textContent = '▸';
+      p.appendChild(nu); p.appendChild(ar);
+      layer.appendChild(p);
+      pins.push({ el: p, box: d });
       n++;
     }
     if(n){
+      /* 줄 간격이 좁으면 핀이 서로 겹치지 않게 아래로 밀어 배치 */
+      layer.hidden = false;
+      pvFit();
+      var lw = layer.clientWidth, lh = layer.clientHeight;
+      if(lw && lh){
+        var H = 19, arr = [], k, bx, pw, top, left, rt;
+        for(k = 0; k < pins.length; k++){
+          bx = pins[k].box;
+          pw = pins[k].el.offsetWidth || 22;
+          top = bx.offsetTop + bx.offsetHeight / 2 - H / 2;
+          /* ① 줄 왼쪽 여백 → ② 사진 왼쪽 바깥 여백(사진이 작게 그려질 때) → ③ 줄 오른쪽 → ④ 가장자리 */
+          left = bx.offsetLeft - pw - 2;
+          if(left < 1){
+            if(layer.offsetLeft >= pw + 3) left = -pw - 2;
+            else {
+              rt = bx.offsetLeft + bx.offsetWidth + 2;
+              left = (rt + pw < lw - 1) ? rt : 1;
+            }
+          }
+          if(left + pw > lw - 1 && left >= 1) left = Math.max(1, lw - pw - 1);
+          arr.push({ el: pins[k].el, top: top, left: left });
+        }
+        arr.sort(function(a, b2){ return a.top - b2.top; });
+        var prev = -1e9, m;
+        for(m = 0; m < arr.length; m++){
+          if(arr[m].top < prev + H + 1) arr[m].top = prev + H + 1;
+          prev = arr[m].top;
+        }
+        var over = prev + H - (lh - 1);
+        if(over > 0) for(m = 0; m < arr.length; m++) arr[m].top -= over;
+        for(m = 0; m < arr.length; m++){
+          arr[m].el.style.top = Math.round(Math.max(1, Math.min(lh - H - 1, arr[m].top))) + 'px';
+          arr[m].el.style.left = Math.round(arr[m].left) + 'px';
+        }
+      }
       var tip = document.createElement('div');
       tip.className = 'trptip'; tip.id = 'trPtip'; tip.hidden = true;
       layer.appendChild(tip);
@@ -5493,11 +5553,11 @@ if(isWide()){
   }
 
   function pvMark(restart){
-    var boxes = document.querySelectorAll('#trPov .trpbx');
-    for(var k = 0; k < boxes.length; k++){
-      var on = parseInt(boxes[k].getAttribute('data-trbx'), 10) === pvIdx;
-      if(restart && on){ boxes[k].classList.remove('on'); void boxes[k].offsetWidth; }
-      boxes[k].classList.toggle('on', on);
+    var all = document.querySelectorAll('#trPov .trpbx, #trPov .trppin');
+    for(var k = 0; k < all.length; k++){
+      var on = parseInt(all[k].getAttribute('data-trbx'), 10) === pvIdx;
+      if(restart && on){ all[k].classList.remove('on'); void all[k].offsetWidth; }
+      all[k].classList.toggle('on', on);
     }
     var cards = document.querySelectorAll('#trItems .tritem');
     for(var c = 0; c < cards.length; c++){
@@ -5515,35 +5575,70 @@ if(isWide()){
     var layer = el('trPov'), tip = el('trPtip');
     if(!layer || !tip) return;
     var bx = layer.querySelector('.trpbx[data-trbx="' + i + '"]');
+    var pin = layer.querySelector('.trppin[data-trbx="' + i + '"]');
     var it = curItems[i] || {};
     if(!bx){ tip.hidden = true; tip.innerHTML = ''; return; }
     var krw = krwOf(it.price);
+    tip.setAttribute('data-trtip', String(i));
     tip.innerHTML = '<b class="jp">' + esc(it.jp || it.kr || '') + '</b>' +
       '<span class="kr">' + esc(it.kr || '') + (it.price ? ' · ' + esc(it.price) : '') + (krw ? ' ≈ ' + fmt(krw) + '원' : '') + '</span>' +
-      '<button type="button" class="ord" data-trtipord="' + i + '">이거 주세요 ›</button>';
+      '<span class="ft"><span class="go">👇 아래 메뉴 카드로 이동</span>' +
+      '<button type="button" class="ord" data-trtipord="' + i + '">이거 주세요</button></span>';
     tip.hidden = false;
     tip.classList.remove('below');
     tip.style.left = '0px'; tip.style.top = '0px';
     var lw = layer.clientWidth, lh = layer.clientHeight;
+    if(lh) tip.style.maxHeight = Math.max(58, lh - 8) + 'px';
     var tw = tip.offsetWidth, th = tip.offsetHeight;
-    var cx = bx.offsetLeft + bx.offsetWidth / 2;
-    var left = Math.max(3, Math.min(Math.max(3, lw - tw - 3), cx - tw / 2));
+    /* 사진이 작게 그려져 좌우 여백이 있으면 그 여백까지 써서 핀 위에 띄운다 */
+    var ph = el('trPhoto'), gL = layer.offsetLeft || 0, gR = 0;
+    if(ph) gR = Math.max(0, ph.clientWidth - gL - lw);
+    var minLeft = 3 - gL, maxLeft = lw + gR - tw - 3;
+    if(maxLeft < minLeft) maxLeft = minLeft;
+    var cx = pin ? (pin.offsetLeft + pin.offsetWidth / 2) : (bx.offsetLeft + bx.offsetWidth / 2);
+    var left = Math.max(minLeft, Math.min(maxLeft, Math.round(cx - tw / 2)));
     var top = bx.offsetTop - th - 7;
-    var below = top < 2;
-    if(below) top = Math.min(Math.max(2, lh - th - 2), bx.offsetTop + bx.offsetHeight + 7);
+    var below = top < 3;
+    if(below) top = bx.offsetTop + bx.offsetHeight + 7;
+    top = Math.max(3, Math.min(Math.max(3, lh - th - 3), top));
     tip.style.left = left + 'px';
     tip.style.top = top + 'px';
     tip.classList.toggle('below', below);
-    tip.style.setProperty('--ax', Math.round(Math.max(12, Math.min(tw - 12, cx - left))) + 'px');
+    tip.style.setProperty('--ax', Math.round(Math.max(10, Math.min(tw - 10, cx - left))) + 'px');
   }
 
-  function pvSelect(i, fromPhoto){
+  /* 사진 위 핀/줄을 탭 → 말풍선만 띄운다(화면 이동 없음) */
+  function pvFocus(i){
     if(!pvBoxOf(i)) return false;
     pvIdx = i;
-    var bx = document.querySelector('#trPov .trpbx[data-trbx="' + i + '"]');
     pvMark(true);
     pvTip(i);
-    var target = fromPhoto ? document.querySelector('#trItems [data-tritem="' + i + '"]') : el('trPhoto');
+    return true;
+  }
+
+  /* 말풍선을 탭 → 아래 해당 메뉴 카드로 부드럽게 이동 + 1.5초 강조 */
+  function pvGoCard(i){
+    var card = document.querySelector('#trItems [data-tritem="' + i + '"]');
+    if(!card) return false;
+    pvIdx = i;
+    pvMark(false);
+    if(card.scrollIntoView){
+      try{ card.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+      catch(e){ card.scrollIntoView(); }
+    }
+    card.classList.remove('hit');
+    void card.offsetWidth;
+    card.classList.add('hit');
+    setTimeout(function(){ card.classList.remove('hit'); }, 1600);
+    return true;
+  }
+
+  /* 메뉴 카드를 탭 → 사진으로 올라가 그 줄·핀을 열어 준다 */
+  function pvSelect(i, fromPhoto){
+    if(fromPhoto) return pvFocus(i);
+    if(!pvBoxOf(i)) return false;
+    pvFocus(i);
+    var target = el('trPhoto');
     if(target && target.scrollIntoView){
       try{ target.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
       catch(e){ target.scrollIntoView(); }
@@ -5557,8 +5652,9 @@ if(isWide()){
     var layer = el('trPov'), tg = el('trPvTg'), tx = el('trPvTgTx');
     if(layer) layer.classList.toggle('pvoff', !pvOn);
     if(tg) tg.setAttribute('aria-pressed', pvOn ? 'true' : 'false');
-    if(tx) tx.textContent = pvOn ? '사진에 한국어 겹쳐보기 · 켜짐' : '사진에 한국어 겹쳐보기';
-    if(pvOn && layer && !layer.hidden) toast('사진 위에 한국어를 겹쳐 보여요');
+    if(tx) tx.textContent = '사진에 위치 핀 표시';
+    if(!pvOn){ pvIdx = -1; pvMark(false); }
+    if(pvOn && layer && !layer.hidden) toast('사진 위에 번호 핀을 표시해요');
   }
 
   /* ---- 1) 기기 안에서 사진 줄이기 ---- */
@@ -5641,7 +5737,7 @@ if(isWide()){
       box.innerHTML = items.map(function(it, i){
         var krw = krwOf(it.price);
         return '<div class="tritem" data-tritem="' + i + '" role="button" tabindex="0" aria-label="' + esc((it.kr || it.jp) + ' 주문 문구 보기') + '">' +
-          '<div class="trtop"><b>' + esc(it.kr || it.jp) + '</b>' +
+          '<div class="trtop"><span class="trnum" aria-hidden="true">' + (i + 1) + '</span><b>' + esc(it.kr || it.jp) + '</b>' +
           ((it.price || krw) ? '<div class="trpricewrap">' +
             (it.price ? '<span class="trprice">' + esc(it.price) + '</span>' : '') +
             (krw ? '<span class="trkr">≈ ' + fmt(krw) + '원</span>' : '') +
@@ -5841,14 +5937,21 @@ if(isWide()){
           openOrder(curItems[idx]);
           return;
         }
-        /* 🏷️ 사진에 한국어 겹쳐보기 ON/OFF */
+        /* 📍 사진에 위치 핀 표시 ON/OFF */
         if(e.target.closest('#trPvTg')){ pvToggle(); return; }
-        /* 사진 위 글자 박스를 직접 터치 → 말풍선 + 아래 카드로 이동 */
-        var bx = e.target.closest('[data-trbx]');
-        if(bx){ pvSelect(parseInt(bx.getAttribute('data-trbx'), 10), true); return; }
         /* 말풍선의 '이거 주세요' */
         var to = e.target.closest('[data-trtipord]');
         if(to){ openOrder(curItems[parseInt(to.getAttribute('data-trtipord'), 10)]); return; }
+        /* 말풍선 본문을 누르면 아래 메뉴 카드로 자동 이동 */
+        var tp = e.target.closest('#trPtip');
+        if(tp){ pvGoCard(parseInt(tp.getAttribute('data-trtip'), 10)); return; }
+        /* 사진 위 번호 핀·줄을 직접 터치 → 말풍선 (한 번 더 누르면 아래 카드로) */
+        var bx = e.target.closest('[data-trbx]');
+        if(bx){
+          var bi = parseInt(bx.getAttribute('data-trbx'), 10);
+          if(pvIdx === bi) pvGoCard(bi); else pvFocus(bi);
+          return;
+        }
         /* 사진 빈 곳을 누르면 말풍선 닫기 */
         if(e.target.id === 'trImg'){ pvIdx = -1; pvMark(false); }
       });
