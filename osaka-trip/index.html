@@ -284,18 +284,20 @@
   .trpbx.on{border-style:solid;border-color:var(--coral);background:rgba(240,97,109,.1);animation:trpulse 1.1s ease-out 2}
   @keyframes trpulse{0%{box-shadow:0 0 0 0 rgba(240,97,109,.5)}70%{box-shadow:0 0 0 8px rgba(240,97,109,0)}100%{box-shadow:0 0 0 0 rgba(240,97,109,0)}}
   /* 한글 말풍선 — 100% 불투명 흰 알약 라벨. 뒤 일본어가 비치지 않게 rgba 금지 */
-  .trplbl{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:4px;height:21px;max-width:min(232px,100%);
-    padding:0 7px 0 2px;margin:0;border-radius:999px;
+  .trplbl{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:4px;
+    height:auto;min-height:22px;max-width:calc(100% - 10px);
+    padding:3px 8px 3px 3px;margin:0;border-radius:12px;
     background:#FFFDF9;color:#1F1A17;border:1.5px solid #E85A4F;
     box-shadow:0 2px 6px rgba(0,0,0,.2);
-    font-size:11px;font-weight:800;letter-spacing:-.03em;line-height:1;white-space:nowrap;overflow:hidden;
+    font-size:11px;font-weight:800;letter-spacing:-.03em;line-height:1.25;
+    white-space:normal;word-break:keep-all;overflow:visible;
     pointer-events:auto;-webkit-tap-highlight-color:transparent;cursor:pointer;
     transition:transform .16s,background .16s,color .16s,border-color .16s,box-shadow .16s}
-  .trplbl .n{flex:none;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#E85A4F;color:#fff;
-    font-size:9.5px;font-weight:800;font-style:normal;letter-spacing:0;font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
-  .trplbl b{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:800;padding-right:1px}
+  .trplbl .n{flex:none;display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 3px;border-radius:999px;background:#E85A4F;color:#fff;
+    font-size:10px;font-weight:800;font-style:normal;letter-spacing:0;line-height:1;font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;-webkit-text-size-adjust:100%}
+  .trplbl b{display:block;min-width:0;white-space:normal;word-break:keep-all;overflow-wrap:break-word;font-weight:800;text-align:left;padding-right:1px}
   .trplbl:active{transform:scale(.95)}
-  .trplbl.on{background:#E85A4F;color:#fff;border-color:#B8352C;transform:scale(1.06);
+  .trplbl.on{background:#E85A4F;color:#fff;border-color:#B8352C;transform:scale(1.03);
     box-shadow:0 0 0 3px rgba(232,90,79,.3),0 3px 10px rgba(70,12,8,.45)}
   .trplbl.on .n{background:#fff;color:#C7382F}
   .trplbl.flash{animation:trplblflash 1.5s ease-out}
@@ -5459,9 +5461,10 @@ if(isWide()){
   }
 
   function pvClear(){
-    var layer = el('trPov'), tg = el('trPvTg');
+    var layer = el('trPov'), tg = el('trPvTg'), wrap = el('trPv');
     if(layer){ layer.innerHTML = ''; layer.hidden = true; }
     if(tg) tg.hidden = true;
+    if(wrap) wrap.style.paddingBottom = '';
   }
 
   function pvPriceOf(str){
@@ -5480,7 +5483,7 @@ if(isWide()){
     if(!layer) return;
     pvBuildYMap();
     layer.innerHTML = '';
-    var n = 0, labels = [];
+    var n = 0;
     for(var i = 0; i < curItems.length; i++){
       var b = pvBoxOf(i);
       if(!b) continue;
@@ -5506,39 +5509,13 @@ if(isWide()){
       var tx = document.createElement('b'); tx.textContent = pvLabelOf(it);
       lb.appendChild(nu); lb.appendChild(tx);
       layer.appendChild(lb);
-      labels.push({ el: lb, box: d });
       n++;
     }
     if(n){
       layer.hidden = false;
+      layer.classList.remove('pvoff');   /* 숨김 상태에서도 실제 크기를 잼 */
       pvFit();
-      var lw = layer.clientWidth, lh = layer.clientHeight;
-      if(lw && lh){
-        var H = 21, GAP = 23, arr = [], k, bx, pw, top, left;
-        for(k = 0; k < labels.length; k++){
-          bx = labels[k].box;
-          pw = labels[k].el.offsetWidth || 90;
-          top = bx.offsetTop + bx.offsetHeight / 2 - H / 2;
-          /* 말풍선은 해당 줄 왼쪽에 붙고, 사진 밖으로 나가면 안쪽으로 당긴다 */
-          left = bx.offsetLeft - 2;
-          if(left + pw > lw - 1) left = lw - pw - 1;
-          if(left < 1) left = 1;
-          arr.push({ el: labels[k].el, top: top, left: left });
-        }
-        /* 세로 간격이 좁으면 겹치지 않게 최소 23px씩 아래로 밀어 배치 */
-        arr.sort(function(a, b2){ return a.top - b2.top; });
-        var prev = -1e9, m;
-        for(m = 0; m < arr.length; m++){
-          if(arr[m].top < prev + GAP) arr[m].top = prev + GAP;
-          prev = arr[m].top;
-        }
-        var over = prev + H - (lh - 1);
-        if(over > 0) for(m = 0; m < arr.length; m++) arr[m].top -= over;
-        for(m = 0; m < arr.length; m++){
-          arr[m].el.style.top = Math.round(Math.max(1, Math.min(lh - H - 1, arr[m].top))) + 'px';
-          arr[m].el.style.left = Math.round(arr[m].left) + 'px';
-        }
-      }
+      pvLayout();
     }
     layer.hidden = !n;
     if(tg) tg.hidden = !n;
@@ -5546,6 +5523,47 @@ if(isWide()){
     if(tg) tg.setAttribute('aria-pressed', pvOn ? 'true' : 'false');
     pvFit();
     pvMark(false);
+  }
+
+  /* 말풍선 실제 크기를 잰 뒤 배치 — 숫자·글이 잘리거나 서로 겹치지 않게 */
+  function pvLayout(){
+    var layer = el('trPov'), wrap = el('trPv');
+    if(!layer || layer.hidden) return;
+    var lw = layer.clientWidth, lh = layer.clientHeight;
+    if(!lw || !lh) return;
+    if(wrap) wrap.style.paddingBottom = '';          /* 이전 레이아웃이 늘린 여백 초기화 */
+    var btns = layer.querySelectorAll('.trplbl');
+    var arr = [], k, le, bx, w, h, top, left;
+    for(k = 0; k < btns.length; k++){
+      le = btns[k];
+      bx = layer.querySelector('.trpbx[data-trbx="' + le.getAttribute('data-trbx') + '"]');
+      if(!bx) continue;
+      le.style.visibility = 'hidden';
+      le.style.left = '0px'; le.style.top = '0px';
+      w = le.offsetWidth || Math.round(le.getBoundingClientRect().width) || 90;
+      h = le.offsetHeight || Math.round(le.getBoundingClientRect().height) || 22;
+      top = Math.max(1, Math.round(bx.offsetTop + bx.offsetHeight / 2 - h / 2));
+      /* 말풍선은 해당 줄 왼쪽에 붙고, 사진 오른쪽 밖으로 나가면 안쪽으로 당긴다 */
+      left = Math.round(bx.offsetLeft - 2);
+      if(left + w > lw - 6) left = lw - w - 6;
+      if(left < 4) left = 4;
+      arr.push({ el: le, top: top, left: left, h: h });
+    }
+    /* 줄 간격이 좁으면 실제 높이 기준으로 아래로 밀어 겹치지 않게 */
+    arr.sort(function(a, b){ return a.top - b.top; });
+    var prevB = -1e9, m;
+    for(m = 0; m < arr.length; m++){
+      if(arr[m].top < prevB + 3) arr[m].top = prevB + 3;
+      prevB = arr[m].top + arr[m].h;
+    }
+    /* 사진 아래로 넘치면 컨테이너를 늘려 말풍선이 잘리지 않게 */
+    var grow = Math.ceil(prevB + 3 - lh);
+    if(grow > 0 && wrap) wrap.style.paddingBottom = grow + 'px';
+    for(m = 0; m < arr.length; m++){
+      arr[m].el.style.top = arr[m].top + 'px';
+      arr[m].el.style.left = arr[m].left + 'px';
+      arr[m].el.style.visibility = 'visible';
+    }
   }
 
   function pvMark(restart){
@@ -5614,7 +5632,11 @@ if(isWide()){
     if(layer) layer.classList.toggle('pvoff', !pvOn);
     if(tg) tg.setAttribute('aria-pressed', pvOn ? 'true' : 'false');
     if(tx) tx.textContent = '사진에 한글 표시';
-    if(!pvOn){ pvIdx = -1; pvMark(false); }
+    if(!pvOn){
+      pvIdx = -1; pvMark(false);
+      if(el('trPv')) el('trPv').style.paddingBottom = '';
+    }
+    if(pvOn && layer && !layer.hidden) pvLayout();
     if(pvOn && layer && !layer.hidden) toast('사진 위에 한글 메뉴 이름을 표시해요');
   }
 
