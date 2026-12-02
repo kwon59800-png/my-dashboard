@@ -5648,7 +5648,7 @@ if(isWide()){
       }).join('');
     }
     var y = cartYen(), w = krwOfYen(y);
-    if(sum) sum.textContent = fmt(y) + '円';
+    if(sum) sum.textContent = y ? fmt(y) + '円' : '—';
     if(won) won.textContent = w ? '≈ ' + fmt(w) + '원' : '';
   }
 
@@ -5656,6 +5656,7 @@ if(isWide()){
     if(!cart.length){ toast('담긴 메뉴가 없어요 — 카드에서 + 담기를 눌러 주세요'); return; }
     var m = el('trCartModal');
     if(!m) return;
+    var tt = el('toast'); if(tt){ clearTimeout(toast._t); tt.classList.remove('on'); }   /* 담기 알림이 주문서를 가리지 않게 */
     paintCartSheet();
     m.hidden = false;
   }
