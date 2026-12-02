@@ -84,7 +84,7 @@
   /* ================= NAV ================= */
   nav{
     position:fixed;left:0;right:0;bottom:0;z-index:40;
-    display:grid;grid-template-columns:repeat(5,1fr);
+    display:grid;grid-template-columns:repeat(6,1fr);
     background:rgba(253,250,243,.94);backdrop-filter:blur(18px) saturate(150%);
     -webkit-backdrop-filter:blur(18px) saturate(150%);
     border-top:1px solid var(--line);
@@ -252,6 +252,54 @@
   .btn:active{transform:scale(.97)}
   .btn.pri{color:#fff;background:var(--coral);border-color:var(--coral)}
   .btn.ghost{background:transparent}
+
+  /* ================= 📸 사진 번역 ================= */
+  .trhead{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 13px 12px;box-shadow:var(--sh)}
+  .trhead>b{display:block;font-size:15px;font-weight:800;letter-spacing:-.035em}
+  .trhead .sub{display:block;margin-top:3px;font-size:10.5px;color:var(--dim2);line-height:1.55;letter-spacing:-.01em}
+  .trbtns{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:11px}
+  .trshot{position:relative;display:flex;align-items:center;gap:8px;padding:11px 10px;border-radius:13px;border:1px solid var(--line2);background:#FFFDF9;box-shadow:var(--sh);cursor:pointer;transition:.14s;-webkit-tap-highlight-color:transparent}
+  .trshot:active{transform:scale(.985)}
+  .trshot .ic{font-size:20px;line-height:1;filter:none}
+  .trshot .lb{display:flex;flex-direction:column;font-size:12px;font-weight:800;letter-spacing:-.03em;line-height:1.24;color:var(--ink)}
+  .trshot .lb em{font-style:normal;font-size:9px;font-weight:600;color:var(--dim2);letter-spacing:-.01em;margin-top:1px}
+  .trshot.cam{background:linear-gradient(180deg,#FFF6F2,#FBEAE5);border-color:#F2D5CD}
+  .trshot.cam .lb,.trshot.cam .lb em{color:#A6443B}
+  .trshot.cam .lb em{color:#C08379}
+  .trshot input[type=file]{position:absolute;left:0;top:0;width:1px;height:1px;opacity:0;pointer-events:none}
+  .trstage{margin-top:11px}
+  .trphoto{border-radius:15px;overflow:hidden;border:1px solid var(--line);background:#F2EADA;box-shadow:var(--sh)}
+  .trphoto img{display:block;width:100%;max-height:42vh;object-fit:contain;background:#F8F2E7}
+  .trstate{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:11.5px;color:var(--dim);font-weight:650;line-height:1.45}
+  .trstate .sp{width:15px;height:15px;border-radius:50%;border:2px solid #E9DECD;border-top-color:var(--coral);animation:trspin .8s linear infinite;flex:none}
+  @keyframes trspin{to{transform:rotate(360deg)}}
+  .trstate[hidden]{display:none}
+  .trstate.err{display:block;color:#A6443B;background:#FCEDEA;border:1px solid #F3D7D0;border-radius:12px;padding:9px 11px;font-weight:600}
+  .trstate.err .fix{display:block;margin-top:5px;font-size:10.5px;font-weight:600;color:#8C7770}
+  .trsum{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding:10px 12px;border-radius:13px;background:#FBF3E4;border:1px solid #EEDFC4}
+  .trsum[hidden]{display:none}
+  .trsum b{font-size:13px;font-weight:800;letter-spacing:-.03em;color:#7A4A17;word-break:keep-all}
+  .trsum span{font-size:9.5px;font-weight:700;color:#A6803F;background:#fff;border:1px solid #EEDFC4;border-radius:999px;padding:2px 7px;flex:none}
+  .tritem{margin-top:8px;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:13px;box-shadow:var(--sh)}
+  .tritem .trtop{display:flex;align-items:baseline;gap:8px}
+  .tritem .trtop b{font-size:15.5px;font-weight:800;letter-spacing:-.04em;flex:1;min-width:0;word-break:keep-all}
+  .trprice{flex:none;font-size:11px;font-weight:800;color:#fff;background:var(--coral);border-radius:999px;padding:2.5px 8px;font-family:"IBM Plex Mono",ui-monospace,monospace;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+  .tritem .trjp{margin-top:2px;font-size:10.5px;color:var(--dim2);font-weight:600;word-break:break-all}
+  .tritem .trnote{margin-top:3px;font-size:11px;color:var(--dim);line-height:1.5}
+  .trfull{margin-top:10px;padding:11px 13px;background:var(--card);border:1px solid var(--line);border-radius:13px;box-shadow:var(--sh)}
+  .trfull[hidden]{display:none}
+  .trfull .hd{font-size:9.5px;font-weight:800;letter-spacing:.12em;color:var(--dim2);text-transform:uppercase;margin-bottom:6px}
+  .trfull .tx{font-size:13px;line-height:1.74;white-space:pre-wrap;word-break:keep-all}
+  .tracts{display:flex;gap:7px;margin-top:11px;flex-wrap:wrap}
+  .tracts .btn{font-size:11.5px;padding:8px 12px;border-radius:10px}
+  .tralt{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:12px}
+  .tralt a{display:flex;align-items:center;justify-content:center;gap:5px;padding:10px 6px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:11.5px;font-weight:750;color:var(--dim);text-decoration:none;box-shadow:var(--sh);white-space:nowrap}
+  .tralt a:active{transform:scale(.98)}
+  .trtips{margin-top:12px;padding:11px 13px;border:1px dashed var(--dash);border-radius:13px;background:#FBF7EE}
+  .trtips b{font-size:11.5px;font-weight:800;letter-spacing:-.02em}
+  .trtips ul{margin:6px 0 0;padding-left:16px;font-size:10.5px;color:var(--dim);line-height:1.8}
+  .trtips li b{color:var(--ink);font-weight:700}
+  @media (min-width:960px){ .trphoto img{max-height:50vh} .tritem .trtop b{font-size:16px} }
 
   /* chips */
   .chip.air,.chip.stay{color:#2B4C7E;background:#EAF0F7}
@@ -1634,6 +1682,7 @@ h1 .ch{display:inline-block;animation:h1rise .58s cubic-bezier(.34,1.56,.64,1) b
     <button data-tab="food"><span class="ic">🥃</span>맛집·위스키</button>
     <button data-tab="budget"><span class="ic">💰</span>경비</button>
     <button data-tab="prep"><span class="ic">🎒</span>준비</button>
+    <button data-tab="translate"><span class="ic">📸</span>번역</button>
   </nav>
 
   <div class="shell">
@@ -1687,6 +1736,52 @@ h1 .ch{display:inline-block;animation:h1rise .58s cubic-bezier(.34,1.56,.64,1) b
 
       <section class="tab" id="tab-prep" data-wide>
         <div id="prepbody"></div>
+      </section>
+
+      <section class="tab" id="tab-translate" data-wide>
+        <div class="trhead">
+          <b>📸 사진으로 바로 번역</b>
+          <span class="sub">메뉴판·간판·안내문을 찍으면 한국어로 바꿔 줘요. 4명 모두 로그인·설정 없이 그냥 쓰면 됩니다.</span>
+          <div class="trbtns">
+            <label class="trshot cam">
+              <input type="file" accept="image/*" capture="environment" id="trCam">
+              <span class="ic">📷</span>
+              <span class="lb">카메라로 찍기<em>바로 촬영</em></span>
+            </label>
+            <label class="trshot">
+              <input type="file" accept="image/*" id="trAlb">
+              <span class="ic">🖼️</span>
+              <span class="lb">앨범에서 고르기<em>찍어 둔 사진</em></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="trstage" id="trStage" hidden>
+          <div class="trphoto"><img id="trImg" alt="번역할 사진"></div>
+          <div class="trstate" id="trState" hidden></div>
+          <div class="trsum" id="trSum" hidden></div>
+          <div id="trItems"></div>
+          <div class="trfull" id="trFull" hidden></div>
+          <div class="tracts" id="trActs" hidden>
+            <button type="button" class="btn" data-trcopy>번역 전체 복사</button>
+            <button type="button" class="btn ghost" data-tragain>다시 찍기</button>
+          </div>
+        </div>
+
+        <div class="tralt">
+          <a href="https://papago.naver.com/" target="_blank" rel="noopener">🅿️ 파파고 열기</a>
+          <a href="https://translate.google.com/?sl=ja&amp;tl=ko&amp;op=images" target="_blank" rel="noopener">🌐 구글 번역 열기</a>
+        </div>
+
+        <div class="trtips">
+          <b>잘 나오게 찍는 요령</b>
+          <ul>
+            <li>글자가 <b>화면 가득</b> 오게, 정면에서 찍기</li>
+            <li>손전등·그림자로 반사되면 한 번 더</li>
+            <li>메뉴판은 <b>한 장에 다 담기</b>보다 반씩 나눠 찍으면 더 정확해요</li>
+            <li>결과가 이상하면 아래 <b>파파고·구글 번역</b> 버튼으로 바로 넘어갈 수 있어요</li>
+          </ul>
+        </div>
       </section>
     </main>
 
@@ -4984,6 +5079,189 @@ if(isWide()){
   setP(st.p === 'off' ? 'off' : st.p);
 })();
 
+</script>
+
+<script>
+/* ================= 📸 사진 번역 (Gemini 비전 · Apps Script 중계) =================
+   - 사진은 기기 안에서 최대 1200px·JPEG 0.82로 줄여 전송한다(5~10MB 원본 그대로 보내면 느림).
+   - API 키는 앱에 넣지 않는다. 키는 Apps Script 스크립트 속성에만 있고, 앱은 프록시 URL만 안다.
+   - Content-Type: text/plain 으로 POST 해 CORS preflight 없이 보낸다. */
+(function(){
+  var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwH_P_-U1nhPTTiFatyBVKsk4KwJWXNwFKVmXpWYHFRdkrIVIX91QCtAqQcqYVgUX5D/exec';
+  var MAXPX = 1200, QUALITY = 0.82;
+  var busy = false, last = null;
+
+  function el(id){ return document.getElementById(id); }
+  function setState(msg, cls){ var s = el('trState'); if(!s) return;
+    if(!msg){ s.hidden = true; s.className = 'trstate'; s.innerHTML = ''; return; }
+    s.hidden = false; s.className = 'trstate' + (cls ? ' ' + cls : '');
+    s.innerHTML = (cls === 'err' ? '' : '<span class="sp" aria-hidden="true"></span>') + esc(msg);
+  }
+  function errState(msg, fix){ var s = el('trState'); if(!s) return;
+    s.hidden = false; s.className = 'trstate err';
+    s.innerHTML = esc(msg) + (fix ? '<span class="fix">' + esc(fix) + '</span>' : '');
+  }
+  function setBusy(v){ busy = v; }
+
+  function clearResult(){
+    var s = el('trSum'), i = el('trItems'), f = el('trFull'), a = el('trActs');
+    if(s){ s.hidden = true; s.innerHTML = ''; }
+    if(i) i.innerHTML = '';
+    if(f){ f.hidden = true; f.innerHTML = ''; }
+    if(a) a.hidden = true;
+  }
+
+  function resetStage(){
+    clearResult(); setState('', null);
+    var st = el('trStage'); if(st) st.hidden = true;
+    var im = el('trImg'); if(im) im.removeAttribute('src');
+    last = null;
+  }
+
+  /* ---- 1) 기기 안에서 사진 줄이기 ---- */
+  function compress(file){
+    return new Promise(function(resolve, reject){
+      var url = URL.createObjectURL(file);
+      var img = new Image();
+      img.onload = function(){
+        try{
+          var w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          if(!w || !h) throw new Error('사진 크기를 읽지 못했어요');
+          var sc = Math.min(1, MAXPX / Math.max(w, h));
+          var cw = Math.max(1, Math.round(w * sc)), ch = Math.max(1, Math.round(h * sc));
+          var cv = document.createElement('canvas');
+          cv.width = cw; cv.height = ch;
+          var ctx = cv.getContext('2d');
+          ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cw, ch);
+          ctx.drawImage(img, 0, 0, cw, ch);
+          var dataUrl = cv.toDataURL('image/jpeg', QUALITY);
+          URL.revokeObjectURL(url);
+          resolve({ dataUrl: dataUrl, b64: dataUrl.split(',')[1], mime: 'image/jpeg' });
+        }catch(e){ try{ URL.revokeObjectURL(url); }catch(_){} reject(e); }
+      };
+      img.onerror = function(){ try{ URL.revokeObjectURL(url); }catch(_){} reject(new Error('사진을 열지 못했어요. 다른 사진으로 해보세요.')); };
+      img.src = url;
+    });
+  }
+
+  /* ---- 2) 프록시 호출 ---- */
+  function callProxy(ref){
+    var ctl = null, timer = null;
+    try{ if(window.AbortController) ctl = new AbortController(); }catch(e){}
+    if(ctl) timer = setTimeout(function(){ try{ ctl.abort(); }catch(e){} }, 60000);
+    var opt = {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ imageBase64: ref.b64, mimeType: ref.mime, mode: 'auto' })
+    };
+    if(ctl) opt.signal = ctl.signal;
+    return fetch(ENDPOINT, opt).then(function(r){
+      return r.text();
+    }).then(function(t){
+      if(timer) clearTimeout(timer);
+      var d;
+      try{ d = JSON.parse(t); }catch(e){ throw new Error('번역 서버 응답을 읽지 못했어요. 잠시 뒤 다시 시도해 주세요.'); }
+      if(!d || d.ok === false) throw new Error((d && d.error) || '번역에 실패했어요.');
+      return d;
+    }, function(err){
+      if(timer) clearTimeout(timer);
+      if(err && err.name === 'AbortError') throw new Error('시간이 너무 오래 걸렸어요(1분). 사진을 작게 나눠 다시 찍어 주세요.');
+      throw new Error('인터넷 연결을 확인해 주세요. 연결이 약하면 파파고 버튼을 쓰세요.');
+    });
+  }
+
+  var KIND = { menu: '메뉴판', sign: '간판·표지', notice: '안내문', other: '사진' };
+
+  function render(d){
+    last = d;
+    setState('', null);
+    var sum = el('trSum');
+    if(sum){
+      sum.hidden = false;
+      sum.innerHTML = '<b>' + esc(d.summary || '번역 완료') + '</b><span>' + esc(KIND[d.kind] || '사진') + '</span>';
+    }
+    var items = Array.isArray(d.items) ? d.items.filter(function(x){ return x && (x.kr || x.jp); }) : [];
+    var box = el('trItems');
+    if(box){
+      box.innerHTML = items.map(function(it){
+        return '<div class="tritem">' +
+          '<div class="trtop"><b>' + esc(it.kr || it.jp) + '</b>' +
+          (it.price ? '<span class="trprice">' + esc(it.price) + '</span>' : '') + '</div>' +
+          (it.jp ? '<div class="trjp">' + esc(it.jp) + '</div>' : '') +
+          (it.note ? '<div class="trnote">' + esc(it.note) + '</div>' : '') +
+          '</div>';
+      }).join('');
+    }
+    var full = el('trFull');
+    if(full){
+      if(d.fullText){
+        full.hidden = false;
+        full.innerHTML = '<div class="hd">전체 번역</div><div class="tx">' + esc(d.fullText) + '</div>';
+      } else { full.hidden = true; full.innerHTML = ''; }
+    }
+    var acts = el('trActs'); if(acts) acts.hidden = false;
+  }
+
+  function plainText(d){
+    var out = [d.summary || ''];
+    (d.items || []).forEach(function(it){
+      out.push('· ' + (it.kr || it.jp || '') + (it.price ? ' ' + it.price : '') + (it.jp ? ' (' + it.jp + ')' : ''));
+    });
+    if(d.fullText) out.push('', d.fullText);
+    return out.join('\n').trim();
+  }
+
+  function handle(file){
+    if(busy || !file) return;
+    if(!/^image\//.test(file.type || '')){ toast('사진 파일만 번역할 수 있어요'); return; }
+    if(typeof window.fetch !== 'function'){ errState('이 브라우저에서는 사진 번역을 쓸 수 없어요.', '아래 파파고·구글 번역 버튼을 이용해 주세요.'); return; }
+    setBusy(true);
+    resetStage();
+    var stage = el('trStage'); if(stage) stage.hidden = false;
+    setState('사진 준비 중…', null);
+    var t0 = Date.now();
+    compress(file).then(function(ref){
+      var im = el('trImg'); if(im) im.src = ref.dataUrl;
+      setState('일본어를 읽고 있어요… (보통 3~6초)', null);
+      return callProxy(ref);
+    }).then(function(d){
+      render(d);
+      var sec = Math.round((Date.now() - t0) / 100) / 10;
+      setState('번역 완료 · ' + sec + '초', null);
+    }).catch(function(err){
+      errState((err && err.message) || '번역에 실패했어요.', '사진을 다시 찍거나, 아래 파파고·구글 번역 버튼을 써 보세요.');
+    }).then(function(){ setBusy(false); });
+  }
+
+  function wire(id){
+    var inp = el(id);
+    if(!inp || inp.__tr) return;
+    inp.__tr = true;
+    inp.addEventListener('change', function(e){
+      var f = (e.target.files && e.target.files[0]) || null;
+      try{ e.target.value = ''; }catch(_){}
+      if(f) handle(f);
+    });
+  }
+
+  function init(){
+    wire('trCam'); wire('trAlb');
+    var root = el('tab-translate');
+    if(!root || root.__tr) return;
+    root.__tr = true;
+    root.addEventListener('click', function(e){
+      if(e.target.closest('[data-tragain]')){ resetStage(); return; }
+      var cp = e.target.closest('[data-trcopy]');
+      if(cp){
+        if(!last){ toast('번역 결과가 아직 없어요'); return; }
+        copyText(plainText(last));
+      }
+    });
+  }
+
+  if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
 </script>
 </body>
 </html>

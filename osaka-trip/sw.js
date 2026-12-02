@@ -2,7 +2,7 @@
    전략: Network-First — 네트워크를 먼저 시도하고, 실패하면 캐시.
    앱 업데이트가 바로 반영되고, 비행기 모드·지하철에서도 열립니다.
    캐시 버전을 올리면(v1 → v2) 예전 캐시는 자동 정리됩니다. */
-var CACHE = 'osaka-trip-v8';
+var CACHE = 'osaka-trip-v9';
 
 var CORE = [
   './',
@@ -57,8 +57,11 @@ self.addEventListener('activate', function (e) {
 
 self.addEventListener('fetch', function (e) {
   var req = e.request;
-  if (req.method !== 'GET') return;
+  if (req.method !== 'GET') return; /* POST(번역 API)는 서비스 워커가 건드리지 않고 그대로 통과 */
   var url = new URL(req.url);
+  /* 📸 번역 프록시(script.google.com / script.googleusercontent.com)는 Network-Only.
+     응답을 캐시하면 같은 사진에서 예전 번역이 다시 뜨거나 키 응답이 남을 수 있어 절대 캐시하지 않는다. */
+  if (url.hostname === 'script.google.com' || url.hostname === 'script.googleusercontent.com') return;
   if (url.origin !== self.location.origin) return; /* 외부(CDN 등)는 건드리지 않음 */
 
   e.respondWith(
