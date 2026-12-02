@@ -279,6 +279,8 @@
   .trstate[hidden]{display:none}
   .trstate.err{display:block;color:#A6443B;background:#FCEDEA;border:1px solid #F3D7D0;border-radius:12px;padding:9px 11px;font-weight:600}
   .trstate.err .fix{display:block;margin-top:5px;font-size:10.5px;font-weight:600;color:#8C7770}
+  .trstate.done{color:#2F6647}
+  .trstate.done .sp{display:none}
   .trsum{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px;padding:10px 12px;border-radius:13px;background:#FBF3E4;border:1px solid #EEDFC4}
   .trsum[hidden]{display:none}
   .trsum b{font-size:13px;font-weight:800;letter-spacing:-.03em;color:#7A4A17;word-break:keep-all}
@@ -304,6 +306,78 @@
   .trtips ul{margin:6px 0 0;padding-left:16px;font-size:10.5px;color:var(--dim);line-height:1.8}
   .trtips li b{color:var(--ink);font-weight:700}
   @media (min-width:960px){ .trphoto img{max-height:50vh} .tritem .trtop b{font-size:16px} }
+
+  /* ---- 원화 환산 · 주문하기 힌트 ---- */
+  .trpricewrap{flex:none;display:flex;align-items:baseline;gap:5px}
+  .trkr{font-size:9.5px;font-weight:800;color:#B23A31;opacity:.9;font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:-.02em;white-space:nowrap}
+  .trfx{font-size:9px;font-weight:700;color:#A6803F;margin-left:auto;letter-spacing:-.01em}
+  .tritem{cursor:pointer;-webkit-tap-highlight-color:transparent}
+  .tritem:active{transform:scale(.99)}
+  .trord{display:flex;align-items:center;justify-content:flex-end;gap:2px;margin-top:5px;font-size:10px;font-weight:800;color:var(--coral);letter-spacing:-.02em;opacity:.92}
+
+  /* ---- 최근 번역 ---- */
+  .trhist{margin-top:13px}
+  .trhist[hidden]{display:none}
+  .trhhead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:0 2px 7px}
+  .trhhead b{font-size:11.5px;font-weight:800;letter-spacing:-.02em;color:var(--dim);background:rgba(255,253,249,.94);border:1px solid var(--line);border-radius:999px;padding:3px 10px;box-shadow:var(--sh)}
+  .trhhead button{background:rgba(255,253,249,.94);border:1px solid var(--line);border-radius:999px;padding:3px 9px;font-size:10px;font-weight:700;color:var(--dim2);box-shadow:var(--sh)}
+  .trhlist{display:flex;flex-direction:column;gap:6px}
+  .trhchip{display:flex;align-items:center;gap:9px;width:100%;text-align:left;padding:7px 10px 7px 7px;border-radius:12px;border:1px solid var(--line);background:var(--card);box-shadow:var(--sh)}
+  .trhchip:active{transform:scale(.99)}
+  .trhchip .th{width:38px;height:38px;border-radius:9px;background:#F2EADA;flex:none;overflow:hidden;border:1px solid var(--line)}
+  .trhchip .th img{width:100%;height:100%;object-fit:cover;display:block}
+  .trhchip .tm{flex:1;min-width:0;display:block}
+  .trhchip .tm b{display:block;font-size:12px;font-weight:750;letter-spacing:-.025em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .trhchip .tm em{display:block;font-style:normal;font-size:10px;color:var(--dim2);margin-top:1px;font-weight:650}
+  .trhchip .ar{flex:none;color:var(--dim2);font-size:13px}
+
+  /* ---- 번역 탭 컴팩트 헤더 ---- */
+  .trslim{display:none}
+  @media (max-width:959px){
+    body.tr-mode .hero-in,body.tr-mode .dday,body.tr-mode .hero-art,body.tr-mode .hero-bottom{display:none}
+    body.tr-mode .hero{border-bottom:1px solid var(--line);background:#FBF3E4}
+    body.tr-mode #nextBar{display:none!important}
+    body.tr-mode .trslim{
+      position:relative;display:flex;align-items:center;gap:8px;
+      padding:calc(env(safe-area-inset-top) + 9px) 14px 10px;
+    }
+    body.tr-mode main{padding-top:11px}
+    body.tr-mode #tab-translate .trhead{padding:11px 12px 11px}
+    body.tr-mode #tab-translate .trhead>b{font-size:13px;letter-spacing:-.03em}
+    body.tr-mode #tab-translate .trhead .sub{display:none}
+    body.tr-mode #tab-translate .trbtns{margin-top:9px}
+  }
+  .trslim .ts-t{flex:1;min-width:0;display:flex;align-items:baseline;gap:6px;font-size:12.5px;font-weight:800;letter-spacing:-.03em;white-space:nowrap}
+  .trslim .ts-t .tt{flex:0 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .trslim .ts-t .tag{flex:none}
+  .trslim .ts-t .jp{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif KR",serif;font-size:12px;color:var(--coral);letter-spacing:.14em;font-weight:600}
+  .trslim .ts-t .tag{font-size:9.5px;font-weight:800;color:#A65A50;background:#FBEBE7;border:1px solid #F3D7D0;border-radius:999px;padding:1.5px 6px;letter-spacing:-.01em}
+  .trslim .ts-back{flex:none;display:inline-flex;align-items:center;gap:3px;background:rgba(255,253,249,.9);border:1px solid var(--line);border-radius:999px;padding:5px 9px;font-size:10.5px;font-weight:750;color:var(--dim);box-shadow:var(--sh)}
+  .trslim .ts-back:active{transform:scale(.97)}
+
+  /* ---- 주문 모달 ---- */
+  .trmodal{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;padding:16px}
+  .trmodal[hidden]{display:none}
+  .trm-bg{position:absolute;inset:0;background:rgba(35,31,32,.5);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+  .trm-card{position:relative;width:100%;max-width:352px;max-height:88vh;overflow:auto;-webkit-overflow-scrolling:touch;background:#FFFDF9;border:1px solid #E7DCC8;border-radius:22px;box-shadow:0 30px 70px -18px rgba(20,14,8,.55);padding:18px 17px 15px;animation:trmIn .18s ease}
+  @keyframes trmIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+  .trm-x{position:absolute;right:10px;top:9px;width:30px;height:30px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--dim);font-size:13px;font-weight:800;display:grid;place-items:center;line-height:1}
+  .trm-lab{font-size:9.5px;font-weight:800;letter-spacing:.14em;color:var(--dim2);text-transform:uppercase}
+  .trm-jp{margin-top:7px;font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif KR",serif;font-size:29px;line-height:1.22;font-weight:700;letter-spacing:-.01em;color:#1D1915;word-break:keep-all;padding-right:24px}
+  .trm-kr{margin-top:5px;font-size:12px;font-weight:700;color:var(--dim);letter-spacing:-.02em}
+  .trm-kr .p{display:inline-block;margin-left:6px;font-size:10.5px;font-weight:800;color:#B23A31;background:#FDF0EC;border:1px solid #F4D8D0;border-radius:999px;padding:1px 7px;font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
+  .trm-sep{height:1px;background:var(--line);margin:13px 0 12px}
+  .trm-say{margin-top:2px;padding:13px 12px 11px;border-radius:15px;background:linear-gradient(180deg,#FFF4F0,#FBEAE5);border:1px solid #F2D5CD;text-align:center}
+  .trm-say .ja{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif KR",serif;font-size:25px;font-weight:800;letter-spacing:-.01em;line-height:1.25;color:#8E3128;word-break:keep-all}
+  .trm-say .ko{margin-top:4px;font-size:10.5px;font-weight:700;color:#B4736A;letter-spacing:-.02em}
+  .trm-qrow{display:flex;gap:6px;margin-top:10px}
+  .trm-q{flex:1;padding:9px 0;border-radius:11px;border:1px solid var(--line2);background:#fff;font-size:12px;font-weight:800;color:var(--dim);font-variant-numeric:tabular-nums}
+  .trm-q.on{background:var(--coral);border-color:var(--coral);color:#fff;box-shadow:0 4px 12px -6px rgba(232,90,79,.8)}
+  .trm-q:active{transform:scale(.97)}
+  .trm-foot{display:flex;gap:7px;margin-top:12px}
+  .trm-foot button{flex:1;padding:10px 0;border-radius:12px;font-size:11.5px;font-weight:800;border:1px solid var(--line2);background:#fff;color:var(--dim)}
+  .trm-foot .pri{background:var(--coral);border-color:var(--coral);color:#fff}
+  .trm-tip{margin-top:9px;text-align:center;font-size:9.5px;color:var(--dim2);line-height:1.5}
 
   /* chips */
   .chip.air,.chip.stay{color:#2B4C7E;background:#EAF0F7}
@@ -1571,6 +1645,10 @@ h1 .ch{display:inline-block;animation:h1rise .58s cubic-bezier(.34,1.56,.64,1) b
 
 <div id="app">
   <header class="hero">
+    <div class="trslim" id="trSlim">
+      <span class="ts-t"><span class="jp">大阪</span><span class="tt">오사카 2박3일</span><span class="tag">📸 사진 번역</span></span>
+      <button type="button" class="ts-back" id="trSlimBack">← 다른 탭 보기</button>
+    </div>
     <div class="hero-art" aria-hidden="true">
       <svg viewBox="0 0 1440 480" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
         <defs>
@@ -1772,6 +1850,11 @@ h1 .ch{display:inline-block;animation:h1rise .58s cubic-bezier(.34,1.56,.64,1) b
           </div>
         </div>
 
+        <div class="trhist" id="trHist" hidden>
+          <div class="trhhead"><b>최근 번역</b><button type="button" id="trHistClear">전체 삭제</button></div>
+          <div class="trhlist" id="trHistList"></div>
+        </div>
+
         <div class="tralt">
           <a href="https://papago.naver.com/" target="_blank" rel="noopener">🅿️ 파파고 열기</a>
           <a href="https://translate.google.com/?sl=ja&amp;tl=ko&amp;op=images" target="_blank" rel="noopener">🌐 구글 번역 열기</a>
@@ -1783,6 +1866,7 @@ h1 .ch{display:inline-block;animation:h1rise .58s cubic-bezier(.34,1.56,.64,1) b
             <li>글자가 <b>화면 가득</b> 오게, 정면에서 찍기</li>
             <li>손전등·그림자로 반사되면 한 번 더</li>
             <li>메뉴판은 <b>한 장에 다 담기</b>보다 반씩 나눠 찍으면 더 정확해요</li>
+            <li>메뉴 결과는 카드를 누르면 <b>「これをお願いします」</b> 주문 화면이 커져요</li>
             <li>결과가 이상하면 아래 <b>파파고·구글 번역</b> 버튼으로 바로 넘어갈 수 있어요</li>
           </ul>
         </div>
@@ -1837,6 +1921,33 @@ h1 .ch{display:inline-block;animation:h1rise .58s cubic-bezier(.34,1.56,.64,1) b
       <div class="jpsub" id="jpSub">—</div>
       <div class="jptel" id="jpTelRow">☎ <b id="jpTel">—</b><button class="btn" id="jpTelCopy" type="button">복사</button></div>
       <button class="jpclose" id="jpClose" type="button">닫기</button>
+    </div>
+  </div>
+
+  <!-- 번역 결과 → 직원에게 보여주는 주문 카드 -->
+  <div class="trmodal" id="trModal" role="dialog" aria-modal="true" aria-label="주문 문구 보여주기" hidden>
+    <div class="trm-bg" data-trmclose></div>
+    <div class="trm-card" id="trmCard">
+      <button class="trm-x" type="button" data-trmclose aria-label="닫기">✕</button>
+      <div class="trm-lab">注文 · 주문</div>
+      <div class="trm-jp" id="trmJp">—</div>
+      <div class="trm-kr" id="trmKr">—</div>
+      <div class="trm-sep"></div>
+      <div class="trm-say">
+        <div class="ja" id="trmSay">これをお願いします</div>
+        <div class="ko" id="trmSayKo">이거 부탁드립니다</div>
+      </div>
+      <div class="trm-qrow" id="trmQrow">
+        <button type="button" class="trm-q" data-trmq="1">1개</button>
+        <button type="button" class="trm-q" data-trmq="2">2개</button>
+        <button type="button" class="trm-q" data-trmq="3">3개</button>
+        <button type="button" class="trm-q" data-trmq="4">4개</button>
+      </div>
+      <div class="trm-foot">
+        <button type="button" id="trmCopy">문구 복사</button>
+        <button type="button" class="pri" id="trmClose">닫기</button>
+      </div>
+      <div class="trm-tip">화면을 직원에게 보여주면 돼요 · 수량을 고르면 말할 문구도 바뀝니다</div>
     </div>
   </div>
   <div class="sheet" id="spotSheet">
@@ -4245,6 +4356,9 @@ function go(tab){
   $$('.tab').forEach(function(t){ t.classList.toggle('on', t.id === 'tab-' + tab); });
   $$('#nav button').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tab') === tab); });
   document.body.classList.toggle('plan-mode', tab === 'plan');
+  /* 번역 탭에서는 모바일 상단을 컴팩트하게 — 프로필·QR·다음 일정바를 접고 촬영 버튼을 맨 위로.
+     CSS는 960px 미만에서만 적용되므로 데스크톱 화면은 그대로다. */
+  document.body.classList.toggle('tr-mode', tab === 'translate');
   /* 탭 전환 시 최상단으로 — html{scroll-behavior:smooth} 때문에 window.scrollTo(0,0) 이
      스무스 애니메이션으로 바뀌고, 탭 내용 교체·지도 렌더로 레이아웃이 바뀌면 애니메이션이
      취소되어 스크롤이 덜 올라간 채 멈췄다(상단 헤더가 잘려 보이던 원인).
@@ -4268,6 +4382,7 @@ function go(tab){
   if(tab === 'food') renderFood();
   if(tab === 'budget') renderBudget();
   if(tab === 'prep') renderPrep();
+  if(tab === 'translate'){ try{ document.dispatchEvent(new CustomEvent('tr:shown')); }catch(e){} }
 }
 
 /* 기준환율 직접 입력 — 숫자를 고치면 수동 모드로 바뀌고, '자동'을 누르면 다시 자동 반영 */
@@ -5092,9 +5207,9 @@ if(isWide()){
    - Content-Type: text/plain 으로 POST 해 CORS preflight 없이 보낸다. */
 (function(){
   var ENDPOINT = 'https://script.google.com/macros/s/AKfycbwH_P_-U1nhPTTiFatyBVKsk4KwJWXNwFKVmXpWYHFRdkrIVIX91QCtAqQcqYVgUX5D/exec';
-  var MAXPX = 1200, QUALITY = 0.82;
-  var busy = false, last = null;
-
+  var MAXPX = 1200, QUALITY = 0.82, THUMBPX = 480;
+  var HKEY = 'osaka.translate.history.v1', HMAX = 5;
+  var busy = false, last = null, curThumb = '', curItems = [], hist = [], curQty = 0;
   function el(id){ return document.getElementById(id); }
   function setState(msg, cls){ var s = el('trState'); if(!s) return;
     if(!msg){ s.hidden = true; s.className = 'trstate'; s.innerHTML = ''; return; }
@@ -5106,6 +5221,32 @@ if(isWide()){
     s.innerHTML = esc(msg) + (fix ? '<span class="fix">' + esc(fix) + '</span>' : '');
   }
   function setBusy(v){ busy = v; }
+
+  /* ---- 엔화 → 원화 (앱 경비 탭과 같은 기준환율 state.rate = 100엔당 원화) ---- */
+  function fxRate(){ return (typeof state !== 'undefined' && state && state.rate >= 50) ? state.rate : 844.4; }
+  function fmt(n){ return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','); }
+  function jpyOf(str){
+    if(!str) return 0;
+    var t = String(str).replace(/[\s,]/g, '');
+    var m = t.match(/[¥￥]\s*([0-9]+(?:\.[0-9]+)?)/) ||
+            t.match(/([0-9]+(?:\.[0-9]+)?)\s*(?:円|엔|yen|JPY)/i) ||
+            t.match(/([0-9]{2,})/);
+    var v = m ? parseFloat(m[1]) : 0;
+    return (isFinite(v) && v >= 50) ? v : 0;
+  }
+  function krwOf(str){
+    var j = jpyOf(str);
+    return j ? Math.round(j * fxRate() / 100 / 10) * 10 : 0;
+  }
+  function ago(ts){
+    var d = Date.now() - (ts || 0);
+    if(d < 60000) return '방금 전';
+    if(d < 3600000) return Math.floor(d / 60000) + '분 전';
+    if(d < 86400000) return Math.floor(d / 3600000) + '시간 전';
+    if(d < 604800000) return Math.floor(d / 86400000) + '일 전';
+    var t = new Date(ts);
+    return (t.getMonth() + 1) + '/' + t.getDate();
+  }
 
   function clearResult(){
     var s = el('trSum'), i = el('trItems'), f = el('trFull'), a = el('trActs');
@@ -5119,7 +5260,7 @@ if(isWide()){
     clearResult(); setState('', null);
     var st = el('trStage'); if(st) st.hidden = true;
     var im = el('trImg'); if(im) im.removeAttribute('src');
-    last = null;
+    last = null; curThumb = ''; curItems = [];
   }
 
   /* ---- 1) 기기 안에서 사진 줄이기 ---- */
@@ -5139,8 +5280,16 @@ if(isWide()){
           ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cw, ch);
           ctx.drawImage(img, 0, 0, cw, ch);
           var dataUrl = cv.toDataURL('image/jpeg', QUALITY);
+          var thumb = '';
+          try{
+            var ts = Math.min(1, THUMBPX / Math.max(cw, ch));
+            var tw = Math.max(1, Math.round(cw * ts)), th = Math.max(1, Math.round(ch * ts));
+            var tc = document.createElement('canvas'); tc.width = tw; tc.height = th;
+            tc.getContext('2d').drawImage(cv, 0, 0, tw, th);
+            thumb = tc.toDataURL('image/jpeg', 0.6);
+          }catch(_){}
           URL.revokeObjectURL(url);
-          resolve({ dataUrl: dataUrl, b64: dataUrl.split(',')[1], mime: 'image/jpeg' });
+          resolve({ dataUrl: dataUrl, b64: dataUrl.split(',')[1], mime: 'image/jpeg', thumb: thumb });
         }catch(e){ try{ URL.revokeObjectURL(url); }catch(_){} reject(e); }
       };
       img.onerror = function(){ try{ URL.revokeObjectURL(url); }catch(_){} reject(new Error('사진을 열지 못했어요. 다른 사진으로 해보세요.')); };
@@ -5176,23 +5325,32 @@ if(isWide()){
 
   var KIND = { menu: '메뉴판', sign: '간판·표지', notice: '안내문', other: '사진' };
 
-  function render(d){
+  function render(d, fromHistory){
     last = d;
     setState('', null);
     var sum = el('trSum');
+    var items = Array.isArray(d.items) ? d.items.filter(function(x){ return x && (x.kr || x.jp); }) : [];
+    curItems = items;
+    var hasPrice = items.some(function(x){ return jpyOf(x.price) > 0; });
     if(sum){
       sum.hidden = false;
-      sum.innerHTML = '<b>' + esc(d.summary || '번역 완료') + '</b><span>' + esc(KIND[d.kind] || '사진') + '</span>';
+      sum.innerHTML = '<b>' + esc(d.summary || '번역 완료') + '</b><span>' + esc(KIND[d.kind] || '사진') + '</span>' +
+        (hasPrice ? '<i class="trfx">100엔 ≈ ' + fmt(Math.round(fxRate())) + '원</i>' : '');
     }
-    var items = Array.isArray(d.items) ? d.items.filter(function(x){ return x && (x.kr || x.jp); }) : [];
     var box = el('trItems');
     if(box){
-      box.innerHTML = items.map(function(it){
-        return '<div class="tritem">' +
+      box.innerHTML = items.map(function(it, i){
+        var krw = krwOf(it.price);
+        return '<div class="tritem" data-tritem="' + i + '" role="button" tabindex="0" aria-label="' + esc((it.kr || it.jp) + ' 주문 문구 보기') + '">' +
           '<div class="trtop"><b>' + esc(it.kr || it.jp) + '</b>' +
-          (it.price ? '<span class="trprice">' + esc(it.price) + '</span>' : '') + '</div>' +
+          ((it.price || krw) ? '<div class="trpricewrap">' +
+            (it.price ? '<span class="trprice">' + esc(it.price) + '</span>' : '') +
+            (krw ? '<span class="trkr">≈ ' + fmt(krw) + '원</span>' : '') +
+          '</div>' : '') +
+          '</div>' +
           (it.jp ? '<div class="trjp">' + esc(it.jp) + '</div>' : '') +
           (it.note ? '<div class="trnote">' + esc(it.note) + '</div>' : '') +
+          '<div class="trord">주문하기 ›</div>' +
           '</div>';
       }).join('');
     }
@@ -5204,6 +5362,98 @@ if(isWide()){
       } else { full.hidden = true; full.innerHTML = ''; }
     }
     var acts = el('trActs'); if(acts) acts.hidden = false;
+    if(!fromHistory) pushHist(d);
+  }
+
+  /* ---- 최근 번역 5건 (localStorage) ---- */
+  function loadHist(){
+    try{
+      var a = JSON.parse(localStorage.getItem(HKEY) || '[]');
+      hist = Array.isArray(a) ? a.filter(function(x){ return x && x.ts && (x.summary || x.fullText); }).slice(0, HMAX) : [];
+    }catch(e){ hist = []; }
+    paintHist();
+  }
+  function persist(){
+    try{ localStorage.setItem(HKEY, JSON.stringify(hist)); return true; }
+    catch(e){
+      try{
+        var lite = hist.map(function(r){ return { ts:r.ts, summary:r.summary, kind:r.kind, items:r.items, fullText:r.fullText, thumb:'' }; });
+        localStorage.setItem(HKEY, JSON.stringify(lite));
+        hist = lite;
+        return true;
+      }catch(e2){ return false; }
+    }
+  }
+  function pushHist(d){
+    try{
+      hist.unshift({
+        ts: Date.now(),
+        summary: String(d.summary || '번역 결과').slice(0, 120),
+        kind: d.kind || '',
+        items: (Array.isArray(d.items) ? d.items : []).slice(0, 60),
+        fullText: String(d.fullText || '').slice(0, 6000),
+        thumb: curThumb || ''
+      });
+      if(hist.length > HMAX) hist = hist.slice(0, HMAX);
+      persist();
+    }catch(e){}
+    paintHist();
+  }
+  function paintHist(){
+    var box = el('trHist'), list = el('trHistList');
+    if(!box || !list) return;
+    if(!hist.length){ box.hidden = true; list.innerHTML = ''; return; }
+    box.hidden = false;
+    list.innerHTML = hist.map(function(r, i){
+      var n = (r.items || []).length;
+      return '<button type="button" class="trhchip" data-trh="' + i + '">' +
+        '<span class="th">' + (r.thumb ? '<img src="' + r.thumb + '" alt="">' : '<span style="display:grid;place-items:center;width:100%;height:100%;font-size:15px">📄</span>') + '</span>' +
+        '<span class="tm"><b>' + esc(r.summary || '번역 결과') + '</b><em>' + (n ? n + '개 · ' : '') + ago(r.ts) + '</em></span>' +
+        '<span class="ar">›</span></button>';
+    }).join('');
+  }
+  function showHist(i){
+    var r = hist[i];
+    if(!r) return;
+    var stage = el('trStage'); if(stage) stage.hidden = false;
+    clearResult();
+    var im = el('trImg');
+    if(im){ if(r.thumb) im.src = r.thumb; else im.removeAttribute('src'); }
+    curThumb = r.thumb || '';
+    render({ summary:r.summary, kind:r.kind, items:r.items, fullText:r.fullText }, true);
+    setState('최근 번역 · ' + ago(r.ts), 'done');
+    if(stage && stage.scrollIntoView) { try{ stage.scrollIntoView({ behavior:'smooth', block:'start' }); }catch(e){ stage.scrollIntoView(); } }
+  }
+
+  /* ---- 주문 카드 모달 ---- */
+  function sayJp(){ return curQty ? curQty + 'つ お願いします' : 'これをお願いします'; }
+  function paintSay(){
+    var s = el('trmSay'), ko = el('trmSayKo');
+    if(!s || !ko) return;
+    s.textContent = sayJp();
+    ko.textContent = curQty ? curQty + '개 주문 · 이거 부탁드립니다' : '이거 부탁드립니다';
+    var bs = document.querySelectorAll('#trmQrow .trm-q');
+    for(var i = 0; i < bs.length; i++){
+      bs[i].classList.toggle('on', parseInt(bs[i].getAttribute('data-trmq'), 10) === curQty);
+    }
+  }
+  function openOrder(it){
+    var m = el('trModal');
+    if(!m || !it) return;
+    curQty = 0;
+    var jp = el('trmJp'), kr = el('trmKr');
+    if(jp) jp.textContent = it.jp || it.kr || '—';
+    if(kr){
+      var krw = krwOf(it.price);
+      kr.innerHTML = esc(it.kr || '') +
+        (it.price ? '<span class="p">' + esc(it.price) + (krw ? ' · ≈ ' + fmt(krw) + '원' : '') + '</span>' : '');
+    }
+    paintSay();
+    m.hidden = false;
+    var x = el('trmClose'); if(x && x.focus) { try{ x.focus({ preventScroll:true }); }catch(e){} }
+  }
+  function closeOrder(){
+    var m = el('trModal'); if(m) m.hidden = true;
   }
 
   function plainText(d){
@@ -5226,12 +5476,13 @@ if(isWide()){
     var t0 = Date.now();
     compress(file).then(function(ref){
       var im = el('trImg'); if(im) im.src = ref.dataUrl;
+      curThumb = ref.thumb || '';
       setState('일본어를 읽고 있어요… (보통 3~6초)', null);
       return callProxy(ref);
     }).then(function(d){
       render(d);
       var sec = Math.round((Date.now() - t0) / 100) / 10;
-      setState('번역 완료 · ' + sec + '초', null);
+      setState('번역 완료 · ' + sec + '초', 'done');
     }).catch(function(err){
       errState((err && err.message) || '번역에 실패했어요.', '사진을 다시 찍거나, 아래 파파고·구글 번역 버튼을 써 보세요.');
     }).then(function(){ setBusy(false); });
@@ -5250,17 +5501,66 @@ if(isWide()){
 
   function init(){
     wire('trCam'); wire('trAlb');
+    loadHist();
     var root = el('tab-translate');
-    if(!root || root.__tr) return;
-    root.__tr = true;
-    root.addEventListener('click', function(e){
-      if(e.target.closest('[data-tragain]')){ resetStage(); return; }
-      var cp = e.target.closest('[data-trcopy]');
-      if(cp){
-        if(!last){ toast('번역 결과가 아직 없어요'); return; }
-        copyText(plainText(last));
-      }
-    });
+    if(root && !root.__tr){
+      root.__tr = true;
+      root.addEventListener('click', function(e){
+        if(e.target.closest('[data-tragain]')){ resetStage(); return; }
+        var cp = e.target.closest('[data-trcopy]');
+        if(cp){
+          if(!last){ toast('번역 결과가 아직 없어요'); return; }
+          copyText(plainText(last));
+          return;
+        }
+        var hc = e.target.closest('[data-trh]');
+        if(hc){ showHist(parseInt(hc.getAttribute('data-trh'), 10)); return; }
+        if(e.target.closest('#trHistClear')){
+          if(!hist.length) return;
+          if(window.confirm('최근 번역 기록 ' + hist.length + '건을 모두 지울까요?')){
+            hist = []; try{ localStorage.removeItem(HKEY); }catch(_){}
+            paintHist(); toast('최근 번역을 지웠어요');
+          }
+          return;
+        }
+        var it = e.target.closest('[data-tritem]');
+        if(it){ openOrder(curItems[parseInt(it.getAttribute('data-tritem'), 10)]); }
+      });
+      root.addEventListener('keydown', function(e){
+        if(e.key !== 'Enter' && e.key !== ' ') return;
+        var it = e.target.closest && e.target.closest('[data-tritem]');
+        if(!it) return;
+        e.preventDefault();
+        openOrder(curItems[parseInt(it.getAttribute('data-tritem'), 10)]);
+      });
+    }
+
+    /* 주문 모달 */
+    var m = el('trModal');
+    if(m && !m.__tr){
+      m.__tr = true;
+      m.addEventListener('click', function(e){
+        if(e.target.closest('[data-trmclose]') || e.target.id === 'trmClose'){ closeOrder(); return; }
+        if(e.target.id === 'trmCopy'){ copyText(sayJp()); toast('일본어 문구를 복사했어요'); return; }
+        var q = e.target.closest('[data-trmq]');
+        if(q){
+          var n = parseInt(q.getAttribute('data-trmq'), 10);
+          curQty = (curQty === n) ? 0 : n;
+          paintSay();
+        }
+      });
+      document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && !m.hidden) closeOrder(); });
+    }
+
+    /* 컴팩트 헤더의 '다른 탭 보기' */
+    var back = el('trSlimBack');
+    if(back && !back.__tr){ back.__tr = true; back.addEventListener('click', function(){ if(typeof go === 'function') go('plan'); }); }
+
+    /* 번역 탭이 다시 열리면 상대시간(방금 전 → 3분 전)을 갱신해 다시 그림 */
+    if(!document.__trShown){
+      document.__trShown = true;
+      document.addEventListener('tr:shown', function(){ paintHist(); });
+    }
   }
 
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
