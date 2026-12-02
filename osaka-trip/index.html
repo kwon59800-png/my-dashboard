@@ -102,6 +102,9 @@
   @keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
 
   .sec{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin:19px 2px 8px}
+  /* 데스크톱용 일정 지도 열 — 모바일에도 그려지면 모든 탭 Â밑에 빈 지도 틀이 남았다.
+     (960px 이상에서 일정 탭일 때만 보인다) */
+  .mapcol{display:none}
   .sec:first-child{margin-top:4px}
   .sec h2{margin:0;font-size:13.5px;font-weight:750;letter-spacing:-.025em}
   .sec span{font-size:10.5px;color:var(--dim2)}
