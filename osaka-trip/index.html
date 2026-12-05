@@ -246,6 +246,18 @@
   .mnrow .n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .mnrow .d{flex:1;min-width:6px;border-bottom:1px dotted var(--dash);transform:translateY(-3px)}
   .mnrow b{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;font-weight:600;color:var(--ink);white-space:nowrap;font-variant-numeric:tabular-nums}
+  /* 📦 야마토 운송장 — 이름 · 번호(탭하면 실시간 조회) · 복사 */
+  .trkbox{margin-top:7px;padding:7px 9px 5px;border:1px solid #DDE7F1;border-radius:10px;background:linear-gradient(180deg,#FBFDFF,#F0F6FB)}
+  .trkbox .th{font-size:9.5px;font-weight:700;color:#5C7A98;letter-spacing:.01em;line-height:1.35;margin-bottom:2px}
+  .trow{display:flex;align-items:center;gap:6px;padding:3px 0;border-top:1px dashed #DCE6F0}
+  .trow .nm{flex:0 0 44px;font-size:10.5px;font-weight:650;color:var(--dim);letter-spacing:-.01em;white-space:nowrap}
+  .trow.me .nm{color:var(--coral)}
+  .trow.me .nm i{font-style:normal;font-size:8px;font-weight:800;color:#fff;background:var(--coral);border-radius:4px;padding:1px 3px;margin-left:2px;vertical-align:1px}
+  .trow form{flex:1;min-width:0;display:flex;margin:0}
+  .trow .no{flex:1;min-width:0;appearance:none;background:none;border:0;border-bottom:1px dotted #B9CBDD;border-radius:0;padding:0 0 1px;text-align:left;font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:600;color:var(--indigo);letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .trow .cp{flex:none;font-size:9px;font-weight:700;color:#5C7A98;background:#fff;border:1px solid #D5E3F0;border-radius:6px;padding:2px 5px;line-height:1.3}
+  .tall{display:block;margin:6px 0 1px}
+  .tall button{width:100%;appearance:none;font-size:10px;font-weight:750;color:#3F6C93;background:#fff;border:1px solid #CFE0EE;border-radius:7px;padding:5px 6px;line-height:1.3}
   .card2 .acts{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
   .btn{
     appearance:none;display:inline-flex;align-items:center;gap:4px;text-decoration:none;
@@ -2052,6 +2064,7 @@ h1 .ch{display:inline-block;animation:h1rise .58s cubic-bezier(.34,1.56,.64,1) b
       <div class="srow" id="spNoteRow"><span class="k">메모</span><span class="v" id="spNote">—</span></div>
       <div class="srow" id="spBadgeRow" style="display:none"><span class="k">확인</span><span class="v" id="spBadge">—</span></div>
       <div id="spShowBox"></div>
+      <div id="spTrackBox"></div>
       <div class="mnbox" id="spMenuBox" style="display:none;margin:8px 0 0">
         <div class="mnhead"><span>추천 메뉴 · 실측 가격</span></div>
         <div id="spMenuRows"></div>
@@ -2619,9 +2632,20 @@ var JOYPASS_LIST = 'https://www.travelcontentsapp.com/have-fun/have-fun-in-kansa
 var JOYPASS_CRUISE = 'https://wondercruise.jp/';
 var YAMATO_OFFICE = '泉佐野りんくう営業所 (069681)';
 var YAMATO_TRACK = 'https://toi.kuronekoyamato.co.jp/cgi-bin/tneko';
+/* 기본 운송장 — data.js TRACK(12/8 4인 마운자로). 입력값이 없으면 각 프로필 기본값을 쓴다 */
+function yamatoDef(pid){
+  if(typeof TRACK === 'undefined' || !TRACK) return '';
+  for(var i = 0; i < TRACK.length; i++){ if(TRACK[i].id === pid) return String(TRACK[i].no).replace(/[^0-9]/g, '').slice(0, 12); }
+  return '';
+}
 function yamatoKey(pid){ return 'osaka_yamato_' + pid; }
+function yamatoGoneKey(pid){ return 'osaka_yamato_gone_' + pid; }
+function yamatoGone(pid){ try{ return localStorage.getItem(yamatoGoneKey(pid)) === '1'; }catch(e){ return false; } }
 function yamatoGet(pid){
-  try{ return (localStorage.getItem(yamatoKey(pid)) || '').replace(/[^0-9]/g, '').slice(0, 12); }catch(e){ return ''; }
+  try{
+    var v = (localStorage.getItem(yamatoKey(pid)) || '').replace(/[^0-9]/g, '').slice(0, 12);
+    return v || (yamatoGone(pid) ? '' : yamatoDef(pid));
+  }catch(e){ return yamatoDef(pid); }
 }
 function yamatoFmt(v){
   var d = (v || '').replace(/[^0-9]/g, '').slice(0, 12);
@@ -2632,8 +2656,13 @@ function yamatoFmt(v){
 function yamatoSet(pid, v){
   var d = (v || '').replace(/[^0-9]/g, '').slice(0, 12);
   try{
-    if(d) localStorage.setItem(yamatoKey(pid), d);
-    else localStorage.removeItem(yamatoKey(pid));
+    if(d){
+      localStorage.setItem(yamatoKey(pid), d);
+      localStorage.removeItem(yamatoGoneKey(pid));
+    } else {
+      localStorage.removeItem(yamatoKey(pid));
+      localStorage.setItem(yamatoGoneKey(pid), '1'); /* 지워도 기본값이 살아나지 않게 */
+    }
     return true;
   }catch(e){ return false; }
 }
@@ -2668,10 +2697,13 @@ function yamatoSlotHtml(pid){
       '<div class="ysfoot">パスポート持参 · 本人署名が必要です</div>' +
     '</div>' +
     '<div class="yacts">' +
-      '<a class="btn lnk" target="_blank" rel="noopener" href="' + YAMATO_TRACK + '">🔗 야마토 배송조회</a>' +
+      '<form method="post" action="' + YAMATO_TRACK + '" target="_blank" accept-charset="UTF-8" style="margin:0">' +
+        '<input type="hidden" name="number01" value="' + d + '">' +
+        '<button class="btn lnk" type="submit">🔗 실시간 배송조회</button>' +
+      '</form>' +
       '<a class="btn" target="_blank" rel="noopener" href="https://www.kuronekoyamato.co.jp/">🌐 홈페이지</a>' +
     '</div>' +
-    '<p class="ynote">조회 화면에서 <b>복사</b>한 번호를 붙여넣으면 실시간 배송 상태가 떠요. 영업소 08:00–21:00 · 072-460-2955.</p>' +
+    '<p class="ynote">위 <b>실시간 배송조회</b>는 이 번호가 들어간 채로 야마토 조회 결과가 새 탭에 떠요. 영업소 08:00–21:00 · 072-460-2955.</p>' +
   '</div>';
 }
 
@@ -3195,6 +3227,42 @@ function menuHTML(s){
   '</div>';
 }
 
+/* ============================================================
+   📦 마운자로 운송장 — 4인 야마토 실시간 조회 (data.js TRACK)
+   야마토 조회는 GET을 받지 않고 POST(number01~)만 처리해서, 링크 대신
+   보이지 않는 입력값을 가진 <form> 을 둔다. 번호를 탭하면 새 탭에서 바로 결과가 뜬다.
+   ============================================================ */
+function trackFmt(no){ return String(no).replace(/\D/g, '').replace(/^(\d{4})(\d{4})(\d{4})$/, '$1-$2-$3'); }
+function trackFormHTML(nums){
+  var fields = (nums || []).map(function(n, i){
+    return '<input type="hidden" name="number0' + (i + 1) + '" value="' + String(n).replace(/\D/g, '') + '">';
+  }).join('');
+  return '<form method="post" action="' + YAMATO_TRACK + '" target="_blank" accept-charset="UTF-8">' + fields;
+}
+function trackRowsHTML(){
+  if(typeof TRACK === 'undefined' || !TRACK || !TRACK.length) return '';
+  return TRACK.map(function(t){
+    var no = String(t.no).replace(/\D/g, '');
+    return '<div class="trow' + (t.id === state.profile ? ' me' : '') + '">' +
+      '<span class="nm">' + esc(t.name) + (t.id === state.profile ? '<i>내</i>' : '') + '</span>' +
+      trackFormHTML([no]) +
+        '<button class="no" type="submit" title="야마토 실시간 배송조회 — 새 탭에서 열립니다">' + trackFmt(no) + '</button>' +
+      '</form>' +
+      '<button class="cp" type="button" data-copy="' + no + '" aria-label="' + esc(t.name) + ' 운송장 번호 복사">복사</button>' +
+    '</div>';
+  }).join('');
+}
+function trackAllHTML(){
+  if(typeof TRACK === 'undefined' || !TRACK || TRACK.length < 2) return '';
+  return trackFormHTML(TRACK.map(function(t){ return t.no; })) +
+    '<button type="submit" title="4건을 한 번에 조회 — 번호 4개가 함께 전송됩니다">📦 4건 한 번에 조회</button></form>';
+}
+function trackBoxHTML(s){
+  if(!s || !s.track) return '';
+  return '<div class="trkbox"><div class="th">📦 운송장 4건 · 번호를 누르면 야마토 실시간 조회</div>' +
+    trackRowsHTML() + '<div class="tall">' + trackAllHTML() + '</div></div>';
+}
+
 function itemHTML(s){
   var leg = s.leg ? ('<div class="leg"><span class="lrail"><i></i></span>' +
       '<span class="legchip"><b>' + s.leg.ic + '</b>' + esc(s.leg.t) + '</span></div>') : '';
@@ -3210,6 +3278,7 @@ function itemHTML(s){
       (s.sub ? '<div class="sub">' + esc(s.sub) + '</div>' : '') +
       (s.badge ? '<div class="badge ' + (s.badgeType||'info') + '">' + (s.badgeType==='warn'?'⚠️ ':s.badgeType==='ok'?'✓ ':'ℹ️ ') + esc(s.badge) + '</div>' : '') +
       showBoxHTML(s) +
+      trackBoxHTML(s) +
       (s.note ? '<p class="note">' + esc(s.note) + '</p>' : '') +
       menuHTML(s) +
       spotPhotoHTML(s) +
@@ -3519,6 +3588,7 @@ function openSpot(id){
     $('#spBadgeRow').style.display = 'none';
   }
   $('#spShowBox').innerHTML = showBoxHTML(s, true);
+  $('#spTrackBox').innerHTML = trackBoxHTML(s);
   var smb = $('#spMenuBox');
   if(s.menu && s.menu.length){
     $('#spMenuPp').textContent = s.pp || '';
@@ -3832,7 +3902,7 @@ var CAR_PARK = [
     { rank:'1순위', n:'에스칼 난바 주차장 (エスカール難波駐車場)', d:'빅카메라 제휴 · 8:00–24:00 · 30분 ¥400 · ¥3,000↑ 1시간 무료, ¥6,000↑ 2시간 무료(당일 레시트+주차권 제시) · 72대', q:'エスカールなんば駐車場 大阪市中央区千日前2-10-1' },
     { rank:'2순위', n:'타임즈 호텔 로열 클래식 오사카 (タイムズホテルロイヤルクラシック大阪)', d:'7:00–24:00 · 30분 ¥400 · 평일 최대 ¥1,500 / 토·일·축 ¥2,300 · 79대 · 높이 2m · 빅카메라 도보권', q:'タイムズホテルロイヤルクラシック大阪 大阪市中央区難波4-3' }
   ]},
-  { area:'오사카성 공원 (12/9 10:48)', note:'고자부네 승선 전 주차', opts:[
+  { area:'오사카성 공원 (12/9 10:40)', note:'고자부네 승선 전 주차', opts:[
     { rank:'1순위', n:'오사카성 모리노미야 주차장 (大阪城森ノ宮駐車場)', d:'24시간 · 평일 60분 ¥400 / 토·일·축 ¥500 · 22:00–8:00 60분 ¥200 · 최대 요금 없음(12/9 수요일 2시간 ≈ ¥800) · 143대 · 옆에 오사카성공원역 앞 주차장(171대, 같은 요금)도 있음', q:'大阪城森ノ宮駐車場 大阪市中央区大阪城' },
     { rank:'2순위', n:'타임즈 모리노미야역 앞 (タイムズ森ノ宮駅前)', d:'24시간 · 20분 ¥200 · 24시간 최대 ¥1,500 · 18:00–9:00 ¥500 · 15대 · 높이 2.1m · 장시간 주차에 유리', q:'タイムズ森ノ宮駅前 大阪市中央区森ノ宮中央1-2' }
   ]},
@@ -4366,6 +4436,12 @@ function renderPrep(){
       '<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=%E3%83%A4%E3%83%9E%E3%83%88%E9%81%8B%E8%BC%B8%20%E6%B3%89%E4%BD%90%E9%87%8E%E3%82%8A%E3%82%93%E3%81%8F%E3%81%86%E5%96%B6%E6%A5%AD%E6%89%80">🗺️ 영업소 길찾기</a></div>' +
     '</div>' +
 
+    '<div class="fcard" style="margin-top:8px;border-left:3px solid #4A7BA7">' +
+      '<div style="font-size:10.5px;font-weight:800;color:#4A7BA7;letter-spacing:.04em">📦 4인 운송장 번호 · 야마토 泉佐野りんくう営業所(069681)</div>' +
+      '<p class="fdesc">12/7 영업소 도착 → <b>12/8(화) 19:20 수령</b>. 4인 각자 <b>여권 지참 · 착불 ¥1,335</b>. 번호를 누르면 그 번호가 채워진 <b>야마토 실시간 조회</b>가 열리고, 복사로 번호만 따로 뺄 수 있어요. 지금 프로필 <b>' + esc(mm.name) + '</b> 님 번호가 주황으로 표시됩니다.</p>' +
+      '<div class="trkbox" style="margin-top:0">' + trackRowsHTML() + '</div>' +
+    '</div>' +
+
     '<div class="sec" style="margin-top:18px"><h2>📲 내 QR 월렛</h2><span>' + esc(mm.name) + ' · 바로 열기</span></div>' +
     '<div class="qcard">' + qrPrepRows() + '</div>' +
     '<p class="footnote" style="margin-top:8px">입국심사·세관 QR은 미리 담겨 있어 공항에서 두 번 탭이면 바로 떠요. 탑승권 QR은 <b>＋ QR 이미지 올리기</b>로 <b>' + esc(mm.name) + '</b> 님 기기에만 저장되고 다른 사람 폰에는 보이지 않습니다.</p>' +
@@ -4423,7 +4499,7 @@ function renderPrep(){
 
     '<div class="sec"><h2>📝 ' + esc(mm.name) + ' 개인 메모</h2><span>자동 저장</span></div>' +
     '<textarea class="inp" id="memo" placeholder="쇼핑 리스트, 사온 것, 정산할 것…">' + esc(m.memo || '') + '</textarea>' +
-    '<p class="footnote">정보 기준 2026-12-03. 홈 화면에 추가하면 앱처럼 열려요 — Safari 공유 → <b>홈 화면에 추가</b>. 저장 데이터는 이 기기 브라우저에만 남습니다. 같은 링크를 4명이 각자 열면 체크리스트·메모·면세 계산기는 각자 폰에 따로 저장돼요.</p>';
+    '<p class="footnote">정보 기준 2026-12-05. 홈 화면에 추가하면 앱처럼 열려요 — Safari 공유 → <b>홈 화면에 추가</b>. 저장 데이터는 이 기기 브라우저에만 남습니다. 같은 링크를 4명이 각자 열면 체크리스트·메모·면세 계산기는 각자 폰에 따로 저장돼요.</p>';
 
   $('#prepbody').innerHTML = html;
 
@@ -4616,6 +4692,7 @@ document.addEventListener('click', function(e){
   if(pin){ focusSpot(pin.getAttribute('data-pin'), true); return; }
 
   if(e.target.closest('a')) return;
+  if(e.target.closest('.trkbox')) return; /* 운송장 조회 폼 — 카드 상세가 열리지 않게 */
 
   var openEl = e.target.closest('[data-open]');
   if(openEl){ openSpot(openEl.getAttribute('data-open')); return; }
