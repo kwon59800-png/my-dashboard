@@ -249,6 +249,8 @@
   /* 📦 야마토 운송장 — 이름 · 번호(탭하면 실시간 조회) · 복사 */
   .trkbox{margin-top:7px;padding:7px 9px 5px;border:1px solid #DDE7F1;border-radius:10px;background:linear-gradient(180deg,#FBFDFF,#F0F6FB)}
   .trkbox .th{font-size:9.5px;font-weight:700;color:#5C7A98;letter-spacing:.01em;line-height:1.35;margin-bottom:2px}
+  .trkbox .st{font-size:9.5px;font-weight:700;color:#2F6647;line-height:1.4;margin:1px 0 2px}
+  .trkbox .st em{font-style:normal;font-weight:600;color:#5C7A98}
   .trow{display:flex;align-items:center;gap:6px;padding:3px 0;border-top:1px dashed #DCE6F0}
   .trow .nm{flex:0 0 44px;font-size:10.5px;font-weight:650;color:var(--dim);letter-spacing:-.01em;white-space:nowrap}
   .trow.me .nm{color:var(--coral)}
@@ -3259,7 +3261,9 @@ function trackAllHTML(){
 }
 function trackBoxHTML(s){
   if(!s || !s.track) return '';
-  return '<div class="trkbox"><div class="th">📦 운송장 4건 · 번호를 누르면 야마토 실시간 조회</div>' +
+  return '<div class="trkbox">' +
+    '<div class="th">📦 운송장 4건 · 번호를 누르면 야마토 실시간 조회</div>' +
+    '<div class="st">✓ 12/5 14:56 조회 — 4건 모두 泉佐野りんくう営業所에 도착·보관 중(12/5 08:16 도착 · クール宅急便)</div>' +
     trackRowsHTML() + '<div class="tall">' + trackAllHTML() + '</div></div>';
 }
 
@@ -4431,14 +4435,14 @@ function renderPrep(){
 
     '<div class="fcard" style="margin-top:2px;border-left:3px solid #8C6A9B">' +
       '<div style="font-size:10.5px;font-weight:800;color:#8C6A9B;letter-spacing:.04em">💊 12/3(목) 10:30 UB클리닉 LINE 채팅 진료</div>' +
-      '<p class="fdesc">공식 LINE <b class="mono">@578ierwy</b> 채팅 진료 → 받은 결제 링크로 VISA/Mastercard <b>신용카드</b> 결제(체크 불가). 영문 처방증명서 PDF는 등록 메일로 무료 발송.<br>마운자로는 <b>12/7 영업소 도착 → 12/8 저녁 수령</b> — 야마토 이즈미사노 린쿠 영업소(<b class="mono">069681</b>) 08:00~21:00 · 여권 지참 · 착불 <b>¥1,335</b>. 냉장 쿨택배는 도착일 포함 3일만 보관돼요.</p>' +
+      '<p class="fdesc">공식 LINE <b class="mono">@578ierwy</b> 채팅 진료 → 받은 결제 링크로 VISA/Mastercard <b>신용카드</b> 결제(체크 불가). 영문 처방증명서 PDF는 등록 메일로 무료 발송.<br>마운자로 4건은 <b>12/5 08:16 영업소 도착·보관 중</b> → <b>12/8 19:20 수령</b> — 야마토 이즈미사노 린쿠 영업소(<b class="mono">069681</b>) 08:00~21:00 · 여권 지참 · 착불 <b>¥1,335</b>. クール宅急便은 도착일 포함 3일 보관 안내라 수령 전 영업소에 한 번 확인해 두세요.</p>' +
       '<div class="acts" style="display:flex;gap:6px;margin-top:9px"><button class="btn" data-copy="069681">📋 영업소 코드 복사</button>' +
       '<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=%E3%83%A4%E3%83%9E%E3%83%88%E9%81%8B%E8%BC%B8%20%E6%B3%89%E4%BD%90%E9%87%8E%E3%82%8A%E3%82%93%E3%81%8F%E3%81%86%E5%96%B6%E6%A5%AD%E6%89%80">🗺️ 영업소 길찾기</a></div>' +
     '</div>' +
 
     '<div class="fcard" style="margin-top:8px;border-left:3px solid #4A7BA7">' +
       '<div style="font-size:10.5px;font-weight:800;color:#4A7BA7;letter-spacing:.04em">📦 4인 운송장 번호 · 야마토 泉佐野りんくう営業所(069681)</div>' +
-      '<p class="fdesc">12/7 영업소 도착 → <b>12/8(화) 19:20 수령</b>. 4인 각자 <b>여권 지참 · 착불 ¥1,335</b>. 번호를 누르면 그 번호가 채워진 <b>야마토 실시간 조회</b>가 열리고, 복사로 번호만 따로 뺄 수 있어요. 지금 프로필 <b>' + esc(mm.name) + '</b> 님 번호가 주황으로 표시됩니다.</p>' +
+      '<p class="fdesc">12/7 영업소 도착 → <b>12/8(화) 19:20 수령</b>. 4인 각자 <b>여권 지참 · 착불 ¥1,335</b>. 지금 4건 모두 영업소 보관 중(12/5 08:16 도착)이에요. 번호를 누르면 그 번호가 채워진 <b>야마토 실시간 조회</b>가 열리고, 복사로 번호만 따로 뺄 수 있어요. 지금 프로필 <b>' + esc(mm.name) + '</b> 님 번호가 주황으로 표시됩니다.</p>' +
       '<div class="trkbox" style="margin-top:0">' + trackRowsHTML() + '</div>' +
     '</div>' +
 
@@ -4483,7 +4487,7 @@ function renderPrep(){
     '<div class="sec"><h2>💉 마운자로 반입 가이드</h2><span>4인 각자</span></div>' +
     '<div class="fcard">' +
       '<p class="fdesc" style="margin-top:0">해외 의료기관 정식 처방을 받은 비만치료제는 자가치료 목적에 한해 <b>최대 3개월분(마운자로 12펜)</b>까지 개인 휴대 반입이 허용됩니다.</p>' +
-      '<p class="fdesc">· 기내 핸드캐리 필수 — 화물칸 동결 위험<br>· 처방전·영수증 지참, 1인 면세 $800 이내면 관세 없음<br>· 대리 수령·대리 구매 불가 → 4인 각자 진료·결제·수령<br>· 배송 박스는 착불 ¥1,335, 수령 시 여권 필수<br>· 확정 동선: 12/3 10:30 LINE 채팅 진료 → 결제 → 12/7 영업소 도착 → 12/8 저녁 수령</p>' +
+      '<p class="fdesc">· 기내 핸드캐리 필수 — 화물칸 동결 위험<br>· 처방전·영수증 지참, 1인 면세 $800 이내면 관세 없음<br>· 대리 수령·대리 구매 불가 → 4인 각자 진료·결제·수령<br>· 배송 박스는 착불 ¥1,335, 수령 시 여권 필수<br>· 확정 동선: 12/3 10:30 LINE 채팅 진료 → 결제 → 12/5 08:16 영업소 도착·보관 중 → 12/8 19:20 수령</p>' +
     '</div>' +
 
     '<div class="sec"><h2>🏧 간사이공항 T1 ATM · 엔화 인출</h2><span>착륙 후 첫 동선</span></div>' +
