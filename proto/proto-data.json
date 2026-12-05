@@ -1,10 +1,10 @@
 {
  "meta": {
-  "round": "260143",
-  "round_label": "프로토 승부식 143회차",
-  "total_games_count": 120,
-  "generated_at": "2026-12-02T22:45:00+09:00",
-  "next_update_at": "2026-12-03T08:30:00+09:00",
+  "round": "260144",
+  "round_label": "프로토 승부식 144회차",
+  "total_games_count": 97,
+  "generated_at": "2026-12-05T13:05:00+09:00",
+  "next_update_at": "2026-12-05T21:45:00+09:00",
   "update_schedule": [
    "08:30",
    "13:00",
@@ -13,8 +13,8 @@
    "경기종료"
   ],
   "data_status": "ok",
-  "data_source_note": "12-02 08:26~09:05 실측. ① 베트맨 프로토 승부식 143회차 구매투표지 발매중 탭에서 36경기/163게임 배당 전수 기록(웹앱에는 승·핸디·언오버 120개만 적재 — SUM 홀/짝 36개와 소수핸디캡·1.01 초저배당 라인은 표시 제외)(발매기간 12.02 08:00~12.03 23:00, 회차마감 12.03 목 23:00). 오늘 09:00 NBA 2경기부터 12.04 18:30 J1까지. ② 해외 기준선: Covers NBA 9북 스프레드/토털(12-02 09:00 KST 실측) · Covers NBA 부상자 리포트(Dec 01 기준) · OddsPortal K리그2 1X2 평균. ③ 예치금은 사이트 키보드 보안(Kings Online Security)이 자동 입력을 깨뜨려 로그인 실패 — 마지막 실측 20,250원 유지, 구매가능금액은 장바구니 100,000원(회차 새로 시작) 실측.",
-  "betting_deadline": "2026-12-03T23:00:00+09:00",
+  "data_source_note": "12-05 12:05~12:55 실측. ① 베트맨 144회차 구매투표지 발매중 탭 전수(경기 140건·마켓 460줄) — 국농 KBL 3경기(7380·7385·7420), WKBL 2경기(7390·7407), 배구 KOVO 2경기(7395·7412), K리그1 3경기·J1/J2·EPL·분데스리가·세리에A·라리가·에레디비시·챔피언십 등 12/5~12/6 경기 전부 기록. ② 해외 기준선: 픽스티비 '프로토 배당 비교분석'(12/5 12:02 집계, 해외 7북+ 가운데값)·베픽·Oddspedia 교차. ③ 12/6 NBA 2경기(7494 DET-BOS · 7498 POR-MEM)와 12/6 국농·배구는 베트맨 발매전(배당 미공개). ESPN 기준 DET-BOS BOS -4.5/206.5 · POR-MEM POR -3.5/224.5. ④ 예치금은 12-01 21:48 실측 20,250원 유지(로그인 키보드보안 변조로 재실측 불가), 144회차 구매가능금액 100,000원 실측.",
+  "betting_deadline": "2026-12-06T23:00:00+09:00",
   "tier_rules": {
    "tier_s_single": "단폴 Tier S: verified_ev >= -2.0% (라인·결장 근거 뚜렷 시 -2.5%까지 버퍼) -> 20,000원",
    "tier_a_single": "단폴 Tier A: -5.0% <= verified_ev < -2.0% -> 10,000원 + 만원 미만 자투리(1,000원 단위 절사)",
@@ -25,94 +25,47 @@
    "pass": "Below Tier A thresholds"
   },
   "recommendation_state": "pass",
-  "no_pick_banner": "143회차 22:45 최종 스윕 관망 — 기준 충족 0건",
-  "no_pick_note": "12-02 22:45 최종 스윕(143회차 23:00 마감 유럽축구·MLS 16경기 전수 교차검증) 결과 Tier S·A 확정 픽 0건. 유일한 경계선이던 7176 세인트루이스-LAFC 무승부(3.30 하락, 3.50 오픈)는 피나클 공정(-6.7%)·시장 합의(-5.5%)·모델(-30%) 상충 및 손흥민 결장 오보 기각으로 Pass 확정. 유럽 축구 13경기는 EV -8%~-28%로 전원 미달. 내일 08:30에 발매 전 경기(NBA 11경기, MLS 4경기, 국내 농구·배구) 배당 오픈 시 재스캔합니다.",
+  "no_pick_banner": "144회차 토요일 국농·주말 스캔 — Tier S·A 0건 (관망)",
+  "no_pick_note": "국농·배구 7경기 × 승패/핸디/언오버 전 옵션을 해외 가운데값으로 디비그해 EV를 계산한 결과 최선이 KBL 창원LG 164.5 언더 -5.6%, WKBL 신한은행 승 2.38 -5.9%, WKBL KB -7.5 핸디 1.77 -6.2%로 모두 Tier A 하한(-5.0%) 미달. WKBL 신한은행 승 2.38은 역배(2.00~2.49) 컷(-10.0%)은 통과하나 모델 근거가 반대(BNK 3연승·신한 2연패)여서 기각. 축구는 12/5·12/6 전 경기에서 프로토가 해외 평균보다 높은 옵션이 J2 무승부 2건(+2.7%/+3.5%)·EFL 무 1건(+3.2%)뿐이고 디비그 EV는 -7%대. 구매 0건.",
   "pundit_consensus": {
-   "covers": "NBA 9북 스프레드/토털(12-02 09:00 KST): PHI -3.5/226.0, CLE -1.5/235.0, MIA -2.5/236.0, NYK -8.5/220.5, HOU -5.5/214.5, PHX -6.5/222.5, GS -4.5/216.0, POR -2.5/217.5.",
-   "draftkings": "ML 무마진 참고는 Covers 컨센서스 픽 비율(예: HOU 71%/TOR 29%, PHI 57%/MEM 43%)로 대체. DK 직접 ML은 이번 세션 미조회.",
-   "actionnetwork": "이번 세션 미조회(로그인·JS 차단). 픽스터 활성 픽 없음 상태 유지.",
-   "wisetoto": "이번 세션 미조회.",
-   "oddsportal": "K리그2 1X2 평균 — 서울 이랜드 1.76/3.80/4.20, 대구 1.80/3.95/4.10."
+   "Basketball": "KBL·WKBL 모두 해외 컨센서스가 베트맨 라인과 같은 방향. 갭은 대부분 -5~-17%(가격 열위).",
+   "Football": "EPL 첼시-리버풀 프로토 첼시 승 2.80 vs 해외 3.33(-15.9%), 12/6 K리그1 3경기 모두 홈/무 승리 확률 갭 -7~-9%."
   },
   "recommendation_history": [
    {
-    "id": "pick_143_1",
-    "label": "08:26 오픈 스캔 — 통과 0건",
-    "summary": "36경기/163게임 전수 · NBA 24개 라인 해외 대조",
+    "id": "scan_144_1205_kbl",
+    "label": "12-05 12:55 국농·주말 스캔 — 통과 0건 (Pass)",
+    "summary": "KBL 3 · WKBL 2 · KOVO 2 + 주말 축구/NBA 발매 상태",
     "combined_odds": null,
-    "ev_at_08_30": -0.5,
-    "void_reason": "최선 7006 휴스턴-토론토 217.5 언더(1.75)가 해외 214.5 대비 +3.0점으로 EV 0%±1.5(조합 전용). 그 외 핸디 괴리 1.0점·총득점 2.5점 이하로 Tier A 하한(-5%) 미달. 한경기 NBA 2경기는 라인 동일."
-   },
-   {
-    "id": "sweep_143_2245",
-    "label": "22:45 최종 스윕 — 통과 0건 (Pass 확정)",
-    "summary": "23:00 마감 16경기 전수 교차검증 · 7176 무승부 Pass 확정",
-    "combined_odds": null,
-    "ev_at_08_30": -1.9,
-    "void_reason": "7176 세인트루이스-LAFC 무승부(3.30) 피나클 대조 결과 확정 불가로 Pass. 유럽 축구 13경기 전원 EV 미달."
+    "ev_at_12_55": -5.6,
+    "void_reason": "최선 후보 창원LG 164.5 언더 -5.6% (Tier A 하한 -5.0% 미달). 역배 신한은행 승 -5.9%는 모델 반대."
    }
   ],
   "newly_opened": [
    {
-    "game_nos": "6988~7019",
-    "matchup": "NBA 8경기",
-    "start_time": "2026-12-02T09:00:00+09:00",
-    "note": "143회차 개막과 함께 발매. 한경기 가능은 7012~7019(골든스테이트-유타 · 포틀랜드-미네소타) 2경기뿐."
+    "game_nos": "7494~7501",
+    "matchup": "12.06 NBA 2경기 (디트로이트-보스턴 · 포틀랜드-멤피스)",
+    "start_time": "2026-12-06T09:30:00+09:00",
+    "note": "발매전. ESPN 기준 BOS -4.5/206.5 · POR -3.5/224.5. 배당 공개 시점 미정"
    },
    {
-    "game_nos": "7128~7256",
-    "matchup": "12.03 NBA 11경기 + MLS 4경기",
-    "start_time": "2026-12-03T09:00:00+09:00",
-    "note": "발매전(배당 미공개). 디트로이트-멤피스 · 필라델피아-덴버 · 보스턴-샬럿 · 댈러스-올랜도 · 밀워키-뉴욕 · 뉴올리언스-레이커스 · OKC-브루클린 · 애틀랜타-인디애나 · 샌안토니오-토론토 · 피닉스-새크라멘토 · 클리퍼스-미네소타."
-   },
-   {
-    "game_nos": "7204~7221",
-    "matchup": "KBL 2경기 · KOVO 2경기 (12.03 19:00)",
-    "start_time": "2026-12-03T19:00:00+09:00",
-    "note": "발매전. 배당 공개 시 재스캔 대상."
+    "game_nos": "7677~7724",
+    "matchup": "12.06 KBL 3경기·WKBL 1경기·KOVO 2경기",
+    "start_time": "2026-12-06T14:00:00+09:00",
+    "note": "발매전"
    }
   ],
   "deadline_map": {
-   "2026-12-02T09:00:00+09:00": "6988~6995 (클리블랜드-인디애나 · 필라델피아-멤피스)",
-   "2026-12-02T09:30:00+09:00": "6996~6999 (마이애미-애틀랜타)",
-   "2026-12-02T10:00:00+09:00": "7000~7003 (시카고-뉴욕)",
-   "2026-12-02T10:30:00+09:00": "7004~7007 (휴스턴-토론토)",
-   "2026-12-02T11:00:00+09:00": "7008~7011 (피닉스-LA클리퍼스)",
-   "2026-12-02T12:00:00+09:00": "7012~7015 (골든스테이트-유타, 한경기)",
-   "2026-12-02T13:00:00+09:00": "7016~7019 (포틀랜드-미네소타, 한경기)",
-   "2026-12-02T19:00:00+09:00": "7020~7052 (AFC CL2 3경기 · K리그2 2경기 · WKBL · KOVO 남녀) — 개최 시각 마감",
-   "2026-12-02T21:15:00+09:00": "7053~7056 (포트FC-가시마)",
-   "2026-12-02T23:00:00+09:00": "7057~7123 (유럽 13경기: 분데스리가·라리가·EPL·에레디비시) — 개최는 12.03 02:00~05:30이지만 발매는 12.02 23:00 일괄 마감",
-   "2026-12-03T09:00:00+09:00": "7124~7127 (MLS 뉴잉글랜드-필라델피아)",
-   "2026-12-03T10:30:00+09:00": "7176~7179 (세인트루이스-LAFC)",
-   "2026-12-03T12:00:00+09:00": "7184~7187 (새너제이-휴스턴)",
-   "2026-12-03T23:00:00+09:00": "회차 전체 마감 — 7226~7236 (토트넘-풀럼 · 유벤투스-사수올로, 12.04 05:00 개최) · 7257~7260 (FC도쿄-가와사키, 12.04 18:30 개최)는 이 시각 일괄 마감"
+   "2026-12-05T14:00:00+09:00": "7380~7397 (KBL 고양-안양 · LG-가스공사 / WKBL 신한-BNK / KOVO 우리카드-OK저축 + J1·J2·K리그1 14:00 경기)",
+   "2026-12-05T16:00:00+09:00": "7407~7414 (WKBL KB-하나 · KOVO 여자 정관장-현대건설)",
+   "2026-12-05T16:30:00+09:00": "7420~7423 (KBL 원주DB-SK) · 7416~7418 (K리그2)",
+   "2026-12-05T21:30:00+09:00": "7429~7450 (챔피언십 4경기 · 첼시-리버풀)",
+   "2026-12-05T23:00:00+09:00": "7456~7631 (세리에A·분데스리가·라리가·리그1·에레디비시·EPL 등)",
+   "2026-12-06T23:00:00+09:00": "회차마감"
   },
-  "total_matches_count": 36,
-  "single_eligible_nba": [
-   "7012",
-   "7013",
-   "7014",
-   "7015",
-   "7016",
-   "7017",
-   "7018",
-   "7019"
-  ],
-  "picks_note": "143회차는 오픈 스캔 관망. 142회차 티켓 2건은 미적중 정산 완료(누적 9건 3승 6패).",
-  "ui_version": "v24",
-  "analysis_verified_at": "2026-12-02T09:05:00+09:00",
-  "v21": {
-   "scope": "모든 카드(픽·후보·전체 경기·티켓)에 경기 시작 시각 배지",
-   "verified_sources": [
-    "Covers NBA 9북 스프레드/토털 2026-12-02 09:00 KST",
-    "Covers NBA 부상자 리포트(Dec 01 기준)",
-    "OddsPortal K리그2 1X2 평균",
-    "베트맨 구매투표지 실측 2026-12-02 08:26~09:05"
-   ],
-   "note": "부상·휴식은 Covers 리포트에 적힌 상태만 반영했다. 확인되지 않은 결장·폼은 쓰지 않았다."
-  },
-  "total_matches_note": "발매중 15경기(대진) — 12.02 21:15 1경기는 발매전(배당 미공개)"
+  "total_matches_note": "12/6 NBA·국농·배구매치는 발매전이라 배당 데이터가 없다. 21:45 최종 체크에서 재확인.",
+  "ui_version": "v25",
+  "analysis_verified_at": "2026-12-05T12:55:00+09:00"
  },
  "bankroll": {
   "balance": 20250,
@@ -124,1272 +77,1209 @@
   "today_settled_bet": 0,
   "today_settled_return": 0,
   "today_net_profit": 0,
-  "balance_source": "마지막 실측 2026-12-01 21:48 \"예치금 20,250원\" — 12-02 09:00 로그인 시도는 Kings Online Security 키보드 보안이 입력을 변조해 실패(확인 필요)",
+  "balance_source": "마지막 실측 2026-12-01 21:48 \"예치금 20,250원\" — 키보드 보안(Kings Online Security)이 자동 입력을 변조해 재로그인 실측 불가",
   "balance_checked_at": "2026-12-01T21:48:00+09:00",
-  "note": "143회차 장바구니 구매가능금액 100,000원 실측(회차 한도는 회차별 새로 시작). 예치금은 20,250원으로 변동 없음 가정 — 142회차 두 티켓 모두 미적중이라 환급이 없고 12-01 21:48 이후 구매도 없다. 구매 전 로그인에서 재확인 필요.",
+  "note": "144회차 구매 0건. 구매가능금액 100,000원(12-05 12:0x 장바구니 실측). 실제 구매 시 혁산님 원격 입력 핸드오프 필요.",
   "round_used": 0,
   "round_remaining": 100000
  },
  "picks": [],
  "candidates": [
   {
-   "game_no": "7006",
+   "game_no": "7380",
    "sport": "농구",
-   "league": "NBA",
-   "matchup": "휴스턴 vs 토론토 (-6.5)",
-   "start_time": "2026-12-02T10:30:00+09:00",
-   "deadline": "2026-12-02T10:30:00+09:00",
-   "single_eligible": false,
-   "filter_reason": "총득점 언더 3.0점 괴리 · 조합 전용 · EV 0%대 경계",
-   "trend_note": "베트맨 217.5(오픈값) vs Covers 9북 현재 214.5 · 오픈 217.5→214.5",
+   "league": "KBL",
+   "matchup": "고양 소노 vs 안양 정관장",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "single_eligible": true,
+   "market": "승패",
+   "pick": "패",
+   "filter_reason": "패 EV -13.1% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 1.63 / 프로토 1.51 · 공정 57.6%",
    "betman_odds": {
-    "market": "언더오버 217.5",
+    "market": "승패",
+    "home": 2.05,
+    "away": 1.51
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 7북+ 가운데값",
+    "fair_prob_home": 0.4245,
+    "fair_prob_away": 0.5755
+   },
+   "verified_ev": -13.1,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "이정현(소노) 출전 불투명 · 소노 12/3 연장 승리 후 2일 휴식 · 정관장 원정 5승3패"
+  },
+  {
+   "game_no": "7380",
+   "sport": "농구",
+   "league": "KBL",
+   "matchup": "고양 소노 vs 안양 정관장",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "single_eligible": true,
+   "market": "승패",
+   "pick": "승",
+   "filter_reason": "승 EV -13.0% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 2.21 / 프로토 2.05 · 공정 42.4%",
+   "betman_odds": {
+    "market": "승패",
+    "home": 2.05,
+    "away": 1.51
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 7북+ 가운데값",
+    "fair_prob_home": 0.4245,
+    "fair_prob_away": 0.5755
+   },
+   "verified_ev": -13.0,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "이정현(소노) 출전 불투명 · 소노 12/3 연장 승리 후 2일 휴식 · 정관장 원정 5승3패"
+  },
+  {
+   "game_no": "7382",
+   "sport": "농구",
+   "league": "KBL",
+   "matchup": "고양 소노 vs 안양 정관장 (고양 소노 +2.5)",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "single_eligible": true,
+   "market": "핸디캡",
+   "pick": "승",
+   "filter_reason": "승 EV -13.4% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 1.91 / 프로토 1.77 · 공정 48.9%",
+   "betman_odds": {
+    "market": "핸디캡",
+    "line": "고양 소노 +2.5",
+    "home": 1.77,
+    "away": 1.71
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 가운데값",
+    "line": "고양 소노 +2.5",
+    "fair_prob_side": 0.4893
+   },
+   "verified_ev": -13.4,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "이정현(소노) 출전 불투명 · 소노 12/3 연장 승리 후 2일 휴식 · 정관장 원정 5승3패"
+  },
+  {
+   "game_no": "7382",
+   "sport": "농구",
+   "league": "KBL",
+   "matchup": "고양 소노 vs 안양 정관장 (고양 소노 +2.5)",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "single_eligible": true,
+   "market": "핸디캡",
+   "pick": "패",
+   "filter_reason": "패 EV -12.7% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 1.83 / 프로토 1.71 · 공정 51.1%",
+   "betman_odds": {
+    "market": "핸디캡",
+    "line": "고양 소노 +2.5",
+    "home": 1.77,
+    "away": 1.71
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 가운데값",
+    "line": "고양 소노 +2.5",
+    "fair_prob_side": 0.5107
+   },
+   "verified_ev": -12.7,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "이정현(소노) 출전 불투명 · 소노 12/3 연장 승리 후 2일 휴식 · 정관장 원정 5승3패"
+  },
+  {
+   "game_no": "7383",
+   "sport": "농구",
+   "league": "KBL",
+   "matchup": "고양 소노 vs 안양 정관장 U/O 167.5",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "single_eligible": true,
+   "market": "언더오버",
+   "pick": "오버",
+   "filter_reason": "오버 EV -18.2% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 1.94 / 프로토 1.72 · 공정 47.6%",
+   "betman_odds": {
+    "market": "언더오버 167.5",
+    "under": 1.76,
+    "over": 1.72
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 가운데값",
+    "line": "167.5",
+    "fair_prob_under": 0.5243
+   },
+   "verified_ev": -18.2,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "이정현(소노) 출전 불투명 · 소노 12/3 연장 승리 후 2일 휴식 · 정관장 원정 5승3패"
+  },
+  {
+   "game_no": "7383",
+   "sport": "농구",
+   "league": "KBL",
+   "matchup": "고양 소노 vs 안양 정관장 U/O 167.5",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "single_eligible": true,
+   "market": "언더오버",
+   "pick": "언더",
+   "filter_reason": "언더 EV -7.7% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 1.76 / 프로토 1.76 · 공정 52.4%",
+   "betman_odds": {
+    "market": "언더오버 167.5",
+    "under": 1.76,
+    "over": 1.72
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 가운데값",
+    "line": "167.5",
+    "fair_prob_under": 0.5243
+   },
+   "verified_ev": -7.7,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "이정현(소노) 출전 불투명 · 소노 12/3 연장 승리 후 2일 휴식 · 정관장 원정 5승3패"
+  },
+  {
+   "game_no": "7385",
+   "sport": "농구",
+   "league": "KBL",
+   "matchup": "창원 LG vs 대구 한국가스공사",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "single_eligible": true,
+   "market": "승패",
+   "pick": "패",
+   "filter_reason": "패 EV -13.8% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 2.37 / 프로토 2.18 · 공정 39.5%",
+   "betman_odds": {
+    "market": "승패",
+    "home": 1.45,
+    "away": 2.18
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 7북+ 가운데값",
+    "fair_prob_home": 0.6046,
+    "fair_prob_away": 0.3954
+   },
+   "verified_ev": -13.8,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "LG 12/3 정관장 7연승 저지 · 가스공사 3연패 · 유기상(발목) 출전시간 제한 변수"
+  },
+  {
+   "game_no": "7385",
+   "sport": "농구",
+   "league": "KBL",
+   "matchup": "창원 LG vs 대구 한국가스공사",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "single_eligible": true,
+   "market": "승패",
+   "pick": "승",
+   "filter_reason": "승 EV -12.3% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 1.55 / 프로토 1.45 · 공정 60.5%",
+   "betman_odds": {
+    "market": "승패",
+    "home": 1.45,
+    "away": 2.18
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 7북+ 가운데값",
+    "fair_prob_home": 0.6046,
+    "fair_prob_away": 0.3954
+   },
+   "verified_ev": -12.3,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "LG 12/3 정관장 7연승 저지 · 가스공사 3연패 · 유기상(발목) 출전시간 제한 변수"
+  },
+  {
+   "game_no": "7387",
+   "sport": "농구",
+   "league": "KBL",
+   "matchup": "창원 LG vs 대구 한국가스공사 (LG -3.5)",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "single_eligible": true,
+   "market": "핸디캡",
+   "pick": "승",
+   "filter_reason": "승 EV -13.0% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 1.88 / 프로토 1.74 · 공정 50.0%",
+   "betman_odds": {
+    "market": "핸디캡",
+    "line": "LG -3.5",
+    "home": 1.74,
+    "away": 1.74
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 가운데값",
+    "line": "LG -3.5",
+    "fair_prob_side": 0.5
+   },
+   "verified_ev": -13.0,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "LG 12/3 정관장 7연승 저지 · 가스공사 3연패 · 유기상(발목) 출전시간 제한 변수"
+  },
+  {
+   "game_no": "7387",
+   "sport": "농구",
+   "league": "KBL",
+   "matchup": "창원 LG vs 대구 한국가스공사 (LG -3.5)",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "single_eligible": true,
+   "market": "핸디캡",
+   "pick": "패",
+   "filter_reason": "패 EV -13.0% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 1.88 / 프로토 1.74 · 공정 50.0%",
+   "betman_odds": {
+    "market": "핸디캡",
+    "line": "LG -3.5",
+    "home": 1.74,
+    "away": 1.74
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 가운데값",
+    "line": "LG -3.5",
+    "fair_prob_side": 0.5
+   },
+   "verified_ev": -13.0,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "LG 12/3 정관장 7연승 저지 · 가스공사 3연패 · 유기상(발목) 출전시간 제한 변수"
+  },
+  {
+   "game_no": "7388",
+   "sport": "농구",
+   "league": "KBL",
+   "matchup": "창원 LG vs 대구 한국가스공사 U/O 164.5",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "single_eligible": true,
+   "market": "언더오버",
+   "pick": "오버",
+   "filter_reason": "오버 EV -20.3% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 1.98 / 프로토 1.72 · 공정 46.3%",
+   "betman_odds": {
+    "market": "언더오버 164.5",
+    "under": 1.76,
+    "over": 1.72
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 가운데값",
+    "line": "164.5",
+    "fair_prob_under": 0.5366
+   },
+   "verified_ev": -20.3,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "LG 12/3 정관장 7연승 저지 · 가스공사 3연패 · 유기상(발목) 출전시간 제한 변수"
+  },
+  {
+   "game_no": "7388",
+   "sport": "농구",
+   "league": "KBL",
+   "matchup": "창원 LG vs 대구 한국가스공사 U/O 164.5",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "single_eligible": true,
+   "market": "언더오버",
+   "pick": "언더",
+   "filter_reason": "언더 EV -5.6% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 1.71 / 프로토 1.76 · 공정 53.7%",
+   "betman_odds": {
+    "market": "언더오버 164.5",
+    "under": 1.76,
+    "over": 1.72
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 가운데값",
+    "line": "164.5",
+    "fair_prob_under": 0.5366
+   },
+   "verified_ev": -5.6,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "LG 12/3 정관장 7연승 저지 · 가스공사 3연패 · 유기상(발목) 출전시간 제한 변수"
+  },
+  {
+   "game_no": "7420",
+   "sport": "농구",
+   "league": "KBL",
+   "matchup": "원주 DB vs 서울 SK",
+   "start_time": "2026-12-05T16:30:00+09:00",
+   "deadline": "2026-12-05T16:30:00+09:00",
+   "single_eligible": true,
+   "market": "승패",
+   "pick": "패",
+   "filter_reason": "패 EV -16.5% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 2.32 / 프로토 2.07 · 공정 40.4%",
+   "betman_odds": {
+    "market": "승패",
+    "home": 1.5,
+    "away": 2.07
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 7북+ 가운데값",
+    "fair_prob_home": 0.5964,
+    "fair_prob_away": 0.4036
+   },
+   "verified_ev": -16.5,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "SK 오재현·안영준 부상 여파 + 12/3 연장 혈투 · DB 17일 휴식 · 해외는 SK 쪽으로 이동"
+  },
+  {
+   "game_no": "7420",
+   "sport": "농구",
+   "league": "KBL",
+   "matchup": "원주 DB vs 서울 SK",
+   "start_time": "2026-12-05T16:30:00+09:00",
+   "deadline": "2026-12-05T16:30:00+09:00",
+   "single_eligible": true,
+   "market": "승패",
+   "pick": "승",
+   "filter_reason": "승 EV -10.5% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 1.57 / 프로토 1.50 · 공정 59.6%",
+   "betman_odds": {
+    "market": "승패",
+    "home": 1.5,
+    "away": 2.07
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 7북+ 가운데값",
+    "fair_prob_home": 0.5964,
+    "fair_prob_away": 0.4036
+   },
+   "verified_ev": -10.5,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "SK 오재현·안영준 부상 여파 + 12/3 연장 혈투 · DB 17일 휴식 · 해외는 SK 쪽으로 이동"
+  },
+  {
+   "game_no": "7422",
+   "sport": "농구",
+   "league": "KBL",
+   "matchup": "원주 DB vs 서울 SK (DB -2.5)",
+   "start_time": "2026-12-05T16:30:00+09:00",
+   "deadline": "2026-12-05T16:30:00+09:00",
+   "single_eligible": true,
+   "market": "핸디캡",
+   "pick": "패",
+   "filter_reason": "패 EV -18.4% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 2.01 / 프로토 1.78 · 공정 45.8%",
+   "betman_odds": {
+    "market": "핸디캡",
+    "line": "DB -2.5",
+    "home": 1.7,
+    "away": 1.78
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 가운데값",
+    "line": "DB -2.5",
+    "fair_prob_side": 0.4582
+   },
+   "verified_ev": -18.4,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "SK 오재현·안영준 부상 여파 + 12/3 연장 혈투 · DB 17일 휴식 · 해외는 SK 쪽으로 이동"
+  },
+  {
+   "game_no": "7422",
+   "sport": "농구",
+   "league": "KBL",
+   "matchup": "원주 DB vs 서울 SK (DB -2.5)",
+   "start_time": "2026-12-05T16:30:00+09:00",
+   "deadline": "2026-12-05T16:30:00+09:00",
+   "single_eligible": true,
+   "market": "핸디캡",
+   "pick": "승",
+   "filter_reason": "승 EV -7.9% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 1.70 / 프로토 1.70 · 공정 54.2%",
+   "betman_odds": {
+    "market": "핸디캡",
+    "line": "DB -2.5",
+    "home": 1.7,
+    "away": 1.78
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 가운데값",
+    "line": "DB -2.5",
+    "fair_prob_side": 0.5418
+   },
+   "verified_ev": -7.9,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "SK 오재현·안영준 부상 여파 + 12/3 연장 혈투 · DB 17일 휴식 · 해외는 SK 쪽으로 이동"
+  },
+  {
+   "game_no": "7423",
+   "sport": "농구",
+   "league": "KBL",
+   "matchup": "원주 DB vs 서울 SK U/O 170.5",
+   "start_time": "2026-12-05T16:30:00+09:00",
+   "deadline": "2026-12-05T16:30:00+09:00",
+   "single_eligible": true,
+   "market": "언더오버",
+   "pick": "오버",
+   "filter_reason": "오버 EV -18.4% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 1.95 / 프로토 1.73 · 공정 47.2%",
+   "betman_odds": {
+    "market": "언더오버 170.5",
     "under": 1.75,
     "over": 1.73
    },
    "overseas_odds": {
-    "source": "Covers 9북 컨센서스",
-    "line": "214.5",
-    "fair_prob_under": 0.574
+    "source": "픽스티비 해외 가운데값",
+    "line": "170.5",
+    "fair_prob_under": 0.5285
    },
-   "line_diff": 3.0,
-   "line_direction": "베트맨이 3.0점 높음(언더 유리)",
-   "verified_ev": 0.0,
+   "verified_ev": -18.4,
    "tier": "Pass",
-   "price_checked_at": "2026-12-02T09:00:00+09:00"
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "SK 오재현·안영준 부상 여파 + 12/3 연장 혈투 · DB 17일 휴식 · 해외는 SK 쪽으로 이동"
   },
   {
-   "game_no": "6994",
+   "game_no": "7423",
    "sport": "농구",
-   "league": "NBA",
-   "matchup": "필라델피아 vs 멤피스 (-4.5)",
-   "start_time": "2026-12-02T09:00:00+09:00",
-   "deadline": "2026-12-02T09:00:00+09:00",
-   "single_eligible": false,
-   "filter_reason": "총득점 언더 2.5점 괴리 · 조합 전용",
-   "trend_note": "베트맨 228.5 vs Covers 226.0 · 오픈 228.0",
+   "league": "KBL",
+   "matchup": "원주 DB vs 서울 SK U/O 170.5",
+   "start_time": "2026-12-05T16:30:00+09:00",
+   "deadline": "2026-12-05T16:30:00+09:00",
+   "single_eligible": true,
+   "market": "언더오버",
+   "pick": "언더",
+   "filter_reason": "언더 EV -7.5% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 1.74 / 프로토 1.75 · 공정 52.8%",
    "betman_odds": {
-    "market": "언더오버 228.5",
-    "under": 1.71,
-    "over": 1.77
+    "market": "언더오버 170.5",
+    "under": 1.75,
+    "over": 1.73
    },
    "overseas_odds": {
-    "source": "Covers 9북 컨센서스",
-    "line": "226.0",
-    "fair_prob_under": 0.551
+    "source": "픽스티비 해외 가운데값",
+    "line": "170.5",
+    "fair_prob_under": 0.5285
    },
-   "line_diff": 2.5,
-   "line_direction": "베트맨이 2.5점 높음(언더 유리)",
-   "verified_ev": -5.8,
+   "verified_ev": -7.5,
    "tier": "Pass",
-   "price_checked_at": "2026-12-02T09:00:00+09:00"
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "SK 오재현·안영준 부상 여파 + 12/3 연장 혈투 · DB 17일 휴식 · 해외는 SK 쪽으로 이동"
   },
   {
-   "game_no": "6997",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "마이애미 vs 애틀랜타 (-3.5)",
-   "start_time": "2026-12-02T09:30:00+09:00",
-   "deadline": "2026-12-02T09:30:00+09:00",
-   "single_eligible": false,
-   "filter_reason": "핸디 1.0점 괴리(애틀랜타) · 조합 전용 · 지아니스 DTD",
-   "trend_note": "베트맨 -3.5 vs Covers -2.5",
+   "game_no": "7395",
+   "sport": "배구",
+   "league": "KOVO 남자",
+   "matchup": "우리카드 vs OK저축은행",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "single_eligible": true,
+   "market": "승패",
+   "pick": "패",
+   "filter_reason": "패 EV -13.5% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 2.06 / 프로토 1.92 · 공정 45.1%",
    "betman_odds": {
-    "market": "핸디캡 -3.5",
-    "home": 1.78,
-    "away": 1.7
+    "market": "승패",
+    "home": 1.59,
+    "away": 1.92
    },
    "overseas_odds": {
-    "source": "Covers 9북 컨센서스",
-    "line": "-2.5",
-    "fair_prob_away": 0.525
+    "source": "픽스티비 해외 7북+ 가운데값",
+    "fair_prob_home": 0.5493,
+    "fair_prob_away": 0.4507
    },
-   "line_diff": 1.0,
-   "line_direction": "베트맨이 1.0점 높음(애틀랜타 유리)",
-   "verified_ev": -9.1,
+   "verified_ev": -13.5,
    "tier": "Pass",
-   "price_checked_at": "2026-12-02T09:00:00+09:00"
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "세트핸디·U/O 모두 해외 열위"
   },
   {
-   "game_no": "7005",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "휴스턴 vs 토론토 (-6.5)",
-   "start_time": "2026-12-02T10:30:00+09:00",
-   "deadline": "2026-12-02T10:30:00+09:00",
-   "single_eligible": false,
-   "filter_reason": "핸디 1.0점 괴리(토론토) · 조합 전용",
-   "trend_note": "베트맨 -6.5 vs Covers -5.5",
+   "game_no": "7395",
+   "sport": "배구",
+   "league": "KOVO 남자",
+   "matchup": "우리카드 vs OK저축은행",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "single_eligible": true,
+   "market": "승패",
+   "pick": "승",
+   "filter_reason": "승 EV -12.7% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 1.69 / 프로토 1.59 · 공정 54.9%",
    "betman_odds": {
-    "market": "핸디캡 -6.5",
-    "home": 1.71,
-    "away": 1.77
+    "market": "승패",
+    "home": 1.59,
+    "away": 1.92
    },
    "overseas_odds": {
-    "source": "Covers 9북 컨센서스",
-    "line": "-5.5",
-    "fair_prob_away": 0.525
+    "source": "픽스티비 해외 7북+ 가운데값",
+    "fair_prob_home": 0.5493,
+    "fair_prob_away": 0.4507
    },
-   "line_diff": 1.0,
-   "line_direction": "베트맨이 1.0점 높음(토론토 유리)",
-   "verified_ev": -6.2,
+   "verified_ev": -12.7,
    "tier": "Pass",
-   "price_checked_at": "2026-12-02T09:00:00+09:00"
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "세트핸디·U/O 모두 해외 열위"
   },
   {
-   "game_no": "7002",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "시카고 vs 뉴욕 (+7.5)",
-   "start_time": "2026-12-02T10:00:00+09:00",
-   "deadline": "2026-12-02T10:00:00+09:00",
-   "single_eligible": false,
-   "filter_reason": "총득점 언더 1.0점 괴리 · 핸디는 1.0점 불리",
-   "trend_note": "베트맨 221.5 vs Covers 220.5 · 핸디 +7.5 대 -8.5",
+   "game_no": "7396",
+   "sport": "배구",
+   "league": "KOVO 남자",
+   "matchup": "우리카드 vs OK저축은행 (우리카드 -1.5세트)",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "single_eligible": true,
+   "market": "핸디캡",
+   "pick": "패",
+   "filter_reason": "패 EV -14.7% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 1.50 / 프로토 1.38 · 공정 61.8%",
    "betman_odds": {
-    "market": "언더오버 221.5",
-    "under": 1.72,
-    "over": 1.76
+    "market": "핸디캡",
+    "line": "우리카드 -1.5세트",
+    "home": 2.35,
+    "away": 1.38
    },
    "overseas_odds": {
-    "source": "Covers 9북 컨센서스",
-    "line": "220.5",
-    "fair_prob_under": 0.525
+    "source": "픽스티비 해외 가운데값",
+    "line": "우리카드 -1.5세트",
+    "fair_prob_side": 0.6183
    },
-   "line_diff": 1.0,
-   "line_direction": "베트맨이 1.0점 높음(언더 유리)",
+   "verified_ev": -14.7,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "세트핸디·U/O 모두 해외 열위"
+  },
+  {
+   "game_no": "7396",
+   "sport": "배구",
+   "league": "KOVO 남자",
+   "matchup": "우리카드 vs OK저축은행 (우리카드 -1.5세트)",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "single_eligible": true,
+   "market": "핸디캡",
+   "pick": "승",
+   "filter_reason": "승 EV -10.3% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 2.43 / 프로토 2.35 · 공정 38.2%",
+   "betman_odds": {
+    "market": "핸디캡",
+    "line": "우리카드 -1.5세트",
+    "home": 2.35,
+    "away": 1.38
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 가운데값",
+    "line": "우리카드 -1.5세트",
+    "fair_prob_side": 0.3817
+   },
+   "verified_ev": -10.3,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "세트핸디·U/O 모두 해외 열위"
+  },
+  {
+   "game_no": "7397",
+   "sport": "배구",
+   "league": "KOVO 남자",
+   "matchup": "우리카드 vs OK저축은행 U/O 186.5",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "single_eligible": true,
+   "market": "언더오버",
+   "pick": "오버",
+   "filter_reason": "오버 EV -13.2% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 1.85 / 프로토 1.74 · 공정 49.9%",
+   "betman_odds": {
+    "market": "언더오버 186.5",
+    "under": 1.74,
+    "over": 1.74
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 가운데값",
+    "line": "186.5",
+    "fair_prob_under": 0.5014
+   },
+   "verified_ev": -13.2,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "세트핸디·U/O 모두 해외 열위"
+  },
+  {
+   "game_no": "7397",
+   "sport": "배구",
+   "league": "KOVO 남자",
+   "matchup": "우리카드 vs OK저축은행 U/O 186.5",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "single_eligible": true,
+   "market": "언더오버",
+   "pick": "언더",
+   "filter_reason": "언더 EV -12.8% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 1.84 / 프로토 1.74 · 공정 50.1%",
+   "betman_odds": {
+    "market": "언더오버 186.5",
+    "under": 1.74,
+    "over": 1.74
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 가운데값",
+    "line": "186.5",
+    "fair_prob_under": 0.5014
+   },
+   "verified_ev": -12.8,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "세트핸디·U/O 모두 해외 열위"
+  },
+  {
+   "game_no": "7412",
+   "sport": "배구",
+   "league": "KOVO 여자",
+   "matchup": "정관장 vs 현대건설",
+   "start_time": "2026-12-05T16:00:00+09:00",
+   "deadline": "2026-12-05T16:00:00+09:00",
+   "single_eligible": true,
+   "market": "승패",
+   "pick": "승",
+   "filter_reason": "승 EV -15.4% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 1.89 / 프로토 1.73 · 공정 48.9%",
+   "betman_odds": {
+    "market": "승패",
+    "home": 1.73,
+    "away": 1.75
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 7북+ 가운데값",
+    "fair_prob_home": 0.4892,
+    "fair_prob_away": 0.5108
+   },
+   "verified_ev": -15.4,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "해외 U/O 미확보 · 세트핸디 우리 원정 1.36 vs 해외 1.38"
+  },
+  {
+   "game_no": "7412",
+   "sport": "배구",
+   "league": "KOVO 여자",
+   "matchup": "정관장 vs 현대건설",
+   "start_time": "2026-12-05T16:00:00+09:00",
+   "deadline": "2026-12-05T16:00:00+09:00",
+   "single_eligible": true,
+   "market": "승패",
+   "pick": "패",
+   "filter_reason": "패 EV -10.6% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 1.81 / 프로토 1.75 · 공정 51.1%",
+   "betman_odds": {
+    "market": "승패",
+    "home": 1.73,
+    "away": 1.75
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 7북+ 가운데값",
+    "fair_prob_home": 0.4892,
+    "fair_prob_away": 0.5108
+   },
+   "verified_ev": -10.6,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "해외 U/O 미확보 · 세트핸디 우리 원정 1.36 vs 해외 1.38"
+  },
+  {
+   "game_no": "7413",
+   "sport": "배구",
+   "league": "KOVO 여자",
+   "matchup": "정관장 vs 현대건설 (정관장 -1.5세트)",
+   "start_time": "2026-12-05T16:00:00+09:00",
+   "deadline": "2026-12-05T16:00:00+09:00",
+   "single_eligible": true,
+   "market": "핸디캡",
+   "pick": "승",
+   "filter_reason": "승 EV -19.1% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 2.73 / 프로토 2.41 · 공정 33.6%",
+   "betman_odds": {
+    "market": "핸디캡",
+    "line": "정관장 -1.5세트",
+    "home": 2.41,
+    "away": 1.36
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 가운데값",
+    "line": "정관장 -1.5세트",
+    "fair_prob_side": 0.3358
+   },
+   "verified_ev": -19.1,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "해외 U/O 미확보 · 세트핸디 우리 원정 1.36 vs 해외 1.38"
+  },
+  {
+   "game_no": "7413",
+   "sport": "배구",
+   "league": "KOVO 여자",
+   "matchup": "정관장 vs 현대건설 (정관장 -1.5세트)",
+   "start_time": "2026-12-05T16:00:00+09:00",
+   "deadline": "2026-12-05T16:00:00+09:00",
+   "single_eligible": true,
+   "market": "핸디캡",
+   "pick": "패",
+   "filter_reason": "패 EV -9.7% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 1.38 / 프로토 1.36 · 공정 66.4%",
+   "betman_odds": {
+    "market": "핸디캡",
+    "line": "정관장 -1.5세트",
+    "home": 2.41,
+    "away": 1.36
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 가운데값",
+    "line": "정관장 -1.5세트",
+    "fair_prob_side": 0.6642
+   },
    "verified_ev": -9.7,
    "tier": "Pass",
-   "price_checked_at": "2026-12-02T09:00:00+09:00"
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "해외 U/O 미확보 · 세트핸디 우리 원정 1.36 vs 해외 1.38"
   },
   {
-   "game_no": "7010",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "피닉스 vs LA클리퍼스 (-6.5)",
-   "start_time": "2026-12-02T11:00:00+09:00",
-   "deadline": "2026-12-02T11:00:00+09:00",
-   "single_eligible": false,
-   "filter_reason": "총득점 오버 1.0점 괴리 · 조합 전용",
-   "trend_note": "베트맨 221.5 vs Covers 222.5",
-   "betman_odds": {
-    "market": "언더오버 221.5",
-    "under": 1.77,
-    "over": 1.71
-   },
-   "overseas_odds": {
-    "source": "Covers 9북 컨센서스",
-    "line": "222.5",
-    "fair_prob_over": 0.525
-   },
-   "line_diff": 1.0,
-   "line_direction": "베트맨이 1.0점 낮음(오버 유리)",
-   "verified_ev": -10.0,
-   "tier": "Pass",
-   "price_checked_at": "2026-12-02T09:00:00+09:00"
-  },
-  {
-   "game_no": "7014",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "골든스테이트 vs 유타 (-4.5)",
-   "start_time": "2026-12-02T12:00:00+09:00",
-   "deadline": "2026-12-02T12:00:00+09:00",
+   "game_no": "7414",
+   "sport": "배구",
+   "league": "KOVO 여자",
+   "matchup": "정관장 vs 현대건설 U/O 184.5",
+   "start_time": "2026-12-05T16:00:00+09:00",
+   "deadline": "2026-12-05T16:00:00+09:00",
    "single_eligible": true,
-   "filter_reason": "한경기 가능 · 총득점 0.5점·핸디 동일 → 가격만 남음",
-   "trend_note": "베트맨 216.5 vs Covers 216.0 · 핸디 -4.5 동일",
+   "market": "언더오버",
+   "pick": "언더",
+   "filter_reason": "해외 기준선 미확보 — 판정 보류",
+   "trend_note": "프로토 1.74 · 해외 U/O 미확보",
    "betman_odds": {
-    "market": "언더오버 216.5",
-    "under": 1.71,
-    "over": 1.77
+    "market": "언더오버 184.5",
+    "under": 1.74,
+    "over": 1.74
    },
    "overseas_odds": {
-    "source": "Covers 9북 컨센서스",
-    "line": "216.0",
-    "fair_prob_under": 0.512
+    "source": "픽스티비 해외 가운데값",
+    "line": "184.5",
+    "fair_prob_under": null
    },
-   "line_diff": 0.5,
-   "line_direction": "베트맨이 0.5점 높음",
-   "verified_ev": -12.4,
-   "tier": "Pass",
-   "price_checked_at": "2026-12-02T09:00:00+09:00"
-  },
-  {
-   "game_no": "7018",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "포틀랜드 vs 미네소타 (-2.5)",
-   "start_time": "2026-12-02T13:00:00+09:00",
-   "deadline": "2026-12-02T13:00:00+09:00",
-   "single_eligible": true,
-   "filter_reason": "한경기 가능 · 라인 동일(0점) → EV 순수 마이너스",
-   "trend_note": "베트맨 217.5 vs Covers 217.5 · 핸디 -2.5 동일",
-   "betman_odds": {
-    "market": "언더오버 217.5",
-    "under": 1.71,
-    "over": 1.77
-   },
-   "overseas_odds": {
-    "source": "Covers 9북 컨센서스",
-    "line": "217.5",
-    "fair_prob_under": 0.5
-   },
-   "line_diff": 0.0,
-   "line_direction": "동일 라인",
-   "verified_ev": -14.5,
-   "tier": "Pass",
-   "price_checked_at": "2026-12-02T09:00:00+09:00"
-  },
-  {
-   "game_no": "7032",
-   "sport": "축구",
-   "league": "K리그2",
-   "matchup": "서울 이랜드 vs 부산 아이파크",
-   "start_time": "2026-12-02T19:00:00+09:00",
-   "deadline": "2026-12-02T19:00:00+09:00",
-   "single_eligible": true,
-   "filter_reason": "승무패 3지선다 · 해외 평균 대비 홈 -14.5%",
-   "trend_note": "OddsPortal 평균 1.76/3.80/4.20 vs 베트맨 1.61/3.75/3.65",
-   "betman_odds": {
-    "market": "승무패",
-    "home": 1.61,
-    "draw": 3.75,
-    "away": 3.65
-   },
-   "overseas_odds": {
-    "source": "OddsPortal(다중북 평균)",
-    "line": "1X2",
-    "fair_prob_home": 0.531
-   },
-   "line_diff": 0.0,
-   "line_direction": "동일 시장",
-   "verified_ev": -14.5,
-   "tier": "Pass",
-   "price_checked_at": "2026-12-02T09:00:00+09:00"
-  },
-  {
-   "game_no": "7036",
-   "sport": "축구",
-   "league": "K리그2",
-   "matchup": "대구FC vs 화성FC",
-   "start_time": "2026-12-02T19:00:00+09:00",
-   "deadline": "2026-12-02T19:00:00+09:00",
-   "single_eligible": true,
-   "filter_reason": "승무패 3지선다 · 해외 평균 대비 홈 -12.4%",
-   "trend_note": "OddsPortal 평균 1.80/3.95/4.10 vs 베트맨 1.66/3.55/3.60",
-   "betman_odds": {
-    "market": "승무패",
-    "home": 1.66,
-    "draw": 3.55,
-    "away": 3.6
-   },
-   "overseas_odds": {
-    "source": "OddsPortal(다중북 평균)",
-    "line": "1X2",
-    "fair_prob_home": 0.528
-   },
-   "line_diff": 0.0,
-   "line_direction": "동일 시장",
-   "verified_ev": -12.4,
-   "tier": "Pass",
-   "price_checked_at": "2026-12-02T09:00:00+09:00"
-  },
-  {
-   "game_no": "7028",
-   "sport": "축구",
-   "league": "AFC 챔피언스리그 엘리트",
-   "matchup": "전북 현대 vs 감바 오사카",
-   "start_time": "2026-12-02T19:00:00+09:00",
-   "deadline": "2026-12-02T19:00:00+09:00",
-   "single_eligible": true,
-   "filter_reason": "승무패 3지선다 · 베트맨이 전북에 과도하게 짧음",
-   "trend_note": "12-01 실측 Pinnacle 2.34/3.64/2.78 · best 2.45 (12-02 재조회 미실시)",
-   "betman_odds": {
-    "market": "승무패",
-    "home": 2.02,
-    "draw": 3.35,
-    "away": 2.7
-   },
-   "overseas_odds": {
-    "source": "Pinnacle(12-01)",
-    "line": "2.34",
-    "fair_prob_home": 0.402
-   },
-   "line_diff": 0.0,
-   "line_direction": "동일 시장",
-   "verified_ev": -18.8,
-   "tier": "Pass",
-   "price_checked_at": "2026-12-02T09:00:00+09:00"
-  },
-  {
-   "game_no": "7040",
-   "sport": "농구",
-   "league": "WKBL",
-   "matchup": "하나은행 vs BNK 썸",
-   "start_time": "2026-12-02T19:00:00+09:00",
-   "deadline": "2026-12-02T19:00:00+09:00",
-   "single_eligible": true,
-   "filter_reason": "한경기 가능 · 해외 라인 미확보(국내 리그)",
-   "trend_note": "베트맨 2.27/1.41 · 핸디 +3.5 양쪽 1.74 · 총득점 137.5",
-   "betman_odds": {
-    "market": "승패",
-    "home": 2.27,
-    "away": 1.41
-   },
-   "overseas_odds": {
-    "source": "미확보",
-    "line": "-",
-    "fair_prob_home": null
-   },
-   "line_diff": 0.0,
-   "line_direction": "비교 불가",
    "verified_ev": null,
    "tier": "Pass",
-   "price_checked_at": "2026-12-02T09:00:00+09:00"
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "해외 U/O 미확보 · 세트핸디 우리 원정 1.36 vs 해외 1.38"
   },
   {
-   "game_no": "7004",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "휴스턴 vs 토론토 (-6.5)",
-   "start_time": "2026-12-02T10:30:00+09:00",
-   "deadline": "2026-12-02T10:30:00+09:00",
-   "single_eligible": false,
-   "filter_reason": "역배 후보 · 토론토 승 2.76 (핵심 2명 아웃)",
-   "trend_note": "Covers 픽 비율 HOU 71% / TOR 29% · 베트맨 1.27/2.76",
+   "game_no": "7414",
+   "sport": "배구",
+   "league": "KOVO 여자",
+   "matchup": "정관장 vs 현대건설 U/O 184.5",
+   "start_time": "2026-12-05T16:00:00+09:00",
+   "deadline": "2026-12-05T16:00:00+09:00",
+   "single_eligible": true,
+   "market": "언더오버",
+   "pick": "오버",
+   "filter_reason": "해외 기준선 미확보 — 판정 보류",
+   "trend_note": "프로토 1.74 · 해외 U/O 미확보",
    "betman_odds": {
-    "market": "승패",
-    "home": 1.27,
-    "away": 2.76
+    "market": "언더오버 184.5",
+    "under": 1.74,
+    "over": 1.74
    },
    "overseas_odds": {
-    "source": "Covers 컨센서스",
-    "line": "ML",
-    "fair_prob_away": 0.29
+    "source": "픽스티비 해외 가운데값",
+    "line": "184.5",
+    "fair_prob_under": null
    },
-   "line_diff": 0.0,
-   "line_direction": "라인 아님 — 가격",
-   "verified_ev": -20.0,
+   "verified_ev": null,
    "tier": "Pass",
-   "price_checked_at": "2026-12-02T09:00:00+09:00"
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "해외 U/O 미확보 · 세트핸디 우리 원정 1.36 vs 해외 1.38"
+  },
+  {
+   "game_no": "7390",
+   "sport": "농구",
+   "league": "WKBL",
+   "matchup": "신한은행 vs BNK 썸",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "single_eligible": true,
+   "market": "승패",
+   "pick": "패",
+   "filter_reason": "패 EV -17.2% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 1.55 / 프로토 1.37 · 공정 60.5%",
+   "betman_odds": {
+    "market": "승패",
+    "home": 2.38,
+    "away": 1.37
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 7북+ 가운데값",
+    "fair_prob_home": 0.3954,
+    "fair_prob_away": 0.6046
+   },
+   "verified_ev": -17.2,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "신한 2연패(직전 우리은행전 51득점) · BNK 3연승 · 해외는 신한 승 1.98→2.37로 상승"
+  },
+  {
+   "game_no": "7390",
+   "sport": "농구",
+   "league": "WKBL",
+   "matchup": "신한은행 vs BNK 썸",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "single_eligible": true,
+   "market": "승패",
+   "pick": "승",
+   "filter_reason": "승 EV -5.9% — 역배 컷(-10%) 통과하나 모델 근거 반대(BNK 3연승·신한 2연패·직전 51득점) → 기각",
+   "trend_note": "해외 2.37 / 프로토 2.38 · 공정 39.5%",
+   "betman_odds": {
+    "market": "승패",
+    "home": 2.38,
+    "away": 1.37
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 7북+ 가운데값",
+    "fair_prob_home": 0.3954,
+    "fair_prob_away": 0.6046
+   },
+   "verified_ev": -5.9,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "신한 2연패(직전 우리은행전 51득점) · BNK 3연승 · 해외는 신한 승 1.98→2.37로 상승",
+   "recommend": false
+  },
+  {
+   "game_no": "7392",
+   "sport": "농구",
+   "league": "WKBL",
+   "matchup": "신한은행 vs BNK 썸 (신한은행 +3.5)",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "single_eligible": true,
+   "market": "핸디캡",
+   "pick": "패",
+   "filter_reason": "패 EV -15.8% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 1.86 / 프로토 1.68 · 공정 50.1%",
+   "betman_odds": {
+    "market": "핸디캡",
+    "line": "신한은행 +3.5",
+    "home": 1.8,
+    "away": 1.68
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 가운데값",
+    "line": "신한은행 +3.5",
+    "fair_prob_side": 0.5013
+   },
+   "verified_ev": -15.8,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "신한 2연패(직전 우리은행전 51득점) · BNK 3연승 · 해외는 신한 승 1.98→2.37로 상승"
+  },
+  {
+   "game_no": "7392",
+   "sport": "농구",
+   "league": "WKBL",
+   "matchup": "신한은행 vs BNK 썸 (신한은행 +3.5)",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "single_eligible": true,
+   "market": "핸디캡",
+   "pick": "승",
+   "filter_reason": "승 EV -10.2% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 1.87 / 프로토 1.80 · 공정 49.9%",
+   "betman_odds": {
+    "market": "핸디캡",
+    "line": "신한은행 +3.5",
+    "home": 1.8,
+    "away": 1.68
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 가운데값",
+    "line": "신한은행 +3.5",
+    "fair_prob_side": 0.4987
+   },
+   "verified_ev": -10.2,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "신한 2연패(직전 우리은행전 51득점) · BNK 3연승 · 해외는 신한 승 1.98→2.37로 상승"
+  },
+  {
+   "game_no": "7393",
+   "sport": "농구",
+   "league": "WKBL",
+   "matchup": "신한은행 vs BNK 썸 U/O 133.5",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "single_eligible": true,
+   "market": "언더오버",
+   "pick": "오버",
+   "filter_reason": "오버 EV -17.5% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 1.93 / 프로토 1.72 · 공정 48.0%",
+   "betman_odds": {
+    "market": "언더오버 133.5",
+    "under": 1.76,
+    "over": 1.72
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 가운데값",
+    "line": "133.5",
+    "fair_prob_under": 0.5202
+   },
+   "verified_ev": -17.5,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "신한 2연패(직전 우리은행전 51득점) · BNK 3연승 · 해외는 신한 승 1.98→2.37로 상승"
+  },
+  {
+   "game_no": "7393",
+   "sport": "농구",
+   "league": "WKBL",
+   "matchup": "신한은행 vs BNK 썸 U/O 133.5",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "single_eligible": true,
+   "market": "언더오버",
+   "pick": "언더",
+   "filter_reason": "언더 EV -8.4% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 1.78 / 프로토 1.76 · 공정 52.0%",
+   "betman_odds": {
+    "market": "언더오버 133.5",
+    "under": 1.76,
+    "over": 1.72
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 가운데값",
+    "line": "133.5",
+    "fair_prob_under": 0.5202
+   },
+   "verified_ev": -8.4,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "신한 2연패(직전 우리은행전 51득점) · BNK 3연승 · 해외는 신한 승 1.98→2.37로 상승"
+  },
+  {
+   "game_no": "7407",
+   "sport": "농구",
+   "league": "WKBL",
+   "matchup": "KB 스타즈 vs 하나은행",
+   "start_time": "2026-12-05T16:00:00+09:00",
+   "deadline": "2026-12-05T16:00:00+09:00",
+   "single_eligible": true,
+   "market": "승패",
+   "pick": "패",
+   "filter_reason": "패 EV -17.1% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 3.74 / 프로토 3.31 · 공정 25.1%",
+   "betman_odds": {
+    "market": "승패",
+    "home": 1.18,
+    "away": 3.31
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 7북+ 가운데값",
+    "fair_prob_home": 0.7495,
+    "fair_prob_away": 0.2505
+   },
+   "verified_ev": -17.1,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "KB 3연승 · 하나은행 원정 1승4패 · KB 핸디 -7.5는 해외 -8.5와 1점 차"
+  },
+  {
+   "game_no": "7407",
+   "sport": "농구",
+   "league": "WKBL",
+   "matchup": "KB 스타즈 vs 하나은행",
+   "start_time": "2026-12-05T16:00:00+09:00",
+   "deadline": "2026-12-05T16:00:00+09:00",
+   "single_eligible": true,
+   "market": "승패",
+   "pick": "승",
+   "filter_reason": "승 EV -11.6% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 1.25 / 프로토 1.18 · 공정 74.9%",
+   "betman_odds": {
+    "market": "승패",
+    "home": 1.18,
+    "away": 3.31
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 7북+ 가운데값",
+    "fair_prob_home": 0.7495,
+    "fair_prob_away": 0.2505
+   },
+   "verified_ev": -11.6,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "KB 3연승 · 하나은행 원정 1승4패 · KB 핸디 -7.5는 해외 -8.5와 1점 차"
+  },
+  {
+   "game_no": "7409",
+   "sport": "농구",
+   "league": "WKBL",
+   "matchup": "KB 스타즈 vs 하나은행 (KB -7.5)",
+   "start_time": "2026-12-05T16:00:00+09:00",
+   "deadline": "2026-12-05T16:00:00+09:00",
+   "single_eligible": true,
+   "market": "핸디캡",
+   "pick": "패",
+   "filter_reason": "패 EV -19.6% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 1.96 / 프로토 1.71 · 공정 47.0%",
+   "betman_odds": {
+    "market": "핸디캡",
+    "line": "KB -7.5",
+    "home": 1.77,
+    "away": 1.71
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 가운데값",
+    "line": "KB -7.5",
+    "fair_prob_side": 0.4703
+   },
+   "verified_ev": -19.6,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "KB 3연승 · 하나은행 원정 1승4패 · KB 핸디 -7.5는 해외 -8.5와 1점 차"
+  },
+  {
+   "game_no": "7409",
+   "sport": "농구",
+   "league": "WKBL",
+   "matchup": "KB 스타즈 vs 하나은행 (KB -7.5)",
+   "start_time": "2026-12-05T16:00:00+09:00",
+   "deadline": "2026-12-05T16:00:00+09:00",
+   "single_eligible": true,
+   "market": "핸디캡",
+   "pick": "승",
+   "filter_reason": "승 EV -6.2% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 1.74 / 프로토 1.77 · 공정 53.0%",
+   "betman_odds": {
+    "market": "핸디캡",
+    "line": "KB -7.5",
+    "home": 1.77,
+    "away": 1.71
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 가운데값",
+    "line": "KB -7.5",
+    "fair_prob_side": 0.5297
+   },
+   "verified_ev": -6.2,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "KB 3연승 · 하나은행 원정 1승4패 · KB 핸디 -7.5는 해외 -8.5와 1점 차"
+  },
+  {
+   "game_no": "7410",
+   "sport": "농구",
+   "league": "WKBL",
+   "matchup": "KB 스타즈 vs 하나은행 U/O 136.5",
+   "start_time": "2026-12-05T16:00:00+09:00",
+   "deadline": "2026-12-05T16:00:00+09:00",
+   "single_eligible": true,
+   "market": "언더오버",
+   "pick": "오버",
+   "filter_reason": "오버 EV -14.5% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 1.88 / 프로토 1.72 · 공정 49.7%",
+   "betman_odds": {
+    "market": "언더오버 136.5",
+    "under": 1.76,
+    "over": 1.72
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 가운데값",
+    "line": "136.5",
+    "fair_prob_under": 0.5027
+   },
+   "verified_ev": -14.5,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "KB 3연승 · 하나은행 원정 1승4패 · KB 핸디 -7.5는 해외 -8.5와 1점 차"
+  },
+  {
+   "game_no": "7410",
+   "sport": "농구",
+   "league": "WKBL",
+   "matchup": "KB 스타즈 vs 하나은행 U/O 136.5",
+   "start_time": "2026-12-05T16:00:00+09:00",
+   "deadline": "2026-12-05T16:00:00+09:00",
+   "single_eligible": true,
+   "market": "언더오버",
+   "pick": "언더",
+   "filter_reason": "언더 EV -11.5% — v1.6 컷(-2.0%) 미달",
+   "trend_note": "해외 1.86 / 프로토 1.76 · 공정 50.3%",
+   "betman_odds": {
+    "market": "언더오버 136.5",
+    "under": 1.76,
+    "over": 1.72
+   },
+   "overseas_odds": {
+    "source": "픽스티비 해외 가운데값",
+    "line": "136.5",
+    "fair_prob_under": 0.5027
+   },
+   "verified_ev": -11.5,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-05T12:05:00+09:00",
+   "analysis_note": "KB 3연승 · 하나은행 원정 1승4패 · KB 핸디 -7.5는 해외 -8.5와 1점 차"
   }
  ],
  "games": [
   {
-   "game_no": "6988",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "클리블랜드 vs 인디애나",
-   "start_time": "2026-12-02T09:00:00+09:00",
-   "kickoff": "2026-12-02T09:00:00+09:00",
-   "deadline": "2026-12-02T09:00:00+09:00",
-   "match_time": "12/02 09:00",
-   "single_eligible": false,
-   "odds_summary": "승패 1.64 1.85 / 핸디캡 -1.5 1.73 1.75 / 언더오버 235.5 1.71 1.77",
-   "markets": [
-    {
-     "market": "승패",
-     "home": 1.64,
-     "away": 1.85
-    },
-    {
-     "market": "핸디캡",
-     "line": "-1.5",
-     "home": 1.73,
-     "away": 1.75
-    },
-    {
-     "market": "언더오버",
-     "line": "235.5",
-     "home": 1.71,
-     "away": 1.77
-    }
-   ],
-   "note": "조합 전용 · 몰리·톰린 아웃, 할리버튼 Probable"
-  },
-  {
-   "game_no": "6992",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "필라델피아 vs 멤피스",
-   "start_time": "2026-12-02T09:00:00+09:00",
-   "kickoff": "2026-12-02T09:00:00+09:00",
-   "deadline": "2026-12-02T09:00:00+09:00",
-   "match_time": "12/02 09:00",
-   "single_eligible": false,
-   "odds_summary": "승패 1.37 2.38 / 핸디캡 -4.5 1.63 1.87 / 언더오버 228.5 1.71 1.77",
-   "markets": [
-    {
-     "market": "승패",
-     "home": 1.37,
-     "away": 2.38
-    },
-    {
-     "market": "핸디캡",
-     "line": "-4.5",
-     "home": 1.63,
-     "away": 1.87
-    },
-    {
-     "market": "언더오버",
-     "line": "228.5",
-     "home": 1.71,
-     "away": 1.77
-    }
-   ],
-   "note": "조합 전용 · 양 팀 결장 다수, 해외 총득점 226.0"
-  },
-  {
-   "game_no": "6996",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "마이애미 vs 애틀랜타",
-   "start_time": "2026-12-02T09:30:00+09:00",
-   "kickoff": "2026-12-02T09:30:00+09:00",
-   "deadline": "2026-12-02T09:30:00+09:00",
-   "match_time": "12/02 09:30",
-   "single_eligible": false,
-   "odds_summary": "승패 1.52 2.03 / 핸디캡 -3.5 1.78 1.7 / 언더오버 236.5 1.74 1.74",
-   "markets": [
-    {
-     "market": "승패",
-     "home": 1.52,
-     "away": 2.03
-    },
-    {
-     "market": "핸디캡",
-     "line": "-3.5",
-     "home": 1.78,
-     "away": 1.7
-    },
-    {
-     "market": "언더오버",
-     "line": "236.5",
-     "home": 1.74,
-     "away": 1.74
-    }
-   ],
-   "note": "조합 전용 · 지아니스 DTD"
-  },
-  {
-   "game_no": "7000",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "시카고 vs 뉴욕",
-   "start_time": "2026-12-02T10:00:00+09:00",
-   "kickoff": "2026-12-02T10:00:00+09:00",
-   "deadline": "2026-12-02T10:00:00+09:00",
-   "match_time": "12/02 10:00",
-   "single_eligible": false,
-   "odds_summary": "승패 3.16 1.2 / 핸디캡 +7.5 1.72 1.76 / 언더오버 221.5 1.72 1.76",
-   "markets": [
-    {
-     "market": "승패",
-     "home": 3.16,
-     "away": 1.2
-    },
-    {
-     "market": "핸디캡",
-     "line": "+7.5",
-     "home": 1.72,
-     "away": 1.76
-    },
-    {
-     "market": "언더오버",
-     "line": "221.5",
-     "home": 1.72,
-     "away": 1.76
-    }
-   ],
-   "note": "조합 전용 · 해외 -8.5로 베트맨이 1점 불리"
-  },
-  {
-   "game_no": "7004",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "휴스턴 vs 토론토",
-   "start_time": "2026-12-02T10:30:00+09:00",
-   "kickoff": "2026-12-02T10:30:00+09:00",
-   "deadline": "2026-12-02T10:30:00+09:00",
-   "match_time": "12/02 10:30",
-   "single_eligible": false,
-   "odds_summary": "승패 1.27 2.76 / 핸디캡 -6.5 1.71 1.77 / 언더오버 217.5 1.75 1.73",
-   "markets": [
-    {
-     "market": "승패",
-     "home": 1.27,
-     "away": 2.76
-    },
-    {
-     "market": "핸디캡",
-     "line": "-6.5",
-     "home": 1.71,
-     "away": 1.77
-    },
-    {
-     "market": "언더오버",
-     "line": "217.5",
-     "home": 1.75,
-     "away": 1.73
-    }
-   ],
-   "note": "조합 전용 · 토론토 레너드·배럿 아웃, 총득점 3.0점 괴리"
-  },
-  {
-   "game_no": "7008",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "피닉스 vs LA클리퍼스",
-   "start_time": "2026-12-02T11:00:00+09:00",
-   "kickoff": "2026-12-02T11:00:00+09:00",
-   "deadline": "2026-12-02T11:00:00+09:00",
-   "match_time": "12/02 11:00",
-   "single_eligible": false,
-   "odds_summary": "승패 1.27 2.76 / 핸디캡 -6.5 1.79 1.69 / 언더오버 221.5 1.77 1.71",
-   "markets": [
-    {
-     "market": "승패",
-     "home": 1.27,
-     "away": 2.76
-    },
-    {
-     "market": "핸디캡",
-     "line": "-6.5",
-     "home": 1.79,
-     "away": 1.69
-    },
-    {
-     "market": "언더오버",
-     "line": "221.5",
-     "home": 1.77,
-     "away": 1.71
-    }
-   ],
-   "note": "조합 전용 · 클리퍼스 원정 0-10"
-  },
-  {
-   "game_no": "7012",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "골든스테이트 vs 유타",
-   "start_time": "2026-12-02T12:00:00+09:00",
-   "kickoff": "2026-12-02T12:00:00+09:00",
-   "deadline": "2026-12-02T12:00:00+09:00",
-   "match_time": "12/02 12:00",
-   "single_eligible": true,
-   "odds_summary": "승패 1.4 2.3 / 핸디캡 -4.5 1.77 1.71 / 언더오버 216.5 1.71 1.77",
-   "markets": [
-    {
-     "market": "승패",
-     "home": 1.4,
-     "away": 2.3
-    },
-    {
-     "market": "핸디캡",
-     "line": "-4.5",
-     "home": 1.77,
-     "away": 1.71
-    },
-    {
-     "market": "언더오버",
-     "line": "216.5",
-     "home": 1.71,
-     "away": 1.77
-    }
-   ],
-   "note": "한경기 가능 · 커리·포르징기스 아웃, 마르카넨 아웃"
-  },
-  {
-   "game_no": "7016",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "포틀랜드 vs 미네소타",
-   "start_time": "2026-12-02T13:00:00+09:00",
-   "kickoff": "2026-12-02T13:00:00+09:00",
-   "deadline": "2026-12-02T13:00:00+09:00",
-   "match_time": "12/02 13:00",
-   "single_eligible": true,
-   "odds_summary": "승패 1.52 2.03 / 핸디캡 -2.5 1.72 1.76 / 언더오버 217.5 1.71 1.77",
-   "markets": [
-    {
-     "market": "승패",
-     "home": 1.52,
-     "away": 2.03
-    },
-    {
-     "market": "핸디캡",
-     "line": "-2.5",
-     "home": 1.72,
-     "away": 1.76
-    },
-    {
-     "market": "언더오버",
-     "line": "217.5",
-     "home": 1.71,
-     "away": 1.77
-    }
-   ],
-   "note": "한경기 가능 · 에드워즈·라멜로·디빈첸초 아웃, 릴라드 아웃"
-  },
-  {
-   "game_no": "7020",
+   "game_no": "7320",
    "sport": "축구",
-   "league": "AFC 챔피언스리그2",
-   "matchup": "FC서울 vs 멜버른 빅토리",
-   "start_time": "2026-12-02T19:00:00+09:00",
-   "kickoff": "2026-12-02T19:00:00+09:00",
-   "deadline": "2026-12-02T19:00:00+09:00",
-   "match_time": "12/02 19:00",
-   "single_eligible": false,
-   "odds_summary": "승무패 1.42 4.0 4.8 / 핸디캡 -1.0 2.26 3.4 2.35 / 언더오버 3.5 1.45 2.18",
+   "league": "일본 J1리그",
+   "matchup": "제프 유나이티드 vs 가시마 앤틀러스",
+   "start_time": "2026-12-05T13:00:00+09:00",
+   "kickoff": "2026-12-05T13:00:00+09:00",
+   "deadline": "2026-12-05T13:00:00+09:00",
+   "match_time": "12/05 13:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 4.30 3.60 1.53 / 핸디캡 H+1.0 2.04 3.10 2.85 / 언더오버 U/O2.5 1.87 1.63",
    "markets": [
     {
      "market": "승무패",
-     "home": 1.42,
-     "draw": 4.0,
-     "away": 4.8
+     "home": 4.3,
+     "draw": 3.6,
+     "away": 1.53
     },
     {
      "market": "핸디캡",
-     "line": "-1.0",
-     "home": 2.26,
-     "draw": 3.4,
-     "away": 2.35
-    },
-    {
-     "market": "언더오버",
-     "line": "3.5",
-     "home": 1.45,
-     "away": 2.18
-    }
-   ],
-   "note": "조합 전용 · 해외 1X2 미확보"
-  },
-  {
-   "game_no": "7024",
-   "sport": "축구",
-   "league": "AFC 챔피언스리그2",
-   "matchup": "테꽁 비엣텔 vs 페르십 반둥",
-   "start_time": "2026-12-02T19:00:00+09:00",
-   "kickoff": "2026-12-02T19:00:00+09:00",
-   "deadline": "2026-12-02T19:00:00+09:00",
-   "match_time": "12/02 19:00",
-   "single_eligible": false,
-   "odds_summary": "승무패 3.4 3.4 1.74 / 핸디캡 +1.0 1.83 3.35 3.15 / 언더오버 2.5 1.87 1.63",
-   "markets": [
-    {
-     "market": "승무패",
-     "home": 3.4,
-     "draw": 3.4,
-     "away": 1.74
-    },
-    {
-     "market": "핸디캡",
-     "line": "+1.0",
-     "home": 1.83,
-     "draw": 3.35,
-     "away": 3.15
-    },
-    {
-     "market": "언더오버",
-     "line": "2.5",
-     "home": 1.87,
-     "away": 1.63
-    }
-   ],
-   "note": "조합 전용 · 중립경기장"
-  },
-  {
-   "game_no": "7028",
-   "sport": "축구",
-   "league": "AFC 챔피언스리그 엘리트",
-   "matchup": "전북 현대 vs 감바 오사카",
-   "start_time": "2026-12-02T19:00:00+09:00",
-   "kickoff": "2026-12-02T19:00:00+09:00",
-   "deadline": "2026-12-02T19:00:00+09:00",
-   "match_time": "12/02 19:00",
-   "single_eligible": true,
-   "odds_summary": "승무패 2.02 3.35 2.7 / 핸디캡 -1.0 3.9 3.65 1.58 / 언더오버 2.5 1.92 1.59",
-   "markets": [
-    {
-     "market": "승무패",
-     "home": 2.02,
-     "draw": 3.35,
-     "away": 2.7
-    },
-    {
-     "market": "핸디캡",
-     "line": "-1.0",
-     "home": 3.9,
-     "draw": 3.65,
-     "away": 1.58
-    },
-    {
-     "market": "언더오버",
-     "line": "2.5",
-     "home": 1.92,
-     "away": 1.59
-    }
-   ],
-   "note": "한경기 가능 · 핀들 2.34 대비 -18.8%"
-  },
-  {
-   "game_no": "7032",
-   "sport": "축구",
-   "league": "K리그2",
-   "matchup": "서울 이랜드 vs 부산 아이파크",
-   "start_time": "2026-12-02T19:00:00+09:00",
-   "kickoff": "2026-12-02T19:00:00+09:00",
-   "deadline": "2026-12-02T19:00:00+09:00",
-   "match_time": "12/02 19:00",
-   "single_eligible": true,
-   "odds_summary": "승무패 1.61 3.75 3.65 / 핸디캡 -1.0 2.7 3.45 1.99 / 언더오버 3.5 1.46 2.15",
-   "markets": [
-    {
-     "market": "승무패",
-     "home": 1.61,
-     "draw": 3.75,
-     "away": 3.65
-    },
-    {
-     "market": "핸디캡",
-     "line": "-1.0",
-     "home": 2.7,
-     "draw": 3.45,
-     "away": 1.99
-    },
-    {
-     "market": "언더오버",
-     "line": "3.5",
-     "home": 1.46,
-     "away": 2.15
-    }
-   ],
-   "note": "한경기 가능 · 승격 PO · 해외 1.76 대비 -14.5%"
-  },
-  {
-   "game_no": "7036",
-   "sport": "축구",
-   "league": "K리그2",
-   "matchup": "대구FC vs 화성FC",
-   "start_time": "2026-12-02T19:00:00+09:00",
-   "kickoff": "2026-12-02T19:00:00+09:00",
-   "deadline": "2026-12-02T19:00:00+09:00",
-   "match_time": "12/02 19:00",
-   "single_eligible": true,
-   "odds_summary": "승무패 1.66 3.55 3.6 / 핸디캡 -1.0 2.9 3.4 1.91 / 언더오버 2.5 2.0 1.54",
-   "markets": [
-    {
-     "market": "승무패",
-     "home": 1.66,
-     "draw": 3.55,
-     "away": 3.6
-    },
-    {
-     "market": "핸디캡",
-     "line": "-1.0",
-     "home": 2.9,
-     "draw": 3.4,
-     "away": 1.91
-    },
-    {
-     "market": "언더오버",
-     "line": "2.5",
-     "home": 2.0,
-     "away": 1.54
-    }
-   ],
-   "note": "한경기 가능 · 승격 PO · 해외 1.80 대비 -12.4%"
-  },
-  {
-   "game_no": "7040",
-   "sport": "농구",
-   "league": "WKBL",
-   "matchup": "하나은행 vs BNK 썸",
-   "start_time": "2026-12-02T19:00:00+09:00",
-   "kickoff": "2026-12-02T19:00:00+09:00",
-   "deadline": "2026-12-02T19:00:00+09:00",
-   "match_time": "12/02 19:00",
-   "single_eligible": true,
-   "odds_summary": "승패 2.27 1.41 / 핸디캡 +3.5 1.74 1.74 / 언더오버 137.5 1.73 1.75",
-   "markets": [
-    {
-     "market": "승패",
-     "home": 2.27,
-     "away": 1.41
-    },
-    {
-     "market": "핸디캡",
-     "line": "+3.5",
-     "home": 1.74,
-     "away": 1.74
-    },
-    {
-     "market": "언더오버",
-     "line": "137.5",
-     "home": 1.73,
-     "away": 1.75
-    }
-   ],
-   "note": "한경기 가능 · 해외 라인 미확보"
-  },
-  {
-   "game_no": "7045",
-   "sport": "배구",
-   "league": "KOVO 남자",
-   "matchup": "현대캐피탈 vs OK저축은행",
-   "start_time": "2026-12-02T19:00:00+09:00",
-   "kickoff": "2026-12-02T19:00:00+09:00",
-   "deadline": "2026-12-02T19:00:00+09:00",
-   "match_time": "12/02 19:00",
-   "single_eligible": true,
-   "odds_summary": "승패 1.24 2.92 / 세트핸디캡 -1.5 1.61 1.89 / 언더오버 182.5 1.74 1.74",
-   "markets": [
-    {
-     "market": "승패",
-     "home": 1.24,
-     "away": 2.92
-    },
-    {
-     "market": "세트핸디캡",
-     "line": "-1.5",
-     "home": 1.61,
-     "away": 1.89
-    },
-    {
-     "market": "언더오버",
-     "line": "182.5",
-     "home": 1.74,
-     "away": 1.74
-    }
-   ],
-   "note": "한경기 가능 · 해외 라인 미확보"
-  },
-  {
-   "game_no": "7049",
-   "sport": "배구",
-   "league": "KOVO 여자",
-   "matchup": "한국도로공사 vs 정관장",
-   "start_time": "2026-12-02T19:00:00+09:00",
-   "kickoff": "2026-12-02T19:00:00+09:00",
-   "deadline": "2026-12-02T19:00:00+09:00",
-   "match_time": "12/02 19:00",
-   "single_eligible": true,
-   "odds_summary": "승패 1.3 2.63 / 세트핸디캡 -1.5 1.67 1.82 / 언더오버 179.5 1.74 1.74",
-   "markets": [
-    {
-     "market": "승패",
-     "home": 1.3,
-     "away": 2.63
-    },
-    {
-     "market": "세트핸디캡",
-     "line": "-1.5",
-     "home": 1.67,
-     "away": 1.82
-    },
-    {
-     "market": "언더오버",
-     "line": "179.5",
-     "home": 1.74,
-     "away": 1.74
-    }
-   ],
-   "note": "한경기 가능 · 해외 라인 미확보"
-  },
-  {
-   "game_no": "7053",
-   "sport": "축구",
-   "league": "AFC 챔피언스리그2",
-   "matchup": "포트FC vs 가시마 앤틀러스",
-   "start_time": "2026-12-02T21:15:00+09:00",
-   "kickoff": "2026-12-02T21:15:00+09:00",
-   "deadline": "2026-12-02T21:15:00+09:00",
-   "match_time": "12/02 21:15",
-   "single_eligible": true,
-   "odds_summary": "승무패 5.1 4.45 1.35 / 핸디캡 +1.0 2.6 3.5 2.03 / 언더오버 3.5 1.64 1.85",
-   "markets": [
-    {
-     "market": "승무패",
-     "home": 5.1,
-     "draw": 4.45,
-     "away": 1.35
-    },
-    {
-     "market": "핸디캡",
-     "line": "+1.0",
-     "home": 2.6,
-     "draw": 3.5,
-     "away": 2.03
-    },
-    {
-     "market": "언더오버",
-     "line": "3.5",
-     "home": 1.64,
-     "away": 1.85
-    }
-   ],
-   "note": "한경기 가능 · 마감 21:15"
-  },
-  {
-   "game_no": "7057",
-   "sport": "축구",
-   "league": "분데스리가",
-   "matchup": "레버쿠젠 vs RB라이프치히",
-   "start_time": "2026-12-03T02:00:00+09:00",
-   "kickoff": "2026-12-03T02:00:00+09:00",
-   "deadline": "2026-12-02T23:00:00+09:00",
-   "match_time": "12/03 02:00",
-   "single_eligible": true,
-   "odds_summary": "승무패 1.8 3.9 2.85 / 핸디캡 -1.0 3.0 3.85 1.76 / 언더오버 3.5 1.79 1.69",
-   "markets": [
-    {
-     "market": "승무패",
-     "home": 1.8,
-     "draw": 3.9,
+     "line": "H+1.0",
+     "home": 2.04,
+     "draw": 3.1,
      "away": 2.85
     },
     {
-     "market": "핸디캡",
-     "line": "-1.0",
-     "home": 3.0,
-     "draw": 3.85,
-     "away": 1.76
-    },
-    {
      "market": "언더오버",
-     "line": "3.5",
-     "home": 1.79,
-     "away": 1.69
+     "line": "U/O2.5",
+     "under": 1.87,
+     "over": 1.63
     }
-   ],
-   "note": "한경기 가능 · 마감 12.02 23:00"
+   ]
   },
   {
-   "game_no": "7061",
+   "game_no": "7324",
    "sport": "축구",
-   "league": "라리가",
-   "matchup": "레알 소시에다드 vs 레알 마드리드",
-   "start_time": "2026-12-03T03:00:00+09:00",
-   "kickoff": "2026-12-03T03:00:00+09:00",
-   "deadline": "2026-12-02T23:00:00+09:00",
-   "match_time": "12/03 03:00",
+   "league": "일본 J1리그",
+   "matchup": "우라와 레드 vs 나고야 그램퍼스",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "kickoff": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "match_time": "12/05 14:00",
    "single_eligible": true,
-   "odds_summary": "승무패 5.1 4.65 1.33 / 핸디캡 +1.0 2.7 3.65 1.93 / 핸디캡 +2.0 1.69 4.1 3.05 / 언더오버 3.5 1.87 1.63",
-   "markets": [
-    {
-     "market": "승무패",
-     "home": 5.1,
-     "draw": 4.65,
-     "away": 1.33
-    },
-    {
-     "market": "핸디캡",
-     "line": "+1.0",
-     "home": 2.7,
-     "draw": 3.65,
-     "away": 1.93
-    },
-    {
-     "market": "핸디캡",
-     "line": "+2.0",
-     "home": 1.69,
-     "draw": 4.1,
-     "away": 3.05
-    },
-    {
-     "market": "언더오버",
-     "line": "3.5",
-     "home": 1.87,
-     "away": 1.63
-    }
-   ],
-   "note": "한경기 가능 · 마감 12.02 23:00"
-  },
-  {
-   "game_no": "7067",
-   "sport": "축구",
-   "league": "EPL",
-   "matchup": "첼시 vs 크리스털 팰리스",
-   "start_time": "2026-12-03T04:30:00+09:00",
-   "kickoff": "2026-12-03T04:30:00+09:00",
-   "deadline": "2026-12-02T23:00:00+09:00",
-   "match_time": "12/03 04:30",
-   "single_eligible": true,
-   "odds_summary": "승무패 1.46 4.05 4.35 / 핸디캡 -1.0 2.3 3.45 2.28 / 핸디캡 -2.0 4.1 4.3 1.46 / 언더오버 3.5 1.54 2.0",
-   "markets": [
-    {
-     "market": "승무패",
-     "home": 1.46,
-     "draw": 4.05,
-     "away": 4.35
-    },
-    {
-     "market": "핸디캡",
-     "line": "-1.0",
-     "home": 2.3,
-     "draw": 3.45,
-     "away": 2.28
-    },
-    {
-     "market": "핸디캡",
-     "line": "-2.0",
-     "home": 4.1,
-     "draw": 4.3,
-     "away": 1.46
-    },
-    {
-     "market": "언더오버",
-     "line": "3.5",
-     "home": 1.54,
-     "away": 2.0
-    }
-   ],
-   "note": "한경기 가능 · 마감 12.02 23:00"
-  },
-  {
-   "game_no": "7073",
-   "sport": "축구",
-   "league": "EPL",
-   "matchup": "헐 시티 vs 노팅엄 포리스트",
-   "start_time": "2026-12-03T04:30:00+09:00",
-   "kickoff": "2026-12-03T04:30:00+09:00",
-   "deadline": "2026-12-02T23:00:00+09:00",
-   "match_time": "12/03 04:30",
-   "single_eligible": true,
-   "odds_summary": "승무패 3.4 3.3 1.77 / 핸디캡 +1.0 1.78 3.3 3.35 / 핸디캡 +2.0 1.2 5.2 7.3 / 언더오버 2.5 1.71 1.77",
-   "markets": [
-    {
-     "market": "승무패",
-     "home": 3.4,
-     "draw": 3.3,
-     "away": 1.77
-    },
-    {
-     "market": "핸디캡",
-     "line": "+1.0",
-     "home": 1.78,
-     "draw": 3.3,
-     "away": 3.35
-    },
-    {
-     "market": "핸디캡",
-     "line": "+2.0",
-     "home": 1.2,
-     "draw": 5.2,
-     "away": 7.3
-    },
-    {
-     "market": "언더오버",
-     "line": "2.5",
-     "home": 1.71,
-     "away": 1.77
-    }
-   ],
-   "note": "한경기 가능 · 마감 12.02 23:00"
-  },
-  {
-   "game_no": "7078",
-   "sport": "축구",
-   "league": "EPL",
-   "matchup": "리버풀 vs 선덜랜드",
-   "start_time": "2026-12-03T04:30:00+09:00",
-   "kickoff": "2026-12-03T04:30:00+09:00",
-   "deadline": "2026-12-02T23:00:00+09:00",
-   "match_time": "12/03 04:30",
-   "single_eligible": true,
-   "odds_summary": "승무패 1.22 4.75 7.5 / 핸디캡 -1.0 1.77 3.4 3.3 / 핸디캡 -2.0 2.85 3.65 1.86 / 언더오버 3.5 1.46 2.15",
-   "markets": [
-    {
-     "market": "승무패",
-     "home": 1.22,
-     "draw": 4.75,
-     "away": 7.5
-    },
-    {
-     "market": "핸디캡",
-     "line": "-1.0",
-     "home": 1.77,
-     "draw": 3.4,
-     "away": 3.3
-    },
-    {
-     "market": "핸디캡",
-     "line": "-2.0",
-     "home": 2.85,
-     "draw": 3.65,
-     "away": 1.86
-    },
-    {
-     "market": "언더오버",
-     "line": "3.5",
-     "home": 1.46,
-     "away": 2.15
-    }
-   ],
-   "note": "한경기 가능 · 마감 12.02 23:00"
-  },
-  {
-   "game_no": "7084",
-   "sport": "축구",
-   "league": "EPL",
-   "matchup": "맨체스터 시티 vs 리즈 유나이티드",
-   "start_time": "2026-12-03T04:30:00+09:00",
-   "kickoff": "2026-12-03T04:30:00+09:00",
-   "deadline": "2026-12-02T23:00:00+09:00",
-   "match_time": "12/03 04:30",
-   "single_eligible": true,
-   "odds_summary": "승무패 1.52 3.85 4.1 / 핸디캡 -1.0 2.5 3.4 2.13 / 핸디캡 -2.0 4.55 4.45 1.39 / 언더오버 3.5 1.47 2.13",
-   "markets": [
-    {
-     "market": "승무패",
-     "home": 1.52,
-     "draw": 3.85,
-     "away": 4.1
-    },
-    {
-     "market": "핸디캡",
-     "line": "-1.0",
-     "home": 2.5,
-     "draw": 3.4,
-     "away": 2.13
-    },
-    {
-     "market": "핸디캡",
-     "line": "-2.0",
-     "home": 4.55,
-     "draw": 4.45,
-     "away": 1.39
-    },
-    {
-     "market": "언더오버",
-     "line": "3.5",
-     "home": 1.47,
-     "away": 2.13
-    }
-   ],
-   "note": "한경기 가능 · 마감 12.02 23:00"
-  },
-  {
-   "game_no": "7090",
-   "sport": "축구",
-   "league": "분데스리가",
-   "matchup": "프랑크푸르트 vs 도르트문트",
-   "start_time": "2026-12-03T04:45:00+09:00",
-   "kickoff": "2026-12-03T04:45:00+09:00",
-   "deadline": "2026-12-02T23:00:00+09:00",
-   "match_time": "12/03 04:45",
-   "single_eligible": true,
-   "odds_summary": "승무패 2.75 3.85 1.85 / 핸디캡 +1.0 1.7 3.9 3.15 / 언더오버 3.5 1.72 1.76",
-   "markets": [
-    {
-     "market": "승무패",
-     "home": 2.75,
-     "draw": 3.85,
-     "away": 1.85
-    },
-    {
-     "market": "핸디캡",
-     "line": "+1.0",
-     "home": 1.7,
-     "draw": 3.9,
-     "away": 3.15
-    },
-    {
-     "market": "언더오버",
-     "line": "3.5",
-     "home": 1.72,
-     "away": 1.76
-    }
-   ],
-   "note": "한경기 가능 · 마감 12.02 23:00"
-  },
-  {
-   "game_no": "7094",
-   "sport": "축구",
-   "league": "에레디비시",
-   "matchup": "포르튀나 시타르트 vs 트벤테",
-   "start_time": "2026-12-03T05:00:00+09:00",
-   "kickoff": "2026-12-03T05:00:00+09:00",
-   "deadline": "2026-12-02T23:00:00+09:00",
-   "match_time": "12/03 05:00",
-   "single_eligible": true,
-   "odds_summary": "승무패 5.2 4.45 1.34 / 핸디캡 +1.0 2.65 3.5 2.0 / 언더오버 3.5 1.62 1.88",
-   "markets": [
-    {
-     "market": "승무패",
-     "home": 5.2,
-     "draw": 4.45,
-     "away": 1.34
-    },
-    {
-     "market": "핸디캡",
-     "line": "+1.0",
-     "home": 2.65,
-     "draw": 3.5,
-     "away": 2.0
-    },
-    {
-     "market": "언더오버",
-     "line": "3.5",
-     "home": 1.62,
-     "away": 1.88
-    }
-   ],
-   "note": "한경기 가능 · 마감 12.02 23:00"
-  },
-  {
-   "game_no": "7098",
-   "sport": "축구",
-   "league": "EPL",
-   "matchup": "애스턴 빌라 vs 에버턴",
-   "start_time": "2026-12-03T05:15:00+09:00",
-   "kickoff": "2026-12-03T05:15:00+09:00",
-   "deadline": "2026-12-02T23:00:00+09:00",
-   "match_time": "12/03 05:15",
-   "single_eligible": true,
-   "odds_summary": "승무패 1.8 3.45 3.15 / 핸디캡 -1.0 3.3 3.45 1.75 / 핸디캡 -2.0 6.9 5.2 1.21 / 언더오버 2.5 1.97 1.56",
-   "markets": [
-    {
-     "market": "승무패",
-     "home": 1.8,
-     "draw": 3.45,
-     "away": 3.15
-    },
-    {
-     "market": "핸디캡",
-     "line": "-1.0",
-     "home": 3.3,
-     "draw": 3.45,
-     "away": 1.75
-    },
-    {
-     "market": "핸디캡",
-     "line": "-2.0",
-     "home": 6.9,
-     "draw": 5.2,
-     "away": 1.21
-    },
-    {
-     "market": "언더오버",
-     "line": "2.5",
-     "home": 1.97,
-     "away": 1.56
-    }
-   ],
-   "note": "한경기 가능 · 마감 12.02 23:00"
-  },
-  {
-   "game_no": "7103",
-   "sport": "축구",
-   "league": "EPL",
-   "matchup": "본머스 vs 브라이턴",
-   "start_time": "2026-12-03T05:15:00+09:00",
-   "kickoff": "2026-12-03T05:15:00+09:00",
-   "deadline": "2026-12-02T23:00:00+09:00",
-   "match_time": "12/03 05:15",
-   "single_eligible": true,
-   "odds_summary": "승무패 1.98 3.4 2.75 / 핸디캡 -1.0 3.8 3.6 1.61 / 핸디캡 -2.0 8.3 5.8 1.15 / 언더오버 2.5 1.97 1.56",
+   "odds_summary": "승무패 1.98 3.40 2.75 / 핸디캡 H-1.0 3.70 3.70 1.61 / 언더오버 U/O2.5 2.02 1.53",
    "markets": [
     {
      "market": "승무패",
@@ -1399,345 +1289,1269 @@
     },
     {
      "market": "핸디캡",
-     "line": "-1.0",
-     "home": 3.8,
-     "draw": 3.6,
+     "line": "H-1.0",
+     "home": 3.7,
+     "draw": 3.7,
      "away": 1.61
     },
     {
-     "market": "핸디캡",
-     "line": "-2.0",
-     "home": 8.3,
-     "draw": 5.8,
-     "away": 1.15
-    },
-    {
      "market": "언더오버",
-     "line": "2.5",
-     "home": 1.97,
-     "away": 1.56
+     "line": "U/O2.5",
+     "under": 2.02,
+     "over": 1.53
     }
-   ],
-   "note": "한경기 가능 · 마감 12.02 23:00"
+   ]
   },
   {
-   "game_no": "7108",
+   "game_no": "7328",
    "sport": "축구",
-   "league": "EPL",
-   "matchup": "브렌트퍼드 vs 아스널",
-   "start_time": "2026-12-03T05:15:00+09:00",
-   "kickoff": "2026-12-03T05:15:00+09:00",
-   "deadline": "2026-12-02T23:00:00+09:00",
-   "match_time": "12/03 05:15",
+   "league": "일본 J1리그",
+   "matchup": "도쿄 베르디 vs 교토 상가FC",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "kickoff": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "match_time": "12/05 14:00",
    "single_eligible": true,
-   "odds_summary": "승무패 3.3 3.4 1.77 / 핸디캡 +1.0 1.8 3.4 3.2 / 핸디캡 +2.0 1.22 5.1 6.8 / 언더오버 2.5 1.89 1.61",
+   "odds_summary": "승무패 2.50 3.00 2.33 / 핸디캡 H+1.0 1.43 3.65 5.30 / 언더오버 U/O2.5 1.52 2.03",
    "markets": [
     {
      "market": "승무패",
-     "home": 3.3,
-     "draw": 3.4,
-     "away": 1.77
+     "home": 2.5,
+     "draw": 3.0,
+     "away": 2.33
     },
     {
      "market": "핸디캡",
-     "line": "+1.0",
-     "home": 1.8,
-     "draw": 3.4,
-     "away": 3.2
-    },
-    {
-     "market": "핸디캡",
-     "line": "+2.0",
-     "home": 1.22,
-     "draw": 5.1,
-     "away": 6.8
-    },
-    {
-     "market": "언더오버",
-     "line": "2.5",
-     "home": 1.89,
-     "away": 1.61
-    }
-   ],
-   "note": "한경기 가능 · 마감 12.02 23:00"
-  },
-  {
-   "game_no": "7113",
-   "sport": "축구",
-   "league": "EPL",
-   "matchup": "뉴캐슬 유나이티드 vs 맨체스터 유나이티드",
-   "start_time": "2026-12-03T05:15:00+09:00",
-   "kickoff": "2026-12-03T05:15:00+09:00",
-   "deadline": "2026-12-02T23:00:00+09:00",
-   "match_time": "12/03 05:15",
-   "single_eligible": true,
-   "odds_summary": "승무패 2.05 3.65 2.5 / 핸디캡 -1.0 3.75 3.85 1.57 / 핸디캡 -2.0 7.9 6.0 1.15 / 언더오버 3.5 1.57 1.95",
-   "markets": [
-    {
-     "market": "승무패",
-     "home": 2.05,
+     "line": "H+1.0",
+     "home": 1.43,
      "draw": 3.65,
+     "away": 5.3
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.52,
+     "over": 2.03
+    }
+   ]
+  },
+  {
+   "game_no": "7332",
+   "sport": "축구",
+   "league": "일본 J2리그",
+   "matchup": "콘사도레 삿포로 vs 알비렉스 니가타",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "kickoff": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "match_time": "12/05 14:00",
+   "single_eligible": false,
+   "odds_summary": "승무패 2.08 3.15 2.75 / 핸디캡 H-1.0 4.25 3.55 1.55 / 언더오버 U/O2.5 1.69 1.79",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 2.08,
+     "draw": 3.15,
+     "away": 2.75
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 4.25,
+     "draw": 3.55,
+     "away": 1.55
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.69,
+     "over": 1.79
+    }
+   ]
+  },
+  {
+   "game_no": "7336",
+   "sport": "축구",
+   "league": "일본 J2리그",
+   "matchup": "도치기 시티FC vs 테게바자로 미야자키",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "kickoff": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "match_time": "12/05 14:00",
+   "single_eligible": false,
+   "odds_summary": "승무패 4.10 3.65 1.55 / 핸디캡 H+1.0 2.10 3.30 2.60 / 언더오버 U/O2.5 1.98 1.55",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 4.1,
+     "draw": 3.65,
+     "away": 1.55
+    },
+    {
+     "market": "핸디캡",
+     "line": "H+1.0",
+     "home": 2.1,
+     "draw": 3.3,
+     "away": 2.6
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.98,
+     "over": 1.55
+    }
+   ]
+  },
+  {
+   "game_no": "7340",
+   "sport": "축구",
+   "league": "일본 J2리그",
+   "matchup": "요코하마FC vs 반라우레 하치노헤FC",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "kickoff": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "match_time": "12/05 14:00",
+   "single_eligible": false,
+   "odds_summary": "승무패 1.58 3.40 4.25 / 핸디캡 H-1.0 2.80 3.15 2.05 / 언더오버 U/O2.5 1.66 1.83",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.58,
+     "draw": 3.4,
+     "away": 4.25
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 2.8,
+     "draw": 3.15,
+     "away": 2.05
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.66,
+     "over": 1.83
+    }
+   ]
+  },
+  {
+   "game_no": "7344",
+   "sport": "축구",
+   "league": "일본 J2리그",
+   "matchup": "반포레 고후 vs 사간 도스",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "kickoff": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "match_time": "12/05 14:00",
+   "single_eligible": false,
+   "odds_summary": "승무패 5.40 3.85 1.39 / 핸디캡 H+1.0 2.50 3.15 2.25 / 언더오버 U/O2.5 1.89 1.61",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 5.4,
+     "draw": 3.85,
+     "away": 1.39
+    },
+    {
+     "market": "핸디캡",
+     "line": "H+1.0",
+     "home": 2.5,
+     "draw": 3.15,
+     "away": 2.25
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.89,
+     "over": 1.61
+    }
+   ]
+  },
+  {
+   "game_no": "7348",
+   "sport": "축구",
+   "league": "일본 J2리그",
+   "matchup": "후지에다 MYFC vs 블라우블리츠 아키타",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "kickoff": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "match_time": "12/05 14:00",
+   "single_eligible": false,
+   "odds_summary": "승무패 2.33 3.00 2.50 / 핸디캡 H-1.0 5.30 3.65 1.43 / 언더오버 U/O2.5 1.52 2.03",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 2.33,
+     "draw": 3.0,
      "away": 2.5
     },
     {
      "market": "핸디캡",
-     "line": "-1.0",
-     "home": 3.75,
-     "draw": 3.85,
-     "away": 1.57
-    },
-    {
-     "market": "핸디캡",
-     "line": "-2.0",
-     "home": 7.9,
-     "draw": 6.0,
-     "away": 1.15
+     "line": "H-1.0",
+     "home": 5.3,
+     "draw": 3.65,
+     "away": 1.43
     },
     {
      "market": "언더오버",
-     "line": "3.5",
-     "home": 1.57,
-     "away": 1.95
+     "line": "U/O2.5",
+     "under": 1.52,
+     "over": 2.03
     }
-   ],
-   "note": "한경기 가능 · 마감 12.02 23:00"
+   ]
   },
   {
-   "game_no": "7118",
+   "game_no": "7352",
    "sport": "축구",
-   "league": "라리가",
-   "matchup": "바르셀로나 vs 아틀레티코 마드리드",
-   "start_time": "2026-12-03T05:30:00+09:00",
-   "kickoff": "2026-12-03T05:30:00+09:00",
-   "deadline": "2026-12-02T23:00:00+09:00",
-   "match_time": "12/03 05:30",
-   "single_eligible": true,
-   "odds_summary": "승무패 1.29 4.85 5.5 / 핸디캡 -1.0 1.83 3.75 2.85 / 핸디캡 -2.0 2.85 4.05 1.77 / 언더오버 3.5 1.94 1.58",
+   "league": "일본 J2리그",
+   "matchup": "도쿠시마 보르티스 vs 주빌로 이와타",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "kickoff": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "match_time": "12/05 14:00",
+   "single_eligible": false,
+   "odds_summary": "승무패 2.70 3.05 2.15 / 핸디캡 H+1.0 1.51 3.55 4.55 / 언더오버 U/O2.5 1.57 1.95",
    "markets": [
     {
      "market": "승무패",
-     "home": 1.29,
+     "home": 2.7,
+     "draw": 3.05,
+     "away": 2.15
+    },
+    {
+     "market": "핸디캡",
+     "line": "H+1.0",
+     "home": 1.51,
+     "draw": 3.55,
+     "away": 4.55
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.57,
+     "over": 1.95
+    }
+   ]
+  },
+  {
+   "game_no": "7356",
+   "sport": "축구",
+   "league": "K리그1",
+   "matchup": "제주 SKFC vs 부천FC 1995",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "kickoff": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "match_time": "12/05 14:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 1.66 3.35 3.80 / 핸디캡 H-1.0 3.05 3.25 1.90 / 핸디캡 H-2.0 6.40 4.85 1.25 / 언더오버 U/O2.5 1.71 1.77 / 전반 승무패 2.25 2.00 4.60 / 전반 핸디캡 H-1.0 6.10 3.30 1.44 / 전반 언더오버 U/O1.5 1.34 2.48",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.66,
+     "draw": 3.35,
+     "away": 3.8
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 3.05,
+     "draw": 3.25,
+     "away": 1.9
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-2.0",
+     "home": 6.4,
      "draw": 4.85,
-     "away": 5.5
-    },
-    {
-     "market": "핸디캡",
-     "line": "-1.0",
-     "home": 1.83,
-     "draw": 3.75,
-     "away": 2.85
-    },
-    {
-     "market": "핸디캡",
-     "line": "-2.0",
-     "home": 2.85,
-     "draw": 4.05,
-     "away": 1.77
+     "away": 1.25
     },
     {
      "market": "언더오버",
-     "line": "3.5",
-     "home": 1.94,
-     "away": 1.58
+     "line": "U/O2.5",
+     "under": 1.71,
+     "over": 1.77
+    },
+    {
+     "market": "전반 승무패",
+     "home": 2.25,
+     "draw": 2.0,
+     "away": 4.6
+    },
+    {
+     "market": "전반 핸디캡",
+     "line": "H-1.0",
+     "home": 6.1,
+     "draw": 3.3,
+     "away": 1.44
+    },
+    {
+     "market": "전반 언더오버",
+     "line": "U/O1.5",
+     "under": 1.34,
+     "over": 2.48
     }
-   ],
-   "note": "한경기 가능 · 마감 12.02 23:00"
+   ]
   },
   {
-   "game_no": "7124",
+   "game_no": "7364",
    "sport": "축구",
-   "league": "미국 MLS",
-   "matchup": "뉴잉글랜드 레벌루션 vs 필라델피아 유니언",
-   "start_time": "2026-12-03T09:00:00+09:00",
-   "kickoff": "2026-12-03T09:00:00+09:00",
-   "deadline": "2026-12-02T23:00:00+09:00",
-   "match_time": "12/03 09:00",
+   "league": "K리그1",
+   "matchup": "FC안양 vs 광주FC",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "kickoff": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "match_time": "12/05 14:00",
    "single_eligible": true,
-   "odds_summary": "승무패 2.55 3.45 2.08 / 핸디캡 +1.0 1.55 3.75 4.0 / 언더오버 2.5 2.07 1.5",
+   "odds_summary": "승무패 1.77 3.45 3.25 / 핸디캡 H-1.0 3.20 3.45 1.78 / 핸디캡 H-2.0 6.60 5.20 1.22 / 언더오버 U/O2.5 1.98 1.55 / 전반 승무패 2.35 2.11 3.80 / 전반 핸디캡 H-1.0 6.10 3.45 1.41 / 전반 언더오버 U/O1.5 1.45 2.18",
    "markets": [
     {
      "market": "승무패",
-     "home": 2.55,
+     "home": 1.77,
      "draw": 3.45,
-     "away": 2.08
+     "away": 3.25
     },
     {
      "market": "핸디캡",
-     "line": "+1.0",
-     "home": 1.55,
-     "draw": 3.75,
-     "away": 4.0
+     "line": "H-1.0",
+     "home": 3.2,
+     "draw": 3.45,
+     "away": 1.78
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-2.0",
+     "home": 6.6,
+     "draw": 5.2,
+     "away": 1.22
     },
     {
      "market": "언더오버",
-     "line": "2.5",
-     "home": 2.07,
-     "away": 1.5
+     "line": "U/O2.5",
+     "under": 1.98,
+     "over": 1.55
+    },
+    {
+     "market": "전반 승무패",
+     "home": 2.35,
+     "draw": 2.11,
+     "away": 3.8
+    },
+    {
+     "market": "전반 핸디캡",
+     "line": "H-1.0",
+     "home": 6.1,
+     "draw": 3.45,
+     "away": 1.41
+    },
+    {
+     "market": "전반 언더오버",
+     "line": "U/O1.5",
+     "under": 1.45,
+     "over": 2.18
     }
-   ],
-   "note": "한경기 가능 · 해외 라인 미확보"
+   ]
   },
   {
-   "game_no": "7176",
+   "game_no": "7372",
    "sport": "축구",
-   "league": "미국 MLS",
-   "matchup": "세인트루이스 시티SC vs LAFC",
-   "start_time": "2026-12-03T10:30:00+09:00",
-   "kickoff": "2026-12-03T10:30:00+09:00",
-   "deadline": "2026-12-02T23:00:00+09:00",
-   "match_time": "12/03 10:30",
+   "league": "K리그1",
+   "matchup": "김천상무 프로축구단 vs 포항 스틸러스",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "kickoff": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "match_time": "12/05 14:00",
    "single_eligible": true,
-   "odds_summary": "승무패 2.35 3.5 2.21 / 핸디캡 +1.0 1.48 3.95 4.3 / 언더오버 3.5 1.45 2.18",
+   "odds_summary": "승무패 2.20 3.10 2.60 / 핸디캡 H-1.0 4.70 3.60 1.49 / 핸디캡 H-2.0 12.00 6.50 1.08 / 언더오버 U/O2.5 1.62 1.88 / 전반 승무패 2.90 1.91 3.40 / 전반 핸디캡 H-1.0 9.10 3.85 1.26 / 전반 언더오버 U/O1.5 1.30 2.63",
    "markets": [
     {
      "market": "승무패",
-     "home": 2.35,
-     "draw": 3.5,
-     "away": 2.21
+     "home": 2.2,
+     "draw": 3.1,
+     "away": 2.6
     },
     {
      "market": "핸디캡",
-     "line": "+1.0",
-     "home": 1.48,
-     "draw": 3.95,
-     "away": 4.3
+     "line": "H-1.0",
+     "home": 4.7,
+     "draw": 3.6,
+     "away": 1.49
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-2.0",
+     "home": 12.0,
+     "draw": 6.5,
+     "away": 1.08
     },
     {
      "market": "언더오버",
-     "line": "3.5",
+     "line": "U/O2.5",
+     "under": 1.62,
+     "over": 1.88
+    },
+    {
+     "market": "전반 승무패",
+     "home": 2.9,
+     "draw": 1.91,
+     "away": 3.4
+    },
+    {
+     "market": "전반 핸디캡",
+     "line": "H-1.0",
+     "home": 9.1,
+     "draw": 3.85,
+     "away": 1.26
+    },
+    {
+     "market": "전반 언더오버",
+     "line": "U/O1.5",
+     "under": 1.3,
+     "over": 2.63
+    }
+   ]
+  },
+  {
+   "game_no": "7380",
+   "sport": "농구",
+   "league": "KBL",
+   "matchup": "고양소노 스카이거너스 vs 안양정관장 레드부스터스",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "kickoff": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "match_time": "12/05 14:00",
+   "single_eligible": true,
+   "odds_summary": "승패 2.05 1.51 / 승5패 3.20 2.11 / 핸디캡 H+2.5 1.77 1.71 / 언더오버 U/O167.5 1.76 1.72",
+   "markets": [
+    {
+     "market": "승패",
+     "home": 2.05,
+     "away": 1.51
+    },
+    {
+     "market": "승5패",
+     "home": 3.2,
+     "away": 2.11
+    },
+    {
+     "market": "핸디캡",
+     "line": "H+2.5",
+     "home": 1.77,
+     "away": 1.71
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O167.5",
+     "under": 1.76,
+     "over": 1.72
+    }
+   ]
+  },
+  {
+   "game_no": "7385",
+   "sport": "농구",
+   "league": "KBL",
+   "matchup": "창원LG 세이커스 vs 대구한국가스공사 페가수스",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "kickoff": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "match_time": "12/05 14:00",
+   "single_eligible": true,
+   "odds_summary": "승패 1.45 2.18 / 승5패 1.99 3.45 / 핸디캡 H-3.5 1.74 1.74 / 언더오버 U/O164.5 1.76 1.72",
+   "markets": [
+    {
+     "market": "승패",
      "home": 1.45,
      "away": 2.18
+    },
+    {
+     "market": "승5패",
+     "home": 1.99,
+     "away": 3.45
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-3.5",
+     "home": 1.74,
+     "away": 1.74
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O164.5",
+     "under": 1.76,
+     "over": 1.72
     }
-   ],
-   "note": "한경기 가능 · 해외 라인 미확보"
+   ]
   },
   {
-   "game_no": "7184",
-   "sport": "축구",
-   "league": "미국 MLS",
-   "matchup": "새너제이 어스퀘이크스 vs 휴스턴 다이너모",
-   "start_time": "2026-12-03T12:00:00+09:00",
-   "kickoff": "2026-12-03T12:00:00+09:00",
-   "deadline": "2026-12-02T23:00:00+09:00",
-   "match_time": "12/03 12:00",
+   "game_no": "7390",
+   "sport": "농구",
+   "league": "WKBL",
+   "matchup": "신한은행 에스버드 vs BNK 썸",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "kickoff": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "match_time": "12/05 14:00",
    "single_eligible": true,
-   "odds_summary": "승무패 1.89 3.4 2.95 / 핸디캡 -1.0 3.55 3.55 1.67 / 언더오버 2.5 1.97 1.56",
+   "odds_summary": "승패 2.38 1.37 / 승5패 4.25 1.96 / 핸디캡 H+3.5 1.80 1.68 / 언더오버 U/O133.5 1.76 1.72",
+   "markets": [
+    {
+     "market": "승패",
+     "home": 2.38,
+     "away": 1.37
+    },
+    {
+     "market": "승5패",
+     "home": 4.25,
+     "away": 1.96
+    },
+    {
+     "market": "핸디캡",
+     "line": "H+3.5",
+     "home": 1.8,
+     "away": 1.68
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O133.5",
+     "under": 1.76,
+     "over": 1.72
+    }
+   ]
+  },
+  {
+   "game_no": "7395",
+   "sport": "배구",
+   "league": "KOVO 남자",
+   "matchup": "우리카드 우리WON vs OK저축은행 읏맨",
+   "start_time": "2026-12-05T14:00:00+09:00",
+   "kickoff": "2026-12-05T14:00:00+09:00",
+   "deadline": "2026-12-05T14:00:00+09:00",
+   "match_time": "12/05 14:00",
+   "single_eligible": true,
+   "odds_summary": "승패 1.59 1.92 / 세트핸디캡 H-1.5 2.35 1.38 / 언더오버 U/O186.5 1.74 1.74",
+   "markets": [
+    {
+     "market": "승패",
+     "home": 1.59,
+     "away": 1.92
+    },
+    {
+     "market": "세트핸디캡",
+     "line": "H-1.5",
+     "home": 2.35,
+     "away": 1.38
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O186.5",
+     "under": 1.74,
+     "over": 1.74
+    }
+   ]
+  },
+  {
+   "game_no": "7399",
+   "sport": "축구",
+   "league": "일본 J1리그",
+   "matchup": "세레소 오사카 vs 미토 홀리호크",
+   "start_time": "2026-12-05T15:00:00+09:00",
+   "kickoff": "2026-12-05T15:00:00+09:00",
+   "deadline": "2026-12-05T15:00:00+09:00",
+   "match_time": "12/05 15:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 1.72 3.45 3.45 / 핸디캡 H-1.0 3.10 3.35 1.85 / 언더오버 U/O2.5 1.89 1.61",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.72,
+     "draw": 3.45,
+     "away": 3.45
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 3.1,
+     "draw": 3.35,
+     "away": 1.85
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.89,
+     "over": 1.61
+    }
+   ]
+  },
+  {
+   "game_no": "7403",
+   "sport": "축구",
+   "league": "일본 J1리그",
+   "matchup": "V바렌 나가사키 vs 시미즈 에스펄스",
+   "start_time": "2026-12-05T15:00:00+09:00",
+   "kickoff": "2026-12-05T15:00:00+09:00",
+   "deadline": "2026-12-05T15:00:00+09:00",
+   "match_time": "12/05 15:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 2.45 3.05 2.34 / 핸디캡 H+1.0 1.43 3.75 5.10 / 언더오버 U/O2.5 1.58 1.94",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 2.45,
+     "draw": 3.05,
+     "away": 2.34
+    },
+    {
+     "market": "핸디캡",
+     "line": "H+1.0",
+     "home": 1.43,
+     "draw": 3.75,
+     "away": 5.1
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.58,
+     "over": 1.94
+    }
+   ]
+  },
+  {
+   "game_no": "7407",
+   "sport": "농구",
+   "league": "WKBL",
+   "matchup": "KB 스타즈 vs 하나은행",
+   "start_time": "2026-12-05T16:00:00+09:00",
+   "kickoff": "2026-12-05T16:00:00+09:00",
+   "deadline": "2026-12-05T16:00:00+09:00",
+   "match_time": "12/05 16:00",
+   "single_eligible": true,
+   "odds_summary": "승패 1.18 3.31 / 승5패 1.52 6.50 / 핸디캡 H-7.5 1.77 1.71 / 언더오버 U/O136.5 1.76 1.72",
+   "markets": [
+    {
+     "market": "승패",
+     "home": 1.18,
+     "away": 3.31
+    },
+    {
+     "market": "승5패",
+     "home": 1.52,
+     "away": 6.5
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-7.5",
+     "home": 1.77,
+     "away": 1.71
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O136.5",
+     "under": 1.76,
+     "over": 1.72
+    }
+   ]
+  },
+  {
+   "game_no": "7412",
+   "sport": "배구",
+   "league": "KOVO 여자",
+   "matchup": "정관장 레드스파크스 vs 현대건설 힐스테이트",
+   "start_time": "2026-12-05T16:00:00+09:00",
+   "kickoff": "2026-12-05T16:00:00+09:00",
+   "deadline": "2026-12-05T16:00:00+09:00",
+   "match_time": "12/05 16:00",
+   "single_eligible": true,
+   "odds_summary": "승패 1.73 1.75 / 세트핸디캡 H-1.5 2.41 1.36 / 언더오버 U/O184.5 1.74 1.74",
+   "markets": [
+    {
+     "market": "승패",
+     "home": 1.73,
+     "away": 1.75
+    },
+    {
+     "market": "세트핸디캡",
+     "line": "H-1.5",
+     "home": 2.41,
+     "away": 1.36
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O184.5",
+     "under": 1.74,
+     "over": 1.74
+    }
+   ]
+  },
+  {
+   "game_no": "7416",
+   "sport": "축구",
+   "league": "K리그2",
+   "matchup": "서울 이랜드 vs 대구FC",
+   "start_time": "2026-12-05T16:30:00+09:00",
+   "kickoff": "2026-12-05T16:30:00+09:00",
+   "deadline": "2026-12-05T16:30:00+09:00",
+   "match_time": "12/05 16:30",
+   "single_eligible": true,
+   "odds_summary": "승무패 2.15 3.35 2.50 / 핸디캡 H-1.0 4.00 3.85 1.53 / 언더오버 U/O3.5 1.38 2.35",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 2.15,
+     "draw": 3.35,
+     "away": 2.5
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 4.0,
+     "draw": 3.85,
+     "away": 1.53
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.38,
+     "over": 2.35
+    }
+   ]
+  },
+  {
+   "game_no": "7420",
+   "sport": "농구",
+   "league": "KBL",
+   "matchup": "원주DB 프로미 vs 서울SK 나이츠",
+   "start_time": "2026-12-05T16:30:00+09:00",
+   "kickoff": "2026-12-05T16:30:00+09:00",
+   "deadline": "2026-12-05T16:30:00+09:00",
+   "match_time": "12/05 16:30",
+   "single_eligible": true,
+   "odds_summary": "승패 1.50 2.07 / 승5패 2.09 3.25 / 핸디캡 H-2.5 1.70 1.78 / 언더오버 U/O170.5 1.75 1.73",
+   "markets": [
+    {
+     "market": "승패",
+     "home": 1.5,
+     "away": 2.07
+    },
+    {
+     "market": "승5패",
+     "home": 2.09,
+     "away": 3.25
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-2.5",
+     "home": 1.7,
+     "away": 1.78
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O170.5",
+     "under": 1.75,
+     "over": 1.73
+    }
+   ]
+  },
+  {
+   "game_no": "7425",
+   "sport": "축구",
+   "league": "호주 A리그",
+   "matchup": "웨스턴시드니 원더러스 vs 퍼스 글로리",
+   "start_time": "2026-12-05T17:40:00+09:00",
+   "kickoff": "2026-12-05T17:40:00+09:00",
+   "deadline": "2026-12-05T17:40:00+09:00",
+   "match_time": "12/05 17:40",
+   "single_eligible": true,
+   "odds_summary": "승무패 1.43 4.10 4.55 / 핸디캡 H-1.0 2.24 3.45 2.35 / 언더오버 U/O3.5 1.57 1.95",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.43,
+     "draw": 4.1,
+     "away": 4.55
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 2.24,
+     "draw": 3.45,
+     "away": 2.35
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.57,
+     "over": 1.95
+    }
+   ]
+  },
+  {
+   "game_no": "7429",
+   "sport": "축구",
+   "league": "잉글랜드 챔피언십",
+   "matchup": "볼턴 원더러스 vs 블랙번 로버스",
+   "start_time": "2026-12-05T21:30:00+09:00",
+   "kickoff": "2026-12-05T21:30:00+09:00",
+   "deadline": "2026-12-05T21:30:00+09:00",
+   "match_time": "12/05 21:30",
+   "single_eligible": false,
+   "odds_summary": "승무패 2.10 3.40 2.55 / 핸디캡 H-1.0 4.05 3.75 1.54 / 언더오버 U/O2.5 2.02 1.53",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 2.1,
+     "draw": 3.4,
+     "away": 2.55
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 4.05,
+     "draw": 3.75,
+     "away": 1.54
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 2.02,
+     "over": 1.53
+    }
+   ]
+  },
+  {
+   "game_no": "7433",
+   "sport": "축구",
+   "league": "잉글랜드 챔피언십",
+   "matchup": "브리스틀 시티 vs 스완지 시티",
+   "start_time": "2026-12-05T21:30:00+09:00",
+   "kickoff": "2026-12-05T21:30:00+09:00",
+   "deadline": "2026-12-05T21:30:00+09:00",
+   "match_time": "12/05 21:30",
+   "single_eligible": false,
+   "odds_summary": "승무패 2.36 3.10 2.40 / 핸디캡 H-1.0 5.20 3.90 1.40 / 언더오버 U/O2.5 1.76 1.72",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 2.36,
+     "draw": 3.1,
+     "away": 2.4
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 5.2,
+     "draw": 3.9,
+     "away": 1.4
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.76,
+     "over": 1.72
+    }
+   ]
+  },
+  {
+   "game_no": "7437",
+   "sport": "축구",
+   "league": "잉글랜드 챔피언십",
+   "matchup": "(이어)",
+   "start_time": "2026-12-05T21:30:00+09:00",
+   "kickoff": "2026-12-05T21:30:00+09:00",
+   "deadline": "2026-12-05T21:30:00+09:00",
+   "match_time": "12/05 21:30",
+   "single_eligible": false,
+   "odds_summary": "승무패 1.17 5.30 8.40 / 핸디캡 H-1.0 1.64 3.55 3.70 / 핸디캡 H-2.0 2.55 3.60 2.03 / 소수핸디캡 H-3.5 4.31 1.09 / 언더오버 U/O3.5 1.58 1.94",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.17,
+     "draw": 5.3,
+     "away": 8.4
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 1.64,
+     "draw": 3.55,
+     "away": 3.7
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-2.0",
+     "home": 2.55,
+     "draw": 3.6,
+     "away": 2.03
+    },
+    {
+     "market": "소수핸디캡",
+     "line": "H-3.5",
+     "home": 4.31,
+     "away": 1.09
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.58,
+     "over": 1.94
+    }
+   ]
+  },
+  {
+   "game_no": "7443",
+   "sport": "축구",
+   "league": "잉글랜드 챔피언십",
+   "matchup": "왓포드 vs 밀월",
+   "start_time": "2026-12-05T21:30:00+09:00",
+   "kickoff": "2026-12-05T21:30:00+09:00",
+   "deadline": "2026-12-05T21:30:00+09:00",
+   "match_time": "12/05 21:30",
+   "single_eligible": false,
+   "odds_summary": "승무패 2.60 3.30 2.10 / 핸디캡 H+1.0 1.54 3.65 4.20 / 언더오버 U/O2.5 1.85 1.64",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 2.6,
+     "draw": 3.3,
+     "away": 2.1
+    },
+    {
+     "market": "핸디캡",
+     "line": "H+1.0",
+     "home": 1.54,
+     "draw": 3.65,
+     "away": 4.2
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.85,
+     "over": 1.64
+    }
+   ]
+  },
+  {
+   "game_no": "7447",
+   "sport": "축구",
+   "league": "잉글랜드 프리미어리그",
+   "matchup": "첼시 vs 리버풀",
+   "start_time": "2026-12-05T21:30:00+09:00",
+   "kickoff": "2026-12-05T21:30:00+09:00",
+   "deadline": "2026-12-05T21:30:00+09:00",
+   "match_time": "12/05 21:30",
+   "single_eligible": true,
+   "odds_summary": "승무패 2.80 3.65 1.88 / 핸디캡 H+1.0 1.66 3.75 3.40 / 핸디캡 H+2.0 1.19 5.60 7.00 / 언더오버 U/O3.5 1.53 2.02",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 2.8,
+     "draw": 3.65,
+     "away": 1.88
+    },
+    {
+     "market": "핸디캡",
+     "line": "H+1.0",
+     "home": 1.66,
+     "draw": 3.75,
+     "away": 3.4
+    },
+    {
+     "market": "핸디캡",
+     "line": "H+2.0",
+     "home": 1.19,
+     "draw": 5.6,
+     "away": 7.0
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.53,
+     "over": 2.02
+    }
+   ]
+  },
+  {
+   "game_no": "7452",
+   "sport": "축구",
+   "league": "스페인 라리가",
+   "matchup": "라싱 산탄데르 vs 데포르티보 아코루냐",
+   "start_time": "2026-12-05T22:00:00+09:00",
+   "kickoff": "2026-12-05T22:00:00+09:00",
+   "deadline": "2026-12-05T22:00:00+09:00",
+   "match_time": "12/05 22:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 2.11 3.55 2.45 / 핸디캡 H-1.0 3.95 3.90 1.53 / 언더오버 U/O3.5 1.51 2.05",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 2.11,
+     "draw": 3.55,
+     "away": 2.45
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 3.95,
+     "draw": 3.9,
+     "away": 1.53
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.51,
+     "over": 2.05
+    }
+   ]
+  },
+  {
+   "game_no": "7456",
+   "sport": "축구",
+   "league": "이탈리아 세리에A",
+   "matchup": "AC몬차 vs 코모1907",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 5.90 4.45 1.30 / 핸디캡 H+1.0 2.85 3.45 1.92 / 언더오버 U/O3.5 1.56 1.97",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 5.9,
+     "draw": 4.45,
+     "away": 1.3
+    },
+    {
+     "market": "핸디캡",
+     "line": "H+1.0",
+     "home": 2.85,
+     "draw": 3.45,
+     "away": 1.92
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.56,
+     "over": 1.97
+    }
+   ]
+  },
+  {
+   "game_no": "7460",
+   "sport": "축구",
+   "league": "독일 분데스리가",
+   "matchup": "RB라이프치히 vs FSV마인츠05",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 1.43 4.40 4.25 / 핸디캡 H-1.0 2.14 3.70 2.35 / 핸디캡 H-2.0 3.55 4.40 1.53 / 언더오버 U/O3.5 1.88 1.62",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.43,
+     "draw": 4.4,
+     "away": 4.25
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 2.14,
+     "draw": 3.7,
+     "away": 2.35
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-2.0",
+     "home": 3.55,
+     "draw": 4.4,
+     "away": 1.53
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.88,
+     "over": 1.62
+    }
+   ]
+  },
+  {
+   "game_no": "7465",
+   "sport": "축구",
+   "league": "독일 분데스리가",
+   "matchup": "바이어04 레버쿠젠 vs 묀헨글라트바흐",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 1.21 5.20 6.90 / 핸디캡 H-1.0 1.66 3.75 3.40 / 핸디캡 H-2.0 2.50 3.85 1.99 / 소수핸디캡 H-3.5 4.02 1.11 / 언더오버 U/O3.5 1.88 1.62",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.21,
+     "draw": 5.2,
+     "away": 6.9
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 1.66,
+     "draw": 3.75,
+     "away": 3.4
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-2.0",
+     "home": 2.5,
+     "draw": 3.85,
+     "away": 1.99
+    },
+    {
+     "market": "소수핸디캡",
+     "line": "H-3.5",
+     "home": 4.02,
+     "away": 1.11
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.88,
+     "over": 1.62
+    }
+   ]
+  },
+  {
+   "game_no": "7471",
+   "sport": "축구",
+   "league": "독일 분데스리가",
+   "matchup": "SC프라이부르크 vs TSG1899 호펜하임",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 1.70 3.70 3.30 / 핸디캡 H-1.0 2.90 3.55 1.86 / 핸디캡 H-2.0 5.70 5.00 1.27 / 언더오버 U/O3.5 1.49 2.09",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.7,
+     "draw": 3.7,
+     "away": 3.3
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 2.9,
+     "draw": 3.55,
+     "away": 1.86
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-2.0",
+     "home": 5.7,
+     "draw": 5.0,
+     "away": 1.27
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.49,
+     "over": 2.09
+    }
+   ]
+  },
+  {
+   "game_no": "7476",
+   "sport": "축구",
+   "league": "독일 분데스리가",
+   "matchup": "아우크스부르크 vs 쾰른",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 1.89 3.70 2.75 / 핸디캡 H-1.0 3.30 3.80 1.68 / 핸디캡 H-2.0 6.60 5.60 1.20 / 언더오버 U/O3.5 1.60 1.91",
    "markets": [
     {
      "market": "승무패",
      "home": 1.89,
-     "draw": 3.4,
-     "away": 2.95
-    },
-    {
-     "market": "핸디캡",
-     "line": "-1.0",
-     "home": 3.55,
-     "draw": 3.55,
-     "away": 1.67
-    },
-    {
-     "market": "언더오버",
-     "line": "2.5",
-     "home": 1.97,
-     "away": 1.56
-    }
-   ],
-   "note": "한경기 가능 · 해외 라인 미확보"
-  },
-  {
-   "game_no": "7226",
-   "sport": "축구",
-   "league": "EPL",
-   "matchup": "토트넘 홋스퍼 vs 풀럼",
-   "start_time": "2026-12-04T05:00:00+09:00",
-   "kickoff": "2026-12-04T05:00:00+09:00",
-   "deadline": "2026-12-03T23:00:00+09:00",
-   "match_time": "12/04 05:00",
-   "single_eligible": true,
-   "odds_summary": "승무패 1.59 3.6 3.9 / 핸디캡 -1.0 2.75 3.3 2.02 / 핸디캡 -2.0 5.5 4.6 1.31 / 언더오버 2.5 1.94 1.58",
-   "markets": [
-    {
-     "market": "승무패",
-     "home": 1.59,
-     "draw": 3.6,
-     "away": 3.9
-    },
-    {
-     "market": "핸디캡",
-     "line": "-1.0",
-     "home": 2.75,
-     "draw": 3.3,
-     "away": 2.02
-    },
-    {
-     "market": "핸디캡",
-     "line": "-2.0",
-     "home": 5.5,
-     "draw": 4.6,
-     "away": 1.31
-    },
-    {
-     "market": "언더오버",
-     "line": "2.5",
-     "home": 1.94,
-     "away": 1.58
-    }
-   ],
-   "note": "한경기 가능 · 회차 마감(12.03 23:00)에 일괄 마감"
-  },
-  {
-   "game_no": "7231",
-   "sport": "축구",
-   "league": "세리에A",
-   "matchup": "유벤투스 vs US사수올로",
-   "start_time": "2026-12-04T05:00:00+09:00",
-   "kickoff": "2026-12-04T05:00:00+09:00",
-   "deadline": "2026-12-03T23:00:00+09:00",
-   "match_time": "12/04 05:00",
-   "single_eligible": true,
-   "odds_summary": "승무패 1.23 4.7 7.3 / 핸디캡 -1.0 1.8 3.4 3.2 / 핸디캡 -2.0 2.95 3.7 1.81 / 언더오버 3.5 1.49 2.09",
-   "markets": [
-    {
-     "market": "승무패",
-     "home": 1.23,
-     "draw": 4.7,
-     "away": 7.3
-    },
-    {
-     "market": "핸디캡",
-     "line": "-1.0",
-     "home": 1.8,
-     "draw": 3.4,
-     "away": 3.2
-    },
-    {
-     "market": "핸디캡",
-     "line": "-2.0",
-     "home": 2.95,
      "draw": 3.7,
-     "away": 1.81
+     "away": 2.75
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 3.3,
+     "draw": 3.8,
+     "away": 1.68
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-2.0",
+     "home": 6.6,
+     "draw": 5.6,
+     "away": 1.2
     },
     {
      "market": "언더오버",
-     "line": "3.5",
-     "home": 1.49,
-     "away": 2.09
+     "line": "U/O3.5",
+     "under": 1.6,
+     "over": 1.91
     }
-   ],
-   "note": "한경기 가능 · 회차 마감(12.03 23:00)에 일괄 마감"
+   ]
   },
   {
-   "game_no": "7257",
+   "game_no": "7481",
    "sport": "축구",
-   "league": "J1리그",
-   "matchup": "FC도쿄 vs 가와사키 프론탈레",
-   "start_time": "2026-12-04T18:30:00+09:00",
-   "kickoff": "2026-12-04T18:30:00+09:00",
-   "deadline": "2026-12-03T23:00:00+09:00",
-   "match_time": "12/04 18:30",
+   "league": "독일 분데스리가",
+   "matchup": "우니온 베를린 vs 함부르크",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
    "single_eligible": true,
-   "odds_summary": "승무패 1.57 3.85 3.75 / 핸디캡 -1.0 2.6 3.45 2.05 / 언더오버 3.5 1.53 2.02",
+   "odds_summary": "승무패 2.18 3.30 2.50 / 핸디캡 H-1.0 4.35 3.75 1.50 / 핸디캡 H-2.0 10.50 6.30 1.10 / 언더오버 U/O2.5 1.87 1.63",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 2.18,
+     "draw": 3.3,
+     "away": 2.5
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 4.35,
+     "draw": 3.75,
+     "away": 1.5
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-2.0",
+     "home": 10.5,
+     "draw": 6.3,
+     "away": 1.1
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.87,
+     "over": 1.63
+    }
+   ]
+  },
+  {
+   "game_no": "7502",
+   "sport": "축구",
+   "league": "잉글랜드 챔피언십",
+   "matchup": "카디프 시티 vs 링컨 시티",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
+   "single_eligible": false,
+   "odds_summary": "승무패 1.57 3.85 3.75 / 핸디캡 H-1.0 2.55 3.50 2.06 / 언더오버 U/O3.5 1.54 2.00",
    "markets": [
     {
      "market": "승무패",
@@ -1747,19 +2561,2336 @@
     },
     {
      "market": "핸디캡",
-     "line": "-1.0",
-     "home": 2.6,
-     "draw": 3.45,
-     "away": 2.05
+     "line": "H-1.0",
+     "home": 2.55,
+     "draw": 3.5,
+     "away": 2.06
     },
     {
      "market": "언더오버",
-     "line": "3.5",
-     "home": 1.53,
-     "away": 2.02
+     "line": "U/O3.5",
+     "under": 1.54,
+     "over": 2.0
     }
-   ],
-   "note": "한경기 가능 · 회차 마감(12.03 23:00)에 일괄 마감"
+   ]
+  },
+  {
+   "game_no": "7506",
+   "sport": "축구",
+   "league": "잉글랜드 챔피언십",
+   "matchup": "찰턴 애슬레틱 vs 버밍엄 시티",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
+   "single_eligible": false,
+   "odds_summary": "승무패 3.45 3.35 1.74 / 핸디캡 H+1.0 1.81 3.30 3.25 / 언더오버 U/O2.5 1.76 1.72",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 3.45,
+     "draw": 3.35,
+     "away": 1.74
+    },
+    {
+     "market": "핸디캡",
+     "line": "H+1.0",
+     "home": 1.81,
+     "draw": 3.3,
+     "away": 3.25
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.76,
+     "over": 1.72
+    }
+   ]
+  },
+  {
+   "game_no": "7510",
+   "sport": "축구",
+   "league": "잉글랜드 챔피언십",
+   "matchup": "노리치 시티 vs 렉섬",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
+   "single_eligible": false,
+   "odds_summary": "승무패 1.65 3.50 3.70 / 핸디캡 H-1.0 2.90 3.30 1.94 / 언더오버 U/O2.5 1.89 1.61",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.65,
+     "draw": 3.5,
+     "away": 3.7
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 2.9,
+     "draw": 3.3,
+     "away": 1.94
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.89,
+     "over": 1.61
+    }
+   ]
+  },
+  {
+   "game_no": "7514",
+   "sport": "축구",
+   "league": "잉글랜드 챔피언십",
+   "matchup": "포츠머스 vs 웨스트브로미치 앨비언",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
+   "single_eligible": false,
+   "odds_summary": "승무패 2.80 3.10 2.07 / 핸디캡 H+1.0 1.55 3.50 4.30 / 언더오버 U/O2.5 1.62 1.88",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 2.8,
+     "draw": 3.1,
+     "away": 2.07
+    },
+    {
+     "market": "핸디캡",
+     "line": "H+1.0",
+     "home": 1.55,
+     "draw": 3.5,
+     "away": 4.3
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.62,
+     "over": 1.88
+    }
+   ]
+  },
+  {
+   "game_no": "7518",
+   "sport": "축구",
+   "league": "잉글랜드 챔피언십",
+   "matchup": "스토크 시티 vs 퀸즈파크 레인저스",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
+   "single_eligible": false,
+   "odds_summary": "승무패 2.20 3.10 2.60 / 핸디캡 H-1.0 4.70 3.60 1.49 / 언더오버 U/O2.5 1.64 1.85",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 2.2,
+     "draw": 3.1,
+     "away": 2.6
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 4.7,
+     "draw": 3.6,
+     "away": 1.49
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.64,
+     "over": 1.85
+    }
+   ]
+  },
+  {
+   "game_no": "7522",
+   "sport": "축구",
+   "league": "잉글랜드 챔피언십",
+   "matchup": "울버햄튼 원더러스 vs 사우샘프턴",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
+   "single_eligible": false,
+   "odds_summary": "승무패 1.69 3.50 3.50 / 핸디캡 H-1.0 3.00 3.35 1.88 / 언더오버 U/O2.5 1.92 1.59",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.69,
+     "draw": 3.5,
+     "away": 3.5
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 3.0,
+     "draw": 3.35,
+     "away": 1.88
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.92,
+     "over": 1.59
+    }
+   ]
+  },
+  {
+   "game_no": "7526",
+   "sport": "축구",
+   "league": "잉글랜드 프리미어리그",
+   "matchup": "애스턴 빌라 vs 크리스털 팰리스",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 1.56 3.80 3.85 / 핸디캡 H-1.0 2.60 3.40 2.07 / 핸디캡 H-2.0 4.80 4.55 1.36 / 언더오버 U/O3.5 1.45 2.18",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.56,
+     "draw": 3.8,
+     "away": 3.85
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 2.6,
+     "draw": 3.4,
+     "away": 2.07
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-2.0",
+     "home": 4.8,
+     "draw": 4.55,
+     "away": 1.36
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.45,
+     "over": 2.18
+    }
+   ]
+  },
+  {
+   "game_no": "7531",
+   "sport": "축구",
+   "league": "잉글랜드 프리미어리그",
+   "matchup": "AFC본머스 vs 헐 시티",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 1.32 4.30 5.80 / 핸디캡 H-1.0 2.00 3.35 2.75 / 핸디캡 H-2.0 3.40 3.90 1.63 / 언더오버 U/O3.5 1.45 2.18",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.32,
+     "draw": 4.3,
+     "away": 5.8
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 2.0,
+     "draw": 3.35,
+     "away": 2.75
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-2.0",
+     "home": 3.4,
+     "draw": 3.9,
+     "away": 1.63
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.45,
+     "over": 2.18
+    }
+   ]
+  },
+  {
+   "game_no": "7536",
+   "sport": "축구",
+   "league": "잉글랜드 프리미어리그",
+   "matchup": "리즈 유나이티드 vs 입스위치 타운",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 1.38 3.95 5.40 / 핸디캡 H-1.0 2.20 3.25 2.50 / 핸디캡 H-2.0 4.00 4.00 1.51 / 언더오버 U/O2.5 2.00 1.54",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.38,
+     "draw": 3.95,
+     "away": 5.4
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 2.2,
+     "draw": 3.25,
+     "away": 2.5
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-2.0",
+     "home": 4.0,
+     "draw": 4.0,
+     "away": 1.51
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 2.0,
+     "over": 1.54
+    }
+   ]
+  },
+  {
+   "game_no": "7541",
+   "sport": "축구",
+   "league": "잉글랜드 프리미어리그",
+   "matchup": "맨체스터 유나이티드 vs 코번트리 시티",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 1.40 4.20 4.75 / 핸디캡 H-1.0 2.15 3.45 2.45 / 핸디캡 H-2.0 3.75 4.10 1.53 / 언더오버 U/O3.5 1.56 1.97",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.4,
+     "draw": 4.2,
+     "away": 4.75
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 2.15,
+     "draw": 3.45,
+     "away": 2.45
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-2.0",
+     "home": 3.75,
+     "draw": 4.1,
+     "away": 1.53
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.56,
+     "over": 1.97
+    }
+   ]
+  },
+  {
+   "game_no": "7546",
+   "sport": "축구",
+   "league": "스페인 라리가",
+   "matchup": "라요 바예카노 vs 레반테",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 1.64 3.55 3.70 / 핸디캡 H-1.0 2.85 3.35 1.95 / 언더오버 U/O2.5 1.94 1.58",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.64,
+     "draw": 3.55,
+     "away": 3.7
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 2.85,
+     "draw": 3.35,
+     "away": 1.95
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.94,
+     "over": 1.58
+    }
+   ]
+  },
+  {
+   "game_no": "7550",
+   "sport": "축구",
+   "league": "네덜란드 에레디비시",
+   "matchup": "빌럼II vs 페예노르트",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
+   "single_eligible": false,
+   "odds_summary": "승무패 8.60 5.90 1.14 / 핸디캡 H+1.0 3.95 4.20 1.49 / 핸디캡 H+2.0 2.20 3.80 2.25 / 소수핸디캡 H+3.5 1.17 3.39 / 언더오버 U/O3.5 1.79 1.69",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 8.6,
+     "draw": 5.9,
+     "away": 1.14
+    },
+    {
+     "market": "핸디캡",
+     "line": "H+1.0",
+     "home": 3.95,
+     "draw": 4.2,
+     "away": 1.49
+    },
+    {
+     "market": "핸디캡",
+     "line": "H+2.0",
+     "home": 2.2,
+     "draw": 3.8,
+     "away": 2.25
+    },
+    {
+     "market": "소수핸디캡",
+     "line": "H+3.5",
+     "home": 1.17,
+     "away": 3.39
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.79,
+     "over": 1.69
+    }
+   ]
+  },
+  {
+   "game_no": "7556",
+   "sport": "축구",
+   "league": "프랑스 리그1",
+   "matchup": "릴OSC vs AJ오세르",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
+   "single_eligible": false,
+   "odds_summary": "승무패 1.36 3.75 6.20 / 핸디캡 H-1.0 2.17 3.15 2.60 / 핸디캡 H-2.0 4.00 3.90 1.52 / 소수핸디캡 H-3.5사전조건변경 6.28 1.01 / 언더오버 U/O2.5 1.85 1.64",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.36,
+     "draw": 3.75,
+     "away": 6.2
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 2.17,
+     "draw": 3.15,
+     "away": 2.6
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-2.0",
+     "home": 4.0,
+     "draw": 3.9,
+     "away": 1.52
+    },
+    {
+     "market": "소수핸디캡",
+     "line": "H-3.5사전조건변경",
+     "home": 6.28,
+     "away": 1.01
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.85,
+     "over": 1.64
+    }
+   ]
+  },
+  {
+   "game_no": "7562",
+   "sport": "축구",
+   "league": "이탈리아 세리에A",
+   "matchup": "프로시노네 vs 인테르나치오날레 밀라노",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 4.45 4.70 1.38 / 핸디캡 H+1.0 2.50 3.80 2.00 / 핸디캡 H+2.0 1.63 4.30 3.15 / 소수핸디캡 H+3.5 1.04 5.32 / 언더오버 U/O3.5 2.09 1.49",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 4.45,
+     "draw": 4.7,
+     "away": 1.38
+    },
+    {
+     "market": "핸디캡",
+     "line": "H+1.0",
+     "home": 2.5,
+     "draw": 3.8,
+     "away": 2.0
+    },
+    {
+     "market": "핸디캡",
+     "line": "H+2.0",
+     "home": 1.63,
+     "draw": 4.3,
+     "away": 3.15
+    },
+    {
+     "market": "소수핸디캡",
+     "line": "H+3.5",
+     "home": 1.04,
+     "away": 5.32
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 2.09,
+     "over": 1.49
+    }
+   ]
+  },
+  {
+   "game_no": "7573",
+   "sport": "축구",
+   "league": "스페인 라리가",
+   "matchup": "비야레알 vs 레알 소시에다드",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 1.72 3.70 3.20 / 핸디캡 H-1.0 2.90 3.70 1.83 / 언더오버 U/O3.5 1.67 1.82",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.72,
+     "draw": 3.7,
+     "away": 3.2
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 2.9,
+     "draw": 3.7,
+     "away": 1.83
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.67,
+     "over": 1.82
+    }
+   ]
+  },
+  {
+   "game_no": "7577",
+   "sport": "축구",
+   "league": "독일 분데스리가",
+   "matchup": "vs 베르더 브레멘",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 1.89 3.70 2.75 / 핸디캡 H-1.0 3.30 3.85 1.67 / 핸디캡 H-2.0 6.50 5.50 1.21 / 언더오버 U/O3.5 1.65 1.84",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.89,
+     "draw": 3.7,
+     "away": 2.75
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 3.3,
+     "draw": 3.85,
+     "away": 1.67
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-2.0",
+     "home": 6.5,
+     "draw": 5.5,
+     "away": 1.21
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.65,
+     "over": 1.84
+    }
+   ]
+  },
+  {
+   "game_no": "7568",
+   "sport": "축구",
+   "league": "잉글랜드 프리미어리그",
+   "matchup": "노팅엄 포리스트 vs 브라이턴&호브 앨비언",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 2.45 3.30 2.21 / 핸디캡 H+1.0 1.48 3.75 4.55 / 핸디캡 H+2.0 1.09 6.50 11.00 / 언더오버 U/O2.5 1.84 1.65",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 2.45,
+     "draw": 3.3,
+     "away": 2.21
+    },
+    {
+     "market": "핸디캡",
+     "line": "H+1.0",
+     "home": 1.48,
+     "draw": 3.75,
+     "away": 4.55
+    },
+    {
+     "market": "핸디캡",
+     "line": "H+2.0",
+     "home": 1.09,
+     "draw": 6.5,
+     "away": 11.0
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.84,
+     "over": 1.65
+    }
+   ]
+  },
+  {
+   "game_no": "7582",
+   "sport": "축구",
+   "league": "네덜란드 에레디비시",
+   "matchup": "스파르타 로테르담 vs NEC네이메헌",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
+   "single_eligible": false,
+   "odds_summary": "승무패 2.65 3.75 1.93 / 핸디캡 H+1.0 1.64 3.95 3.35 / 언더오버 U/O3.5 1.68 1.80",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 2.65,
+     "draw": 3.75,
+     "away": 1.93
+    },
+    {
+     "market": "핸디캡",
+     "line": "H+1.0",
+     "home": 1.64,
+     "draw": 3.95,
+     "away": 3.35
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.68,
+     "over": 1.8
+    }
+   ]
+  },
+  {
+   "game_no": "7586",
+   "sport": "축구",
+   "league": "네덜란드 에레디비시",
+   "matchup": "AZ알크마르 vs PSV에인트호번",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
+   "single_eligible": false,
+   "odds_summary": "승무패 2.45 3.70 2.06 / 핸디캡 H+1.0 1.50 4.35 3.75 / 언더오버 U/O3.5 1.79 1.69",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 2.45,
+     "draw": 3.7,
+     "away": 2.06
+    },
+    {
+     "market": "핸디캡",
+     "line": "H+1.0",
+     "home": 1.5,
+     "draw": 4.35,
+     "away": 3.75
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.79,
+     "over": 1.69
+    }
+   ]
+  },
+  {
+   "game_no": "7590",
+   "sport": "축구",
+   "league": "이탈리아 세리에A",
+   "matchup": "SSC나폴리 vs US레체",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 1.22 4.65 7.80 / 핸디캡 H-1.0 1.80 3.30 3.30 / 핸디캡 H-2.0 2.95 3.65 1.82 / 소수핸디캡 H-3.5 5.32 1.04 / 언더오버 U/O2.5 2.13 1.47",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.22,
+     "draw": 4.65,
+     "away": 7.8
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 1.8,
+     "draw": 3.3,
+     "away": 3.3
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-2.0",
+     "home": 2.95,
+     "draw": 3.65,
+     "away": 1.82
+    },
+    {
+     "market": "소수핸디캡",
+     "line": "H-3.5",
+     "home": 5.32,
+     "away": 1.04
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 2.13,
+     "over": 1.47
+    }
+   ]
+  },
+  {
+   "game_no": "7596",
+   "sport": "축구",
+   "league": "프랑스 리그1",
+   "matchup": "RC랑스 vs 르아브르AC",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
+   "single_eligible": false,
+   "odds_summary": "승무패 1.25 4.70 6.70 / 핸디캡 H-1.0 1.80 3.50 3.10 / 핸디캡 H-2.0 2.85 3.85 1.81 / 소수핸디캡 H-3.5 5.08 1.05 / 언더오버 U/O3.5 1.60 1.91",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.25,
+     "draw": 4.7,
+     "away": 6.7
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 1.8,
+     "draw": 3.5,
+     "away": 3.1
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-2.0",
+     "home": 2.85,
+     "draw": 3.85,
+     "away": 1.81
+    },
+    {
+     "market": "소수핸디캡",
+     "line": "H-3.5",
+     "home": 5.08,
+     "away": 1.05
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.6,
+     "over": 1.91
+    }
+   ]
+  },
+  {
+   "game_no": "7602",
+   "sport": "축구",
+   "league": "프랑스 리그1",
+   "matchup": "AS모나코 vs 앙제SCO",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
+   "single_eligible": false,
+   "odds_summary": "승무패 1.16 5.30 8.90 / 핸디캡 H-1.0 1.61 3.55 3.85 / 핸디캡 H-2.0 2.45 3.60 2.10 / 소수핸디캡 H-3.5 4.16 1.10 / 언더오버 U/O3.5 1.56 1.97",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.16,
+     "draw": 5.3,
+     "away": 8.9
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 1.61,
+     "draw": 3.55,
+     "away": 3.85
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-2.0",
+     "home": 2.45,
+     "draw": 3.6,
+     "away": 2.1
+    },
+    {
+     "market": "소수핸디캡",
+     "line": "H-3.5",
+     "home": 4.16,
+     "away": 1.1
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.56,
+     "over": 1.97
+    }
+   ]
+  },
+  {
+   "game_no": "7608",
+   "sport": "축구",
+   "league": "프랑스 리그1",
+   "matchup": "파리FC vs 르망FC",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
+   "single_eligible": false,
+   "odds_summary": "승무패 1.34 4.20 5.60 / 핸디캡 H-1.0 2.07 3.30 2.65 / 핸디캡 H-2.0 3.60 3.90 1.59 / 소수핸디캡 H-3.5 6.28 1.01 / 언더오버 U/O2.5 2.18 1.45",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.34,
+     "draw": 4.2,
+     "away": 5.6
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 2.07,
+     "draw": 3.3,
+     "away": 2.65
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-2.0",
+     "home": 3.6,
+     "draw": 3.9,
+     "away": 1.59
+    },
+    {
+     "market": "소수핸디캡",
+     "line": "H-3.5",
+     "home": 6.28,
+     "away": 1.01
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 2.18,
+     "over": 1.45
+    }
+   ]
+  },
+  {
+   "game_no": "7614",
+   "sport": "축구",
+   "league": "프랑스 리그1",
+   "matchup": "RC스트라스부르 vs 로리앙",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
+   "single_eligible": false,
+   "odds_summary": "승무패 1.90 3.20 3.10 / 핸디캡 H-1.0 3.70 3.40 1.67 / 언더오버 U/O2.5 1.70 1.78",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.9,
+     "draw": 3.2,
+     "away": 3.1
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 3.7,
+     "draw": 3.4,
+     "away": 1.67
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.7,
+     "over": 1.78
+    }
+   ]
+  },
+  {
+   "game_no": "7623",
+   "sport": "축구",
+   "league": "스페인 라리가",
+   "matchup": "바르셀로나 vs RC셀타데비고",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 1.09 6.50 11.00 / 핸디캡 H-1.0 1.41 4.10 4.75 / 핸디캡 H-2.0 1.96 3.75 2.60 / 소수핸디캡 H-3.5 2.92 1.24 / 언더오버 U/O3.5 2.00 1.54",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.09,
+     "draw": 6.5,
+     "away": 11.0
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 1.41,
+     "draw": 4.1,
+     "away": 4.75
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-2.0",
+     "home": 1.96,
+     "draw": 3.75,
+     "away": 2.6
+    },
+    {
+     "market": "소수핸디캡",
+     "line": "H-3.5",
+     "home": 2.92,
+     "away": 1.24
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 2.0,
+     "over": 1.54
+    }
+   ]
+  },
+  {
+   "game_no": "7629",
+   "sport": "축구",
+   "league": "네덜란드 에레디비시",
+   "matchup": "포르튀나 시타르트 vs PEC즈볼러",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
+   "single_eligible": false,
+   "odds_summary": "승무패 1.93 3.40 2.85 / 핸디캡 H-1.0 3.60 3.60 1.65 / 언더오버 U/O2.5 2.03 1.52",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.93,
+     "draw": 3.4,
+     "away": 2.85
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 3.6,
+     "draw": 3.6,
+     "away": 1.65
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 2.03,
+     "over": 1.52
+    }
+   ]
+  },
+  {
+   "game_no": "7618",
+   "sport": "축구",
+   "league": "잉글랜드 프리미어리그",
+   "matchup": "브렌트퍼드 vs 맨체스터 시티",
+   "start_time": "2026-12-05T23:00:00+09:00",
+   "kickoff": "2026-12-05T23:00:00+09:00",
+   "deadline": "2026-12-05T23:00:00+09:00",
+   "match_time": "12/05 23:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 2.80 3.60 1.89 / 핸디캡 H+1.0 1.67 3.70 3.40 / 핸디캡 H+2.0 1.19 5.50 7.10 / 언더오버 U/O3.5 1.49 2.09",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 2.8,
+     "draw": 3.6,
+     "away": 1.89
+    },
+    {
+     "market": "핸디캡",
+     "line": "H+1.0",
+     "home": 1.67,
+     "draw": 3.7,
+     "away": 3.4
+    },
+    {
+     "market": "핸디캡",
+     "line": "H+2.0",
+     "home": 1.19,
+     "draw": 5.5,
+     "away": 7.1
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.49,
+     "over": 2.09
+    }
+   ]
+  },
+  {
+   "game_no": "7486",
+   "sport": "축구",
+   "league": "미국 메이저리그사커",
+   "matchup": "뉴잉글랜드 레벌루션 vs 콜럼버스 크루",
+   "start_time": "2026-12-06T09:30:00+09:00",
+   "kickoff": "2026-12-06T09:30:00+09:00",
+   "deadline": "2026-12-06T09:30:00+09:00",
+   "match_time": "12/06 09:30",
+   "single_eligible": true,
+   "odds_summary": "승무패 2.17 3.50 2.40 / 핸디캡 H-1.0 4.10 3.95 1.50 / 언더오버 U/O3.5 1.46 2.15",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 2.17,
+     "draw": 3.5,
+     "away": 2.4
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 4.1,
+     "draw": 3.95,
+     "away": 1.5
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.46,
+     "over": 2.15
+    }
+   ]
+  },
+  {
+   "game_no": "7633",
+   "sport": "축구",
+   "league": "호주 A리그",
+   "matchup": "웰링턴 피닉스 vs 애들레이드 유나이티드",
+   "start_time": "2026-12-06T11:00:00+09:00",
+   "kickoff": "2026-12-06T11:00:00+09:00",
+   "deadline": "2026-12-06T11:00:00+09:00",
+   "match_time": "12/06 11:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 1.67 3.70 3.40 / 핸디캡 H-1.0 2.85 3.50 1.90 / 언더오버 U/O3.5 1.47 2.13",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.67,
+     "draw": 3.7,
+     "away": 3.4
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 2.85,
+     "draw": 3.5,
+     "away": 1.9
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.47,
+     "over": 2.13
+    }
+   ]
+  },
+  {
+   "game_no": "7641",
+   "sport": "축구",
+   "league": "일본 J1리그",
+   "matchup": "산프레체 히로시마 vs 비셀 고베",
+   "start_time": "2026-12-06T14:00:00+09:00",
+   "kickoff": "2026-12-06T14:00:00+09:00",
+   "deadline": "2026-12-06T14:00:00+09:00",
+   "match_time": "12/06 14:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 1.77 3.50 3.20 / 핸디캡 H-1.0 3.20 3.50 1.77 / 언더오버 U/O2.5 2.03 1.52",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.77,
+     "draw": 3.5,
+     "away": 3.2
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 3.2,
+     "draw": 3.5,
+     "away": 1.77
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 2.03,
+     "over": 1.52
+    }
+   ]
+  },
+  {
+   "game_no": "7653",
+   "sport": "축구",
+   "league": "K리그1",
+   "matchup": "대전 하나시티즌 vs 울산 HDFC",
+   "start_time": "2026-12-06T14:00:00+09:00",
+   "kickoff": "2026-12-06T14:00:00+09:00",
+   "deadline": "2026-12-06T14:00:00+09:00",
+   "match_time": "12/06 14:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 1.96 3.55 2.70 / 핸디캡 H-1.0 3.60 3.75 1.62 / 핸디캡 H-2.0 7.50 5.70 1.17 / 언더오버 U/O3.5 1.49 2.09 / 전반 승무패 2.50 2.20 3.25 / 전반 핸디캡 H-1.0 6.40 3.70 1.36 / 전반 언더오버 U/O1.5 1.57 1.95",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.96,
+     "draw": 3.55,
+     "away": 2.7
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 3.6,
+     "draw": 3.75,
+     "away": 1.62
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-2.0",
+     "home": 7.5,
+     "draw": 5.7,
+     "away": 1.17
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.49,
+     "over": 2.09
+    },
+    {
+     "market": "전반 승무패",
+     "home": 2.5,
+     "draw": 2.2,
+     "away": 3.25
+    },
+    {
+     "market": "전반 핸디캡",
+     "line": "H-1.0",
+     "home": 6.4,
+     "draw": 3.7,
+     "away": 1.36
+    },
+    {
+     "market": "전반 언더오버",
+     "line": "U/O1.5",
+     "under": 1.57,
+     "over": 1.95
+    }
+   ]
+  },
+  {
+   "game_no": "7661",
+   "sport": "축구",
+   "league": "K리그1",
+   "matchup": "강원FC vs FC서울",
+   "start_time": "2026-12-06T14:00:00+09:00",
+   "kickoff": "2026-12-06T14:00:00+09:00",
+   "deadline": "2026-12-06T14:00:00+09:00",
+   "match_time": "12/06 14:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 2.13 3.25 2.60 / 핸디캡 H-1.0 4.25 3.65 1.53 / 핸디캡 H-2.0 10.50 6.30 1.10 / 언더오버 U/O2.5 1.79 1.69 / 전반 승무패 2.75 2.00 3.35 / 전반 핸디캡 H-1.0 8.00 3.80 1.29 / 전반 언더오버 U/O1.5 1.38 2.35",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 2.13,
+     "draw": 3.25,
+     "away": 2.6
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 4.25,
+     "draw": 3.65,
+     "away": 1.53
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-2.0",
+     "home": 10.5,
+     "draw": 6.3,
+     "away": 1.1
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.79,
+     "over": 1.69
+    },
+    {
+     "market": "전반 승무패",
+     "home": 2.75,
+     "draw": 2.0,
+     "away": 3.35
+    },
+    {
+     "market": "전반 핸디캡",
+     "line": "H-1.0",
+     "home": 8.0,
+     "draw": 3.8,
+     "away": 1.29
+    },
+    {
+     "market": "전반 언더오버",
+     "line": "U/O1.5",
+     "under": 1.38,
+     "over": 2.35
+    }
+   ]
+  },
+  {
+   "game_no": "7669",
+   "sport": "축구",
+   "league": "K리그1",
+   "matchup": "전북 현대모터스 vs 인천 유나이티드",
+   "start_time": "2026-12-06T14:00:00+09:00",
+   "kickoff": "2026-12-06T14:00:00+09:00",
+   "deadline": "2026-12-06T14:00:00+09:00",
+   "match_time": "12/06 14:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 1.96 3.25 2.90 / 핸디캡 H-1.0 3.85 3.50 1.62 / 핸디캡 H-2.0 8.80 5.80 1.14 / 언더오버 U/O2.5 1.76 1.72 / 전반 승무패 2.60 2.00 3.60 / 전반 핸디캡 H-1.0 7.30 3.65 1.33 / 전반 언더오버 U/O1.5 1.36 2.41",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.96,
+     "draw": 3.25,
+     "away": 2.9
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 3.85,
+     "draw": 3.5,
+     "away": 1.62
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-2.0",
+     "home": 8.8,
+     "draw": 5.8,
+     "away": 1.14
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.76,
+     "over": 1.72
+    },
+    {
+     "market": "전반 승무패",
+     "home": 2.6,
+     "draw": 2.0,
+     "away": 3.6
+    },
+    {
+     "market": "전반 핸디캡",
+     "line": "H-1.0",
+     "home": 7.3,
+     "draw": 3.65,
+     "away": 1.33
+    },
+    {
+     "market": "전반 언더오버",
+     "line": "U/O1.5",
+     "under": 1.36,
+     "over": 2.41
+    }
+   ]
+  },
+  {
+   "game_no": "7691",
+   "sport": "축구",
+   "league": "호주 A리그",
+   "matchup": "시드니FC vs 멜버른 빅토리",
+   "start_time": "2026-12-06T15:00:00+09:00",
+   "kickoff": "2026-12-06T15:00:00+09:00",
+   "deadline": "2026-12-06T15:00:00+09:00",
+   "match_time": "12/06 15:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 2.12 3.35 2.55 / 핸디캡 H-1.0 4.20 3.75 1.52 / 언더오버 U/O2.5 1.95 1.57",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 2.12,
+     "draw": 3.35,
+     "away": 2.55
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 4.2,
+     "draw": 3.75,
+     "away": 1.52
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.95,
+     "over": 1.57
+    }
+   ]
+  },
+  {
+   "game_no": "7695",
+   "sport": "축구",
+   "league": "일본 J1리그",
+   "matchup": "감바 오사카 vs 요코하마 F마리노스",
+   "start_time": "2026-12-06T15:00:00+09:00",
+   "kickoff": "2026-12-06T15:00:00+09:00",
+   "deadline": "2026-12-06T15:00:00+09:00",
+   "match_time": "12/06 15:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 2.05 3.35 2.65 / 핸디캡 H-1.0 3.90 3.70 1.57 / 언더오버 U/O2.5 1.97 1.56",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 2.05,
+     "draw": 3.35,
+     "away": 2.65
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 3.9,
+     "draw": 3.7,
+     "away": 1.57
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.97,
+     "over": 1.56
+    }
+   ]
+  },
+  {
+   "game_no": "7703",
+   "sport": "축구",
+   "league": "일본 J1리그",
+   "matchup": "가시와 레이솔 vs 아비스파 후쿠오카",
+   "start_time": "2026-12-06T16:00:00+09:00",
+   "kickoff": "2026-12-06T16:00:00+09:00",
+   "deadline": "2026-12-06T16:00:00+09:00",
+   "match_time": "12/06 16:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 1.40 3.75 5.50 / 핸디캡 H-1.0 2.31 3.10 2.45 / 언더오버 U/O2.5 1.75 1.73",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.4,
+     "draw": 3.75,
+     "away": 5.5
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 2.31,
+     "draw": 3.1,
+     "away": 2.45
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.75,
+     "over": 1.73
+    }
+   ]
+  },
+  {
+   "game_no": "7707",
+   "sport": "축구",
+   "league": "일본 J1리그",
+   "matchup": "FC마치다 젤비아 vs 파지아노 오카야마",
+   "start_time": "2026-12-06T16:00:00+09:00",
+   "kickoff": "2026-12-06T16:00:00+09:00",
+   "deadline": "2026-12-06T16:00:00+09:00",
+   "match_time": "12/06 16:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 1.71 3.30 3.65 / 핸디캡 H-1.0 3.15 3.25 1.86 / 언더오버 U/O2.5 1.69 1.79",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.71,
+     "draw": 3.3,
+     "away": 3.65
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 3.15,
+     "draw": 3.25,
+     "away": 1.86
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.69,
+     "over": 1.79
+    }
+   ]
+  },
+  {
+   "game_no": "7725",
+   "sport": "축구",
+   "league": "네덜란드 에레디비시",
+   "matchup": "SC헤이렌베인 vs SC캄뷔르",
+   "start_time": "2026-12-06T20:15:00+09:00",
+   "kickoff": "2026-12-06T20:15:00+09:00",
+   "deadline": "2026-12-06T20:15:00+09:00",
+   "match_time": "12/06 20:15",
+   "single_eligible": false,
+   "odds_summary": "승무패 1.45 4.30 4.15 / 핸디캡 H-1.0 2.22 3.60 2.30 / 언더오버 U/O3.5 1.80 1.68",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.45,
+     "draw": 4.3,
+     "away": 4.15
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 2.22,
+     "draw": 3.6,
+     "away": 2.3
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.8,
+     "over": 1.68
+    }
+   ]
+  },
+  {
+   "game_no": "7729",
+   "sport": "축구",
+   "league": "이탈리아 세리에A",
+   "matchup": "제노아 vs 토리노",
+   "start_time": "2026-12-06T20:30:00+09:00",
+   "kickoff": "2026-12-06T20:30:00+09:00",
+   "deadline": "2026-12-06T20:30:00+09:00",
+   "match_time": "12/06 20:30",
+   "single_eligible": true,
+   "odds_summary": "승무패 1.95 3.05 3.10 / 핸디캡 H-1.0 4.00 3.35 1.63 / 언더오버 U/O2.5 1.55 1.98",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.95,
+     "draw": 3.05,
+     "away": 3.1
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 4.0,
+     "draw": 3.35,
+     "away": 1.63
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.55,
+     "over": 1.98
+    }
+   ]
+  },
+  {
+   "game_no": "7733",
+   "sport": "축구",
+   "league": "잉글랜드 챔피언십",
+   "matchup": "번리 vs 프레스턴 노스엔드",
+   "start_time": "2026-12-06T21:00:00+09:00",
+   "kickoff": "2026-12-06T21:00:00+09:00",
+   "deadline": "2026-12-06T21:00:00+09:00",
+   "match_time": "12/06 21:00",
+   "single_eligible": false,
+   "odds_summary": "승무패 1.54 3.75 4.05 / 핸디캡 H-1.0 2.55 3.35 2.12 / 언더오버 U/O2.5 2.07 1.50",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.54,
+     "draw": 3.75,
+     "away": 4.05
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 2.55,
+     "draw": 3.35,
+     "away": 2.12
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 2.07,
+     "over": 1.5
+    }
+   ]
+  },
+  {
+   "game_no": "7737",
+   "sport": "축구",
+   "league": "스페인 라리가",
+   "matchup": "오사수나 vs 엘체",
+   "start_time": "2026-12-06T22:00:00+09:00",
+   "kickoff": "2026-12-06T22:00:00+09:00",
+   "deadline": "2026-12-06T22:00:00+09:00",
+   "match_time": "12/06 22:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 1.90 3.10 3.20 / 핸디캡 H-1.0 3.85 3.30 1.67 / 언더오버 U/O2.5 1.58 1.94",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.9,
+     "draw": 3.1,
+     "away": 3.2
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 3.85,
+     "draw": 3.3,
+     "away": 1.67
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.58,
+     "over": 1.94
+    }
+   ]
+  },
+  {
+   "game_no": "7741",
+   "sport": "축구",
+   "league": "네덜란드 에레디비시",
+   "matchup": "AFC아약스 vs 위트레흐트",
+   "start_time": "2026-12-06T22:30:00+09:00",
+   "kickoff": "2026-12-06T22:30:00+09:00",
+   "deadline": "2026-12-06T22:30:00+09:00",
+   "match_time": "12/06 22:30",
+   "single_eligible": false,
+   "odds_summary": "승무패 1.21 5.20 6.90 / 핸디캡 H-1.0 1.70 3.95 3.10 / 핸디캡 H-2.0 2.60 4.00 1.89 / 소수핸디캡 H-3.5 4.16 1.10 / 언더오버 U/O3.5 1.85 1.64",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.21,
+     "draw": 5.2,
+     "away": 6.9
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 1.7,
+     "draw": 3.95,
+     "away": 3.1
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-2.0",
+     "home": 2.6,
+     "draw": 4.0,
+     "away": 1.89
+    },
+    {
+     "market": "소수핸디캡",
+     "line": "H-3.5",
+     "home": 4.16,
+     "away": 1.1
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.85,
+     "over": 1.64
+    }
+   ]
+  },
+  {
+   "game_no": "7747",
+   "sport": "축구",
+   "league": "네덜란드 에레디비시",
+   "matchup": "고어헤드 이글스 vs 트벤테",
+   "start_time": "2026-12-06T22:30:00+09:00",
+   "kickoff": "2026-12-06T22:30:00+09:00",
+   "deadline": "2026-12-06T22:30:00+09:00",
+   "match_time": "12/06 22:30",
+   "single_eligible": false,
+   "odds_summary": "승무패 4.10 4.10 1.48 / 핸디캡 H+1.0 2.20 3.80 2.25 / 언더오버 U/O3.5 1.80 1.68",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 4.1,
+     "draw": 4.1,
+     "away": 1.48
+    },
+    {
+     "market": "핸디캡",
+     "line": "H+1.0",
+     "home": 2.2,
+     "draw": 3.8,
+     "away": 2.25
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.8,
+     "over": 1.68
+    }
+   ]
+  },
+  {
+   "game_no": "7761",
+   "sport": "축구",
+   "league": "이탈리아 세리에A",
+   "matchup": "SS라치오 vs 아탈란타BC",
+   "start_time": "2026-12-06T23:00:00+09:00",
+   "kickoff": "2026-12-06T23:00:00+09:00",
+   "deadline": "2026-12-06T23:00:00+09:00",
+   "match_time": "12/06 23:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 1.81 3.70 2.95 / 핸디캡 H-1.0 3.10 3.70 1.75 / 언더오버 U/O3.5 1.57 1.95",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.81,
+     "draw": 3.7,
+     "away": 2.95
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 3.1,
+     "draw": 3.7,
+     "away": 1.75
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.57,
+     "over": 1.95
+    }
+   ]
+  },
+  {
+   "game_no": "7765",
+   "sport": "축구",
+   "league": "프랑스 리그1",
+   "matchup": "트루아AC vs 올랭피크 리옹",
+   "start_time": "2026-12-06T23:00:00+09:00",
+   "kickoff": "2026-12-06T23:00:00+09:00",
+   "deadline": "2026-12-06T23:00:00+09:00",
+   "match_time": "12/06 23:00",
+   "single_eligible": false,
+   "odds_summary": "승무패 3.40 3.35 1.75 / 핸디캡 H+1.0 1.80 3.50 3.10 / 언더오버 U/O2.5 1.88 1.62",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 3.4,
+     "draw": 3.35,
+     "away": 1.75
+    },
+    {
+     "market": "핸디캡",
+     "line": "H+1.0",
+     "home": 1.8,
+     "draw": 3.5,
+     "away": 3.1
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.88,
+     "over": 1.62
+    }
+   ]
+  },
+  {
+   "game_no": "7751",
+   "sport": "축구",
+   "league": "잉글랜드 프리미어리그",
+   "matchup": "에버턴 vs 풀럼",
+   "start_time": "2026-12-06T23:00:00+09:00",
+   "kickoff": "2026-12-06T23:00:00+09:00",
+   "deadline": "2026-12-06T23:00:00+09:00",
+   "match_time": "12/06 23:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 2.08 3.20 2.70 / 핸디캡 H-1.0 4.25 3.60 1.54 / 핸디캡 H-2.0 9.90 6.20 1.11 / 언더오버 U/O2.5 1.73 1.75",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 2.08,
+     "draw": 3.2,
+     "away": 2.7
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 4.25,
+     "draw": 3.6,
+     "away": 1.54
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-2.0",
+     "home": 9.9,
+     "draw": 6.2,
+     "away": 1.11
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.73,
+     "over": 1.75
+    }
+   ]
+  },
+  {
+   "game_no": "7756",
+   "sport": "축구",
+   "league": "잉글랜드 프리미어리그",
+   "matchup": "뉴캐슬 유나이티드 vs 선덜랜드",
+   "start_time": "2026-12-06T23:00:00+09:00",
+   "kickoff": "2026-12-06T23:00:00+09:00",
+   "deadline": "2026-12-06T23:00:00+09:00",
+   "match_time": "12/06 23:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 1.62 3.50 3.85 / 핸디캡 H-1.0 2.85 3.30 1.97 / 핸디캡 H-2.0 5.80 4.65 1.29 / 언더오버 U/O2.5 1.87 1.63",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.62,
+     "draw": 3.5,
+     "away": 3.85
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 2.85,
+     "draw": 3.3,
+     "away": 1.97
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-2.0",
+     "home": 5.8,
+     "draw": 4.65,
+     "away": 1.29
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.87,
+     "over": 1.63
+    }
+   ]
+  },
+  {
+   "game_no": "7769",
+   "sport": "축구",
+   "league": "독일 분데스리가",
+   "matchup": "샬케04 vs 도르트문트",
+   "start_time": "2026-12-06T23:00:00+09:00",
+   "kickoff": "2026-12-06T23:00:00+09:00",
+   "deadline": "2026-12-06T23:00:00+09:00",
+   "match_time": "12/06 23:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 4.05 3.80 1.53 / 핸디캡 H+1.0 2.13 3.40 2.50 / 핸디캡 H+2.0 1.38 4.45 4.70 / 언더오버 U/O3.5 1.45 2.18",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 4.05,
+     "draw": 3.8,
+     "away": 1.53
+    },
+    {
+     "market": "핸디캡",
+     "line": "H+1.0",
+     "home": 2.13,
+     "draw": 3.4,
+     "away": 2.5
+    },
+    {
+     "market": "핸디캡",
+     "line": "H+2.0",
+     "home": 1.38,
+     "draw": 4.45,
+     "away": 4.7
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.45,
+     "over": 2.18
+    }
+   ]
+  },
+  {
+   "game_no": "7826",
+   "sport": "축구",
+   "league": "스페인 라리가",
+   "matchup": "아틀레틱 빌바오 vs 레알 마드리드",
+   "start_time": "2026-12-06T23:00:00+09:00",
+   "kickoff": "2026-12-06T23:00:00+09:00",
+   "deadline": "2026-12-06T23:00:00+09:00",
+   "match_time": "12/06 23:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 4.30 4.00 1.47 / 핸디캡 H+1.0 2.24 3.45 2.35 / 언더오버 U/O3.5 1.51 2.05",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 4.3,
+     "draw": 4.0,
+     "away": 1.47
+    },
+    {
+     "market": "핸디캡",
+     "line": "H+1.0",
+     "home": 2.24,
+     "draw": 3.45,
+     "away": 2.35
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.51,
+     "over": 2.05
+    }
+   ]
+  },
+  {
+   "game_no": "7830",
+   "sport": "축구",
+   "league": "네덜란드 에레디비시",
+   "matchup": "ADO덴하흐 vs 엑셀시오르 로테르담",
+   "start_time": "2026-12-06T23:00:00+09:00",
+   "kickoff": "2026-12-06T23:00:00+09:00",
+   "deadline": "2026-12-06T23:00:00+09:00",
+   "match_time": "12/06 23:00",
+   "single_eligible": false,
+   "odds_summary": "승무패 2.11 3.45 2.50 / 핸디캡 H-1.0 4.15 3.80 1.52 / 언더오버 U/O2.5 2.09 1.49",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 2.11,
+     "draw": 3.45,
+     "away": 2.5
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 4.15,
+     "draw": 3.8,
+     "away": 1.52
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 2.09,
+     "over": 1.49
+    }
+   ]
+  },
+  {
+   "game_no": "7834",
+   "sport": "축구",
+   "league": "프랑스 리그1",
+   "matchup": "스타드 렌 vs 스타드 브레스투아29",
+   "start_time": "2026-12-06T23:00:00+09:00",
+   "kickoff": "2026-12-06T23:00:00+09:00",
+   "deadline": "2026-12-06T23:00:00+09:00",
+   "match_time": "12/06 23:00",
+   "single_eligible": false,
+   "odds_summary": "승무패 1.84 3.50 3.00 / 핸디캡 H-1.0 3.40 3.55 1.70 / 언더오버 U/O2.5 2.05 1.51",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.84,
+     "draw": 3.5,
+     "away": 3.0
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 3.4,
+     "draw": 3.55,
+     "away": 1.7
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 2.05,
+     "over": 1.51
+    }
+   ]
+  },
+  {
+   "game_no": "7843",
+   "sport": "축구",
+   "league": "독일 분데스리가",
+   "matchup": "엘버스베르크 vs VfB슈투트가르트",
+   "start_time": "2026-12-06T23:00:00+09:00",
+   "kickoff": "2026-12-06T23:00:00+09:00",
+   "deadline": "2026-12-06T23:00:00+09:00",
+   "match_time": "12/06 23:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 3.10 3.95 1.70 / 핸디캡 H+1.0 1.86 3.75 2.80 / 핸디캡 H+2.0 1.30 5.00 5.20 / 언더오버 U/O3.5 1.75 1.73",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 3.1,
+     "draw": 3.95,
+     "away": 1.7
+    },
+    {
+     "market": "핸디캡",
+     "line": "H+1.0",
+     "home": 1.86,
+     "draw": 3.75,
+     "away": 2.8
+    },
+    {
+     "market": "핸디캡",
+     "line": "H+2.0",
+     "home": 1.3,
+     "draw": 5.0,
+     "away": 5.2
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.75,
+     "over": 1.73
+    }
+   ]
+  },
+  {
+   "game_no": "7838",
+   "sport": "축구",
+   "league": "잉글랜드 프리미어리그",
+   "matchup": "토트넘 홋스퍼 vs 아스널",
+   "start_time": "2026-12-06T23:00:00+09:00",
+   "kickoff": "2026-12-06T23:00:00+09:00",
+   "deadline": "2026-12-06T23:00:00+09:00",
+   "match_time": "12/06 23:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 3.20 3.30 1.83 / 핸디캡 H+1.0 1.74 3.35 3.45 / 핸디캡 H+2.0 1.18 5.40 7.70 / 언더오버 U/O2.5 1.75 1.73",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 3.2,
+     "draw": 3.3,
+     "away": 1.83
+    },
+    {
+     "market": "핸디캡",
+     "line": "H+1.0",
+     "home": 1.74,
+     "draw": 3.35,
+     "away": 3.45
+    },
+    {
+     "market": "핸디캡",
+     "line": "H+2.0",
+     "home": 1.18,
+     "draw": 5.4,
+     "away": 7.7
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.75,
+     "over": 1.73
+    }
+   ]
+  },
+  {
+   "game_no": "7848",
+   "sport": "축구",
+   "league": "이탈리아 세리에A",
+   "matchup": "유벤투스 vs 우디네세",
+   "start_time": "2026-12-06T23:00:00+09:00",
+   "kickoff": "2026-12-06T23:00:00+09:00",
+   "deadline": "2026-12-06T23:00:00+09:00",
+   "match_time": "12/06 23:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 1.30 4.30 6.20 / 핸디캡 H-1.0 2.01 3.40 2.70 / 핸디캡 H-2.0 3.75 3.75 1.59 / 소수핸디캡 H-3.5 6.28 1.01 / 언더오버 U/O2.5 1.91 1.60",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.3,
+     "draw": 4.3,
+     "away": 6.2
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 2.01,
+     "draw": 3.4,
+     "away": 2.7
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-2.0",
+     "home": 3.75,
+     "draw": 3.75,
+     "away": 1.59
+    },
+    {
+     "market": "소수핸디캡",
+     "line": "H-3.5",
+     "home": 6.28,
+     "away": 1.01
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.91,
+     "over": 1.6
+    }
+   ]
+  },
+  {
+   "game_no": "7490",
+   "sport": "축구",
+   "league": "미국 메이저리그사커",
+   "matchup": "샬럿FC vs FC신시내티",
+   "start_time": "2026-12-06T23:00:00+09:00",
+   "kickoff": "2026-12-06T23:00:00+09:00",
+   "deadline": "2026-12-06T23:00:00+09:00",
+   "match_time": "12/06 23:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 1.97 3.60 2.65 / 핸디캡 H-1.0 3.55 3.85 1.61 / 언더오버 U/O3.5 1.67 1.82",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.97,
+     "draw": 3.6,
+     "away": 2.65
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 3.55,
+     "draw": 3.85,
+     "away": 1.61
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.67,
+     "over": 1.82
+    }
+   ]
+  },
+  {
+   "game_no": "7854",
+   "sport": "축구",
+   "league": "스페인 라리가",
+   "matchup": "헤타페 vs 발렌시아",
+   "start_time": "2026-12-06T23:00:00+09:00",
+   "kickoff": "2026-12-06T23:00:00+09:00",
+   "deadline": "2026-12-06T23:00:00+09:00",
+   "match_time": "12/06 23:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 2.26 2.75 2.80 / 핸디캡 H-1.0 5.30 3.45 1.46 / 언더오버 U/O2.5 1.33 2.52",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 2.26,
+     "draw": 2.75,
+     "away": 2.8
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 5.3,
+     "draw": 3.45,
+     "away": 1.46
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.33,
+     "over": 2.52
+    }
+   ]
+  },
+  {
+   "game_no": "7858",
+   "sport": "축구",
+   "league": "이탈리아 세리에A",
+   "matchup": "AC밀란 vs 파르마",
+   "start_time": "2026-12-06T23:00:00+09:00",
+   "kickoff": "2026-12-06T23:00:00+09:00",
+   "deadline": "2026-12-06T23:00:00+09:00",
+   "match_time": "12/06 23:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 1.12 5.60 11.00 / 핸디캡 H-1.0 1.54 3.55 4.30 / 핸디캡 H-2.0 2.35 3.50 2.21 / 소수핸디캡 H-3.5 3.90 1.12 / 언더오버 U/O3.5 1.48 2.11",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.12,
+     "draw": 5.6,
+     "away": 11.0
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 1.54,
+     "draw": 3.55,
+     "away": 4.3
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-2.0",
+     "home": 2.35,
+     "draw": 3.5,
+     "away": 2.21
+    },
+    {
+     "market": "소수핸디캡",
+     "line": "H-3.5",
+     "home": 3.9,
+     "away": 1.12
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.48,
+     "over": 2.11
+    }
+   ]
+  },
+  {
+   "game_no": "7864",
+   "sport": "축구",
+   "league": "프랑스 리그1",
+   "matchup": "올랭피크드 마르세유 vs OGC니스",
+   "start_time": "2026-12-06T23:00:00+09:00",
+   "kickoff": "2026-12-06T23:00:00+09:00",
+   "deadline": "2026-12-06T23:00:00+09:00",
+   "match_time": "12/06 23:00",
+   "single_eligible": false,
+   "odds_summary": "승무패 1.75 3.70 3.10 / 핸디캡 H-1.0 3.00 3.65 1.80 / 언더오버 U/O3.5 1.53 2.02",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.75,
+     "draw": 3.7,
+     "away": 3.1
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 3.0,
+     "draw": 3.65,
+     "away": 1.8
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.53,
+     "over": 2.02
+    }
+   ]
+  },
+  {
+   "game_no": "7868",
+   "sport": "축구",
+   "league": "스페인 라리가",
+   "matchup": "아틀레티코 마드리드 vs 레알 베티스",
+   "start_time": "2026-12-06T23:00:00+09:00",
+   "kickoff": "2026-12-06T23:00:00+09:00",
+   "deadline": "2026-12-06T23:00:00+09:00",
+   "match_time": "12/06 23:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 1.51 3.90 4.10 / 핸디캡 H-1.0 2.45 3.40 2.17 / 언더오버 U/O3.5 1.48 2.11",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.51,
+     "draw": 3.9,
+     "away": 4.1
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 2.45,
+     "draw": 3.4,
+     "away": 2.17
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.48,
+     "over": 2.11
+    }
+   ]
+  },
+  {
+   "game_no": "7774",
+   "sport": "축구",
+   "league": "미국 메이저리그사커",
+   "matchup": "FC댈러스 vs 세인트루이스 시티SC",
+   "start_time": "2026-12-06T23:00:00+09:00",
+   "kickoff": "2026-12-06T23:00:00+09:00",
+   "deadline": "2026-12-06T23:00:00+09:00",
+   "match_time": "12/06 23:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 1.80 3.45 3.15 / 핸디캡 H-1.0 3.20 3.60 1.75 / 언더오버 U/O3.5 1.45 2.18",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.8,
+     "draw": 3.45,
+     "away": 3.15
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 3.2,
+     "draw": 3.6,
+     "away": 1.75
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.45,
+     "over": 2.18
+    }
+   ]
+  },
+  {
+   "game_no": "7778",
+   "sport": "축구",
+   "league": "미국 메이저리그사커",
+   "matchup": "밴쿠버 화이트캡스FC vs 새너제이 어스퀘이크스",
+   "start_time": "2026-12-06T23:00:00+09:00",
+   "kickoff": "2026-12-06T23:00:00+09:00",
+   "deadline": "2026-12-06T23:00:00+09:00",
+   "match_time": "12/06 23:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 1.32 4.55 5.40 / 핸디캡 H-1.0 1.92 3.60 2.75 / 언더오버 U/O3.5 1.62 1.88",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 1.32,
+     "draw": 4.55,
+     "away": 5.4
+    },
+    {
+     "market": "핸디캡",
+     "line": "H-1.0",
+     "home": 1.92,
+     "draw": 3.6,
+     "away": 2.75
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O3.5",
+     "under": 1.62,
+     "over": 1.88
+    }
+   ]
+  },
+  {
+   "game_no": "7882",
+   "sport": "축구",
+   "league": "AFC 챔피언스리그 엘리트",
+   "matchup": "파흐타코르 vs 트락토르",
+   "start_time": "2026-12-06T23:00:00+09:00",
+   "kickoff": "2026-12-06T23:00:00+09:00",
+   "deadline": "2026-12-06T23:00:00+09:00",
+   "match_time": "12/06 23:00",
+   "single_eligible": true,
+   "odds_summary": "승무패 2.90 2.95 2.09 / 핸디캡 H+1.0 1.54 3.40 4.55 / 언더오버 U/O2.5 1.46 2.15",
+   "markets": [
+    {
+     "market": "승무패",
+     "home": 2.9,
+     "draw": 2.95,
+     "away": 2.09
+    },
+    {
+     "market": "핸디캡",
+     "line": "H+1.0",
+     "home": 1.54,
+     "draw": 3.4,
+     "away": 4.55
+    },
+    {
+     "market": "언더오버",
+     "line": "U/O2.5",
+     "under": 1.46,
+     "over": 2.15
+    }
+   ]
   }
  ],
  "tickets": [
