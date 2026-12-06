@@ -8055,6 +8055,17 @@
  },
  "calibration_history": [
   {
+   "date": "2026-12-04",
+   "model_version": "v1.6",
+   "settled": 15,
+   "brier_score": 0.2535,
+   "accuracy_index": 49.3,
+   "clv_positive_rate": 0.667,
+   "total_bias_pts": -8.12,
+   "total_mae_pts": 10.38,
+   "note": "143회차 NBA 4건 채점(7247 238.5 언더 W·CLV+, 7246·7245·7241 L). 관망 판단 4건 중 3건 패스 적중"
+  },
+  {
    "date": "2026-12-06",
    "model_version": "v1.6",
    "settled": 20,
