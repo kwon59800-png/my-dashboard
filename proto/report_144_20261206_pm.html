@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>프로토 144회차 · 12/6 오후 전수 분석</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0A0C12;--card:#12151f;--card2:#161a26;--line:#1f2433;--tx:#E6E8EF;--mut:#8B93A7;--amber:#FFB020;--coral:#F0616D;--teal:#4FD1C5;--violet:#9C8CFF;--blue:#6BA3F5}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:Pretendard,PretendardVariable,-apple-system,BlinkMacSystemFont,system-ui,sans-serif;font-size:14px;line-height:1.55;-webkit-text-size-adjust:100%}
+.wrap{max-width:980px;margin:0 auto;padding:18px 14px 64px}
+.mono{font-family:'IBM Plex Mono',ui-monospace,monospace;font-variant-numeric:tabular-nums}
+h1{font-size:19px;margin:0 0 4px;letter-spacing:-.02em}
+h2{font-size:15px;margin:26px 0 10px;letter-spacing:-.01em}
+h2 .n{color:var(--amber);font-family:'IBM Plex Mono',monospace;margin-right:6px}
+.sub{color:var(--mut);font-size:12px;margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0}
+.card.tight{padding:12px 12px 6px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(4,1fr)}}
+.kpi{background:var(--card2);border:1px solid var(--line);border-radius:11px;padding:10px 11px}
+.kpi .k{font-size:11px;color:var(--mut)}
+.kpi .v{font-size:17px;font-weight:700;font-family:'IBM Plex Mono',monospace;margin-top:2px}
+.kpi .s{font-size:11px;color:var(--mut);margin-top:2px}
+.verdict{border-left:3px solid var(--amber)}
+.scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 -14px;padding:0 14px}
+table{border-collapse:collapse;width:100%;min-width:760px;font-size:12px}
+th,td{padding:6px 7px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--mut);font-weight:600;font-size:11px;position:sticky;top:0;background:var(--card);z-index:1}
+td.mu{white-space:normal;min-width:150px;max-width:230px}
+td.lg{color:var(--mut);font-size:11px}
+.dim{color:var(--mut)} .ok{color:var(--teal)} .pos{color:var(--teal)} .warn{color:var(--amber)} .neg{color:var(--coral)}
+tr.hit td{background:rgba(255,176,32,.09)} tr.hit td:first-child{box-shadow:inset 3px 0 0 var(--amber)}
+tr.near td{background:rgba(107,163,245,.055)}
+.tagA{color:#0A0C12;background:var(--amber);border-radius:5px;padding:0 5px;font-weight:700;font-size:10px}
+.tagS{color:#0A0C12;background:var(--teal);border-radius:5px;padding:0 5px;font-weight:700;font-size:10px}
+ul{margin:6px 0 0;padding-left:18px} li{margin:3px 0}
+.pill{display:inline-block;font-size:11px;padding:1px 7px;border-radius:999px;border:1px solid var(--line);color:var(--mut);margin-right:4px}
+.pick{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--line)}
+.pick:first-of-type{border-top:0}
+.pick .no{font-family:'IBM Plex Mono',monospace;color:var(--amber);font-size:12px;min-width:42px}
+.pick .bd{flex:1;min-width:0} .pick .t1{font-weight:650} .pick .t2{color:var(--mut);font-size:12px}
+footer{margin-top:26px;padding-top:14px;border-top:1px solid var(--line);color:var(--mut);font-size:11.5px}
+.banner{background:linear-gradient(180deg,rgba(240,97,109,.10),rgba(240,97,109,.03));border:1px solid rgba(240,97,109,.35);border-radius:12px;padding:12px 13px;margin:12px 0;font-size:13px}
+.banner b{color:#FF8A93}
+.small{font-size:11.5px;color:var(--mut)}
+</style></head><body><div class="wrap">
+
+<h1>프로토 승부식 144회차 · 12/6 오후 전수 분석</h1>
+<p class="sub">실측 2026-12-06 11:44~12:20 KST · 베트맨 발매중 44경기 385옵션 + 픽스티비 해외 6북+ 평균(11:46 집계) · 회차마감 12/6 23:00</p>
+
+<div class="grid">
+  <div class="kpi"><div class="k">발매중 경기</div><div class="v">44경기</div><div class="s">12/6 12:00 ~ 12/7 22:45</div></div>
+  <div class="kpi"><div class="k">Tier S</div><div class="v" style="color:var(--coral)">0건</div><div class="s">EV −2.5% 이상</div></div>
+  <div class="kpi"><div class="k">Tier A</div><div class="v" style="color:var(--amber)">1건</div><div class="s">7707 마치다 승 −4.7% (경계)</div></div>
+  <div class="kpi"><div class="k">예치금 / 잔여한도</div><div class="v">33,450</div><div class="s">144회차 25,000원 남음</div></div>
+</div>
+
+<div class="banner"><b>결론 — 오늘 오후 슬레이트는 Tier S 0건, 확인 가능한 +EV 0건입니다.</b>
+최선은 <span class="mono">16:00 J1 마치다 젤비아 승 1.71 (EV −4.7%, 해외 평균 1.67 · 공정 55.7%)</span> 하나뿐이고, 이마저 12/3 ACL 투 원정(2-1 승) 후 <b>3일 휴식</b>·상대 오카야마 <b>4경기 무패(2승2무, 4경기 모두 2실점 이하)</b>라 관망을 권합니다.
+그 아래 <span class="mono">이마바리 무 3.15(−4.9%)</span>는 조합 전용, <span class="mono">전북 패 2.90(−6.3%)</span>·<span class="mono">대전-울산 무 3.55(−6.2%)</span>·<span class="mono">DB-모비스 패 2.97(−6.2%)</span>로 Tier A 하한(−5.0%)에 모두 못 미칩니다.</div>
+
+<h2><span class="n">01</span>어제 매수분 정산 — 7568 적중 · 7495 진행</h2>
+<div class="card">
+<div class="t1" style="font-weight:700">7568 노팅엄 vs 브라이턴 <span class="mono pill" style="border-color:var(--teal);color:var(--teal)">적중 +23,000원</span></div>
+<div class="small" style="margin-top:4px">12/6 02:30 <b>0-0</b> 무승부 → 무 3.30 적중. 10,000원 → <b>33,000원</b> 환급(12/6 07:40 예치금 반영). 투표권 <span class="mono">820D-0528-3819-D120</span>. 예치금 450 → <b>33,450원</b> 실측(11:38).</div>
+<div class="t1" style="font-weight:700;margin-top:12px">7495 디트로이트 vs 보스턴 · 보스턴 −3.5 <span class="mono pill" style="border-color:var(--amber);color:var(--amber)">진행 중</span></div>
+<div class="small" style="margin-top:4px">12/6 09:30 시작. 12:30 기준 <b>4쿼터 3:33 · DET 100 : BOS 109</b>(보스턴 +9, −3.5 커버권). 베트맨 티켓 상태는 아직 <span class="mono">발매마감</span>. 이 스코어로 종료되면 <b>42,250원 환급 → 예치금 75,700원</b>. 종료·정산은 12:50 이후 재확인 항목입니다.</div>
+</div>
+
+<h2><span class="n">02</span>12/6 이후 발매중 44경기 — 최선 옵션 전수</h2>
+<div class="card tight">
+<div class="small">해외 = 픽스티비 다중 북 평균. 1X2/ML·같은 라인 핸디·토털은 해외 가격 마진 제거 후 직접 EV, 라인이 다른 축구 핸디·언오버는 해외 1X2+총득점에 맞춘 포아송 모델 환산. 등급은 단폴 기준 S(−2.5%↑)·A(−5.0%↑).</div>
+<div class="scroll"><table>
+<thead><tr><th>번호</th><th>개최</th><th>리그</th><th>대진</th><th>구분</th><th>베트맨 1X2</th><th>해외(해당픽)</th><th>최선 옵션</th><th>EV</th><th>등급</th></tr></thead>
+<tbody>
+<tr><td class="mono dim">7498</td><td class="mono">12/06 12:00</td><td class="lg">NBA</td><td class="mu">포틀랜드 트레일블레이저스 vs 멤피스 그리즐리스</td><td><span class="mono ok">단폴</span></td><td class="mono">1.46,2.15</td><td class="mono dim">224.5</td><td class="mono">언더오버 언더</td><td class="mono warn">-6.4%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7637</td><td class="mono">12/06 13:00</td><td class="lg">J2</td><td class="mu">몬테디오 야마가타 vs 이와키FC</td><td><span class="mono dim">조합</span></td><td class="mono">2.80,3.30,1.99</td><td class="mono dim">2.5</td><td class="mono">언더오버 언더</td><td class="mono warn">-8.9%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7641</td><td class="mono">12/06 14:00</td><td class="lg">J1</td><td class="mu">산프레체 히로시마 vs 비셀 고베</td><td><span class="mono ok">단폴</span></td><td class="mono">1.77,3.50,3.20</td><td class="mono dim">2.5</td><td class="mono">언더오버 오버</td><td class="mono neg">-11.7%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7645</td><td class="mono">12/06 14:00</td><td class="lg">J2</td><td class="mu">베갈타 센다이 vs 쇼난 벨마레</td><td><span class="mono dim">조합</span></td><td class="mono">1.61,3.55,3.85</td><td class="mono dim">2.5</td><td class="mono">언더오버 언더</td><td class="mono neg">-10.3%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7649</td><td class="mono">12/06 14:00</td><td class="lg">J2</td><td class="mu">카탈레 도야마 vs RB오미야 아르디자</td><td><span class="mono dim">조합</span></td><td class="mono">2.30,3.70,2.18</td><td class="mono dim">2.47/3.57/2.34</td><td class="mono">승무패 무</td><td class="mono warn">-6.8%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7653</td><td class="mono">12/06 14:00</td><td class="lg">K리그1</td><td class="mu">대전 하나시티즌 vs 울산 HDFC</td><td><span class="mono ok">단폴</span></td><td class="mono">1.96,3.55,2.70</td><td class="mono dim">2.16/3.48/2.97</td><td class="mono">승무패 무</td><td class="mono warn">-6.2%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7661</td><td class="mono">12/06 14:00</td><td class="lg">K리그1</td><td class="mu">강원FC vs FC서울</td><td><span class="mono ok">단폴</span></td><td class="mono">2.13,3.25,2.60</td><td class="mono dim">2.5</td><td class="mono">언더오버 오버</td><td class="mono neg">-11.1%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7669</td><td class="mono">12/06 14:00</td><td class="lg">K리그1</td><td class="mu">전북 현대모터스 vs 인천 유나이티드</td><td><span class="mono ok">단폴</span></td><td class="mono">1.96,3.25,2.90</td><td class="mono dim">2.26/3.45/2.86</td><td class="mono">승무패 패</td><td class="mono warn">-6.3%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7677</td><td class="mono">12/06 14:00</td><td class="lg">KBL</td><td class="mu">수원KT 소닉붐 vs 부산KCC 이지스</td><td><span class="mono ok">단폴</span></td><td class="mono">1.56,1.97</td><td class="mono dim">174.5</td><td class="mono">언더오버 언더</td><td class="mono warn">-8.7%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7682</td><td class="mono">12/06 14:00</td><td class="lg">KBL</td><td class="mu">대구한국가스공사 페가수스 vs 서울삼성 썬더스</td><td><span class="mono ok">단폴</span></td><td class="mono">1.92,1.59</td><td class="mono dim">1.98/1.79</td><td class="mono">승패 승</td><td class="mono warn">-8.8%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7687</td><td class="mono">12/06 14:00</td><td class="lg">KOVO남</td><td class="mu">현대캐피탈 스카이워커스 vs 대한항공 점보스</td><td><span class="mono ok">단폴</span></td><td class="mono">1.44,2.20</td><td class="mono dim">2.17/1.61</td><td class="mono">세트핸디 패</td><td class="mono neg">-9.9%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7691</td><td class="mono">12/06 15:00</td><td class="lg">A리그</td><td class="mu">시드니FC vs 멜버른 빅토리</td><td><span class="mono ok">단폴</span></td><td class="mono">2.12,3.35,2.55</td><td class="mono dim">2.32/3.37/2.83</td><td class="mono">승무패 무</td><td class="mono warn">-8.1%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7695</td><td class="mono">12/06 15:00</td><td class="lg">J1</td><td class="mu">감바 오사카 vs 요코하마 F마리노스</td><td><span class="mono ok">단폴</span></td><td class="mono">2.05,3.35,2.65</td><td class="mono dim">2.5</td><td class="mono">언더오버 오버</td><td class="mono neg">-10.8%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr class="near"><td class="mono dim">7699</td><td class="mono">12/06 15:00</td><td class="lg">J2</td><td class="mu">FC이마바리 vs 오이타 트리니타</td><td><span class="mono dim">조합</span></td><td class="mono">2.14,3.15,2.65</td><td class="mono dim">2.38/3.00/2.85</td><td class="mono">승무패 무</td><td class="mono pos">-4.9%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7703</td><td class="mono">12/06 16:00</td><td class="lg">J1</td><td class="mu">가시와 레이솔 vs 아비스파 후쿠오카</td><td><span class="mono ok">단폴</span></td><td class="mono">1.40,3.75,5.50</td><td class="mono dim">1.49/4.14/6.31</td><td class="mono">승무패 승</td><td class="mono neg">-12.3%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr class="hit"><td class="mono dim">7707</td><td class="mono">12/06 16:00</td><td class="lg">J1</td><td class="mu">FC마치다 젤비아 vs 파지아노 오카야마</td><td><span class="mono ok">단폴</span></td><td class="mono">1.71,3.30,3.65</td><td class="mono dim">1.67/3.68/4.91</td><td class="mono">승무패 승</td><td class="mono pos">-4.7%</td><td><span class="mono tagA">A</span></td></tr>
+<tr class="near"><td class="mono dim">7711</td><td class="mono">12/06 16:00</td><td class="lg">WKBL</td><td class="mu">신한은행 에스버드 vs 삼성생명 블루밍스</td><td><span class="mono ok">단폴</span></td><td class="mono">1.44,2.20</td><td class="mono dim">133.5</td><td class="mono">언더오버 언더</td><td class="mono warn">-5.9%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7716</td><td class="mono">12/06 16:00</td><td class="lg">KOVO여</td><td class="mu">한국도로공사 하이패스 vs GS칼텍스 서울Kixx</td><td><span class="mono ok">단폴</span></td><td class="mono">1.70,1.78</td><td class="mono dim">2.53/1.44</td><td class="mono">세트핸디 패</td><td class="mono neg">-12.1%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7720</td><td class="mono">12/06 16:30</td><td class="lg">KBL</td><td class="mu">원주DB 프로미 vs 울산현대모비스 피버스</td><td><span class="mono ok">단폴</span></td><td class="mono">1.23,2.97</td><td class="mono dim">1.37/2.97</td><td class="mono">승패 패</td><td class="mono warn">-6.2%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7725</td><td class="mono">12/06 20:15</td><td class="lg">에레디비시</td><td class="mu">SC헤이렌베인 vs SC캄뷔르</td><td><span class="mono dim">조합</span></td><td class="mono">1.45,4.30,4.15</td><td class="mono dim">3.5</td><td class="mono">언더오버 언더</td><td class="mono neg">-10.3%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7729</td><td class="mono">12/06 20:30</td><td class="lg">세리에A</td><td class="mu">제노아 vs 토리노</td><td><span class="mono ok">단폴</span></td><td class="mono">1.95,3.05,3.10</td><td class="mono dim">2.25/3.04/3.37</td><td class="mono">승무패 무</td><td class="mono warn">-6.2%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7733</td><td class="mono">12/06 21:00</td><td class="lg">챔피언십</td><td class="mu">번리 vs 프레스턴 노스엔드</td><td><span class="mono dim">조합</span></td><td class="mono">1.54,3.75,4.05</td><td class="mono dim">1.70/3.91/4.28</td><td class="mono">승무패 무</td><td class="mono neg">-11.0%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7737</td><td class="mono">12/06 22:00</td><td class="lg">라리가</td><td class="mu">오사수나 vs 엘체</td><td><span class="mono ok">단폴</span></td><td class="mono">1.90,3.10,3.20</td><td class="mono dim">2.02/3.42/3.69</td><td class="mono">승무패 승</td><td class="mono neg">-11.1%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7741</td><td class="mono">12/06 22:30</td><td class="lg">에레디비시</td><td class="mu">AFC아약스 vs 위트레흐트</td><td><span class="mono dim">조합</span></td><td class="mono">1.21,5.20,6.90</td><td class="mono dim">3.5</td><td class="mono">언더오버 오버</td><td class="mono neg">-11.9%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7747</td><td class="mono">12/06 22:30</td><td class="lg">에레디비시</td><td class="mu">고어헤드 이글스 vs 트벤테</td><td><span class="mono dim">조합</span></td><td class="mono">4.10,4.10,1.48</td><td class="mono dim">3.5</td><td class="mono">언더오버 언더</td><td class="mono warn">-7.1%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7751</td><td class="mono">12/06 23:00</td><td class="lg">EPL</td><td class="mu">에버턴 vs 풀럼</td><td><span class="mono ok">단폴</span></td><td class="mono">2.08,3.20,2.70</td><td class="mono dim">2.32/3.29/2.96</td><td class="mono">승무패 무</td><td class="mono neg">-9.3%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7756</td><td class="mono">12/06 23:00</td><td class="lg">EPL</td><td class="mu">뉴캐슬 유나이티드 vs 선덜랜드</td><td><span class="mono ok">단폴</span></td><td class="mono">1.62,3.50,3.85</td><td class="mono dim">2.5</td><td class="mono">언더오버 언더</td><td class="mono warn">-6.9%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7761</td><td class="mono">12/06 23:00</td><td class="lg">세리에A</td><td class="mu">SS라치오 vs 아탈란타BC</td><td><span class="mono ok">단폴</span></td><td class="mono">1.81,3.70,2.95</td><td class="mono dim">1.99/3.82/3.32</td><td class="mono">승무패 무</td><td class="mono neg">-9.1%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7765</td><td class="mono">12/06 23:00</td><td class="lg">리그1</td><td class="mu">트루아AC vs 올랭피크 리옹</td><td><span class="mono dim">조합</span></td><td class="mono">3.40,3.35,1.75</td><td class="mono dim">2.5</td><td class="mono">언더오버 언더</td><td class="mono warn">-8.4%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7769</td><td class="mono">12/06 23:30</td><td class="lg">분데스리가</td><td class="mu">샬케04 vs 도르트문트</td><td><span class="mono ok">단폴</span></td><td class="mono">4.05,3.80,1.53</td><td class="mono dim">4.94/4.22/1.61</td><td class="mono">승무패 패</td><td class="mono neg">-10.4%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7826</td><td class="mono">12/07 00:15</td><td class="lg">라리가</td><td class="mu">아틀레틱 빌바오 vs 레알 마드리드</td><td><span class="mono ok">단폴</span></td><td class="mono">4.30,4.00,1.47</td><td class="mono dim">5.35/4.61/1.52</td><td class="mono">승무패 패</td><td class="mono warn">-8.9%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7830</td><td class="mono">12/07 00:45</td><td class="lg">에레디비시</td><td class="mu">ADO덴하흐 vs 엑셀시오르 로테르담</td><td><span class="mono dim">조합</span></td><td class="mono">2.11,3.45,2.50</td><td class="mono dim">2.34/3.44/2.73</td><td class="mono">승무패 무</td><td class="mono warn">-7.5%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7834</td><td class="mono">12/07 01:15</td><td class="lg">리그1</td><td class="mu">스타드 렌 vs 스타드 브레스투아29</td><td><span class="mono dim">조합</span></td><td class="mono">1.84,3.50,3.00</td><td class="mono dim">2.03/3.64/3.38</td><td class="mono">승무패 무</td><td class="mono neg">-9.6%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7838</td><td class="mono">12/07 01:30</td><td class="lg">EPL</td><td class="mu">토트넘 홋스퍼 vs 아스널</td><td><span class="mono ok">단폴</span></td><td class="mono">3.20,3.30,1.83</td><td class="mono dim">3.82/3.48/1.97</td><td class="mono">승무패 무</td><td class="mono neg">-10.3%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7843</td><td class="mono">12/07 01:30</td><td class="lg">분데스리가</td><td class="mu">엘버스베르크 vs VfB슈투트가르트</td><td><span class="mono ok">단폴</span></td><td class="mono">3.10,3.95,1.70</td><td class="mono dim">3.46/4.15/1.83</td><td class="mono">승무패 무</td><td class="mono neg">-11.6%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7490</td><td class="mono">12/07 02:00</td><td class="lg">MLS</td><td class="mu">샬럿FC vs FC신시내티</td><td><span class="mono ok">단폴</span></td><td class="mono">1.97,3.60,2.65</td><td class="mono dim">3.5</td><td class="mono">언더오버 언더</td><td class="mono warn">-8.4%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7848</td><td class="mono">12/07 02:00</td><td class="lg">세리에A</td><td class="mu">유벤투스 vs 우디네세</td><td><span class="mono ok">단폴</span></td><td class="mono">1.30,4.30,6.20</td><td class="mono dim">1.42/4.48/7.10</td><td class="mono">승무패 무</td><td class="mono neg">-10.2%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7854</td><td class="mono">12/07 02:30</td><td class="lg">라리가</td><td class="mu">헤타페 vs 발렌시아</td><td><span class="mono ok">단폴</span></td><td class="mono">2.26,2.75,2.80</td><td class="mono dim">2.63/2.89/3.01</td><td class="mono">승무패 무</td><td class="mono neg">-10.1%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7858</td><td class="mono">12/07 04:45</td><td class="lg">세리에A</td><td class="mu">AC밀란 vs 파르마</td><td><span class="mono ok">단폴</span></td><td class="mono">1.12,5.60,11.00</td><td class="mono dim">3.5</td><td class="mono">언더오버 언더</td><td class="mono neg">-10.1%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7864</td><td class="mono">12/07 04:45</td><td class="lg">리그1</td><td class="mu">올랭피크드 마르세유 vs OGC니스</td><td><span class="mono dim">조합</span></td><td class="mono">1.75,3.70,3.10</td><td class="mono dim">1.98/3.76/3.43</td><td class="mono">승무패 무</td><td class="mono warn">-7.4%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7868</td><td class="mono">12/07 05:00</td><td class="lg">라리가</td><td class="mu">아틀레티코 마드리드 vs 레알 베티스</td><td><span class="mono ok">단폴</span></td><td class="mono">1.51,3.90,4.10</td><td class="mono dim">1.58/4.29/4.94</td><td class="mono">승무패 승</td><td class="mono neg">-10.6%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7774</td><td class="mono">12/07 05:30</td><td class="lg">MLS</td><td class="mu">FC댈러스 vs 세인트루이스 시티SC</td><td><span class="mono ok">단폴</span></td><td class="mono">1.80,3.45,3.15</td><td class="mono dim">3.5</td><td class="mono">언더오버 언더</td><td class="mono warn">-7.5%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7778</td><td class="mono">12/07 08:30</td><td class="lg">MLS</td><td class="mu">밴쿠버 화이트캡스FC vs 새너제이 어스퀘이크스</td><td><span class="mono ok">단폴</span></td><td class="mono">1.32,4.55,5.40</td><td class="mono dim">3.5</td><td class="mono">언더오버 언더</td><td class="mono warn">-8.3%</td><td><span class="mono dim">Pass</span></td></tr>
+<tr><td class="mono dim">7882</td><td class="mono">12/07 22:45</td><td class="lg">AFC</td><td class="mu">파흐타코르 vs 트락토르</td><td><span class="mono ok">단폴</span></td><td class="mono">2.23,2.80,2.80</td><td class="mono dim">2.49/3.23/2.84</td><td class="mono">승무패 패</td><td class="mono warn">-7.3%</td><td><span class="mono dim">Pass</span></td></tr>
+
+</tbody></table></div>
+</div>
+
+<h2><span class="n">03</span>Tier A·역배 상위 후보</h2>
+<div class="card">
+<div class="pick"><div class="no">7707</div><div class="bd"><div class="t1">FC마치다 젤비아 vs 파지아노 오카야마 · 승무패 <b>승</b> 1.71</div><div class="t2">J1 · 12/06 16:00 · 해외 1.67/3.68/4.91 · 공정 55.7% · <span class="mono pos">EV -4.7%</span> · 직접 대조 · 한경기 가능</div></div><div><span class="mono tagA">A</span></div></div><div class="pick"><div class="no">7699</div><div class="bd"><div class="t1">FC이마바리 vs 오이타 트리니타 · 승무패 <b>무</b> 3.15</div><div class="t2">J2 · 12/06 15:00 · 해외 2.38/3.00/2.85 · 공정 30.2% · <span class="mono pos">EV -4.9%</span> · 직접 대조 · 조합 전용</div></div><div><span class="mono dim">Upset</span></div></div><div class="pick"><div class="no">7653</div><div class="bd"><div class="t1">대전 하나시티즌 vs 울산 HDFC · 승무패 <b>무</b> 3.55</div><div class="t2">K리그1 · 12/06 14:00 · 해외 2.16/3.48/2.97 · 공정 26.4% · <span class="mono warn">EV -6.2%</span> · 직접 대조 · 한경기 가능</div></div><div><span class="mono dim">Upset</span></div></div><div class="pick"><div class="no">7720</div><div class="bd"><div class="t1">원주DB 프로미 vs 울산현대모비스 피버스 · 승패 <b>패</b> 2.97</div><div class="t2">KBL · 12/06 16:30 · 해외 1.37/2.97 · 공정 31.6% · <span class="mono warn">EV -6.2%</span> · 직접 대조 · 한경기 가능</div></div><div><span class="mono dim">Upset</span></div></div><div class="pick"><div class="no">7729</div><div class="bd"><div class="t1">제노아 vs 토리노 · 승무패 <b>무</b> 3.05</div><div class="t2">세리에A · 12/06 20:30 · 해외 2.25/3.04/3.37 · 공정 30.7% · <span class="mono warn">EV -6.2%</span> · 직접 대조 · 한경기 가능</div></div><div><span class="mono dim">Upset</span></div></div><div class="pick"><div class="no">7669</div><div class="bd"><div class="t1">전북 현대모터스 vs 인천 유나이티드 · 승무패 <b>패</b> 2.90</div><div class="t2">K리그1 · 12/06 14:00 · 해외 2.26/3.45/2.86 · 공정 32.3% · <span class="mono warn">EV -6.3%</span> · 직접 대조 · 한경기 가능</div></div><div><span class="mono dim">Upset</span></div></div><div class="pick"><div class="no">7649</div><div class="bd"><div class="t1">카탈레 도야마 vs RB오미야 아르디자 · 승무패 <b>무</b> 3.70</div><div class="t2">J2 · 12/06 14:00 · 해외 2.47/3.57/2.34 · 공정 25.2% · <span class="mono warn">EV -6.8%</span> · 직접 대조 · 조합 전용</div></div><div><span class="mono dim">Upset</span></div></div><div class="pick"><div class="no">7882</div><div class="bd"><div class="t1">파흐타코르 vs 트락토르 · 승무패 <b>패</b> 2.80</div><div class="t2">AFC · 12/07 22:45 · 해외 2.49/3.23/2.84 · 공정 33.1% · <span class="mono warn">EV -7.3%</span> · 직접 대조 · 한경기 가능</div></div><div><span class="mono dim">Upset</span></div></div><div class="pick"><div class="no">7864</div><div class="bd"><div class="t1">올랭피크드 마르세유 vs OGC니스 · 승무패 <b>무</b> 3.70</div><div class="t2">리그1 · 12/07 04:45 · 해외 1.98/3.76/3.43 · 공정 25.0% · <span class="mono warn">EV -7.4%</span> · 직접 대조 · 조합 전용</div></div><div><span class="mono dim">Upset</span></div></div><div class="pick"><div class="no">7830</div><div class="bd"><div class="t1">ADO덴하흐 vs 엑셀시오르 로테르담 · 승무패 <b>무</b> 3.45</div><div class="t2">에레디비시 · 12/07 00:45 · 해외 2.34/3.44/2.73 · 공정 26.8% · <span class="mono warn">EV -7.5%</span> · 직접 대조 · 조합 전용</div></div><div><span class="mono dim">Upset</span></div></div>
+</div>
+
+<h2><span class="n">04</span>모델 산출 참고 — 기준선 없어 판정 제외</h2>
+<div class="card tight">
+<div class="small">해외에 같은 시장(정수 핸디 3지선다·승5패·KOVO 언오버)이 없어 모델로만 계산한 값입니다. 수치가 플러스로 나와도 베팅 근거로 쓰지 않습니다.</div>
+<div class="scroll"><table>
+<thead><tr><th>번호</th><th>대진</th><th>옵션</th><th>배당</th><th>모델 EV</th><th>판정</th></tr></thead>
+<tbody><tr><td class="mono dim">7677</td><td class="mu">수원KT 소닉붐 vs 부산KCC 이지스</td><td class="mono">승5패 5</td><td class="mono">2.85</td><td class="mono pos">+3.4%</td><td class="mono dim">기준선 없음 · 판정 제외</td></tr><tr><td class="mono dim">7682</td><td class="mu">대구한국가스공사 페가수스 vs 서울삼성 썬더스</td><td class="mono">승5패 5</td><td class="mono">2.80</td><td class="mono pos">+2.7%</td><td class="mono dim">기준선 없음 · 판정 제외</td></tr><tr><td class="mono dim">7858</td><td class="mu">AC밀란 vs 파르마</td><td class="mono">핸디캡 패</td><td class="mono">2.21</td><td class="mono pos">-0.2%</td><td class="mono dim">기준선 없음 · 판정 제외</td></tr><tr><td class="mono dim">7707</td><td class="mu">FC마치다 젤비아 vs 파지아노 오카야마</td><td class="mono">핸디캡 승</td><td class="mono">3.15</td><td class="mono pos">-0.8%</td><td class="mono dim">기준선 없음 · 판정 제외</td></tr><tr><td class="mono dim">7858</td><td class="mu">AC밀란 vs 파르마</td><td class="mono">핸디캡 패</td><td class="mono">4.30</td><td class="mono pos">-1.1%</td><td class="mono dim">기준선 없음 · 판정 제외</td></tr><tr><td class="mono dim">7733</td><td class="mu">번리 vs 프레스턴 노스엔드</td><td class="mono">핸디캡 패</td><td class="mono">2.12</td><td class="mono warn">-5.0%</td><td class="mono dim">기준선 없음 · 판정 제외</td></tr><tr><td class="mono dim">7669</td><td class="mu">전북 현대모터스 vs 인천 유나이티드</td><td class="mono">핸디캡 패</td><td class="mono">1.62</td><td class="mono warn">-5.5%</td><td class="mono dim">기준선 없음 · 판정 제외</td></tr><tr><td class="mono dim">7826</td><td class="mu">아틀레틱 빌바오 vs 레알 마드리드</td><td class="mono">핸디캡 패</td><td class="mono">2.35</td><td class="mono warn">-6.0%</td><td class="mono dim">기준선 없음 · 판정 제외</td></tr></tbody></table></div>
+</div>
+
+<h2><span class="n">05</span>왜 전 구간 마이너스인가</h2>
+<div class="card">
+<ul>
+<li><b>환급률 격차</b> — 베트맨 86~87% vs 해외 평균 93~94%. 같은 결과를 사도 구조적으로 6~7%p 열위입니다. 44경기 385옵션 중 해외 공정확률 기준 EV가 0%를 넘는 옵션은 <b>0건</b>입니다.</li>
+<li><b>국내 무승부 편향</b> — K리그1 대전-울산 무 3.55(해외 3.48), 전북-인천 무 3.25(3.45), 제노아-토리노 무 3.05(3.04). 무승부 쪽만 해외보다 높게 주는 경우가 있지만 마진 제거 후 −6%대로 수렴합니다.</li>
+<li><b>농구·배구는 라인까지 불리</b> — NBA 포틀랜드-멤피스는 해외 승 1.60/패 2.39 대비 베트맨 1.46/2.15, 핸디 −3.5·224.5 언더 모두 −11~−15%. KBL 3경기·WKBL 1경기·KOVO 2경기 전 옵션이 −5% 이하입니다.</li>
+<li><b>발매전 잔여</b> — 12/7 NBA 7경기(7782~7809)와 12/7 KBL 창원LG-SK·WKBL KB-우리은행(7872~7881)은 아직 배당 미공개입니다. 오늘 23:00 회차마감 전에 열리면 그때가 이번 회차의 마지막 기회입니다.</li>
+</ul>
+</div>
+
+<h2><span class="n">06</span>엔트리·부상 원문 대조</h2>
+<div class="card">
+<ul>
+<li><b>KBL 수원KT</b> — 하윤기 OUT(발목 골멍, 12/5 갱신) · 김선형 OUT(12월 중순 복귀 목표) · 문성곤 QUES. KCC는 결장 없음(단 최준용 일본 B리그 이탈·송교창 해외). → KT −2.5·승 1.56 라인이 이미 열위.</li>
+<li><b>KBL 원주DB</b> — 강상재 OUT, 정효근·이준희·앨런 윌리엄스 QUES. 모비스는 <b>게이지 프림·베즐리 OUT</b>, 이우석 QUES. 두 팀 모두 골밑이 비어 총득점·핸디 변동 폭이 큽니다.</li>
+<li><b>KBL 가스공사-삼성</b> — 삼성 구탕 QUES(12/4 KCC전 부상, 평균 5.3어시스트), 가스공사는 12/5 LG전 후 <b>백투백</b>·박준영 복귀. 삼성 원정 7승1패.</li>
+<li><b>WKBL 신한은행</b> — 신이슬 QUES(아킬레스), 가네다 데뷔 후 2경기째. 삼성생명은 <b>이주연 OUT</b>(손등 골절 6~8주)·가네미츠 QUES, 12/4 우리은행전 58-77 완패. → 언더 133.5가 −5.9%로 가장 아깝지만 하한 미달.</li>
+<li><b>J1 마치다</b> — 12/3 ACL 투 탬피니스전 2-1 승(중2일), 오카야마는 11/28 이후 휴식. J리그 공식 프리뷰도 “町田にとっては厳しいコンディション下”로 표기. 상대 최근 4경기 2실점 이하.</li>
+</ul>
+</div>
+
+<h2><span class="n">07</span>다음 체크</h2>
+<div class="card">
+<ul>
+<li><b>21:45 / 22:45</b> — 12/7 NBA·KBL·WKBL 배당 공개 여부 확인 후 재스캔. 열리면 회차마감 23:00 전 마지막 EV 계산.</li>
+<li><b>12:50 전후</b> — 7495 디트로이트-보스턴 종료·정산 확인(보스턴 +9 리드).</li>
+<li><b>규칙</b> — Tier S 20,000 / Tier A 10,000+자투리, 역배 2.00~2.49 −10%·2.50↑ −14% (최대 5,000원, 회차 1건). 이번 스캔은 확정 집행 0건, 구매 없음.</li>
+</ul>
+</div>
+
+<footer>
+데이터: 베트맨 구매투표지(발매중, 12/6 11:44~11:46 실측) · 픽스티비 프로토 배당 비교분석(해외 6북+ 단순 평균, 12/6 11:46 집계) · ESPN NBA(디트로이트-보스턴) · KBL/WKBL 부상자 목록 및 프리뷰(라인집·데일리IL·뉴스핌) · J리그 공식 프리뷰.<br>
+한계: 해외 평균은 단순 평균이라 북별 마진 차이가 섞여 있고, 축구 정수 핸디캡·승5패는 시장이 없어 모델 산출값입니다. 라인은 스캔 시점 값이며 구매 전 재확인이 필요합니다.<br>
+정보 제공용 분석이며 투표권 구매를 중개·권유하지 않습니다. 최종 판단은 혁산님 몫입니다.
+</footer>
+</div></body></html>
