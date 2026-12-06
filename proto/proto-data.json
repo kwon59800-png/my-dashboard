@@ -3,7 +3,7 @@
   "round": "260144",
   "round_label": "프로토 승부식 144회차",
   "total_games_count": 44,
-  "generated_at": "2026-12-06T12:35:00+09:00",
+  "generated_at": "2026-12-06T14:45:00+09:00",
   "next_update_at": "2026-12-06T21:45:00+09:00",
   "update_schedule": [
    "08:30",
@@ -71,7 +71,7 @@
    "2026-12-06T23:00:00+09:00": "회차마감 — 유럽축구 20경기·MLS 3경기·AFC 1경기는 마감 전 구매 가능"
   },
   "ui_version": "v28",
-  "analysis_verified_at": "2026-12-06T12:35:00+09:00",
+  "analysis_verified_at": "2026-12-06T14:45:00+09:00",
   "user_override_purchase": {
    "at": "2026-12-06T12:31:09+09:00",
    "ticket_no": "9A0D-3436-F969-D8A0",
@@ -87,28 +87,29 @@
     "7670_pae": -4.2,
     "7723_under": -12.0
    }
-  }
+  },
+  "settlement_note": "12/6 14:40 채점 완료 — 7495 보스턴 -3.5 적중(BOS 117-103 DET, 베트맨 환급완료·예치금 60,700원). 9A0D 2폴더(7669×7723)는 16:30 종료 후 채점."
  },
  "bankroll": {
-  "balance": 18450,
+  "balance": 60700,
   "system_limit": 100000,
   "system_used": 90000,
   "system_remaining": 10000,
   "personal_target": 25000,
   "personal_used": 90000,
-  "today_settled_bet": 40000,
-  "today_settled_return": 35200,
-  "today_net_profit": -4800,
+  "today_settled_bet": 75000,
+  "today_settled_return": 110450,
+  "today_net_profit": 35450,
   "round_used": 90000,
   "round_remaining": 10000,
-  "balance_source": "마이페이지 예치금 실측 18,450원(12:31 2폴더 15,000원 결제 반영)",
-  "balance_checked_at": "2026-12-06T12:31:09+09:00",
-  "note": "144회차 90,000/100,000 사용, 잔여 10,000원. 12:31 혁산님 지시로 7670 패(전북 -1.0 핸디)→인천+1.0 승 + 7723 언더 175.5 2폴더 15,000원 집행(투표권 9A0D-3436-F969-D8A0).",
+  "balance_source": "베트맨 마이페이지 예치금 실측 60,700원(2026-12-06 14:40) — 7495 적중금 42,250원 환급 반영",
+  "balance_checked_at": "2026-12-06T14:45:00+09:00",
+  "note": "144회차 90,000/100,000 사용, 잔여 10,000원(14:40 장바구니 구매가능금액 실측). 12:31 2폴더 15,000원(9A0D) 정산 대기. 당일 4건 정산 3승 1패 +35,450원.",
   "todays": {
-   "settled_bet": 60000,
-   "settled_return": 68200,
-   "net": -18800,
-   "note": "144회차 5건 중 7383 적중(+15,200)·7422 미적중(-20,000)·7568 적중(+23,000)·7495 진행 중(25,000원)·9A0D 2폴더 정산 대기(15,000원)"
+   "settled_bet": 75000,
+   "settled_return": 110450,
+   "net": 35450,
+   "note": "144회차 5건 중 7383 적중(+15,200)·7422 미적중(-20,000)·7568 적중(+23,000)·7495 적중(+17,250)·9A0D 2폴더 진행 중(15,000원)"
   }
  },
  "picks": [],
@@ -7721,7 +7722,7 @@
    "stake": 15000,
    "expected_payout": 43500,
    "status": "발매중",
-   "result_note": "14:00 전북-인천(7670 패) → 16:30 원주DB-모비스(7723 언더) 순차 마감·정산 대기",
+   "result_note": "14:00 전북-인천(7670 인천 +1.0) 진행 중 → 16:30 원주DB-모비스(7723 175.5 언더) 순차 마감·정산 대기",
    "kickoff": "2026-12-06T14:00:00+09:00",
    "match_time": "12/6(일) 14:00 / 16:30",
    "source": "베트맨 구매완료 화면(2026.12.06 12:31:09) + 구매/적중내역 투표권 상세 실측",
@@ -7734,12 +7735,13 @@
    "odds": 1.69,
    "stake": 25000,
    "expected_payout": 42250,
-   "status": "발매마감(경기 진행)",
-   "result_note": "12/6 09:30 DET-BOS, 12:55 기준 4Q 2:14 DET 100 : BOS 111 — 보스턴 -3.5 커버권(종료·정산 미확인)",
+   "status": "적중",
+   "result_note": "적중 (+17,250원) · 12/6 09:30(한국) BOS 117 : DET 103, 보스턴 -3.5 커버 → 42,250원 환급(베트맨 구매/적중내역 12/6 14:40 적중[환급완료], 예치금 60,700원 실측)",
    "kickoff": "2026-12-06T09:30:00+09:00",
    "match_time": "12/6(일) 09:30",
    "source": "베트맨 구매완료 화면(2026.12.05 22:15:12) + 구매/적중내역 투표권 상세 실측",
-   "note": "혁산님 지시(\"나머지 금액 전부 보스턴에 배팅해\", 12/5 22:12)로 잔여 예치금 전액 집행. 슬립상 핸디캡은 게임번호 7495(DET H+3.5 / BOS 패 1.69). 예치금 25,450→450원(1,000원 단위 제한으로 25,000원)."
+   "note": "혁산님 지시(\"나머지 금액 전부 보스턴에 배팅해\", 12/5 22:12)로 잔여 예치금 전액 집행. 슬립상 핸디캡은 게임번호 7495(DET H+3.5 / BOS 패 1.69). 예치금 25,450→450원(1,000원 단위 제한으로 25,000원).",
+   "settled_at": "2026-12-06T14:40:00+09:00"
   },
   {
    "ticket_no": "820D-0528-3819-D120",
@@ -7913,79 +7915,101 @@
   "target_sample_per_segment": 30,
   "target_sample_total": 100,
   "live_summary": {
-   "settled_count": 11,
-   "wins": 4,
+   "settled_count": 13,
+   "wins": 6,
    "losses": 7,
-   "hit_rate": 0.364,
-   "total_staked": 130600,
-   "total_return": 96050,
-   "roi_pct": -26.4,
-   "pending_count": 2,
-   "pending_stake": 40000
+   "hit_rate": 0.462,
+   "total_staked": 165600,
+   "total_return": 171300,
+   "roi_pct": 3.4,
+   "pending_count": 1,
+   "pending_stake": 15000
   },
   "paper_summary": {
-   "tracked_count": 65,
-   "pending_count": 65,
-   "wins": 0,
-   "losses": 0,
-   "hit_rate": null
+   "tracked_count": 27,
+   "pending_count": 7,
+   "wins": 10,
+   "losses": 10,
+   "hit_rate": 0.5
   },
   "segments": [
    {
-    "key": "gap_2plus",
-    "label": "해외 괴리 2점+",
+    "key": "draw",
+    "label": "승무패 무",
+    "samples": 1,
+    "wins": 1,
+    "losses": 0,
+    "pending": 0,
+    "hit_rate": 1.0,
+    "clv_beat_rate": null,
+    "roi_pct": 230.0
+   },
+   {
+    "key": "handicap",
+    "label": "핸디캡(144회차)",
     "samples": 2,
     "wins": 1,
-    "losses": 0,
-    "pending": 1,
-    "hit_rate": 1.0,
-    "clv_beat_rate": 1.0,
-    "roi_pct": 74.0
-   },
-   {
-    "key": "gap_1_to_1_5",
-    "label": "해외 괴리 1~1.5점",
-    "samples": 3,
-    "wins": 0,
-    "losses": 0,
-    "pending": 3,
-    "hit_rate": null,
-    "clv_beat_rate": 0.67,
-    "roi_pct": null
-   },
-   {
-    "key": "same_line",
-    "label": "동일 라인 (변수 승부)",
-    "samples": 4,
-    "wins": 1,
     "losses": 1,
-    "pending": 2,
+    "pending": 0,
     "hit_rate": 0.5,
-    "clv_beat_rate": 0.25,
-    "roi_pct": -6.0
+    "clv_beat_rate": 1.0,
+    "roi_pct": -15.5
    },
    {
-    "key": "nba_handi",
-    "label": "NBA 핸디캡",
+    "key": "ml_upset",
+    "label": "역배(ML)",
+    "samples": 3,
+    "wins": 1,
+    "losses": 2,
+    "pending": 0,
+    "hit_rate": 0.333,
+    "clv_beat_rate": 1.0,
+    "roi_pct": 15.0
+   },
+   {
+    "key": "spread",
+    "label": "스프레드·핸디(141~)",
     "samples": 5,
+    "wins": 2,
+    "losses": 3,
+    "pending": 0,
+    "hit_rate": 0.4,
+    "clv_beat_rate": 0.4,
+    "roi_pct": -30.4
+   },
+   {
+    "key": "total",
+    "label": "총득점",
+    "samples": 1,
     "wins": 1,
     "losses": 0,
-    "pending": 4,
+    "pending": 0,
     "hit_rate": 1.0,
-    "clv_beat_rate": 0.8,
-    "roi_pct": 74.0
+    "clv_beat_rate": null,
+    "roi_pct": 76.0
    },
    {
-    "key": "nba_ou",
-    "label": "NBA 언오버",
+    "key": "under",
+    "label": "언더오버",
     "samples": 3,
     "wins": 2,
     "losses": 1,
     "pending": 0,
     "hit_rate": 0.667,
     "clv_beat_rate": 1.0,
-    "roi_pct": null,
-    "note": "142회차 아침 2건 정산(1승1패) 반영. 21:45 신규 후보 7018·6994 언더 2.0점 괴리 2건 추가 추적"
+    "roi_pct": 16.7
+   },
+   {
+    "key": "parlay2",
+    "label": "2폴더 (누적)",
+    "samples": 4,
+    "wins": 0,
+    "losses": 4,
+    "pending": 1,
+    "hit_rate": 0.0,
+    "clv_beat_rate": 0.33,
+    "roi_pct": -100.0,
+    "note": "141회차 3건 + 142회차 9203(6902×6914) 1건. 144회차 9A0D(7669×7723) 진행 중"
    },
    {
     "key": "low_odds_trap",
@@ -7997,54 +8021,49 @@
     "hit_rate": 0.0,
     "clv_beat_rate": 0.0,
     "roi_pct": -100.0
-   },
-   {
-    "key": "parlay2",
-    "label": "2폴더 (141회차)",
-    "samples": 3,
-    "wins": 0,
-    "losses": 3,
-    "pending": 0,
-    "hit_rate": 0.0,
-    "clv_beat_rate": 0.33,
-    "roi_pct": -100.0
-   },
-   {
-    "key": "single",
-    "label": "단폴 (141회차)",
-    "samples": 4,
-    "wins": 3,
-    "losses": 1,
-    "pending": 0,
-    "hit_rate": 0.75,
-    "clv_beat_rate": 0.75,
-    "roi_pct": 64.6
-   },
-   {
-    "key": "stale_open_total",
-    "label": "멈춘 오픈 토털 (2.0점)",
-    "samples": 2,
-    "wins": 0,
-    "losses": 0,
-    "pending": 2,
-    "hit_rate": null,
-    "clv_beat_rate": null,
-    "roi_pct": null,
-    "note": "7018 포틀랜드-미네소타 220.5 언더 · 6994 필라델피아-멤피스 228.5 언더 (구매 없음 · 결과 추적)"
-   },
-   {
-    "key": "stale_open_total_143",
-    "label": "멈춘 오픈 토털 (143회차)",
-    "samples": 2,
-    "wins": 0,
-    "losses": 0,
-    "pending": 2,
-    "hit_rate": null,
-    "clv_beat_rate": null,
-    "roi_pct": null,
-    "note": "7006 휴스턴-토론토 217.5 언더 · 6994 필라델피아-멤피스 228.5 언더 (구매 없음 · 결과 추적)"
    }
   ],
-  "settlement_note": "12-02 09:05 기준: 142회차 티켓 2건 미적중 정산 완료 — 누적 9건 3승 6패, 투입 90,600원 / 회수 60,850원 / 손익 -29,750원(ROI -32.8%). 143회차는 오픈 스캔 관망으로 구매 0건."
- }
+  "weekly": {
+   "window": "2026-11-30 ~ 2026-12-06",
+   "tickets_settled": 6,
+   "wins": 3,
+   "losses": 3,
+   "staked": 92000,
+   "return": 110450,
+   "net": 18450,
+   "roi_pct": 20.1,
+   "brier_score": 0.2482,
+   "accuracy_index": 50.4,
+   "brier_n": 16,
+   "clv_positive_rate": 0.692,
+   "clv_n": 13
+  },
+  "model": {
+   "version": "v1.6",
+   "brier_score": 0.2585,
+   "accuracy_index": 48.3,
+   "brier_n": 20,
+   "clv_positive_rate": 0.647,
+   "clv_n": 17,
+   "total_bias_pts": -8.12,
+   "total_mae_pts": 10.38,
+   "total_err_n": 4,
+   "auto_calibration": "보류 — 총득점 표본 4건(기준 10건) 미달, 편향 -8.12점"
+  },
+  "settlement_note": "2026-12-06 14:40 채점: 144-7495 BOS 117-103 DET 적중(W)·CLV+. 누적 실전 13건 6승 7패, 투입 165,600원/회수 171,300원/ROI +3.4%. 세그먼트는 paper_log 실제 베팅 항목을 마켓별로 재집계(중복 표기 6756은 1건으로 계산).",
+  "live_summary_note": "티켓(실제 구매) 기준 집계 — 적중/적중안됨 상태만 포함, 진행 중 1건(9A0D 15,000원) 제외"
+ },
+ "calibration_history": [
+  {
+   "date": "2026-12-06",
+   "model_version": "v1.6",
+   "settled": 20,
+   "brier_score": 0.2585,
+   "accuracy_index": 48.3,
+   "clv_positive_rate": 0.647,
+   "total_bias_pts": -8.12,
+   "total_mae_pts": 10.38,
+   "note": "144-7495(BOS -3.5) 적중·CLV+ 채점, 누적 20건. 총득점 오차 표본 4건이라 자동 보정 보류. 주간(11/30~12/6) Brier 0.2482·실전 ROI +20.1%"
+  }
+ ]
 }
