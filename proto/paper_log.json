@@ -798,11 +798,11 @@
    "match": "덴버 너게츠 vs 새크라멘토 킹스",
    "game_no": "7808",
    "market": "UNDER",
-   "side": "229.5 언더 1.75",
-   "betman_odds": 1.75,
-   "pinnacle_line": "DK 228.5→230.5 · FD 229.5 — 라인 갈림",
+   "side": "229.5 오버 1.73",
+   "betman_odds": 1.73,
+   "pinnacle_line": "DK 228.5→230.5·FD 229.5 — 베트맨이 1.0점 낮음",
    "fair_prob": 0.527,
-   "ev": -7.8,
+   "ev": -8.8,
    "tier": "Pass",
    "single_eligible": true,
    "actual_bet": false,
@@ -813,7 +813,7 @@
    "actual_score": null,
    "clv_positive": null,
    "total_error": null,
-   "notes": "145회차 08:08 오픈 스캔 페이퍼 트랙(미구매). 11북 229.5~231.5. 언더 기준점 1.0~2.0점."
+   "notes": "145회차 08:08 오픈 스캔 페이퍼 트랙(미구매). 라인이 낮아 오버 쪽만 기준점 우위, 언더는 -17%."
   },
   {
    "id": "145-7807p",

@@ -320,12 +320,12 @@
    "deadline": "2026-12-07T11:00:00+09:00",
    "single_eligible": true,
    "market": "언더오버",
-   "pick": "언더 229.5",
-   "filter_reason": "언더 229.5 EV -7.8% — 베트맨 1.75 / DraftKings·FanDuel U/O 230.5 (DK 228.5→230.5)",
-   "trend_note": "DK 토털 228.5→230.5(+2) 상승, 11북은 229.5~231.5. 언더 기준점 1.0~2.0점 우위.",
+   "pick": "오버 229.5",
+   "filter_reason": "오버 229.5 EV -8.8% — 베트맨 1.73 / DraftKings·FanDuel U/O 230.5 (DK 228.5→230.5)",
+   "trend_note": "DK 토털 228.5→230.5(+2) 상승, 11북은 229.5~231.5. 새크라멘토 수비 29위·홈 오버 75%.",
    "betman_odds": {
     "market": "U/O 229.5",
-    "odds": 1.75
+    "odds": 1.73
    },
    "overseas_odds": {
     "source": "DraftKings·FanDuel",
@@ -333,8 +333,8 @@
     "fair_prob": 0.527
    },
    "line_diff": 1.0,
-   "line_direction": "베트맨 라인 낮음(언더 불리)",
-   "verified_ev": -7.8,
+   "line_direction": "베트맨 라인 낮음(오버 유리)",
+   "verified_ev": -8.8,
    "tier": "Pass",
    "price_checked_at": "2026-12-07T08:12:00+09:00"
   },
