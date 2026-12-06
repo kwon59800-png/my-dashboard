@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>프로토 144회차 정산 · 다음주(12/7~10) 분석</title>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0A0C12; --card:#12151f; --card2:#161B28; --line:#232A3A;
+  --txt:#E8ECF4; --dim:#8A94A8; --amber:#FFB020; --coral:#F0616D;
+  --teal:#4FD1C5; --violet:#9C8CFF; --blue:#6BA3F5;
+}
+*{box-sizing:border-box}
+body{
+  margin:0; background:var(--bg); color:var(--txt);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Segoe UI",Roboto,sans-serif;
+  font-size:15px; line-height:1.62; -webkit-text-size-adjust:100%;
+  padding:18px 14px 56px;
+}
+.mono{font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace; font-variant-numeric:tabular-nums}
+.wrap{max-width:760px;margin:0 auto}
+.hero{
+  background:linear-gradient(150deg,#1A1F2E 0%,#12151f 60%);
+  border:1px solid var(--line); border-radius:18px; padding:20px 18px; margin-bottom:16px;
+  position:relative; overflow:hidden;
+}
+.hero:after{content:"";position:absolute;right:-40px;top:-60px;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle,rgba(255,176,32,.22),transparent 68%)}
+.kicker{font-size:11.5px;letter-spacing:.14em;color:var(--amber);font-weight:700;margin-bottom:6px}
+h1{font-size:22px;line-height:1.32;margin:0 0 8px;letter-spacing:-.02em}
+.sub{color:var(--dim);font-size:13px;margin:0}
+.badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.badge{font-size:12px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:#0F1420;color:var(--dim)}
+.badge.win{color:var(--teal);border-color:rgba(79,209,197,.38);background:rgba(79,209,197,.08)}
+.badge.lose{color:var(--coral);border-color:rgba(240,97,109,.38);background:rgba(240,97,109,.08)}
+.badge.warn{color:var(--amber);border-color:rgba(255,176,32,.4);background:rgba(255,176,32,.08)}
+h2{font-size:16px;margin:26px 0 10px;display:flex;align-items:center;gap:8px}
+h2 .n{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--amber);border:1px solid rgba(255,176,32,.35);
+  border-radius:6px;padding:1px 6px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 14px;margin-bottom:12px}
+.card.tight{padding:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{color:var(--dim);font-weight:600;text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);font-size:11.5px;letter-spacing:.04em;white-space:nowrap}
+td{padding:8px 6px;border-bottom:1px solid rgba(35,42,58,.62);vertical-align:top}
+tr:last-child td{border-bottom:none}
+.num{font-family:"IBM Plex Mono",monospace;text-align:right;white-space:nowrap}
+.pos{color:var(--teal)} .neg{color:var(--coral)} .mid{color:var(--amber)}
+.small{font-size:12px;color:var(--dim)}
+.note{font-size:12.5px;color:var(--dim);margin:8px 0 0}
+.tag{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:5px;letter-spacing:.03em}
+.t-s{background:rgba(255,176,32,.16);color:var(--amber);border:1px solid rgba(255,176,32,.4)}
+.t-a{background:rgba(107,163,245,.14);color:var(--blue);border:1px solid rgba(107,163,245,.42)}
+.t-p{background:rgba(138,148,168,.12);color:var(--dim);border:1px solid var(--line)}
+.t-u{background:rgba(156,140,255,.14);color:var(--violet);border:1px solid rgba(156,140,255,.42)}
+.t-x{background:rgba(240,97,109,.13);color:var(--coral);border:1px solid rgba(240,97,109,.4)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media(max-width:430px){.grid{grid-template-columns:1fr}}
+.kv{background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:11px 12px}
+.kv .k{font-size:11.5px;color:var(--dim);margin-bottom:3px}
+.kv .v{font-size:17px;font-weight:700}
+.kv .v small{font-size:11.5px;color:var(--dim);font-weight:500}
+.day{display:flex;gap:10px;padding:9px 0;border-bottom:1px dashed rgba(35,42,58,.8)}
+.day:last-child{border-bottom:none}
+.day .d{min-width:64px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--amber)}
+.day .c{font-size:12.8px;color:var(--txt)}
+.day .c b{color:var(--blue);font-weight:600}
+ul{padding-left:18px;margin:6px 0}
+li{margin:4px 0}
+.foot{margin-top:26px;padding:14px;border-radius:12px;background:#0E121B;border:1px solid var(--line);
+  font-size:12px;color:var(--dim);text-align:center}
+.src{font-size:11.5px;color:#6C7689;margin-top:6px;line-height:1.5}
+hr{border:none;border-top:1px solid var(--line);margin:14px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <div class="kicker">PROTO 승부식 · 2026.12.06 (일) 18:50</div>
+    <h1>144회차 정산 완료 · 다음주(12/7~12/10) 후보 정리</h1>
+    <p class="sub">원주DB 79-74 울산모비스 — 175.5 언더 적중. 144회차는 한도 소진으로 종료, 실전 재개는 <b>145회차(12/7 08:00 발매)</b>부터.</p>
+    <div class="badges">
+      <span class="badge win">오늘 6건 4승 2패</span>
+      <span class="badge win">순이익 +27,450원</span>
+      <span class="badge warn">144 한도 100,000/100,000 소진</span>
+      <span class="badge">예치금 50,700원 (+17,000 환급 대기)</span>
+    </div>
+  </div>
+
+  <!-- 1. 정산 -->
+  <h2><span class="n">01</span> 오늘 경기 정산</h2>
+  <div class="card">
+    <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap">
+      <div>
+        <div style="font-size:13px;color:var(--dim)">KBL · 원주DB프로미아레나 · 16:30</div>
+        <div style="font-size:19px;font-weight:800;margin-top:2px">원주DB <span class="mono">79</span> : <span class="mono">74</span> 울산 현대모비스</div>
+        <div class="small mono">1Q 12-14 · 2Q 22-20 · 3Q 30-21 · 4Q 15-19</div>
+      </div>
+      <div style="text-align:right">
+        <div class="small">양팀 합계</div>
+        <div class="mono" style="font-size:26px;font-weight:800;color:var(--teal)">153</div>
+        <div class="small">175.5 언더 <b style="color:var(--teal)">22.5점 여유</b></div>
+      </div>
+    </div>
+    <hr>
+    <table>
+      <thead><tr><th>투표권</th><th>내용</th><th class="num">투입</th><th class="num">회수</th><th>판정</th></tr></thead>
+      <tbody>
+        <tr>
+          <td class="mono">8A1D-41C8</td>
+          <td>7723 DB-모비스 <b>175.5 언더 1.70</b> (단폴)</td>
+          <td class="num">10,000</td><td class="num pos">17,000</td><td><span class="tag t-u">적중 +7,000</span></td>
+        </tr>
+        <tr>
+          <td class="mono">9A0D-3436</td>
+          <td>7670 전북 -1.0 패(1.62) × 7723 언더(1.75) 2폴더</td>
+          <td class="num">15,000</td><td class="num neg">0</td><td><span class="tag t-x">미적중</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note"><b>9A0D가 아쉬운 이유</b> — 전북이 2-1로 이기며 1점차 승리는 베트맨 3지선다 핸디캡에서 ‘무’가 됩니다. 우리가 고른 ‘패’는 불발. 뒤에 붙인 모비스 언더는 결국 적중했지만 조합 전체가 풀렸습니다. (해외 아시안 핸디캡 -1.0이었다면 푸시·환불)</p>
+  </div>
+
+  <div class="card tight">
+    <table>
+      <thead><tr><th>12/6 하루 정산 (144회차)</th><th class="num">투입</th><th class="num">회수</th><th class="num">손익</th></tr></thead>
+      <tbody>
+        <tr><td>7383 소노-정관장 166.5 언더</td><td class="num">20,000</td><td class="num">35,200</td><td class="num pos">+15,200</td></tr>
+        <tr><td>7422 원주DB -2.5 핸디캡</td><td class="num">20,000</td><td class="num">0</td><td class="num neg">-20,000</td></tr>
+        <tr><td>7568 노팅엄 무 3.30</td><td class="num">10,000</td><td class="num">33,000</td><td class="num pos">+23,000</td></tr>
+        <tr><td>7495 보스턴 -3.5</td><td class="num">25,000</td><td class="num">42,250</td><td class="num pos">+17,250</td></tr>
+        <tr><td>9A0D 전북 패 × 모비스 언더</td><td class="num">15,000</td><td class="num">0</td><td class="num neg">-15,000</td></tr>
+        <tr><td>8A1D 모비스 175.5 언더</td><td class="num">10,000</td><td class="num">17,000</td><td class="num pos">+7,000</td></tr>
+        <tr style="border-top:1px solid var(--line)"><td><b>합계 (4승 2패)</b></td><td class="num"><b>100,000</b></td><td class="num"><b>127,450</b></td><td class="num pos"><b>+27,450</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 2. 계좌 상태 -->
+  <h2><span class="n">02</span> 계좌·한도 상태</h2>
+  <div class="grid">
+    <div class="kv"><div class="k">144회차 사용 한도</div><div class="v mono">100,000 <small>/ 100,000원</small></div>
+      <div class="small">잔여 0 → 회차 23:00 마감, 추가 매수 불가</div></div>
+    <div class="kv"><div class="k">베트맨 예치금 (18:20 실측)</div><div class="v mono">50,700 <small>원</small></div>
+      <div class="small">8A1D 환급 17,000원 정산 처리 대기 → 반영 시 <b>67,700원</b></div></div>
+  </div>
+  <p class="note">※ 환급은 경기 종료 직후 바로 들어오지 않습니다(오늘 18:20 기준 미반영). 145회차 신규 한도는 100,000원으로 다시 열립니다.</p>
+
+  <!-- 3. 다음주 일정 -->
+  <h2><span class="n">03</span> 다음주(12/7~12/10) 대상 일정</h2>
+  <div class="card">
+    <div class="day"><div class="d">12/7 월</div><div class="c"><b>144회차 NBA 7경기</b> 05:30 HOU-PHX · 07:00 UTA-MIL · 08:00 CLE-ORL·NY-WSH · 09:00 MIN-LAC·OKC-LAL · 11:00 DEN-SAC <span class="tag t-p">한도 소진·매수불가</span></div></div>
+    <div class="day"><div class="d">12/7 월</div><div class="c"><b>KBL</b> 19:00 창원 LG vs 서울 SK · <b>WKBL</b> 19:00 KB스타즈 vs 우리은행 <span class="tag t-a">145 유력</span></div></div>
+    <div class="day"><div class="d">12/8 화</div><div class="c"><b>NBA</b> 09:00 IND-MIA · 09:30 TOR-CHA · 10:00 CHI-BKN · 10:00 NO-GS <span class="tag t-a">145 대상</span></div></div>
+    <div class="day"><div class="d">12/8 화</div><div class="c"><b>KBL</b> 19:00 안양 정관장 vs 울산 모비스</div></div>
+    <div class="day"><div class="d">12/9 수</div><div class="c"><b>UCL 6차전</b> 02:45 Viking-Feyenoord·Villarreal-Sabah · 05:00 바르사-맨시티·빌라-PSG·맨유-라이프치히·로마-스포르팅·나폴리-브뤼헤·바이에른-슬라비아·AEK-갈라타사라이</div></div>
+    <div class="day"><div class="d">12/9 수</div><div class="c"><b>NBA</b> 09:00 ATL-BOS · 11:30 MEM-SA · <b>KBL</b> 19:00 서울 삼성 vs 부산 KCC</div></div>
+    <div class="day"><div class="d">12/10 목</div><div class="c"><b>UCL 6차전</b> 02:45 Betis-Como·슬로반-샤흐타르 · 05:00 아스널-레알·도르트문트-인터·리버풀-포르투·PSV-AT마드리드·슈투트가르트-릴·LASK-페네르·랑-보되</div></div>
+    <div class="day"><div class="d">12/10 목</div><div class="c"><b>KBL</b> 19:00 대구 가스공사 vs 원주 DB</div></div>
+  </div>
+
+  <!-- 4. 후보 -->
+  <h2><span class="n">04</span> 후보 — 배당 확인된 건</h2>
+  <div class="card">
+    <p class="small" style="margin-top:0">144회차에 실제로 떠 있던 배당을 피너클(샤프) 공정확률과 대조한 값입니다. <b>회차 한도가 소진돼 지금은 살 수 없고</b>, 145회차에서 재상장될 경우를 위한 기준선입니다.</p>
+    <table>
+      <thead><tr><th>경기 / 마켓</th><th class="num">베트맨</th><th class="num">공정확률</th><th class="num">EV</th><th class="num">Tier A 기준</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>OKC @ LAL — <b>오클라호마시티 승</b> <span class="small">(7802, 한경기 가능)</span></td>
+          <td class="num">2.11</td><td class="num">45.8%</td><td class="num mid">-3.3%</td><td class="num">≥ 2.07</td>
+        </tr>
+        <tr>
+          <td>UTA @ MIL — <b>밀워키 승(원정)</b> <span class="small">(7786)</span></td>
+          <td class="num">2.20</td><td class="num">43.5%</td><td class="num mid">-4.2%</td><td class="num">≥ 2.18</td>
+        </tr>
+        <tr>
+          <td>DEN @ SAC — 새크라멘토 승 <span class="small">(7806)</span></td>
+          <td class="num">6.28</td><td class="num">12.5%</td><td class="num neg">-21.6%</td><td class="num">≥ 7.61</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="note">✔ <b>유일한 Tier A는 OKC 승 2.11</b>(EV -3.3%). 피너클 마핸은 LAL -2.5인데 베트맨은 OKC +3.5로 1점 더 얹어줘 경기 자체를 더 팽팽하게 보고 있습니다. 단 <b>09:00 시작</b>이라 145회차(08:00 발매)에 다시 실려야만 살 수 있고, 밀워키 건은 07:00 시작이라 발매 전에 끝나 실질 불가입니다.</p>
+  </div>
+
+  <h2><span class="n">05</span> 후보 — 145 발매 후 배당 확인 대상</h2>
+  <div class="card">
+    <p class="small" style="margin-top:0">145회차 배당이 아직 공개되지 않아(<b>12/7 08:00 발매</b>) 확정 EV를 낼 수 없습니다. 대신 해외 기준선과 부상자 원문으로 <b>공정확률</b>을 잡고, 그 확률로 Tier A 문턱 배당을 계산했습니다. 발매 즉시 이 숫자와 비교하면 됩니다.</p>
+    <table>
+      <thead><tr><th>경기</th><th class="num">해외 기준</th><th class="num">공정확률</th><th class="num">Tier A 문턱</th><th>근거</th></tr></thead>
+      <tbody>
+        <tr><td><b>ATL @ BOS</b> (12/9 09:00) · BOS 승</td><td class="num">DK -3.5</td><td class="num">≈62%</td><td class="num">≥ 1.53</td><td>BOS 결장 0명 / ATL CJ 매컬럼·뉴웰·게예 OUT</td></tr>
+        <tr><td><b>MEM @ SA</b> (12/9 11:30) · SA 승</td><td class="num">DK -7.5</td><td class="num">≈71%</td><td class="num">≥ 1.34</td><td>MEM 파이펜·부저·그랜트·GG잭슨·손더스 OUT / SA 해리스·퀘인턴스 OUT</td></tr>
+        <tr><td><b>TOR @ CHA</b> (12/8 09:30) · TOR 승</td><td class="num">ESPN 67%</td><td class="num">≈66%</td><td class="num">≥ 1.44</td><td>카와이 레너드(무릎) 20경기 연속 결장·최소 12/13 이후 / CHA 슈뢰더·크누펠 OUT</td></tr>
+        <tr><td><b>CHI @ BKN</b> (12/8 10:00) · CHI 승</td><td class="num">ESPN 64%</td><td class="num">≈63%</td><td class="num">≥ 1.51</td><td>CHI 노먼 파월·윌슨 OUT / BKN 모리츠 바그너·트라오레 OUT</td></tr>
+        <tr><td><b>IND @ MIA</b> (12/8 09:00) · MIA 승</td><td class="num">ESPN 53%</td><td class="num">≈54%</td><td class="num">≥ 1.76</td><td>할리버튼 OUT·맥코넬 DTD·셰퍼드 OUT / MIA 라슨 DTD</td></tr>
+        <tr><td><b>NO @ GS</b> (12/8 10:00)</td><td class="num">ESPN GS 53%</td><td class="num">보류</td><td class="num">—</td><td><b>커리 복귀 예정</b>(12/7 NO전, questionable) · 무디·버틀러·포르징기스 OUT</td></tr>
+      </tbody>
+    </table>
+    <p class="note">⚠ 커리 소식은 어제(12/5) ESPN 보도로 <b>“뉴올리언스전 복귀 예상, questionable”</b>으로 바뀌었습니다. 며칠 전 기준 ‘커리 결장 → NO 가치’ 각도는 폐기해야 합니다. 발매 당일 오전 최종 부상 리포트(ET 13:00 갱신)를 다시 확인하세요.</p>
+  </div>
+
+  <h2><span class="n">06</span> UCL 6차전 — 확인된 배당 기준</h2>
+  <div class="card">
+    <p class="small" style="margin-top:0">피너클 3지선다 디비그 결과입니다. 득점·라인이 아니라 승무패만 있는 구간이라, 베트맨 환급률(87%)을 감안하면 <b>지금 구조로는 대부분 Pass</b>가 맞습니다. 그래도 발매 후 아래 문턱을 넘는 값이 뜨면 그때만 집행합니다.</p>
+    <table>
+      <thead><tr><th>경기 (KST)</th><th class="num">공정 승/무/패</th><th class="num">Tier A 문턱</th></tr></thead>
+      <tbody>
+        <tr><td>바르셀로나-맨시티 (12/9 05:00)</td><td class="num">51.2 / 20.6 / 28.2</td><td class="num">1.86 / 4.62 / 3.36</td></tr>
+        <tr><td>빌라-PSG (12/9 05:00)</td><td class="num">25.1 / 23.4 / 51.5</td><td class="num">3.79 / 4.06 / 1.84</td></tr>
+        <tr><td>맨유-라이프치히 (12/9 05:00)</td><td class="num">47.8 / 22.3 / 29.9</td><td class="num">1.99 / 4.26 / 3.17</td></tr>
+        <tr><td>나폴리-브뤼헤 (12/9 05:00)</td><td class="num">54.0 / 22.2 / 23.8</td><td class="num">1.76 / 4.29 / 3.99</td></tr>
+        <tr><td>아스널-레알 (12/10 05:00)</td><td class="num">43.5 / 23.1 / 33.4</td><td class="num">2.18 / 4.11 / 2.85</td></tr>
+        <tr><td>리버풀-포르투 (12/10 05:00)</td><td class="num">64.3 / 19.9 / 15.7</td><td class="num">1.48 / 4.77 / 6.04</td></tr>
+        <tr><td>PSV-AT마드리드 (12/10 05:00)</td><td class="num">29.2 / 22.6 / 48.2</td><td class="num">3.26 / 4.20 / 1.97</td></tr>
+        <tr><td>도르트문트-인터 (12/10 05:00)</td><td class="num">38.2 / 24.8 / 37.0</td><td class="num">2.49 / 3.84 / 2.56</td></tr>
+      </tbody>
+    </table>
+    <p class="note">문턱 = EV -5.0%가 되는 최소 배당. 예: 아스널 승은 2.18 이상이어야 Tier A, 보통 베트맨은 1.95 안팎으로 내니 그대로면 Pass.</p>
+  </div>
+
+  <!-- 7. 판단 -->
+  <h2><span class="n">07</span> 판단 요약</h2>
+  <div class="card">
+    <ul>
+      <li><b>Tier S: 0건.</b> 이번 주말처럼 +EV가 나오는 경기는 145 발매 직후 라인 조정 전에만 잠깐 나옵니다.</li>
+      <li><b>Tier A 1건(조건부): OKC 승.</b> 145회차에 다시 실리고 <span class="mono">2.07</span> 이상이면 단폴 10,000원. 그 아래면 Pass.</li>
+      <li><b>12/8 NBA 4경기</b>는 발매가 곧 부상 최종 리포트와 겹칩니다. BOS·SA처럼 <b>상대 핵심 결장이 겹친 경기</b>만 문턱 배당을 넘으면 잡고, 나머지는 관망.</li>
+      <li><b>UCL은 구조적으로 Pass 우세.</b> 3지선다 승무패는 우리 기록도 0승 4패(ROI -100%)로 가장 약한 구간입니다.</li>
+      <li><b>KBL·WKBL</b>은 해외 기준선이 없어 베트맨 라인 자체가 시장입니다. 12/7 LG-SK는 SK 원정 우세(최근 DB 원정 82-65 승, LG는 가스공사전 58-73 패), 12/8 정관장-모비스는 정관장 상위·모비스 최하위 구도지만 <b>배당 없이 EV 판단 불가</b> → 발매 후 비교.</li>
+    </ul>
+    <hr>
+    <p class="small" style="margin:0"><b>오늘 배운 것</b> — 언더 세그먼트 5승 1패(ROI +41.2%)로 여전히 가장 강하고, 1X2(승무패)는 0승 4패. 이번 주 수익(+27,450원)도 전부 언더·핸디캡·무승부에서 나왔습니다. 다음주도 <b>총득점·핸디캡 라인 괴리</b>를 먼저 보는 게 맞습니다.</p>
+  </div>
+
+  <h2><span class="n">08</span> 실행 계획</h2>
+  <div class="card">
+    <ul>
+      <li><b>12/7 08:00</b> 145회차 발매 즉시 전수 스캔 — OKC 재상장 여부·배당, NBA 4경기, KBL 2경기, UCL 6차전 배당 확보.</li>
+      <li><b>12/7 08:00</b> 커리·레너드·할리버튼 최종 상태(ET 13:00 갱신분은 밤) 재확인.</li>
+      <li><b>12/8 06:00</b> 새벽 체크 — 12/8 NBA 라인 마감 전 재대조.</li>
+      <li>규칙 준수: 단폴 S 20,000 / A 10,000+자투리, 회차 상한 100,000원, 1.20 미만 배당 금지.</li>
+    </ul>
+  </div>
+
+  <div class="src">
+    출처 — 경기 결과: Flashscore·네이버스포츠(원주DB 79-74 울산모비스), 연합뉴스(전북 2-1 인천·대전 3-1 울산), 베트맨 공식 결과(이마바리-오이타 취소·특례).
+    배당: 베트맨 구매투표지 144회차 실측(12/6 18:20), Pinnacle guest API(12/6 18:10 기준, NBA·UCL), DraftKings(ESPN 공시).
+    부상: ESPN injury feed·TSN·USA Today·CBS(12/5~6).
+  </div>
+
+  <div class="foot">
+    정보 제공용·투자 권유 아님·최종 판단은 혁산님 몫
+  </div>
+</div>
+</body>
+</html>

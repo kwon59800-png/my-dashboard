@@ -106,8 +106,116 @@
    "label": "프로토 승부식 145회차",
    "opens_at": "2026-12-07T08:00:00+09:00",
    "status": "발매전",
-   "note": "12/7 08:00 발매. 대상경기는 12/7 저녁~12/10 예정 경기(KBL·WKBL·NBA·UCL 포함)로 예상, 발매 즉시 스캔 필요."
-  }
+   "note": "12/7 08:00 발매. 대상경기는 12/7 저녁~12/10 예정 경기(KBL·WKBL·NBA·UCL 포함)로 예상, 발매 즉시 스캔 필요.",
+   "watchlist_count": 8
+  },
+  "next_round_watchlist": [
+   {
+    "seq": 1,
+    "game": "OKC 썬더 @ LA 레이커스",
+    "when": "12/7 09:00",
+    "market": "승패 · OKC 승",
+    "betman": 2.11,
+    "fair": 0.458,
+    "ev": -3.3,
+    "tier": "A(조건부)",
+    "trigger": 2.07,
+    "note": "144회차 실측. 피너클 LAL -2.5 vs 베트맨 OKC +3.5. 145 재상장 시 2.07 이상만 집행.",
+    "round": "145?"
+   },
+   {
+    "seq": 2,
+    "game": "유타 @ 밀워키",
+    "when": "12/7 07:00",
+    "market": "승패 · 밀워키 승",
+    "betman": 2.2,
+    "fair": 0.435,
+    "ev": -4.2,
+    "tier": "A(실행불가)",
+    "trigger": 2.18,
+    "note": "144회차. 07:00 시작이라 145(08:00) 발매 전 종료 → 참고용.",
+    "round": "144"
+   },
+   {
+    "seq": 3,
+    "game": "ATL 호크스 @ BOS 셀틱스",
+    "when": "12/9 09:00",
+    "market": "승패 · BOS 승",
+    "betman": null,
+    "fair": 0.62,
+    "ev": null,
+    "tier": "대기",
+    "trigger": 1.53,
+    "note": "DK BOS -3.5. ATL 매컬럼·뉴웰·게예 OUT, BOS 결장 0.",
+    "round": "145"
+   },
+   {
+    "seq": 4,
+    "game": "MEM 그리즐리스 @ SA 스퍼스",
+    "when": "12/9 11:30",
+    "market": "승패 · SA 승",
+    "betman": null,
+    "fair": 0.71,
+    "ev": null,
+    "tier": "대기",
+    "trigger": 1.34,
+    "note": "DK SA -7.5. MEM 파이펜·부저·그랜트·GG잭슨 OUT.",
+    "round": "145"
+   },
+   {
+    "seq": 5,
+    "game": "TOR 랩터스 @ CHA 호네츠",
+    "when": "12/8 09:30",
+    "market": "승패 · TOR 승",
+    "betman": null,
+    "fair": 0.66,
+    "ev": null,
+    "tier": "대기",
+    "trigger": 1.44,
+    "note": "레너드 무릎 최소 12/13 이후 복귀, 배럿 DTD. CHA 슈뢰더·크누펠 OUT.",
+    "round": "145"
+   },
+   {
+    "seq": 6,
+    "game": "CHI 불스 @ BKN 네츠",
+    "when": "12/8 10:00",
+    "market": "승패 · CHI 승",
+    "betman": null,
+    "fair": 0.63,
+    "ev": null,
+    "tier": "대기",
+    "trigger": 1.51,
+    "note": "CHI 파월·윌슨 OUT / BKN 바그너·트라오레 OUT.",
+    "round": "145"
+   },
+   {
+    "seq": 7,
+    "game": "IND 페이서스 @ MIA 히트",
+    "when": "12/8 09:00",
+    "market": "승패 · MIA 승",
+    "betman": null,
+    "fair": 0.54,
+    "ev": null,
+    "tier": "대기",
+    "trigger": 1.76,
+    "note": "할리버튼 OUT. ESPN 모델 MIA 53%.",
+    "round": "145"
+   },
+   {
+    "seq": 8,
+    "game": "NO 펠리컨스 @ GS 워리어스",
+    "when": "12/8 10:00",
+    "market": "보류",
+    "betman": null,
+    "fair": null,
+    "ev": null,
+    "tier": "보류",
+    "trigger": null,
+    "note": "커리 12/7(현지) 복귀 예상·questionable. 무디·버틀러·포르징기스 OUT. 최종 리포트 후 판정.",
+    "round": "145"
+   }
+  ],
+  "analysis_report": "proto/report_nextweek_20261206.html"
  },
  "bankroll": {
   "balance": 50700,
