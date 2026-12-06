@@ -90,141 +90,6 @@
  "picks": [],
  "candidates": [
   {
-   "game_no": "7677",
-   "sport": "농구",
-   "league": "KBL",
-   "matchup": "수원KT 소닉붐 vs 부산KCC 이지스 승5패",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": true,
-   "market": "승5패",
-   "pick": "5",
-   "filter_reason": "5 EV +3.4% — 베트맨 2.85 / 해외 모델",
-   "trend_note": "해외 공정 36.3% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "승5패",
-    "odds": 2.85
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.3628
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": 3.4,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7682",
-   "sport": "농구",
-   "league": "KBL",
-   "matchup": "대구한국가스공사 페가수스 vs 서울삼성 썬더스 승5패",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": true,
-   "market": "승5패",
-   "pick": "5",
-   "filter_reason": "5 EV +2.7% — 베트맨 2.80 / 해외 모델",
-   "trend_note": "해외 공정 36.7% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "승5패",
-    "odds": 2.8
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.3669
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": 2.7,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7858",
-   "sport": "축구",
-   "league": "세리에A",
-   "matchup": "AC밀란 vs 파르마 AH -2.0",
-   "start_time": "2026-12-07T04:45:00+09:00",
-   "deadline": "2026-12-07T04:45:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -0.2% — 베트맨 2.21 / 해외 모델",
-   "trend_note": "해외 공정 45.2% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 2.21
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.4516
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -0.2,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7707",
-   "sport": "축구",
-   "league": "J1",
-   "matchup": "FC마치다 젤비아 vs 파지아노 오카야마 AH -1.0",
-   "start_time": "2026-12-06T16:00:00+09:00",
-   "deadline": "2026-12-06T16:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -0.8% — 베트맨 3.15 / 해외 모델",
-   "trend_note": "해외 공정 31.5% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.15
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.3149
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -0.8,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7858",
-   "sport": "축구",
-   "league": "세리에A",
-   "matchup": "AC밀란 vs 파르마 AH -1.0",
-   "start_time": "2026-12-07T04:45:00+09:00",
-   "deadline": "2026-12-07T04:45:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -1.1% — 베트맨 4.30 / 해외 모델",
-   "trend_note": "해외 공정 23.0% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 4.3
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2301
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -1.1,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7707",
    "sport": "축구",
    "league": "J1",
@@ -279,60 +144,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7733",
-   "sport": "축구",
-   "league": "챔피언십",
-   "matchup": "번리 vs 프레스턴 노스엔드 AH -1.0",
-   "start_time": "2026-12-06T21:00:00+09:00",
-   "deadline": "2026-12-06T21:00:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -5.0% — 베트맨 2.12 / 해외 모델",
-   "trend_note": "해외 공정 44.8% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 2.12
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.4482
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -5.0,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7669",
-   "sport": "축구",
-   "league": "K리그1",
-   "matchup": "전북 현대모터스 vs 인천 유나이티드 AH -1.0",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -5.5% — 베트맨 1.62 / 해외 모델",
-   "trend_note": "해외 공정 58.3% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.62
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.5833
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -5.5,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7711",
    "sport": "농구",
    "league": "WKBL",
@@ -357,33 +168,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -5.9,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7826",
-   "sport": "축구",
-   "league": "라리가",
-   "matchup": "아틀레틱 빌바오 vs 레알 마드리드 AH +1.0",
-   "start_time": "2026-12-07T00:15:00+09:00",
-   "deadline": "2026-12-07T00:15:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -6.0% — 베트맨 2.35 / 해외 모델",
-   "trend_note": "해외 공정 40.0% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 2.35
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.3999
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -6.0,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -495,33 +279,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7711",
-   "sport": "농구",
-   "league": "WKBL",
-   "matchup": "신한은행 에스버드 vs 삼성생명 블루밍스 승5패",
-   "start_time": "2026-12-06T16:00:00+09:00",
-   "deadline": "2026-12-06T16:00:00+09:00",
-   "single_eligible": true,
-   "market": "승5패",
-   "pick": "5",
-   "filter_reason": "5 EV -6.3% — 베트맨 2.35 / 해외 모델",
-   "trend_note": "해외 공정 39.9% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "승5패",
-    "odds": 2.35
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.3986
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -6.3,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7498",
    "sport": "농구",
    "league": "NBA",
@@ -546,60 +303,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -6.4,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7858",
-   "sport": "축구",
-   "league": "세리에A",
-   "matchup": "AC밀란 vs 파르마 AH -3.5",
-   "start_time": "2026-12-07T04:45:00+09:00",
-   "deadline": "2026-12-07T04:45:00+09:00",
-   "single_eligible": true,
-   "market": "소수핸디",
-   "pick": "패",
-   "filter_reason": "패 EV -6.5% — 베트맨 1.12 / 해외 모델",
-   "trend_note": "해외 공정 83.5% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "소수핸디",
-    "odds": 1.12
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.8353
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -6.5,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7848",
-   "sport": "축구",
-   "league": "세리에A",
-   "matchup": "유벤투스 vs 우디네세 AH -2.0",
-   "start_time": "2026-12-07T02:00:00+09:00",
-   "deadline": "2026-12-07T02:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -6.7% — 베트맨 1.59 / 해외 모델",
-   "trend_note": "해외 공정 58.7% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.59
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.5867
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -6.7,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -657,33 +360,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7729",
-   "sport": "축구",
-   "league": "세리에A",
-   "matchup": "제노아 vs 토리노 AH -1.0",
-   "start_time": "2026-12-06T20:30:00+09:00",
-   "deadline": "2026-12-06T20:30:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -7.1% — 베트맨 1.63 / 해외 모델",
-   "trend_note": "해외 공정 57.0% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.63
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.57
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -7.1,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7747",
    "sport": "축구",
    "league": "에레디비시",
@@ -708,33 +384,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -7.1,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7765",
-   "sport": "축구",
-   "league": "리그1",
-   "matchup": "트루아AC vs 올랭피크 리옹 AH +1.0",
-   "start_time": "2026-12-06T23:00:00+09:00",
-   "deadline": "2026-12-06T23:00:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -7.2% — 베트맨 1.80 / 해외 모델",
-   "trend_note": "해외 공정 51.5% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.8
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.5155
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -7.2,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -846,87 +495,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7864",
-   "sport": "축구",
-   "league": "리그1",
-   "matchup": "올랭피크드 마르세유 vs OGC니스 AH -1.0",
-   "start_time": "2026-12-07T04:45:00+09:00",
-   "deadline": "2026-12-07T04:45:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -7.7% — 베트맨 1.80 / 해외 모델",
-   "trend_note": "해외 공정 51.3% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.8
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.5127
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -7.7,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7848",
-   "sport": "축구",
-   "league": "세리에A",
-   "matchup": "유벤투스 vs 우디네세 AH -3.5",
-   "start_time": "2026-12-07T02:00:00+09:00",
-   "deadline": "2026-12-07T02:00:00+09:00",
-   "single_eligible": true,
-   "market": "소수핸디",
-   "pick": "패",
-   "filter_reason": "패 EV -8.0% — 베트맨 1.01 / 해외 모델",
-   "trend_note": "해외 공정 91.1% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "소수핸디",
-    "odds": 1.01
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.9113
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -8.0,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7490",
-   "sport": "축구",
-   "league": "MLS",
-   "matchup": "샬럿FC vs FC신시내티 AH -1.0",
-   "start_time": "2026-12-07T02:00:00+09:00",
-   "deadline": "2026-12-07T02:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -8.0% — 베트맨 1.61 / 해외 모델",
-   "trend_note": "해외 공정 57.1% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.61
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.5715
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -8.0,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7882",
    "sport": "축구",
    "league": "AFC",
@@ -1005,60 +573,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -8.1,
    "tier": "Upset",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7720",
-   "sport": "농구",
-   "league": "KBL",
-   "matchup": "원주DB 프로미 vs 울산현대모비스 피버스 승5패",
-   "start_time": "2026-12-06T16:30:00+09:00",
-   "deadline": "2026-12-06T16:30:00+09:00",
-   "single_eligible": true,
-   "market": "승5패",
-   "pick": "5",
-   "filter_reason": "5 EV -8.3% — 베트맨 2.85 / 해외 모델",
-   "trend_note": "해외 공정 32.2% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "승5패",
-    "odds": 2.85
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.3219
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -8.3,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7854",
-   "sport": "축구",
-   "league": "라리가",
-   "matchup": "헤타페 vs 발렌시아 AH -1.0",
-   "start_time": "2026-12-07T02:30:00+09:00",
-   "deadline": "2026-12-07T02:30:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -8.3% — 베트맨 1.46 / 해외 모델",
-   "trend_note": "해외 공정 62.8% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.46
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.6283
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -8.3,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -1143,33 +657,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7695",
-   "sport": "축구",
-   "league": "J1",
-   "matchup": "감바 오사카 vs 요코하마 F마리노스 AH -1.0",
-   "start_time": "2026-12-06T15:00:00+09:00",
-   "deadline": "2026-12-06T15:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -8.6% — 베트맨 1.57 / 해외 모델",
-   "trend_note": "해외 공정 58.2% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.57
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.5825
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -8.6,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7490",
    "sport": "축구",
    "league": "MLS",
@@ -1224,87 +711,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7848",
-   "sport": "축구",
-   "league": "세리에A",
-   "matchup": "유벤투스 vs 우디네세 AH -1.0",
-   "start_time": "2026-12-07T02:00:00+09:00",
-   "deadline": "2026-12-07T02:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -8.7% — 베트맨 2.70 / 해외 모델",
-   "trend_note": "해외 공정 33.8% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 2.7
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.3381
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -8.7,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7882",
-   "sport": "축구",
-   "league": "AFC",
-   "matchup": "파흐타코르 vs 트락토르 AH -1.0",
-   "start_time": "2026-12-07T22:45:00+09:00",
-   "deadline": "2026-12-07T22:45:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -8.7% — 베트맨 1.48 / 해외 모델",
-   "trend_note": "해외 공정 61.7% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.48
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.6166
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -8.7,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7645",
-   "sport": "축구",
-   "league": "J2",
-   "matchup": "베갈타 센다이 vs 쇼난 벨마레 AH -1.0",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -8.8% — 베트맨 1.99 / 해외 모델",
-   "trend_note": "해외 공정 45.8% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.99
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.4581
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -8.8,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7682",
    "sport": "농구",
    "league": "KBL",
@@ -1329,33 +735,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -8.8,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7741",
-   "sport": "축구",
-   "league": "에레디비시",
-   "matchup": "AFC아약스 vs 위트레흐트 AH -3.5",
-   "start_time": "2026-12-06T22:30:00+09:00",
-   "deadline": "2026-12-06T22:30:00+09:00",
-   "single_eligible": false,
-   "market": "소수핸디",
-   "pick": "패",
-   "filter_reason": "패 EV -8.8% — 베트맨 1.10 / 해외 모델",
-   "trend_note": "해외 공정 82.9% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "소수핸디",
-    "odds": 1.1
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.829
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -8.8,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -1413,33 +792,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7868",
-   "sport": "축구",
-   "league": "라리가",
-   "matchup": "아틀레티코 마드리드 vs 레알 베티스 AH -1.0",
-   "start_time": "2026-12-07T05:00:00+09:00",
-   "deadline": "2026-12-07T05:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -8.9% — 베트맨 2.45 / 해외 모델",
-   "trend_note": "해외 공정 37.2% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 2.45
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.3717
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -8.9,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7669",
    "sport": "축구",
    "league": "K리그1",
@@ -1464,33 +816,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -9.0,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7699",
-   "sport": "축구",
-   "league": "J2",
-   "matchup": "FC이마바리 vs 오이타 트리니타 AH -1.0",
-   "start_time": "2026-12-06T15:00:00+09:00",
-   "deadline": "2026-12-06T15:00:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -9.0% — 베트맨 1.51 / 해외 모델",
-   "trend_note": "해외 공정 60.3% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.51
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.6028
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -9.0,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -1575,33 +900,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7756",
-   "sport": "축구",
-   "league": "EPL",
-   "matchup": "뉴캐슬 유나이티드 vs 선덜랜드 AH -2.0",
-   "start_time": "2026-12-06T23:00:00+09:00",
-   "deadline": "2026-12-06T23:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -9.1% — 베트맨 1.29 / 해외 모델",
-   "trend_note": "해외 공정 70.5% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.29
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.7046
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -9.1,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7826",
    "sport": "축구",
    "league": "라리가",
@@ -1626,87 +924,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -9.1,
    "tier": "Upset",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7669",
-   "sport": "축구",
-   "league": "K리그1",
-   "matchup": "전북 현대모터스 vs 인천 유나이티드 AH -2.0",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -9.2% — 베트맨 1.14 / 해외 모델",
-   "trend_note": "해외 공정 79.7% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.14
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.7969
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -9.2,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7661",
-   "sport": "축구",
-   "league": "K리그1",
-   "matchup": "강원FC vs FC서울 AH -1.0",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -9.3% — 베트맨 1.53 / 해외 모델",
-   "trend_note": "해외 공정 59.3% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.53
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.5931
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -9.3,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7725",
-   "sport": "축구",
-   "league": "에레디비시",
-   "matchup": "SC헤이렌베인 vs SC캄뷔르 AH -1.0",
-   "start_time": "2026-12-06T20:15:00+09:00",
-   "deadline": "2026-12-06T20:15:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -9.3% — 베트맨 2.30 / 해외 모델",
-   "trend_note": "해외 공정 39.4% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 2.3
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.3942
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -9.3,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -1737,168 +954,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7756",
-   "sport": "축구",
-   "league": "EPL",
-   "matchup": "뉴캐슬 유나이티드 vs 선덜랜드 AH -1.0",
-   "start_time": "2026-12-06T23:00:00+09:00",
-   "deadline": "2026-12-06T23:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -9.3% — 베트맨 1.97 / 해외 모델",
-   "trend_note": "해외 공정 46.1% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.97
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.4605
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -9.3,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7703",
-   "sport": "축구",
-   "league": "J1",
-   "matchup": "가시와 레이솔 vs 아비스파 후쿠오카 AH -1.0",
-   "start_time": "2026-12-06T16:00:00+09:00",
-   "deadline": "2026-12-06T16:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -9.4% — 베트맨 2.45 / 해외 모델",
-   "trend_note": "해외 공정 37.0% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 2.45
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.3697
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -9.4,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7737",
-   "sport": "축구",
-   "league": "라리가",
-   "matchup": "오사수나 vs 엘체 AH -1.0",
-   "start_time": "2026-12-06T22:00:00+09:00",
-   "deadline": "2026-12-06T22:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -9.4% — 베트맨 3.85 / 해외 모델",
-   "trend_note": "해외 공정 23.5% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.85
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2352
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -9.4,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7761",
-   "sport": "축구",
-   "league": "세리에A",
-   "matchup": "SS라치오 vs 아탈란타BC AH -1.0",
-   "start_time": "2026-12-06T23:00:00+09:00",
-   "deadline": "2026-12-06T23:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -9.4% — 베트맨 1.75 / 해외 모델",
-   "trend_note": "해외 공정 51.8% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.75
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.5176
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -9.4,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7653",
-   "sport": "축구",
-   "league": "K리그1",
-   "matchup": "대전 하나시티즌 vs 울산 HDFC AH -1.0",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -9.5% — 베트맨 1.62 / 해외 모델",
-   "trend_note": "해외 공정 55.9% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.62
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.5585
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -9.5,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7751",
-   "sport": "축구",
-   "league": "EPL",
-   "matchup": "에버턴 vs 풀럼 AH -1.0",
-   "start_time": "2026-12-06T23:00:00+09:00",
-   "deadline": "2026-12-06T23:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -9.6% — 베트맨 1.54 / 해외 모델",
-   "trend_note": "해외 공정 58.7% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.54
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.587
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -9.6,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7834",
    "sport": "축구",
    "league": "리그1",
@@ -1923,60 +978,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -9.6,
    "tier": "Upset",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7830",
-   "sport": "축구",
-   "league": "에레디비시",
-   "matchup": "ADO덴하흐 vs 엑셀시오르 로테르담 AH -1.0",
-   "start_time": "2026-12-07T00:45:00+09:00",
-   "deadline": "2026-12-07T00:45:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -9.7% — 베트맨 1.52 / 해외 모델",
-   "trend_note": "해외 공정 59.4% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.52
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.5942
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -9.7,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7637",
-   "sport": "축구",
-   "league": "J2",
-   "matchup": "몬테디오 야마가타 vs 이와키FC AH +1.0",
-   "start_time": "2026-12-06T13:00:00+09:00",
-   "deadline": "2026-12-06T13:00:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -9.8% — 베트맨 1.60 / 해외 모델",
-   "trend_note": "해외 공정 56.4% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.6
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.5636
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -9.8,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -2061,33 +1062,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7843",
-   "sport": "축구",
-   "league": "분데스리가",
-   "matchup": "엘버스베르크 vs VfB슈투트가르트 AH +1.0",
-   "start_time": "2026-12-07T01:30:00+09:00",
-   "deadline": "2026-12-07T01:30:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -9.8% — 베트맨 1.86 / 해외 모델",
-   "trend_note": "해외 공정 48.5% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.86
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.4848
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -9.8,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7687",
    "sport": "배구",
    "league": "KOVO남",
@@ -2139,114 +1113,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -9.9,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7741",
-   "sport": "축구",
-   "league": "에레디비시",
-   "matchup": "AFC아약스 vs 위트레흐트 AH -2.0",
-   "start_time": "2026-12-06T22:30:00+09:00",
-   "deadline": "2026-12-06T22:30:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -9.9% — 베트맨 1.89 / 해외 모델",
-   "trend_note": "해외 공정 47.7% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.89
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.4768
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -9.9,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7843",
-   "sport": "축구",
-   "league": "분데스리가",
-   "matchup": "엘버스베르크 vs VfB슈투트가르트 AH +2.0",
-   "start_time": "2026-12-07T01:30:00+09:00",
-   "deadline": "2026-12-07T01:30:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -10.0% — 베트맨 1.30 / 해외 모델",
-   "trend_note": "해외 공정 69.2% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.3
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.6922
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -10.0,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7641",
-   "sport": "축구",
-   "league": "J1",
-   "matchup": "산프레체 히로시마 vs 비셀 고베 AH -1.0",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -10.1% — 베트맨 1.77 / 해외 모델",
-   "trend_note": "해외 공정 50.8% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.77
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.5077
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -10.1,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7769",
-   "sport": "축구",
-   "league": "분데스리가",
-   "matchup": "샬케04 vs 도르트문트 AH +1.0",
-   "start_time": "2026-12-06T23:30:00+09:00",
-   "deadline": "2026-12-06T23:30:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -10.1% — 베트맨 2.50 / 해외 모델",
-   "trend_note": "해외 공정 35.9% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 2.5
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.3595
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -10.1,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -2358,33 +1224,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7778",
-   "sport": "축구",
-   "league": "MLS",
-   "matchup": "밴쿠버 화이트캡스FC vs 새너제이 어스퀘이크스 AH -1.0",
-   "start_time": "2026-12-07T08:30:00+09:00",
-   "deadline": "2026-12-07T08:30:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -10.2% — 베트맨 2.75 / 해외 모델",
-   "trend_note": "해외 공정 32.6% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 2.75
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.3264
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -10.2,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7645",
    "sport": "축구",
    "league": "J2",
@@ -2439,33 +1278,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7691",
-   "sport": "축구",
-   "league": "A리그",
-   "matchup": "시드니FC vs 멜버른 빅토리 AH -1.0",
-   "start_time": "2026-12-06T15:00:00+09:00",
-   "deadline": "2026-12-06T15:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -10.3% — 베트맨 1.52 / 해외 모델",
-   "trend_note": "해외 공정 59.0% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.52
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.59
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -10.3,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7725",
    "sport": "축구",
    "league": "에레디비시",
@@ -2517,33 +1329,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -10.3,
    "tier": "Upset",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7653",
-   "sport": "축구",
-   "league": "K리그1",
-   "matchup": "대전 하나시티즌 vs 울산 HDFC AH -2.0",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -10.4% — 베트맨 1.17 / 해외 모델",
-   "trend_note": "해외 공정 76.6% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.17
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.7662
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -10.4,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -2625,33 +1410,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -10.4,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7834",
-   "sport": "축구",
-   "league": "리그1",
-   "matchup": "스타드 렌 vs 스타드 브레스투아29 AH -1.0",
-   "start_time": "2026-12-07T01:15:00+09:00",
-   "deadline": "2026-12-07T01:15:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -10.4% — 베트맨 1.70 / 해외 모델",
-   "trend_note": "해외 공정 52.7% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.7
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.5273
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -10.4,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -2817,33 +1575,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7751",
-   "sport": "축구",
-   "league": "EPL",
-   "matchup": "에버턴 vs 풀럼 AH -2.0",
-   "start_time": "2026-12-06T23:00:00+09:00",
-   "deadline": "2026-12-06T23:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -10.7% — 베트맨 1.11 / 해외 모델",
-   "trend_note": "해외 공정 80.4% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.11
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.8044
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -10.7,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7682",
    "sport": "농구",
    "league": "KBL",
@@ -2895,33 +1626,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -10.8,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7649",
-   "sport": "축구",
-   "league": "J2",
-   "matchup": "카탈레 도야마 vs RB오미야 아르디자 AH +1.0",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -10.9% — 베트맨 1.48 / 해외 모델",
-   "trend_note": "해외 공정 60.2% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.48
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.6022
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -10.9,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -3087,33 +1791,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7741",
-   "sport": "축구",
-   "league": "에레디비시",
-   "matchup": "AFC아약스 vs 위트레흐트 AH -1.0",
-   "start_time": "2026-12-06T22:30:00+09:00",
-   "deadline": "2026-12-06T22:30:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -11.1% — 베트맨 1.70 / 해외 모델",
-   "trend_note": "해외 공정 52.3% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.7
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.5232
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -11.1,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7747",
    "sport": "축구",
    "league": "에레디비시",
@@ -3222,60 +1899,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7838",
-   "sport": "축구",
-   "league": "EPL",
-   "matchup": "토트넘 홋스퍼 vs 아스널 AH +1.0",
-   "start_time": "2026-12-07T01:30:00+09:00",
-   "deadline": "2026-12-07T01:30:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -11.4% — 베트맨 3.45 / 해외 모델",
-   "trend_note": "해외 공정 25.7% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.45
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2567
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -11.4,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7661",
-   "sport": "축구",
-   "league": "K리그1",
-   "matchup": "강원FC vs FC서울 AH -2.0",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -11.5% — 베트맨 1.10 / 해외 모델",
-   "trend_note": "해외 공정 80.4% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.1
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.8043
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -11.5,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7677",
    "sport": "농구",
    "league": "KBL",
@@ -3303,33 +1926,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7838",
-   "sport": "축구",
-   "league": "EPL",
-   "matchup": "토트넘 홋스퍼 vs 아스널 AH +1.0",
-   "start_time": "2026-12-07T01:30:00+09:00",
-   "deadline": "2026-12-07T01:30:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -11.5% — 베트맨 1.74 / 해외 모델",
-   "trend_note": "해외 공정 50.9% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.74
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.5088
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -11.5,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7868",
    "sport": "축구",
    "league": "라리가",
@@ -3354,33 +1950,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -11.5,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7769",
-   "sport": "축구",
-   "league": "분데스리가",
-   "matchup": "샬케04 vs 도르트문트 AH +2.0",
-   "start_time": "2026-12-06T23:30:00+09:00",
-   "deadline": "2026-12-06T23:30:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -11.6% — 베트맨 1.38 / 해외 모델",
-   "trend_note": "해외 공정 64.0% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.38
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.6405
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -11.6,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -3519,33 +2088,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7747",
-   "sport": "축구",
-   "league": "에레디비시",
-   "matchup": "고어헤드 이글스 vs 트벤테 AH +1.0",
-   "start_time": "2026-12-06T22:30:00+09:00",
-   "deadline": "2026-12-06T22:30:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -11.9% — 베트맨 2.25 / 해외 모델",
-   "trend_note": "해외 공정 39.2% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 2.25
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.3916
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -11.9,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7858",
    "sport": "축구",
    "league": "세리에A",
@@ -3570,33 +2112,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -11.9,
    "tier": "Upset",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7774",
-   "sport": "축구",
-   "league": "MLS",
-   "matchup": "FC댈러스 vs 세인트루이스 시티SC AH -1.0",
-   "start_time": "2026-12-07T05:30:00+09:00",
-   "deadline": "2026-12-07T05:30:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -11.9% — 베트맨 1.75 / 해외 모델",
-   "trend_note": "해외 공정 50.4% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.75
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.5036
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -11.9,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -3924,33 +2439,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7737",
-   "sport": "축구",
-   "league": "라리가",
-   "matchup": "오사수나 vs 엘체 AH -1.0",
-   "start_time": "2026-12-06T22:00:00+09:00",
-   "deadline": "2026-12-06T22:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -12.2% — 베트맨 1.67 / 해외 모델",
-   "trend_note": "해외 공정 52.6% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.67
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.5259
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -12.2,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7703",
    "sport": "축구",
    "league": "J1",
@@ -4029,33 +2517,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -12.3,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7838",
-   "sport": "축구",
-   "league": "EPL",
-   "matchup": "토트넘 홋스퍼 vs 아스널 AH +2.0",
-   "start_time": "2026-12-07T01:30:00+09:00",
-   "deadline": "2026-12-07T01:30:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -12.3% — 베트맨 1.18 / 해외 모델",
-   "trend_note": "해외 공정 74.3% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.18
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.7433
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -12.3,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -4221,33 +2682,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7703",
-   "sport": "축구",
-   "league": "J1",
-   "matchup": "가시와 레이솔 vs 아비스파 후쿠오카 AH -1.0",
-   "start_time": "2026-12-06T16:00:00+09:00",
-   "deadline": "2026-12-06T16:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -12.7% — 베트맨 2.31 / 해외 모델",
-   "trend_note": "해외 공정 37.8% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 2.31
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.3779
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -12.7,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7641",
    "sport": "축구",
    "league": "J1",
@@ -4299,33 +2733,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -12.8,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7774",
-   "sport": "축구",
-   "league": "MLS",
-   "matchup": "FC댈러스 vs 세인트루이스 시티SC AH -1.0",
-   "start_time": "2026-12-07T05:30:00+09:00",
-   "deadline": "2026-12-07T05:30:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -12.8% — 베트맨 3.20 / 해외 모델",
-   "trend_note": "해외 공정 27.3% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.2
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2726
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -12.8,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -4383,33 +2790,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7868",
-   "sport": "축구",
-   "league": "라리가",
-   "matchup": "아틀레티코 마드리드 vs 레알 베티스 AH -1.0",
-   "start_time": "2026-12-07T05:00:00+09:00",
-   "deadline": "2026-12-07T05:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -12.9% — 베트맨 2.17 / 해외 모델",
-   "trend_note": "해외 공정 40.1% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 2.17
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.4013
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -12.9,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7774",
    "sport": "축구",
    "league": "MLS",
@@ -4434,33 +2814,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -12.9,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7769",
-   "sport": "축구",
-   "league": "분데스리가",
-   "matchup": "샬케04 vs 도르트문트 AH +1.0",
-   "start_time": "2026-12-06T23:30:00+09:00",
-   "deadline": "2026-12-06T23:30:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -13.0% — 베트맨 2.13 / 해외 모델",
-   "trend_note": "해외 공정 40.8% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 2.13
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.4085
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -13.0,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -4572,33 +2925,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7725",
-   "sport": "축구",
-   "league": "에레디비시",
-   "matchup": "SC헤이렌베인 vs SC캄뷔르 AH -1.0",
-   "start_time": "2026-12-06T20:15:00+09:00",
-   "deadline": "2026-12-06T20:15:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -13.3% — 베트맨 2.22 / 해외 모델",
-   "trend_note": "해외 공정 39.1% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 2.22
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.3908
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -13.3,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7711",
    "sport": "농구",
    "league": "WKBL",
@@ -4623,33 +2949,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -13.6,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7711",
-   "sport": "농구",
-   "league": "WKBL",
-   "matchup": "신한은행 에스버드 vs 삼성생명 블루밍스 승5패",
-   "start_time": "2026-12-06T16:00:00+09:00",
-   "deadline": "2026-12-06T16:00:00+09:00",
-   "single_eligible": true,
-   "market": "승5패",
-   "pick": "승",
-   "filter_reason": "승 EV -13.6% — 베트맨 2.11 / 해외 모델",
-   "trend_note": "해외 공정 41.0% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "승5패",
-    "odds": 2.11
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.4096
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -13.6,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -4842,33 +3141,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7843",
-   "sport": "축구",
-   "league": "분데스리가",
-   "matchup": "엘버스베르크 vs VfB슈투트가르트 AH +1.0",
-   "start_time": "2026-12-07T01:30:00+09:00",
-   "deadline": "2026-12-07T01:30:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -13.8% — 베트맨 2.80 / 해외 모델",
-   "trend_note": "해외 공정 30.8% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 2.8
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.3078
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -13.8,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7858",
    "sport": "축구",
    "league": "세리에A",
@@ -4974,33 +3246,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -13.9,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7778",
-   "sport": "축구",
-   "league": "MLS",
-   "matchup": "밴쿠버 화이트캡스FC vs 새너제이 어스퀘이크스 AH -1.0",
-   "start_time": "2026-12-07T08:30:00+09:00",
-   "deadline": "2026-12-07T08:30:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -13.9% — 베트맨 1.92 / 해외 모델",
-   "trend_note": "해외 공정 44.9% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.92
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.4485
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -13.9,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -5166,33 +3411,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7641",
-   "sport": "축구",
-   "league": "J1",
-   "matchup": "산프레체 히로시마 vs 비셀 고베 AH -1.0",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -14.1% — 베트맨 3.20 / 해외 모델",
-   "trend_note": "해외 공정 26.8% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.2
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2684
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -14.1,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7707",
    "sport": "축구",
    "league": "J1",
@@ -5217,33 +3435,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -14.1,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7747",
-   "sport": "축구",
-   "league": "에레디비시",
-   "matchup": "고어헤드 이글스 vs 트벤테 AH +1.0",
-   "start_time": "2026-12-06T22:30:00+09:00",
-   "deadline": "2026-12-06T22:30:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -14.1% — 베트맨 2.20 / 해외 모델",
-   "trend_note": "해외 공정 39.1% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 2.2
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.3907
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -14.1,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -5406,33 +3597,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -14.4,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7834",
-   "sport": "축구",
-   "league": "리그1",
-   "matchup": "스타드 렌 vs 스타드 브레스투아29 AH -1.0",
-   "start_time": "2026-12-07T01:15:00+09:00",
-   "deadline": "2026-12-07T01:15:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -14.5% — 베트맨 3.40 / 해외 모델",
-   "trend_note": "해외 공정 25.1% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.4
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2513
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -14.5,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -5703,33 +3867,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -15.0,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7645",
-   "sport": "축구",
-   "league": "J2",
-   "matchup": "베갈타 센다이 vs 쇼난 벨마레 AH -1.0",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -15.0% — 베트맨 2.80 / 해외 모델",
-   "trend_note": "해외 공정 30.4% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 2.8
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.3037
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -15.0,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -6030,60 +4167,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7741",
-   "sport": "축구",
-   "league": "에레디비시",
-   "matchup": "AFC아약스 vs 위트레흐트 AH -1.0",
-   "start_time": "2026-12-06T22:30:00+09:00",
-   "deadline": "2026-12-06T22:30:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -15.4% — 베트맨 3.10 / 해외 모델",
-   "trend_note": "해외 공정 27.3% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.1
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.273
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -15.4,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7769",
-   "sport": "축구",
-   "league": "분데스리가",
-   "matchup": "샬케04 vs 도르트문트 AH +2.0",
-   "start_time": "2026-12-06T23:30:00+09:00",
-   "deadline": "2026-12-06T23:30:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -15.4% — 베트맨 4.70 / 해외 모델",
-   "trend_note": "해외 공정 18.0% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 4.7
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.1799
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -15.4,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7691",
    "sport": "축구",
    "league": "A리그",
@@ -6138,33 +4221,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7848",
-   "sport": "축구",
-   "league": "세리에A",
-   "matchup": "유벤투스 vs 우디네세 AH -1.0",
-   "start_time": "2026-12-07T02:00:00+09:00",
-   "deadline": "2026-12-07T02:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -15.5% — 베트맨 3.40 / 해외 모델",
-   "trend_note": "해외 공정 24.9% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.4
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2486
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -15.5,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7695",
    "sport": "축구",
    "league": "J1",
@@ -6189,33 +4245,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -15.6,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7858",
-   "sport": "축구",
-   "league": "세리에A",
-   "matchup": "AC밀란 vs 파르마 AH -1.0",
-   "start_time": "2026-12-07T04:45:00+09:00",
-   "deadline": "2026-12-07T04:45:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -15.6% — 베트맨 1.54 / 해외 모델",
-   "trend_note": "해외 공정 54.8% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.54
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.5484
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -15.6,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -6270,33 +4299,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -15.7,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7653",
-   "sport": "축구",
-   "league": "K리그1",
-   "matchup": "대전 하나시티즌 vs 울산 HDFC AH -1.0",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -15.8% — 베트맨 3.60 / 해외 모델",
-   "trend_note": "해외 공정 23.4% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.6
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2338
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -15.8,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -6381,33 +4383,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7756",
-   "sport": "축구",
-   "league": "EPL",
-   "matchup": "뉴캐슬 유나이티드 vs 선덜랜드 AH -1.0",
-   "start_time": "2026-12-06T23:00:00+09:00",
-   "deadline": "2026-12-06T23:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -15.8% — 베트맨 2.85 / 해외 모델",
-   "trend_note": "해외 공정 29.5% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 2.85
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2954
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -15.8,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7769",
    "sport": "축구",
    "league": "분데스리가",
@@ -6432,33 +4407,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -15.8,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7826",
-   "sport": "축구",
-   "league": "라리가",
-   "matchup": "아틀레틱 빌바오 vs 레알 마드리드 AH +1.0",
-   "start_time": "2026-12-07T00:15:00+09:00",
-   "deadline": "2026-12-07T00:15:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -15.8% — 베트맨 2.24 / 해외 모델",
-   "trend_note": "해외 공정 37.6% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 2.24
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.3758
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -15.8,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -6570,60 +4518,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7720",
-   "sport": "농구",
-   "league": "KBL",
-   "matchup": "원주DB 프로미 vs 울산현대모비스 피버스 승5패",
-   "start_time": "2026-12-06T16:30:00+09:00",
-   "deadline": "2026-12-06T16:30:00+09:00",
-   "single_eligible": true,
-   "market": "승5패",
-   "pick": "패",
-   "filter_reason": "패 EV -16.1% — 베트맨 5.40 / 해외 모델",
-   "trend_note": "해외 공정 15.5% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "승5패",
-    "odds": 5.4
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.1554
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -16.1,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7741",
-   "sport": "축구",
-   "league": "에레디비시",
-   "matchup": "AFC아약스 vs 위트레흐트 AH -2.0",
-   "start_time": "2026-12-06T22:30:00+09:00",
-   "deadline": "2026-12-06T22:30:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -16.1% — 베트맨 2.60 / 해외 모델",
-   "trend_note": "해외 공정 32.3% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 2.6
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.3228
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -16.1,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7649",
    "sport": "축구",
    "league": "J2",
@@ -6648,33 +4542,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -16.2,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7649",
-   "sport": "축구",
-   "league": "J2",
-   "matchup": "카탈레 도야마 vs RB오미야 아르디자 AH +1.0",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -16.2% — 베트맨 4.05 / 해외 모델",
-   "trend_note": "해외 공정 20.7% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 4.05
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.207
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -16.2,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -6729,33 +4596,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -16.2,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7761",
-   "sport": "축구",
-   "league": "세리에A",
-   "matchup": "SS라치오 vs 아탈란타BC AH -1.0",
-   "start_time": "2026-12-06T23:00:00+09:00",
-   "deadline": "2026-12-06T23:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -16.2% — 베트맨 3.10 / 해외 모델",
-   "trend_note": "해외 공정 27.0% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.1
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2704
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -16.2,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -6894,33 +4734,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7720",
-   "sport": "농구",
-   "league": "KBL",
-   "matchup": "원주DB 프로미 vs 울산현대모비스 피버스 승5패",
-   "start_time": "2026-12-06T16:30:00+09:00",
-   "deadline": "2026-12-06T16:30:00+09:00",
-   "single_eligible": true,
-   "market": "승5패",
-   "pick": "승",
-   "filter_reason": "승 EV -16.4% — 베트맨 1.60 / 해외 모델",
-   "trend_note": "해외 공정 52.3% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "승5패",
-    "odds": 1.6
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.5227
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -16.4,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7751",
    "sport": "축구",
    "league": "EPL",
@@ -6999,33 +4812,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -16.5,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7691",
-   "sport": "축구",
-   "league": "A리그",
-   "matchup": "시드니FC vs 멜버른 빅토리 AH -1.0",
-   "start_time": "2026-12-06T15:00:00+09:00",
-   "deadline": "2026-12-06T15:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -16.5% — 베트맨 4.20 / 해외 모델",
-   "trend_note": "해외 공정 19.9% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 4.2
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.1988
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -16.5,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -7218,33 +5004,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7661",
-   "sport": "축구",
-   "league": "K리그1",
-   "matchup": "강원FC vs FC서울 AH -1.0",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -16.8% — 베트맨 4.25 / 해외 모델",
-   "trend_note": "해외 공정 19.6% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 4.25
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.1957
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -16.8,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7830",
    "sport": "축구",
    "league": "에레디비시",
@@ -7353,60 +5112,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7751",
-   "sport": "축구",
-   "league": "EPL",
-   "matchup": "에버턴 vs 풀럼 AH -1.0",
-   "start_time": "2026-12-06T23:00:00+09:00",
-   "deadline": "2026-12-06T23:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -16.9% — 베트맨 4.25 / 해외 모델",
-   "trend_note": "해외 공정 19.6% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 4.25
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.1956
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -16.9,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7848",
-   "sport": "축구",
-   "league": "세리에A",
-   "matchup": "유벤투스 vs 우디네세 AH -1.0",
-   "start_time": "2026-12-07T02:00:00+09:00",
-   "deadline": "2026-12-07T02:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -16.9% — 베트맨 2.01 / 해외 모델",
-   "trend_note": "해외 공정 41.3% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 2.01
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.4133
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -16.9,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7645",
    "sport": "축구",
    "league": "J2",
@@ -7458,60 +5163,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -17.0,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7830",
-   "sport": "축구",
-   "league": "에레디비시",
-   "matchup": "ADO덴하흐 vs 엑셀시오르 로테르담 AH -1.0",
-   "start_time": "2026-12-07T00:45:00+09:00",
-   "deadline": "2026-12-07T00:45:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -17.0% — 베트맨 4.15 / 해외 모델",
-   "trend_note": "해외 공정 20.0% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 4.15
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2001
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -17.0,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7637",
-   "sport": "축구",
-   "league": "J2",
-   "matchup": "몬테디오 야마가타 vs 이와키FC AH +1.0",
-   "start_time": "2026-12-06T13:00:00+09:00",
-   "deadline": "2026-12-06T13:00:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -17.1% — 베트맨 3.85 / 해외 모델",
-   "trend_note": "해외 공정 21.5% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.85
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2153
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -17.1,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -7623,87 +5274,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7747",
-   "sport": "축구",
-   "league": "에레디비시",
-   "matchup": "고어헤드 이글스 vs 트벤테 AH +1.0",
-   "start_time": "2026-12-06T22:30:00+09:00",
-   "deadline": "2026-12-06T22:30:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -17.3% — 베트맨 3.80 / 해외 모델",
-   "trend_note": "해외 공정 21.8% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.8
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2177
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -17.3,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7838",
-   "sport": "축구",
-   "league": "EPL",
-   "matchup": "토트넘 홋스퍼 vs 아스널 AH +2.0",
-   "start_time": "2026-12-07T01:30:00+09:00",
-   "deadline": "2026-12-07T01:30:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -17.5% — 베트맨 7.70 / 해외 모델",
-   "trend_note": "해외 공정 10.7% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 7.7
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.1072
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -17.5,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7682",
-   "sport": "농구",
-   "league": "KBL",
-   "matchup": "대구한국가스공사 페가수스 vs 서울삼성 썬더스 승5패",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": true,
-   "market": "승5패",
-   "pick": "승",
-   "filter_reason": "승 EV -17.7% — 베트맨 2.80 / 해외 모델",
-   "trend_note": "해외 공정 29.4% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "승5패",
-    "odds": 2.8
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2941
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -17.7,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7490",
    "sport": "축구",
    "league": "MLS",
@@ -7728,33 +5298,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -17.9,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7882",
-   "sport": "축구",
-   "league": "AFC",
-   "matchup": "파흐타코르 vs 트락토르 AH -1.0",
-   "start_time": "2026-12-07T22:45:00+09:00",
-   "deadline": "2026-12-07T22:45:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -17.9% — 베트맨 4.95 / 해외 모델",
-   "trend_note": "해외 공정 16.6% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 4.95
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.1658
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -17.9,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -7893,60 +5436,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7490",
-   "sport": "축구",
-   "league": "MLS",
-   "matchup": "샬럿FC vs FC신시내티 AH -1.0",
-   "start_time": "2026-12-07T02:00:00+09:00",
-   "deadline": "2026-12-07T02:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -18.3% — 베트맨 3.55 / 해외 모델",
-   "trend_note": "해외 공정 23.0% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.55
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2301
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -18.3,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7864",
-   "sport": "축구",
-   "league": "리그1",
-   "matchup": "올랭피크드 마르세유 vs OGC니스 AH -1.0",
-   "start_time": "2026-12-07T04:45:00+09:00",
-   "deadline": "2026-12-07T04:45:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -18.3% — 베트맨 3.00 / 해외 모델",
-   "trend_note": "해외 공정 27.3% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.0
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2725
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -18.3,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7649",
    "sport": "축구",
    "league": "J2",
@@ -7971,33 +5460,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -18.4,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7695",
-   "sport": "축구",
-   "league": "J1",
-   "matchup": "감바 오사카 vs 요코하마 F마리노스 AH -1.0",
-   "start_time": "2026-12-06T15:00:00+09:00",
-   "deadline": "2026-12-06T15:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -18.4% — 베트맨 3.90 / 해외 모델",
-   "trend_note": "해외 공정 20.9% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.9
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2092
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -18.4,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -8136,33 +5598,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7699",
-   "sport": "축구",
-   "league": "J2",
-   "matchup": "FC이마바리 vs 오이타 트리니타 AH -1.0",
-   "start_time": "2026-12-06T15:00:00+09:00",
-   "deadline": "2026-12-06T15:00:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -18.6% — 베트맨 4.50 / 해외 모델",
-   "trend_note": "해외 공정 18.1% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 4.5
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.1809
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -18.6,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7703",
    "sport": "축구",
    "league": "J1",
@@ -8187,33 +5622,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -18.6,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7733",
-   "sport": "축구",
-   "league": "챔피언십",
-   "matchup": "번리 vs 프레스턴 노스엔드 AH -1.0",
-   "start_time": "2026-12-06T21:00:00+09:00",
-   "deadline": "2026-12-06T21:00:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -18.7% — 베트맨 2.55 / 해외 모델",
-   "trend_note": "해외 공정 31.9% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 2.55
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.3186
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -18.7,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -8244,33 +5652,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7765",
-   "sport": "축구",
-   "league": "리그1",
-   "matchup": "트루아AC vs 올랭피크 리옹 AH +1.0",
-   "start_time": "2026-12-06T23:00:00+09:00",
-   "deadline": "2026-12-06T23:00:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -18.7% — 베트맨 3.50 / 해외 모델",
-   "trend_note": "해외 공정 23.2% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.5
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2324
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -18.7,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7854",
    "sport": "축구",
    "league": "라리가",
@@ -8295,60 +5676,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -18.8,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7707",
-   "sport": "축구",
-   "league": "J1",
-   "matchup": "FC마치다 젤비아 vs 파지아노 오카야마 AH -1.0",
-   "start_time": "2026-12-06T16:00:00+09:00",
-   "deadline": "2026-12-06T16:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -18.9% — 베트맨 1.86 / 해외 모델",
-   "trend_note": "해외 공정 43.6% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.86
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.4358
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -18.9,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7707",
-   "sport": "축구",
-   "league": "J1",
-   "matchup": "FC마치다 젤비아 vs 파지아노 오카야마 AH -1.0",
-   "start_time": "2026-12-06T16:00:00+09:00",
-   "deadline": "2026-12-06T16:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -19.0% — 베트맨 3.25 / 해외 모델",
-   "trend_note": "해외 공정 24.9% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.25
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2494
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -19.0,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -8379,33 +5706,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7778",
-   "sport": "축구",
-   "league": "MLS",
-   "matchup": "밴쿠버 화이트캡스FC vs 새너제이 어스퀘이크스 AH -1.0",
-   "start_time": "2026-12-07T08:30:00+09:00",
-   "deadline": "2026-12-07T08:30:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -19.0% — 베트맨 3.60 / 해외 모델",
-   "trend_note": "해외 공정 22.5% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.6
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2251
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -19.0,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7882",
    "sport": "축구",
    "league": "AFC",
@@ -8430,60 +5730,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -19.0,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7677",
-   "sport": "농구",
-   "league": "KBL",
-   "matchup": "수원KT 소닉붐 vs 부산KCC 이지스 승5패",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": true,
-   "market": "승5패",
-   "pick": "승",
-   "filter_reason": "승 EV -19.1% — 베트맨 2.14 / 해외 모델",
-   "trend_note": "해외 공정 37.8% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "승5패",
-    "odds": 2.14
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.3782
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -19.1,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7838",
-   "sport": "축구",
-   "league": "EPL",
-   "matchup": "토트넘 홋스퍼 vs 아스널 AH +2.0",
-   "start_time": "2026-12-07T01:30:00+09:00",
-   "deadline": "2026-12-07T01:30:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -19.2% — 베트맨 5.40 / 해외 모델",
-   "trend_note": "해외 공정 14.9% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 5.4
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.1495
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -19.2,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -8517,60 +5763,6 @@
    "game_no": "7756",
    "sport": "축구",
    "league": "EPL",
-   "matchup": "뉴캐슬 유나이티드 vs 선덜랜드 AH -1.0",
-   "start_time": "2026-12-06T23:00:00+09:00",
-   "deadline": "2026-12-06T23:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -19.4% — 베트맨 3.30 / 해외 모델",
-   "trend_note": "해외 공정 24.4% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.3
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2441
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -19.4,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7741",
-   "sport": "축구",
-   "league": "에레디비시",
-   "matchup": "AFC아약스 vs 위트레흐트 AH -1.0",
-   "start_time": "2026-12-06T22:30:00+09:00",
-   "deadline": "2026-12-06T22:30:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -19.5% — 베트맨 3.95 / 해외 모델",
-   "trend_note": "해외 공정 20.4% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.95
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2038
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -19.5,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7756",
-   "sport": "축구",
-   "league": "EPL",
    "matchup": "뉴캐슬 유나이티드 vs 선덜랜드",
    "start_time": "2026-12-06T23:00:00+09:00",
    "deadline": "2026-12-06T23:00:00+09:00",
@@ -8592,33 +5784,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -19.5,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7774",
-   "sport": "축구",
-   "league": "MLS",
-   "matchup": "FC댈러스 vs 세인트루이스 시티SC AH -1.0",
-   "start_time": "2026-12-07T05:30:00+09:00",
-   "deadline": "2026-12-07T05:30:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -19.5% — 베트맨 3.60 / 해외 모델",
-   "trend_note": "해외 공정 22.4% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.6
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2237
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -19.5,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -8676,33 +5841,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7741",
-   "sport": "축구",
-   "league": "에레디비시",
-   "matchup": "AFC아약스 vs 위트레흐트 AH -2.0",
-   "start_time": "2026-12-06T22:30:00+09:00",
-   "deadline": "2026-12-06T22:30:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -19.8% — 베트맨 4.00 / 해외 모델",
-   "trend_note": "해외 공정 20.0% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 4.0
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2004
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -19.8,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7498",
    "sport": "농구",
    "league": "NBA",
@@ -8757,87 +5895,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7843",
-   "sport": "축구",
-   "league": "분데스리가",
-   "matchup": "엘버스베르크 vs VfB슈투트가르트 AH +2.0",
-   "start_time": "2026-12-07T01:30:00+09:00",
-   "deadline": "2026-12-07T01:30:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -20.0% — 베트맨 5.20 / 해외 모델",
-   "trend_note": "해외 공정 15.4% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 5.2
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.1538
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -20.0,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7769",
-   "sport": "축구",
-   "league": "분데스리가",
-   "matchup": "샬케04 vs 도르트문트 AH +2.0",
-   "start_time": "2026-12-06T23:30:00+09:00",
-   "deadline": "2026-12-06T23:30:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -20.1% — 베트맨 4.45 / 해외 모델",
-   "trend_note": "해외 공정 18.0% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 4.45
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.1796
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -20.1,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7637",
-   "sport": "축구",
-   "league": "J2",
-   "matchup": "몬테디오 야마가타 vs 이와키FC AH +1.0",
-   "start_time": "2026-12-06T13:00:00+09:00",
-   "deadline": "2026-12-06T13:00:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -20.4% — 베트맨 3.60 / 해외 모델",
-   "trend_note": "해외 공정 22.1% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.6
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.221
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -20.4,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7838",
    "sport": "축구",
    "league": "EPL",
@@ -8862,87 +5919,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -20.7,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7649",
-   "sport": "축구",
-   "league": "J2",
-   "matchup": "카탈레 도야마 vs RB오미야 아르디자 AH +1.0",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -20.8% — 베트맨 4.15 / 해외 모델",
-   "trend_note": "해외 공정 19.1% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 4.15
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.1909
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -20.8,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7691",
-   "sport": "축구",
-   "league": "A리그",
-   "matchup": "시드니FC vs 멜버른 빅토리 AH -1.0",
-   "start_time": "2026-12-06T15:00:00+09:00",
-   "deadline": "2026-12-06T15:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -20.8% — 베트맨 3.75 / 해외 모델",
-   "trend_note": "해외 공정 21.1% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.75
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2112
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -20.8,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7729",
-   "sport": "축구",
-   "league": "세리에A",
-   "matchup": "제노아 vs 토리노 AH -1.0",
-   "start_time": "2026-12-06T20:30:00+09:00",
-   "deadline": "2026-12-06T20:30:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -20.9% — 베트맨 4.00 / 해외 모델",
-   "trend_note": "해외 공정 19.8% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 4.0
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.1977
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -20.9,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -8973,600 +5949,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7848",
-   "sport": "축구",
-   "league": "세리에A",
-   "matchup": "유벤투스 vs 우디네세 AH -2.0",
-   "start_time": "2026-12-07T02:00:00+09:00",
-   "deadline": "2026-12-07T02:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -21.1% — 베트맨 3.75 / 해외 모델",
-   "trend_note": "해외 공정 21.0% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.75
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2103
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -21.1,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7737",
-   "sport": "축구",
-   "league": "라리가",
-   "matchup": "오사수나 vs 엘체 AH -1.0",
-   "start_time": "2026-12-06T22:00:00+09:00",
-   "deadline": "2026-12-06T22:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -21.2% — 베트맨 3.30 / 해외 모델",
-   "trend_note": "해외 공정 23.9% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.3
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2388
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -21.2,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7769",
-   "sport": "축구",
-   "league": "분데스리가",
-   "matchup": "샬케04 vs 도르트문트 AH +1.0",
-   "start_time": "2026-12-06T23:30:00+09:00",
-   "deadline": "2026-12-06T23:30:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -21.2% — 베트맨 3.40 / 해외 모델",
-   "trend_note": "해외 공정 23.2% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.4
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2319
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -21.2,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7854",
-   "sport": "축구",
-   "league": "라리가",
-   "matchup": "헤타페 vs 발렌시아 AH -1.0",
-   "start_time": "2026-12-07T02:30:00+09:00",
-   "deadline": "2026-12-07T02:30:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -21.2% — 베트맨 5.30 / 해외 모델",
-   "trend_note": "해외 공정 14.9% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 5.3
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.1487
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -21.2,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7858",
-   "sport": "축구",
-   "league": "세리에A",
-   "matchup": "AC밀란 vs 파르마 AH -1.0",
-   "start_time": "2026-12-07T04:45:00+09:00",
-   "deadline": "2026-12-07T04:45:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -21.3% — 베트맨 3.55 / 해외 모델",
-   "trend_note": "해외 공정 22.2% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.55
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2216
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -21.3,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7645",
-   "sport": "축구",
-   "league": "J2",
-   "matchup": "베갈타 센다이 vs 쇼난 벨마레 AH -1.0",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -21.4% — 베트맨 3.30 / 해외 모델",
-   "trend_note": "해외 공정 23.8% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.3
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2382
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -21.4,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7834",
-   "sport": "축구",
-   "league": "리그1",
-   "matchup": "스타드 렌 vs 스타드 브레스투아29 AH -1.0",
-   "start_time": "2026-12-07T01:15:00+09:00",
-   "deadline": "2026-12-07T01:15:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -21.4% — 베트맨 3.55 / 해외 모델",
-   "trend_note": "해외 공정 22.1% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.55
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2214
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -21.4,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7661",
-   "sport": "축구",
-   "league": "K리그1",
-   "matchup": "강원FC vs FC서울 AH -2.0",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -21.5% — 베트맨 10.50 / 해외 모델",
-   "trend_note": "해외 공정 7.5% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 10.5
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.0748
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -21.5,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7838",
-   "sport": "축구",
-   "league": "EPL",
-   "matchup": "토트넘 홋스퍼 vs 아스널 AH +1.0",
-   "start_time": "2026-12-07T01:30:00+09:00",
-   "deadline": "2026-12-07T01:30:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -21.5% — 베트맨 3.35 / 해외 모델",
-   "trend_note": "해외 공정 23.4% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.35
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2345
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -21.5,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7761",
-   "sport": "축구",
-   "league": "세리에A",
-   "matchup": "SS라치오 vs 아탈란타BC AH -1.0",
-   "start_time": "2026-12-06T23:00:00+09:00",
-   "deadline": "2026-12-06T23:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -21.6% — 베트맨 3.70 / 해외 모델",
-   "trend_note": "해외 공정 21.2% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.7
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.212
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -21.6,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7864",
-   "sport": "축구",
-   "league": "리그1",
-   "matchup": "올랭피크드 마르세유 vs OGC니스 AH -1.0",
-   "start_time": "2026-12-07T04:45:00+09:00",
-   "deadline": "2026-12-07T04:45:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -21.6% — 베트맨 3.65 / 해외 모델",
-   "trend_note": "해외 공정 21.5% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.65
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2148
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -21.6,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7641",
-   "sport": "축구",
-   "league": "J1",
-   "matchup": "산프레체 히로시마 vs 비셀 고베 AH -1.0",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -21.7% — 베트맨 3.50 / 해외 모델",
-   "trend_note": "해외 공정 22.4% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.5
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2238
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -21.7,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7751",
-   "sport": "축구",
-   "league": "EPL",
-   "matchup": "에버턴 vs 풀럼 AH -1.0",
-   "start_time": "2026-12-06T23:00:00+09:00",
-   "deadline": "2026-12-06T23:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -21.7% — 베트맨 3.60 / 해외 모델",
-   "trend_note": "해외 공정 21.7% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.6
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2174
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -21.7,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7669",
-   "sport": "축구",
-   "league": "K리그1",
-   "matchup": "전북 현대모터스 vs 인천 유나이티드 AH -1.0",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -21.8% — 베트맨 3.85 / 해외 모델",
-   "trend_note": "해외 공정 20.3% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.85
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2031
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -21.8,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7703",
-   "sport": "축구",
-   "league": "J1",
-   "matchup": "가시와 레이솔 vs 아비스파 후쿠오카 AH -1.0",
-   "start_time": "2026-12-06T16:00:00+09:00",
-   "deadline": "2026-12-06T16:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -21.8% — 베트맨 3.10 / 해외 모델",
-   "trend_note": "해외 공정 25.2% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.1
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2524
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -21.8,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7765",
-   "sport": "축구",
-   "league": "리그1",
-   "matchup": "트루아AC vs 올랭피크 리옹 AH +1.0",
-   "start_time": "2026-12-06T23:00:00+09:00",
-   "deadline": "2026-12-06T23:00:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "패",
-   "filter_reason": "패 EV -21.8% — 베트맨 3.10 / 해외 모델",
-   "trend_note": "해외 공정 25.2% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.1
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2521
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -21.8,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7830",
-   "sport": "축구",
-   "league": "에레디비시",
-   "matchup": "ADO덴하흐 vs 엑셀시오르 로테르담 AH -1.0",
-   "start_time": "2026-12-07T00:45:00+09:00",
-   "deadline": "2026-12-07T00:45:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -21.8% — 베트맨 3.80 / 해외 모델",
-   "trend_note": "해외 공정 20.6% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.8
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2057
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -21.8,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7733",
-   "sport": "축구",
-   "league": "챔피언십",
-   "matchup": "번리 vs 프레스턴 노스엔드 AH -1.0",
-   "start_time": "2026-12-06T21:00:00+09:00",
-   "deadline": "2026-12-06T21:00:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -21.9% — 베트맨 3.35 / 해외 모델",
-   "trend_note": "해외 공정 23.3% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.35
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2331
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -21.9,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7653",
-   "sport": "축구",
-   "league": "K리그1",
-   "matchup": "대전 하나시티즌 vs 울산 HDFC AH -1.0",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -22.1% — 베트맨 3.75 / 해외 모델",
-   "trend_note": "해외 공정 20.8% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.75
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2077
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -22.1,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7699",
-   "sport": "축구",
-   "league": "J2",
-   "matchup": "FC이마바리 vs 오이타 트리니타 AH -1.0",
-   "start_time": "2026-12-06T15:00:00+09:00",
-   "deadline": "2026-12-06T15:00:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -22.1% — 베트맨 3.60 / 해외 모델",
-   "trend_note": "해외 공정 21.6% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.6
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2163
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -22.1,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7729",
-   "sport": "축구",
-   "league": "세리에A",
-   "matchup": "제노아 vs 토리노 AH -1.0",
-   "start_time": "2026-12-06T20:30:00+09:00",
-   "deadline": "2026-12-06T20:30:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -22.2% — 베트맨 3.35 / 해외 모델",
-   "trend_note": "해외 공정 23.2% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.35
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2323
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -22.2,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7843",
-   "sport": "축구",
-   "league": "분데스리가",
-   "matchup": "엘버스베르크 vs VfB슈투트가르트 AH +1.0",
-   "start_time": "2026-12-07T01:30:00+09:00",
-   "deadline": "2026-12-07T01:30:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -22.2% — 베트맨 3.75 / 해외 모델",
-   "trend_note": "해외 공정 20.7% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.75
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2074
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -22.2,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7868",
    "sport": "축구",
    "league": "라리가",
@@ -9591,87 +5973,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -22.3,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7725",
-   "sport": "축구",
-   "league": "에레디비시",
-   "matchup": "SC헤이렌베인 vs SC캄뷔르 AH -1.0",
-   "start_time": "2026-12-06T20:15:00+09:00",
-   "deadline": "2026-12-06T20:15:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -22.6% — 베트맨 3.60 / 해외 모델",
-   "trend_note": "해외 공정 21.5% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.6
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2151
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -22.6,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7826",
-   "sport": "축구",
-   "league": "라리가",
-   "matchup": "아틀레틱 빌바오 vs 레알 마드리드 AH +1.0",
-   "start_time": "2026-12-07T00:15:00+09:00",
-   "deadline": "2026-12-07T00:15:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -22.6% — 베트맨 3.45 / 해외 모델",
-   "trend_note": "해외 공정 22.4% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.45
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2242
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -22.6,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7858",
-   "sport": "축구",
-   "league": "세리에A",
-   "matchup": "AC밀란 vs 파르마 AH -2.0",
-   "start_time": "2026-12-07T04:45:00+09:00",
-   "deadline": "2026-12-07T04:45:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -22.6% — 베트맨 3.50 / 해외 모델",
-   "trend_note": "해외 공정 22.1% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.5
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2211
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -22.6,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -9702,195 +6003,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7868",
-   "sport": "축구",
-   "league": "라리가",
-   "matchup": "아틀레티코 마드리드 vs 레알 베티스 AH -1.0",
-   "start_time": "2026-12-07T05:00:00+09:00",
-   "deadline": "2026-12-07T05:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -22.8% — 베트맨 3.40 / 해외 모델",
-   "trend_note": "해외 공정 22.7% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.4
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2271
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -22.8,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7661",
-   "sport": "축구",
-   "league": "K리그1",
-   "matchup": "강원FC vs FC서울 AH -1.0",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -22.9% — 베트맨 3.65 / 해외 모델",
-   "trend_note": "해외 공정 21.1% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.65
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2113
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -22.9,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7695",
-   "sport": "축구",
-   "league": "J1",
-   "matchup": "감바 오사카 vs 요코하마 F마리노스 AH -1.0",
-   "start_time": "2026-12-06T15:00:00+09:00",
-   "deadline": "2026-12-06T15:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -22.9% — 베트맨 3.70 / 해외 모델",
-   "trend_note": "해외 공정 20.8% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.7
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2084
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -22.9,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7756",
-   "sport": "축구",
-   "league": "EPL",
-   "matchup": "뉴캐슬 유나이티드 vs 선덜랜드 AH -2.0",
-   "start_time": "2026-12-06T23:00:00+09:00",
-   "deadline": "2026-12-06T23:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -22.9% — 베트맨 4.65 / 해외 모델",
-   "trend_note": "해외 공정 16.6% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 4.65
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.1658
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -22.9,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7843",
-   "sport": "축구",
-   "league": "분데스리가",
-   "matchup": "엘버스베르크 vs VfB슈투트가르트 AH +2.0",
-   "start_time": "2026-12-07T01:30:00+09:00",
-   "deadline": "2026-12-07T01:30:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -23.0% — 베트맨 5.00 / 해외 모델",
-   "trend_note": "해외 공정 15.4% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 5.0
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.154
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -23.0,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7854",
-   "sport": "축구",
-   "league": "라리가",
-   "matchup": "헤타페 vs 발렌시아 AH -1.0",
-   "start_time": "2026-12-07T02:30:00+09:00",
-   "deadline": "2026-12-07T02:30:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -23.1% — 베트맨 3.45 / 해외 모델",
-   "trend_note": "해외 공정 22.3% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.45
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.223
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -23.1,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7858",
-   "sport": "축구",
-   "league": "세리에A",
-   "matchup": "AC밀란 vs 파르마 AH -2.0",
-   "start_time": "2026-12-07T04:45:00+09:00",
-   "deadline": "2026-12-07T04:45:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -23.1% — 베트맨 2.35 / 해외 모델",
-   "trend_note": "해외 공정 32.7% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 2.35
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.3273
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -23.1,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7747",
    "sport": "축구",
    "league": "에레디비시",
@@ -9915,168 +6027,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -23.2,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7490",
-   "sport": "축구",
-   "league": "MLS",
-   "matchup": "샬럿FC vs FC신시내티 AH -1.0",
-   "start_time": "2026-12-07T02:00:00+09:00",
-   "deadline": "2026-12-07T02:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -23.6% — 베트맨 3.85 / 해외 모델",
-   "trend_note": "해외 공정 19.8% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.85
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.1984
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -23.6,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7882",
-   "sport": "축구",
-   "league": "AFC",
-   "matchup": "파흐타코르 vs 트락토르 AH -1.0",
-   "start_time": "2026-12-07T22:45:00+09:00",
-   "deadline": "2026-12-07T22:45:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -23.8% — 베트맨 3.50 / 해외 모델",
-   "trend_note": "해외 공정 21.8% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.5
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2176
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -23.8,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7661",
-   "sport": "축구",
-   "league": "K리그1",
-   "matchup": "강원FC vs FC서울 AH -2.0",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -23.9% — 베트맨 6.30 / 해외 모델",
-   "trend_note": "해외 공정 12.1% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 6.3
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.1208
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -23.9,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7848",
-   "sport": "축구",
-   "league": "세리에A",
-   "matchup": "유벤투스 vs 우디네세 AH -2.0",
-   "start_time": "2026-12-07T02:00:00+09:00",
-   "deadline": "2026-12-07T02:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -23.9% — 베트맨 3.75 / 해외 모델",
-   "trend_note": "해외 공정 20.3% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.75
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2031
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -23.9,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7751",
-   "sport": "축구",
-   "league": "EPL",
-   "matchup": "에버턴 vs 풀럼 AH -2.0",
-   "start_time": "2026-12-06T23:00:00+09:00",
-   "deadline": "2026-12-06T23:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -24.1% — 베트맨 6.20 / 해외 모델",
-   "trend_note": "해외 공정 12.2% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 6.2
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.1224
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -24.1,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7653",
-   "sport": "축구",
-   "league": "K리그1",
-   "matchup": "대전 하나시티즌 vs 울산 HDFC AH -2.0",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -24.2% — 베트맨 5.70 / 해외 모델",
-   "trend_note": "해외 공정 13.3% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 5.7
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.133
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -24.2,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
@@ -10134,276 +6084,6 @@
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   },
   {
-   "game_no": "7653",
-   "sport": "축구",
-   "league": "K리그1",
-   "matchup": "대전 하나시티즌 vs 울산 HDFC AH -2.0",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -24.4% — 베트맨 7.50 / 해외 모델",
-   "trend_note": "해외 공정 10.1% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 7.5
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.1008
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -24.4,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7682",
-   "sport": "농구",
-   "league": "KBL",
-   "matchup": "대구한국가스공사 페가수스 vs 서울삼성 썬더스 승5패",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": true,
-   "market": "승5패",
-   "pick": "패",
-   "filter_reason": "패 EV -24.4% — 베트맨 2.23 / 해외 모델",
-   "trend_note": "해외 공정 33.9% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "승5패",
-    "odds": 2.23
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.3391
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -24.4,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7756",
-   "sport": "축구",
-   "league": "EPL",
-   "matchup": "뉴캐슬 유나이티드 vs 선덜랜드 AH -2.0",
-   "start_time": "2026-12-06T23:00:00+09:00",
-   "deadline": "2026-12-06T23:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -24.8% — 베트맨 5.80 / 해외 모델",
-   "trend_note": "해외 공정 13.0% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 5.8
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.1296
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -24.8,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7677",
-   "sport": "농구",
-   "league": "KBL",
-   "matchup": "수원KT 소닉붐 vs 부산KCC 이지스 승5패",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": true,
-   "market": "승5패",
-   "pick": "패",
-   "filter_reason": "패 EV -24.9% — 베트맨 2.90 / 해외 모델",
-   "trend_note": "해외 공정 25.9% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "승5패",
-    "odds": 2.9
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2591
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -24.9,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7669",
-   "sport": "축구",
-   "league": "K리그1",
-   "matchup": "전북 현대모터스 vs 인천 유나이티드 AH -1.0",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -25.2% — 베트맨 3.50 / 해외 모델",
-   "trend_note": "해외 공정 21.4% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 3.5
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.2136
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -25.2,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7711",
-   "sport": "농구",
-   "league": "WKBL",
-   "matchup": "신한은행 에스버드 vs 삼성생명 블루밍스 승5패",
-   "start_time": "2026-12-06T16:00:00+09:00",
-   "deadline": "2026-12-06T16:00:00+09:00",
-   "single_eligible": true,
-   "market": "승5패",
-   "pick": "패",
-   "filter_reason": "패 EV -27.1% — 베트맨 3.80 / 해외 모델",
-   "trend_note": "해외 공정 19.2% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "승5패",
-    "odds": 3.8
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.1917
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -27.1,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7751",
-   "sport": "축구",
-   "league": "EPL",
-   "matchup": "에버턴 vs 풀럼 AH -2.0",
-   "start_time": "2026-12-06T23:00:00+09:00",
-   "deadline": "2026-12-06T23:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -27.5% — 베트맨 9.90 / 해외 모델",
-   "trend_note": "해외 공정 7.3% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 9.9
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.0732
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -27.5,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7669",
-   "sport": "축구",
-   "league": "K리그1",
-   "matchup": "전북 현대모터스 vs 인천 유나이티드 AH -2.0",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "무",
-   "filter_reason": "무 EV -27.9% — 베트맨 5.80 / 해외 모델",
-   "trend_note": "해외 공정 12.4% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 5.8
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.1242
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -27.9,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7741",
-   "sport": "축구",
-   "league": "에레디비시",
-   "matchup": "AFC아약스 vs 위트레흐트 AH -3.5",
-   "start_time": "2026-12-06T22:30:00+09:00",
-   "deadline": "2026-12-06T22:30:00+09:00",
-   "single_eligible": false,
-   "market": "소수핸디",
-   "pick": "승",
-   "filter_reason": "승 EV -28.9% — 베트맨 4.16 / 해외 모델",
-   "trend_note": "해외 공정 17.1% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "소수핸디",
-    "odds": 4.16
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.171
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -28.9,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7669",
-   "sport": "축구",
-   "league": "K리그1",
-   "matchup": "전북 현대모터스 vs 인천 유나이티드 AH -2.0",
-   "start_time": "2026-12-06T14:00:00+09:00",
-   "deadline": "2026-12-06T14:00:00+09:00",
-   "single_eligible": true,
-   "market": "핸디캡",
-   "pick": "승",
-   "filter_reason": "승 EV -30.6% — 베트맨 8.80 / 해외 모델",
-   "trend_note": "해외 공정 7.9% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 8.8
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.0788
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -30.6,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
    "game_no": "7707",
    "sport": "축구",
    "league": "J1",
@@ -10428,60 +6108,6 @@
    "line_direction": "동일 라인(가격 비교)",
    "verified_ev": -30.8,
    "tier": "Pass",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7858",
-   "sport": "축구",
-   "league": "세리에A",
-   "matchup": "AC밀란 vs 파르마 AH -3.5",
-   "start_time": "2026-12-07T04:45:00+09:00",
-   "deadline": "2026-12-07T04:45:00+09:00",
-   "single_eligible": true,
-   "market": "소수핸디",
-   "pick": "승",
-   "filter_reason": "승 EV -35.8% — 베트맨 3.90 / 해외 모델",
-   "trend_note": "해외 공정 16.5% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "소수핸디",
-    "odds": 3.9
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.1647
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -35.8,
-   "tier": "참고",
-   "price_checked_at": "2026-12-06T12:35:00+09:00"
-  },
-  {
-   "game_no": "7848",
-   "sport": "축구",
-   "league": "세리에A",
-   "matchup": "유벤투스 vs 우디네세 AH -3.5",
-   "start_time": "2026-12-07T02:00:00+09:00",
-   "deadline": "2026-12-07T02:00:00+09:00",
-   "single_eligible": true,
-   "market": "소수핸디",
-   "pick": "승",
-   "filter_reason": "승 EV -44.3% — 베트맨 6.28 / 해외 모델",
-   "trend_note": "해외 공정 8.9% · 검증 모델 산출",
-   "betman_odds": {
-    "market": "소수핸디",
-    "odds": 6.28
-   },
-   "overseas_odds": {
-    "source": "픽스티비 해외 평균(6북+)",
-    "odds": "모델",
-    "fair_prob": 0.0887
-   },
-   "line_diff": null,
-   "line_direction": "모델 환산",
-   "verified_ev": -44.3,
-   "tier": "참고",
    "price_checked_at": "2026-12-06T12:35:00+09:00"
   }
  ],
