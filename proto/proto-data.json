@@ -3,7 +3,7 @@
   "round": "260145",
   "round_label": "프로토 승부식 145회차",
   "total_games_count": 63,
-  "generated_at": "2026-12-07T22:56:00+09:00",
+  "generated_at": "2026-12-07T22:49:00+09:00",
   "next_update_at": "2026-12-08T08:30:00+09:00",
   "update_schedule": [
    "08:30",
@@ -46,7 +46,7 @@
     "state": "pass",
     "picks": 0,
     "note": "23:00 마감 8경기 전수 3방향 스캔. 최선 7896 언더 2.5 1.85 EV -6.5%. 구매 0건.",
-    "checked_at": "2026-12-07T22:56:00+09:00"
+    "checked_at": "2026-12-07T22:49:00+09:00"
    }
   ],
   "newly_opened": [
@@ -89,7 +89,7 @@
    "2026-12-08T23:00:00+09:00": "회차마감 — 12/9 개최 27경기 일괄 마감(7973~8090·8099~8103·9093~9096)"
   },
   "ui_version": "v28",
-  "analysis_verified_at": "2026-12-07T22:56:00+09:00",
+  "analysis_verified_at": "2026-12-07T22:49:00+09:00",
   "last_settlement_at": "2026-12-07T14:38:12+09:00"
  },
  "bankroll": {
@@ -554,7 +554,7 @@
    "line_direction": "가격 비교",
    "verified_ev": -11.5,
    "tier": "Pass",
-   "price_checked_at": "2026-12-07T22:56:00+09:00"
+   "price_checked_at": "2026-12-07T22:49:00+09:00"
   },
   {
    "game_no": "7892",
@@ -581,7 +581,7 @@
    "line_direction": "가격 비교",
    "verified_ev": -7.9,
    "tier": "Pass",
-   "price_checked_at": "2026-12-07T22:56:00+09:00"
+   "price_checked_at": "2026-12-07T22:49:00+09:00"
   },
   {
    "game_no": "7896",
@@ -608,7 +608,7 @@
    "line_direction": "가격 비교",
    "verified_ev": -6.5,
    "tier": "Pass",
-   "price_checked_at": "2026-12-07T22:56:00+09:00"
+   "price_checked_at": "2026-12-07T22:49:00+09:00"
   },
   {
    "game_no": "7901",
@@ -635,7 +635,7 @@
    "line_direction": "가격 비교",
    "verified_ev": -12.2,
    "tier": "Pass",
-   "price_checked_at": "2026-12-07T22:56:00+09:00"
+   "price_checked_at": "2026-12-07T22:49:00+09:00"
   },
   {
    "game_no": "7907",
@@ -662,7 +662,7 @@
    "line_direction": "가격 비교",
    "verified_ev": -11.6,
    "tier": "Pass",
-   "price_checked_at": "2026-12-07T22:56:00+09:00"
+   "price_checked_at": "2026-12-07T22:49:00+09:00"
   },
   {
    "game_no": "7913",
@@ -689,7 +689,7 @@
    "line_direction": "가격 비교",
    "verified_ev": -8.8,
    "tier": "Pass",
-   "price_checked_at": "2026-12-07T22:56:00+09:00"
+   "price_checked_at": "2026-12-07T22:49:00+09:00"
   },
   {
    "game_no": "7917",
@@ -716,7 +716,7 @@
    "line_direction": "가격 비교",
    "verified_ev": -8.3,
    "tier": "Pass",
-   "price_checked_at": "2026-12-07T22:56:00+09:00"
+   "price_checked_at": "2026-12-07T22:49:00+09:00"
   },
   {
    "game_no": "7922",
@@ -743,7 +743,7 @@
    "line_direction": "가격 비교",
    "verified_ev": -10.5,
    "tier": "Pass",
-   "price_checked_at": "2026-12-07T22:56:00+09:00"
+   "price_checked_at": "2026-12-07T22:49:00+09:00"
   }
  ],
  "games": [
