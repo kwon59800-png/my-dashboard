@@ -3,7 +3,7 @@
   "round": "260145",
   "round_label": "프로토 승부식 145회차",
   "total_games_count": 63,
-  "generated_at": "2026-12-07T22:49:00+09:00",
+  "generated_at": "2026-12-08T08:13:00+09:00",
   "next_update_at": "2026-12-08T08:30:00+09:00",
   "update_schedule": [
    "08:30",
@@ -90,30 +90,35 @@
   },
   "ui_version": "v28",
   "analysis_verified_at": "2026-12-07T22:49:00+09:00",
-  "last_settlement_at": "2026-12-07T14:38:12+09:00"
+  "last_settlement_at": "2026-12-07T14:38:12+09:00",
+  "manual_bet_145": {
+   "ticket_no": "BA1D-C93D-5861-DCD0",
+   "stake": 17700,
+   "note": "혁산님 직접 지시 2폴더(7938 언더 230.5 1.72 × 7946 정관장 -10.5 1.73). 08:12:12 구매 완료, 예치금 50,000원."
+  }
  },
  "bankroll": {
-  "balance": 67700,
+  "balance": 50000,
   "system_limit": 100000,
-  "system_used": 0,
-  "system_remaining": 100000,
+  "system_used": 17700,
+  "system_remaining": 82300,
   "personal_target": 25000,
   "personal_used": 0,
   "today_settled_bet": 0,
   "today_settled_return": 0,
   "today_net_profit": 0,
-  "round_used": 0,
-  "round_remaining": 100000,
-  "balance_source": "계산값 — 12/6 18:20 마이페이지 실측 50,700원 + 8A1D 적중 환급 17,000원 = 67,700원. 오늘 사이트 로그인 실측은 키보드보안(Kings Online Security)으로 미실시.",
-  "balance_checked_at": "2026-12-07T08:12:00+09:00",
-  "note": "145회차 신규 한도 100,000원(회차별 적용). 12/7 08:12 현재 사용 0원. 144회차는 100,000원 소진 후 종료.",
+  "round_used": 17700,
+  "round_remaining": 82300,
+  "balance_source": "12/8 08:12:12 베트맨 구매완료 화면 실측 50,000원 (직전 67,700원 - 17,700원 결제)",
+  "balance_checked_at": "2026-12-08T08:12:12+09:00",
+  "note": "145회차 회차 한도 100,000원. 12/8 08:12 BA1D 2폴더 17,700원 집행 → 잔여 한도 82,300원.",
   "todays": {
    "settled_bet": 0,
    "settled_return": 0,
    "net": 0,
-   "note": "145회차 구매 없음(오픈 스캔 관망)"
+   "note": "145회차 17,700원 1건 발매중(BA1D), 정산 전"
   },
-  "expected_balance": 67700
+  "expected_balance": 50000
  },
  "picks": [
   {
@@ -2868,6 +2873,36 @@
   }
  ],
  "tickets": [
+  {
+   "ticket_no": "BA1D-C93D-5861-DCD0",
+   "purchased_at": "2026-12-08T08:12:12+09:00",
+   "summary": "7938 시카고 불스 vs 브루클린 네츠 — 언더오버 U/O 230.5 언더 1.72 × 7946 안양정관장 vs 울산현대모비스 — 핸디캡 H -10.5 승 1.73 (2폴더 조합)",
+   "odds": 3.0,
+   "stake": 17700,
+   "expected_payout": 53100,
+   "status": "발매중",
+   "kickoff": "2026-12-08T10:00:00+09:00",
+   "match_time": "12/8(화) 10:00 / 19:00",
+   "source": "베트맨 구매완료 화면(2026.12.08 08:12:12) + 구매/적중내역 투표권 상세 실측",
+   "note": "혁산님 직접 지시(12/8 01:39 \"두개를 조합해서 아침에 만원+만원 이하 절사로 배팅해\", 01:41 \"언더 마핸으로해\", 01:42 \"상황 바껴도 그냥해\")로 집행. 정관장 핸디캡이 해외선 -8.5 대비 베트맨 -10.5로 열렸고 시카고 토털도 해외 228.5 대비 230.5로 2점 높게 열렸으나 '상황 바껴도 그냥해' 지시대로 그대로 구매. 예치금 67,700→50,000원, 145회차 17,700/100,000 사용. 벳머니 5,000원 미사용(예치금 결제). 7938 승(머니라인)은 과열로 발매차단 공지, 언더 항목은 정상 발매.",
+   "bet_type": "actual_bet",
+   "legs": [
+    {
+     "game_no": "7938",
+     "market": "U/O 230.5",
+     "selection": "언더",
+     "odds": 1.72,
+     "kickoff": "2026-12-08T10:00:00+09:00"
+    },
+    {
+     "game_no": "7946",
+     "market": "핸디캡 H -10.5",
+     "selection": "승",
+     "odds": 1.73,
+     "kickoff": "2026-12-08T19:00:00+09:00"
+    }
+   ]
+  },
   {
    "ticket_no": "8A1D-41C8-5809-D470",
    "purchased_at": "2026-12-06T16:01:21+09:00",
