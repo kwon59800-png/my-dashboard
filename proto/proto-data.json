@@ -3,7 +3,7 @@
   "round": "260145",
   "round_label": "프로토 승부식 145회차",
   "total_games_count": 63,
-  "generated_at": "2026-12-07T08:12:00+09:00",
+  "generated_at": "2026-12-07T14:38:12+09:00",
   "next_update_at": "2026-12-07T21:45:00+09:00",
   "update_schedule": [
    "08:30",
@@ -12,7 +12,7 @@
    "22:45",
    "경기종료"
   ],
-  "data_status": "open_scan_pass",
+  "data_status": "settled_0900_nba",
   "data_source_note": "12-07 08:08~08:12 베트맨 구매투표지(발매중 35경기·발매전 28경기) 전수 실측. 해외 대조는 ESPN·DraftKings·FanDuel·BetMGM·Pinnacle·Oddsbunch·SoccerBets·statosphere 12북. 발매전 28경기는 배당 미공개.",
   "betting_deadline": "2026-12-08T23:00:00+09:00",
   "buy_window": "12/7 08:00 ~ 12/8 23:00 (회차마감 12/8 23:00)",
@@ -81,7 +81,8 @@
    "2026-12-08T23:00:00+09:00": "회차마감 — 12/9 개최 27경기 일괄 마감(7973~8090·8099~8103·9093~9096)"
   },
   "ui_version": "v28",
-  "analysis_verified_at": "2026-12-07T08:12:00+09:00"
+  "analysis_verified_at": "2026-12-07T14:38:12+09:00",
+  "last_settlement_at": "2026-12-07T14:38:12+09:00"
  },
  "bankroll": {
   "balance": 67700,
@@ -228,7 +229,10 @@
    "line_direction": "베트맨 라인 짧음(유리)",
    "verified_ev": -4.1,
    "tier": "Pass",
-   "price_checked_at": "2026-12-07T08:12:00+09:00"
+   "price_checked_at": "2026-12-07T08:12:00+09:00",
+   "result": "L",
+   "actual_score": "미네소타 105-104 LAC · -6.5 미커버(1점차) · 마감 DK -5.5",
+   "settled_at": "2026-12-07T14:38:12+09:00"
   },
   {
    "game_no": "7803",
@@ -255,7 +259,10 @@
    "line_direction": "동일 라인",
    "verified_ev": -5.7,
    "tier": "Pass",
-   "price_checked_at": "2026-12-07T08:12:00+09:00"
+   "price_checked_at": "2026-12-07T08:12:00+09:00",
+   "result": "L",
+   "actual_score": "OKC 113-117 LAL · -1.5 미커버(4점차) · 마감 동일 라인",
+   "settled_at": "2026-12-07T14:38:12+09:00"
   },
   {
    "game_no": "7802",
@@ -282,7 +289,10 @@
    "line_direction": "가격 비교",
    "verified_ev": -12.1,
    "tier": "Pass",
-   "price_checked_at": "2026-12-07T08:12:00+09:00"
+   "price_checked_at": "2026-12-07T08:12:00+09:00",
+   "result": "L",
+   "actual_score": "OKC 113-117 LAL · ML 미적중 · 마감 1.81 대 매수 1.71",
+   "settled_at": "2026-12-07T14:38:12+09:00"
   },
   {
    "game_no": "7804",
@@ -309,7 +319,10 @@
    "line_direction": "베트맨 라인 높음(언더 유리)",
    "verified_ev": -9.4,
    "tier": "Pass",
-   "price_checked_at": "2026-12-07T08:12:00+09:00"
+   "price_checked_at": "2026-12-07T08:12:00+09:00",
+   "result": "L",
+   "actual_score": "총 230점 · 224.5 언더 미적중 · 마감 222.5",
+   "settled_at": "2026-12-07T14:38:12+09:00"
   },
   {
    "game_no": "7808",
@@ -336,7 +349,10 @@
    "line_direction": "베트맨 라인 낮음(오버 유리)",
    "verified_ev": -8.8,
    "tier": "Pass",
-   "price_checked_at": "2026-12-07T08:12:00+09:00"
+   "price_checked_at": "2026-12-07T08:12:00+09:00",
+   "result": "L",
+   "actual_score": "총 217점 · 229.5 오버 미적중 · 마감 230.5(라인 1.0점 우위)",
+   "settled_at": "2026-12-07T14:38:12+09:00"
   },
   {
    "game_no": "7807",
@@ -363,7 +379,10 @@
    "line_direction": "베트맨 라인 짧음(유리)",
    "verified_ev": -9.4,
    "tier": "Pass",
-   "price_checked_at": "2026-12-07T08:12:00+09:00"
+   "price_checked_at": "2026-12-07T08:12:00+09:00",
+   "result": "L",
+   "actual_score": "덴버 115-102 SAC · 13점차로 -13.5에 0.5점 미달 · 마감 -14.5",
+   "settled_at": "2026-12-07T14:38:12+09:00"
   },
   {
    "game_no": "7872",
@@ -2929,13 +2948,13 @@
    "basis": "141~144회차 실전(actual_bet) 누적, 정산 완료 17건"
   },
   "paper_summary": {
-   "tracked_count": 11,
-   "pending_count": 0,
+   "tracked_count": 17,
+   "pending_count": 6,
    "wins": 3,
-   "losses": 7,
+   "losses": 13,
    "void_count": 1,
-   "hit_rate": 0.273,
-   "note": "144회차 미구매 페이퍼 트랙 정산 완료(7707·7699·7653·7720·7669·7729). 7729 제노아-토리노 2-2로 '무 3.05' 적중, 7699는 취소·특례(무효). 145회차 관망 후보 12건은 새로 페이퍼 추적 중."
+   "hit_rate": 0.188,
+   "note": "145회차 12/7 오전 NBA 6건 채점 완료(전부 미적중). 관망 판정이 6건 모두 맞았다 — 실제로 걸었다면 -6.0유닛. 145회차 잔여 관망 후보 6건은 KBL 19:00·파흐타코르 22:45·12/8~9 유럽."
   },
   "segments": [
    {
@@ -3044,18 +3063,23 @@
   },
   "model": {
    "version": "v1.6",
-   "brier_score": 0.2585,
-   "accuracy_index": 48.3,
-   "brier_n": 20,
-   "clv_positive_rate": 0.647,
-   "clv_n": 17,
-   "total_bias_pts": -8.12,
-   "total_mae_pts": 10.38,
-   "total_err_n": 4,
-   "auto_calibration": "보류 — 총득점 표본 4건(기준 10건) 미달, 편향 -8.12점"
+   "brier_score": 0.2497,
+   "accuracy_index": 50.1,
+   "brier_n": 33,
+   "clv_positive_rate": 0.542,
+   "clv_n": 24,
+   "total_bias_pts": -8.86,
+   "total_mae_pts": 11.71,
+   "total_err_n": 7,
+   "auto_calibration": "보류 — 총득점 오차 표본 7건(기준 10건) 미달. v1.6 유지."
   },
-  "settlement_note": "2026-12-06 14:40 채점: 144-7495 BOS 117-103 DET 적중(W)·CLV+. 누적 실전 13건 6승 7패, 투입 165,600원/회수 171,300원/ROI +3.4%. 세그먼트는 paper_log 실제 베팅 항목을 마켓별로 재집계(중복 표기 6756은 1건으로 계산).",
-  "live_summary_note": "141~144회차 실전(actual_bet) 17건 9승 8패 · 투입 186,300원 · 회수 214,450원 · ROI +15.1%. 145회차 신규 구매 없음."
+  "settlement_note": "2026-12-07 14:40 채점: 145회차 오전 NBA 6건 전부 L. MIN -6.5(1점차 승)·OKC -1.5·OKC ML·224.5 언더(총 230)·DEN-SAC 229.5 오버(총 217)·DEN -13.5(13점차). 관망 판정 6/6 적중. 누적 Brier 0.2497(n=33)·정확도 50.1·CLV+ 54.2%(13/24). 실전 베팅 변동 없음(145회차 구매 0건).",
+  "live_summary_note": "141~144회차 실전(actual_bet) 17건 9승 8패 · 투입 186,300원 · 회수 214,450원 · ROI +15.1%. 145회차 신규 구매 없음.",
+  "round_145_note": {
+   "paper_track": "12건 중 6건 정산(0승 6패) · 나머지 6건 대기",
+   "real_bet": "145회차 구매 0건 (Tier S·A 0건, 최선 7799 EV -4.1%)",
+   "checkpoint": "21:45 KBL LG-SK 마감 전 재확인 · 22:45 파흐타코르"
+  }
  },
  "calibration_history": [
   {
@@ -3090,6 +3114,17 @@
    "total_bias_pts": -11.0,
    "total_mae_pts": 12.8,
    "note": "144회차 마감 정산(7723 언더 W·9A0D 2폴더 L·페이퍼 5건) 반영. 누적 27건 Brier 0.2345(개선), Accuracy 53.1, CLV+ 61.1%, 총득점 편향 -11.0pt(n=5). 언더 5W-1L ROI +41.2%로 세그먼트 최상. 모델 가중치는 v1.6 유지(총득점 표본 5건으로 자동 보정 보류)."
+  },
+  {
+   "date": "2026-12-07",
+   "model_version": "v1.6",
+   "settled": 34,
+   "brier_score": 0.2497,
+   "accuracy_index": 50.1,
+   "clv_positive_rate": 0.542,
+   "total_bias_pts": -8.86,
+   "total_mae_pts": 11.71,
+   "note": "145회차 12/7 오전 NBA 6건 채점(0W-6L, CLV+ 2/6). 관망 판정 6/6 적중 — DEN -13.5는 13점차로 0.5점 미달(룰10 큰 마핸 금지 재확인). 누적 n=33 Brier 0.2497, CLV+ 54.2%, 총득점 편향 -8.86pt(n=7)로 자동 보정은 표본 미달 보류."
   }
  ]
 }
