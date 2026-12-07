@@ -3,8 +3,8 @@
   "round": "260145",
   "round_label": "프로토 승부식 145회차",
   "total_games_count": 63,
-  "generated_at": "2026-12-07T14:38:12+09:00",
-  "next_update_at": "2026-12-07T21:45:00+09:00",
+  "generated_at": "2026-12-07T22:56:00+09:00",
+  "next_update_at": "2026-12-08T08:30:00+09:00",
   "update_schedule": [
    "08:30",
    "13:00",
@@ -12,7 +12,7 @@
    "22:45",
    "경기종료"
   ],
-  "data_status": "settled_0900_nba",
+  "data_status": "scan_2245_no_pick",
   "data_source_note": "12-07 08:08~08:12 베트맨 구매투표지(발매중 35경기·발매전 28경기) 전수 실측. 해외 대조는 ESPN·DraftKings·FanDuel·BetMGM·Pinnacle·Oddsbunch·SoccerBets·statosphere 12북. 발매전 28경기는 배당 미공개.",
   "betting_deadline": "2026-12-08T23:00:00+09:00",
   "buy_window": "12/7 08:00 ~ 12/8 23:00 (회차마감 12/8 23:00)",
@@ -25,8 +25,8 @@
    "round_cap": "회차당 100,000원 (145회차 신규 한도 실측 100,000원)"
   },
   "recommendation_state": "pass",
-  "no_pick_banner": "145회차 오픈 스캔 — 살 만한 픽 없음 (관망)",
-  "no_pick_note": "발매중 35경기 195개 선택지 + 주요 발매전 대진 확인. 최선은 7799 미네소타 -6.5의 EV -4.1%, 7803 OKC -1.5 -5.7%로 Tier A(-2.0%) 미달. 오늘 아침 베트맨이 시장 라인을 그대로 따라 열어(환급률 86~87%) 2.5~3점 이상 괴리가 남지 않았다. 21:45·22:45 마감 전 재확인 대상: KBL LG-SK(19:00)·파흐타코르(22:45)·12/8 새벽 유럽.",
+  "no_pick_banner": "22:45 마감전 최종 — 살 만한 픽 없음 (관망)",
+  "no_pick_note": "오늘 23:00 일괄 마감 8경기(AFC CL2 5 · 세리에A 2 · 라리가 1) 전수 재측정. 승무패·핸디·U/O 3방향 스캔 최선은 7896 베네치아-사수올로 언더 2.5 1.85의 EV -6.5%, 그다음이 7892 알와슬 승 -7.9%·7917 피오렌티나-칼리아리 언더 -8.3%. v1.6 Tier S(+3.0%)은 물론 Tier A(-2.0%)에도 못 미쳐 구매 0건. 08:08 대비 7892은 알와슬 2.08→1.94, 7922은 세비야 1.36→1.32로 베트맨이 시장 쪽으로 붙어 괴리가 줄었다. 다음 창구: 12/8 08:00 재개(발매전 28경기 가격 공개).",
   "pundit_consensus": {
    "Basketball": "NBA는 밤사이 OKC-LAL 라인이 LAL -2.5 → OKC -1.5로 4점 역방향 이동(샤프 OKC). MIN-LAC는 DK -7.5, 토털 217.5. KBL은 픽스티비·스코어베이스 모두 LG 우세+언더(예상 157~162점)로 일치하지만 베트맨 가격이 그 방향으로 이미 깎여 있다.",
    "Football": "UCL 7경기 컨센서스(바르사·PSG·나폴리·로마·맨유 우세)는 베트맨 승무패와 방향이 같고, 가격은 전 구간 해외 최고가 대비 9~13% 열위. AFC 파흐타코르-트락토르는 트락토르 30~33%로 출처 편차가 크나 베트맨 2.95가 시장 3.28보다 짧다."
@@ -39,6 +39,14 @@
     "combined_odds": null,
     "ev_at_12_20": -4.1,
     "void_reason": "최선 7799 미네소타 -6.5 EV -4.1%, 7803 OKC -1.5 -5.7%. OKC 승은 재상장 1.71로 트리거(2.12)에서 크게 벗어나 제외."
+   },
+   {
+    "id": "scan_145_2245",
+    "label": "12-07 22:47~22:56 22:45 마감전 최종",
+    "state": "pass",
+    "picks": 0,
+    "note": "23:00 마감 8경기 전수 3방향 스캔. 최선 7896 언더 2.5 1.85 EV -6.5%. 구매 0건.",
+    "checked_at": "2026-12-07T22:56:00+09:00"
    }
   ],
   "newly_opened": [
@@ -81,7 +89,7 @@
    "2026-12-08T23:00:00+09:00": "회차마감 — 12/9 개최 27경기 일괄 마감(7973~8090·8099~8103·9093~9096)"
   },
   "ui_version": "v28",
-  "analysis_verified_at": "2026-12-07T14:38:12+09:00",
+  "analysis_verified_at": "2026-12-07T22:56:00+09:00",
   "last_settlement_at": "2026-12-07T14:38:12+09:00"
  },
  "bankroll": {
@@ -468,33 +476,6 @@
    "price_checked_at": "2026-12-07T08:12:00+09:00"
   },
   {
-   "game_no": "7917",
-   "sport": "축구",
-   "league": "이탈리아 세리에A",
-   "matchup": "ACF피오렌티나 vs 칼리아리",
-   "start_time": "2026-12-08T04:45:00+09:00",
-   "deadline": "2026-12-08T04:45:00+09:00",
-   "single_eligible": true,
-   "market": "승무패",
-   "pick": "승(피오렌티나)",
-   "filter_reason": "승(피오렌티나) EV -11.0% — 베트맨 1.55 / soccerstat 최고가 1.75/4.22/5.35 홈 1.75 / 무 4.22 / 원정 5.35",
-   "trend_note": "시장 피오렌티나 1.67~1.75, 칼리아리 4.80~5.35. 베트맨이 홈만 유독 짧다.",
-   "betman_odds": {
-    "market": "승무패",
-    "odds": 1.55
-   },
-   "overseas_odds": {
-    "source": "soccerstat 최고가 1.75/4.22/5.35",
-    "odds": "홈 1.75 / 무 4.22 / 원정 5.35",
-    "fair_prob": 0.574
-   },
-   "line_diff": null,
-   "line_direction": "가격 비교",
-   "verified_ev": -11.0,
-   "tier": "Pass",
-   "price_checked_at": "2026-12-07T08:12:00+09:00"
-  },
-  {
    "game_no": "8059",
    "sport": "축구",
    "league": "UEFA 챔피언스리그",
@@ -547,6 +528,222 @@
    "verified_ev": -12.0,
    "tier": "Pass",
    "price_checked_at": "2026-12-07T08:12:00+09:00"
+  },
+  {
+   "game_no": "7886",
+   "sport": "축구",
+   "league": "AFC 챔피언스리그 엘리트",
+   "matchup": "알카디시야 vs 알샤말SC",
+   "start_time": "2026-12-08T01:00:00+09:00",
+   "deadline": "2026-12-07T23:00:00+09:00",
+   "single_eligible": true,
+   "market": "언더오버",
+   "pick": "언더 3.5",
+   "filter_reason": "언더 3.5 EV -11.5% — 베트맨 1.7 / DK QAD 1.35/5.50/7.50 · o3.5 1.95/u3.5 1.80 (무마진 46.2%)",
+   "trend_note": "해외 무마진 70.1/17.2/12.6. 홈 1.23은 공정가 1.43 대비 -14%. 토털도 DK와 라인 동일.",
+   "betman_odds": {
+    "market": "언더오버",
+    "odds": 1.7
+   },
+   "overseas_odds": {
+    "source": "DK QAD 1.35/5.50/7.50 · o3.5 1.95/u3.5 1.80",
+    "odds": null,
+    "fair_prob": 0.462
+   },
+   "line_diff": null,
+   "line_direction": "가격 비교",
+   "verified_ev": -11.5,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-07T22:56:00+09:00"
+  },
+  {
+   "game_no": "7892",
+   "sport": "축구",
+   "league": "AFC 챔피언스리그 엘리트",
+   "matchup": "알와슬 vs S알이티하드",
+   "start_time": "2026-12-08T01:00:00+09:00",
+   "deadline": "2026-12-07T23:00:00+09:00",
+   "single_eligible": true,
+   "market": "승무패",
+   "pick": "승(알와슬)",
+   "filter_reason": "승(알와슬) EV -7.9% — 베트맨 1.94 / DK WAS 2.00/4.00/3.30 (무마진 47.5%)",
+   "trend_note": "08:08 2.08 → 22:48 1.94로 알와슬 쪽 6.6% 하락. 해외는 여전히 이티하드 우세(28.8% vs 47.5%) — 베트맨이 시장에 붙는 중이라 괴리 소멸.",
+   "betman_odds": {
+    "market": "승무패",
+    "odds": 1.94
+   },
+   "overseas_odds": {
+    "source": "DK WAS 2.00/4.00/3.30",
+    "odds": null,
+    "fair_prob": 0.475
+   },
+   "line_diff": null,
+   "line_direction": "가격 비교",
+   "verified_ev": -7.9,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-07T22:56:00+09:00"
+  },
+  {
+   "game_no": "7896",
+   "sport": "축구",
+   "league": "이탈리아 세리에A",
+   "matchup": "베네치아 vs US사수올로",
+   "start_time": "2026-12-08T02:30:00+09:00",
+   "deadline": "2026-12-07T23:00:00+09:00",
+   "single_eligible": true,
+   "market": "언더오버",
+   "pick": "언더 2.5",
+   "filter_reason": "언더 2.5 EV -6.5% — 베트맨 1.85 / DK o2.5 1.91/u2.5 1.87 (fairU 50.5%) (무마진 50.5%)",
+   "trend_note": "오늘 23:00 마감 8경기 중 최선. DK 토털 2.5 동일 라인, 무마진 언더 50.5%. 1.85는 손익분기 54.1% — 마진 3.6%p 남아 Tier A(-2.0%) 미달.",
+   "betman_odds": {
+    "market": "언더오버",
+    "odds": 1.85
+   },
+   "overseas_odds": {
+    "source": "DK o2.5 1.91/u2.5 1.87 (fairU 50.5%)",
+    "odds": null,
+    "fair_prob": 0.505
+   },
+   "line_diff": null,
+   "line_direction": "가격 비교",
+   "verified_ev": -6.5,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-07T22:56:00+09:00"
+  },
+  {
+   "game_no": "7901",
+   "sport": "축구",
+   "league": "AFC 챔피언스리그 엘리트",
+   "matchup": "알사드SC vs 에어포스 알쿠와알자위야",
+   "start_time": "2026-12-08T03:15:00+09:00",
+   "deadline": "2026-12-07T23:00:00+09:00",
+   "single_eligible": true,
+   "market": "언더오버",
+   "pick": "오버 3.5",
+   "filter_reason": "오버 3.5 EV -12.2% — 베트맨 1.83 / DK ALS 1.36/5.25/7.50 · o3.5 1.95/u3.5 1.80 (무마진 48.0%)",
+   "trend_note": "해외 무마진 69.5/18.0/12.6. 1.05 초저배당(-3.5)은 룰4 제외 대상.",
+   "betman_odds": {
+    "market": "언더오버",
+    "odds": 1.83
+   },
+   "overseas_odds": {
+    "source": "DK ALS 1.36/5.25/7.50 · o3.5 1.95/u3.5 1.80",
+    "odds": null,
+    "fair_prob": 0.48
+   },
+   "line_diff": null,
+   "line_direction": "가격 비교",
+   "verified_ev": -12.2,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-07T22:56:00+09:00"
+  },
+  {
+   "game_no": "7907",
+   "sport": "축구",
+   "league": "AFC 챔피언스리그 엘리트",
+   "matchup": "알힐랄SFC vs 알아인",
+   "start_time": "2026-12-08T03:15:00+09:00",
+   "deadline": "2026-12-07T23:00:00+09:00",
+   "single_eligible": true,
+   "market": "승무패",
+   "pick": "승(알힐랄)",
+   "filter_reason": "승(알힐랄) EV -11.6% — 베트맨 1.29 / DK HIL 1.38/5.25/7.00 (무마진 68.5%)",
+   "trend_note": "해외 공정 68.5%로 1.29는 손익분기 77.5% — 9%p 부족. 원정 알아인 12.6%.",
+   "betman_odds": {
+    "market": "승무패",
+    "odds": 1.29
+   },
+   "overseas_odds": {
+    "source": "DK HIL 1.38/5.25/7.00",
+    "odds": null,
+    "fair_prob": 0.685
+   },
+   "line_diff": null,
+   "line_direction": "가격 비교",
+   "verified_ev": -11.6,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-07T22:56:00+09:00"
+  },
+  {
+   "game_no": "7913",
+   "sport": "축구",
+   "league": "AFC 챔피언스리그 엘리트",
+   "matchup": "에스테그랄 테헤란 vs 네프치 페르가나",
+   "start_time": "2026-12-08T03:15:00+09:00",
+   "deadline": "2026-12-07T23:00:00+09:00",
+   "single_eligible": true,
+   "market": "승무패",
+   "pick": "패(네프치)",
+   "filter_reason": "패(네프치) EV -8.8% — 베트맨 3.0 / DK EST 2.35/3.20/3.10 (무마진 30.4%)",
+   "trend_note": "역배 3.00 구간이 오늘 최선 1X2. 해외 공정 30.4%로 3.00은 -8.8%, 역배 컷(-14%)은 통과하나 근거(결장·상성) 없음.",
+   "betman_odds": {
+    "market": "승무패",
+    "odds": 3.0
+   },
+   "overseas_odds": {
+    "source": "DK EST 2.35/3.20/3.10",
+    "odds": null,
+    "fair_prob": 0.304
+   },
+   "line_diff": null,
+   "line_direction": "가격 비교",
+   "verified_ev": -8.8,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-07T22:56:00+09:00"
+  },
+  {
+   "game_no": "7917",
+   "sport": "축구",
+   "league": "이탈리아 세리에A",
+   "matchup": "ACF피오렌티나 vs 칼리아리",
+   "start_time": "2026-12-08T04:45:00+09:00",
+   "deadline": "2026-12-07T23:00:00+09:00",
+   "single_eligible": true,
+   "market": "언더오버",
+   "pick": "언더 2.5",
+   "filter_reason": "언더 2.5 EV -8.3% — 베트맨 1.98 / DK o2.5 1.77/u2.5 2.05 (fairU 53.7%) (무마진 53.7%)",
+   "trend_note": "08:08 1.55 → 22:48 1.60으로 승 배당 상승(칼리아리 쪽으로 이동). DK 1.71 대비 여전히 7% 열위.",
+   "betman_odds": {
+    "market": "언더오버",
+    "odds": 1.98
+   },
+   "overseas_odds": {
+    "source": "DK o2.5 1.77/u2.5 2.05 (fairU 53.7%)",
+    "odds": null,
+    "fair_prob": 0.537
+   },
+   "line_diff": null,
+   "line_direction": "가격 비교",
+   "verified_ev": -8.3,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-07T22:56:00+09:00"
+  },
+  {
+   "game_no": "7922",
+   "sport": "축구",
+   "league": "스페인 라리가",
+   "matchup": "세비야 vs 말라가",
+   "start_time": "2026-12-08T05:00:00+09:00",
+   "deadline": "2026-12-07T23:00:00+09:00",
+   "single_eligible": true,
+   "market": "승무패",
+   "pick": "무",
+   "filter_reason": "무 EV -10.5% — 베트맨 4.2 / DK SEV 1.45/4.50/7.50 (무마진 21.3%)",
+   "trend_note": "08:08 1.36/3.95/5.70 → 1.32/4.20/6.00. DK 1.45 대비 승 배당 9% 짧다. 무 4.20도 공정 4.69 대비 열위.",
+   "betman_odds": {
+    "market": "승무패",
+    "odds": 4.2
+   },
+   "overseas_odds": {
+    "source": "DK SEV 1.45/4.50/7.50",
+    "odds": null,
+    "fair_prob": 0.213
+   },
+   "line_diff": null,
+   "line_direction": "가격 비교",
+   "verified_ev": -10.5,
+   "tier": "Pass",
+   "price_checked_at": "2026-12-07T22:56:00+09:00"
   }
  ],
  "games": [
@@ -830,7 +1027,7 @@
     }
    ],
    "odds_summary": "승무패 2.09/2.90/2.95 · 핸디 -1.0 4.45/3.40/1.55 · U/O 2.5 1.58/1.94",
-   "status": "발매중"
+   "status": "발매마감"
   },
   {
    "game_no": "7886",
@@ -840,7 +1037,7 @@
    "matchup": "알카디시야 vs 알샤말SC",
    "start_time": "2026-12-08T01:00:00+09:00",
    "kickoff": "2026-12-08T01:00:00+09:00",
-   "deadline": "2026-12-08T01:00:00+09:00",
+   "deadline": "2026-12-07T23:00:00+09:00",
    "match_time": "12-08 01:00",
    "single_eligible": true,
    "markets": [
@@ -856,19 +1053,6 @@
      "home": 1.73,
      "draw": 3.6,
      "away": 3.25
-    },
-    {
-     "market": "핸디캡",
-     "line": "-2.0",
-     "home": 2.7,
-     "draw": 3.8,
-     "away": 1.89
-    },
-    {
-     "market": "소수핸디캡",
-     "line": "-3.5",
-     "home": 4.65,
-     "away": 1.07
     },
     {
      "market": "언더오버",
@@ -893,22 +1077,22 @@
    "matchup": "알와슬 vs S알이티하드",
    "start_time": "2026-12-08T01:00:00+09:00",
    "kickoff": "2026-12-08T01:00:00+09:00",
-   "deadline": "2026-12-08T01:00:00+09:00",
+   "deadline": "2026-12-07T23:00:00+09:00",
    "match_time": "12-08 01:00",
    "single_eligible": true,
    "markets": [
     {
      "market": "승무패",
-     "home": 2.08,
-     "draw": 3.65,
-     "away": 2.45
+     "home": 1.94,
+     "draw": 3.45,
+     "away": 2.8
     },
     {
      "market": "핸디캡",
      "line": "-1.0",
-     "home": 3.85,
-     "draw": 3.95,
-     "away": 1.54
+     "home": 3.25,
+     "draw": 3.7,
+     "away": 1.71
     },
     {
      "market": "언더오버",
@@ -922,7 +1106,7 @@
      "even": 1.8
     }
    ],
-   "odds_summary": "승무패 2.08/3.65/2.45 · 핸디 -1.0 3.85/3.95/1.54 · U/O 3.5 1.59/1.92",
+   "odds_summary": "승무패 1.94/3.45/2.80 · 핸디 -1.0 3.25/3.70/1.71 · U/O 3.5 1.59/1.92",
    "status": "발매중"
   },
   {
@@ -933,29 +1117,22 @@
    "matchup": "베네치아 vs US사수올로",
    "start_time": "2026-12-08T02:30:00+09:00",
    "kickoff": "2026-12-08T02:30:00+09:00",
-   "deadline": "2026-12-08T02:30:00+09:00",
+   "deadline": "2026-12-07T23:00:00+09:00",
    "match_time": "12-08 02:30",
    "single_eligible": true,
    "markets": [
     {
      "market": "승무패",
-     "home": 2.02,
-     "draw": 3.3,
+     "home": 2.12,
+     "draw": 3.05,
      "away": 2.75
     },
     {
      "market": "핸디캡",
      "line": "-1.0",
-     "home": 3.95,
-     "draw": 3.6,
+     "home": 4.1,
+     "draw": 3.5,
      "away": 1.58
-    },
-    {
-     "market": "핸디캡",
-     "line": "-2.0",
-     "home": 9.0,
-     "draw": 6.0,
-     "away": 1.13
     },
     {
      "market": "언더오버",
@@ -969,7 +1146,7 @@
      "even": 1.79
     }
    ],
-   "odds_summary": "승무패 2.02/3.30/2.75 · 핸디 -1.0 3.95/3.60/1.58 · U/O 2.5 1.85/1.64",
+   "odds_summary": "승무패 2.12/3.05/2.75 · 핸디 -1.0 4.10/3.50/1.58 · U/O 2.5 1.85/1.64",
    "status": "발매중"
   },
   {
@@ -980,7 +1157,7 @@
    "matchup": "알사드SC vs 에어포스 알쿠와알자위야",
    "start_time": "2026-12-08T03:15:00+09:00",
    "kickoff": "2026-12-08T03:15:00+09:00",
-   "deadline": "2026-12-08T03:15:00+09:00",
+   "deadline": "2026-12-07T23:00:00+09:00",
    "match_time": "12-08 03:15",
    "single_eligible": true,
    "markets": [
@@ -996,13 +1173,6 @@
      "home": 1.83,
      "draw": 3.55,
      "away": 3.0
-    },
-    {
-     "market": "핸디캡",
-     "line": "-2.0",
-     "home": 2.9,
-     "draw": 3.85,
-     "away": 1.79
     },
     {
      "market": "소수핸디캡",
@@ -1033,7 +1203,7 @@
    "matchup": "알힐랄SFC vs 알아인",
    "start_time": "2026-12-08T03:15:00+09:00",
    "kickoff": "2026-12-08T03:15:00+09:00",
-   "deadline": "2026-12-08T03:15:00+09:00",
+   "deadline": "2026-12-07T23:00:00+09:00",
    "match_time": "12-08 03:15",
    "single_eligible": true,
    "markets": [
@@ -1049,13 +1219,6 @@
      "home": 1.9,
      "draw": 3.5,
      "away": 2.85
-    },
-    {
-     "market": "핸디캡",
-     "line": "-2.0",
-     "home": 3.05,
-     "draw": 3.95,
-     "away": 1.72
     },
     {
      "market": "소수핸디캡",
@@ -1086,15 +1249,15 @@
    "matchup": "에스테그랄 테헤란 vs 네프치 페르가나 (중립)",
    "start_time": "2026-12-08T03:15:00+09:00",
    "kickoff": "2026-12-08T03:15:00+09:00",
-   "deadline": "2026-12-08T03:15:00+09:00",
+   "deadline": "2026-12-07T23:00:00+09:00",
    "match_time": "12-08 03:15",
    "single_eligible": true,
    "markets": [
     {
      "market": "승무패",
-     "home": 2.06,
+     "home": 2.01,
      "draw": 3.0,
-     "away": 2.9
+     "away": 3.0
     },
     {
      "market": "핸디캡",
@@ -1115,7 +1278,7 @@
      "even": 1.79
     }
    ],
-   "odds_summary": "승무패 2.06/3.00/2.90 · 핸디 -1.0 4.30/3.45/1.56 · U/O 2.5 1.53/2.02",
+   "odds_summary": "승무패 2.01/3.00/3.00 · 핸디 -1.0 4.30/3.45/1.56 · U/O 2.5 1.53/2.02",
    "status": "발매중"
   },
   {
@@ -1126,29 +1289,22 @@
    "matchup": "ACF피오렌티나 vs 칼리아리",
    "start_time": "2026-12-08T04:45:00+09:00",
    "kickoff": "2026-12-08T04:45:00+09:00",
-   "deadline": "2026-12-08T04:45:00+09:00",
+   "deadline": "2026-12-07T23:00:00+09:00",
    "match_time": "12-08 04:45",
    "single_eligible": true,
    "markets": [
     {
      "market": "승무패",
-     "home": 1.55,
-     "draw": 3.65,
-     "away": 4.1
+     "home": 1.6,
+     "draw": 3.5,
+     "away": 3.95
     },
     {
      "market": "핸디캡",
      "line": "-1.0",
-     "home": 2.6,
-     "draw": 3.3,
-     "away": 2.1
-    },
-    {
-     "market": "핸디캡",
-     "line": "-2.0",
-     "home": 5.0,
-     "draw": 4.5,
-     "away": 1.35
+     "home": 2.9,
+     "draw": 3.2,
+     "away": 1.98
     },
     {
      "market": "언더오버",
@@ -1162,7 +1318,7 @@
      "even": 1.79
     }
    ],
-   "odds_summary": "승무패 1.55/3.65/4.10 · 핸디 -1.0 2.60/3.30/2.10 · U/O 2.5 1.98/1.55",
+   "odds_summary": "승무패 1.60/3.50/3.95 · 핸디 -1.0 2.90/3.20/1.98 · U/O 2.5 1.98/1.55",
    "status": "발매중"
   },
   {
@@ -1173,35 +1329,28 @@
    "matchup": "세비야 vs 말라가",
    "start_time": "2026-12-08T05:00:00+09:00",
    "kickoff": "2026-12-08T05:00:00+09:00",
-   "deadline": "2026-12-08T05:00:00+09:00",
+   "deadline": "2026-12-07T23:00:00+09:00",
    "match_time": "12-08 05:00",
    "single_eligible": true,
    "markets": [
     {
      "market": "승무패",
-     "home": 1.36,
-     "draw": 3.95,
-     "away": 5.7
+     "home": 1.32,
+     "draw": 4.2,
+     "away": 6.0
     },
     {
      "market": "핸디캡",
      "line": "-1.0",
-     "home": 2.18,
-     "draw": 3.2,
-     "away": 2.55
-    },
-    {
-     "market": "핸디캡",
-     "line": "-2.0",
-     "home": 3.95,
-     "draw": 3.95,
-     "away": 1.52
+     "home": 2.16,
+     "draw": 3.1,
+     "away": 2.65
     },
     {
      "market": "소수핸디캡",
      "line": "-3.5",
-     "home": 6.28,
-     "away": 1.01
+     "home": 5.32,
+     "away": 1.04
     },
     {
      "market": "언더오버",
@@ -1215,7 +1364,7 @@
      "even": 1.79
     }
    ],
-   "odds_summary": "승무패 1.36/3.95/5.70 · 핸디 -1.0 2.18/3.20/2.55 · U/O 2.5 1.92/1.59",
+   "odds_summary": "승무패 1.32/4.20/6.00 · 핸디 -1.0 2.16/3.10/2.65 · U/O 2.5 1.92/1.59",
    "status": "발매중"
   },
   {
