@@ -3212,7 +3212,7 @@
    },
    {
     "key": "ml_upset",
-    "label": "역배(ML)",
+    "label": "승부식(ML)",
     "samples": 7,
     "wins": 2,
     "losses": 5,
