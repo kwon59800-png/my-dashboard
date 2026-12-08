@@ -3,8 +3,8 @@
   "round": "260145",
   "round_label": "프로토 승부식 145회차",
   "total_games_count": 63,
-  "generated_at": "2026-12-08T08:13:00+09:00",
-  "next_update_at": "2026-12-08T08:30:00+09:00",
+  "generated_at": "2026-12-08T14:45:00+09:00",
+  "next_update_at": "2026-12-08T21:45:00+09:00",
   "update_schedule": [
    "08:30",
    "13:00",
@@ -12,8 +12,8 @@
    "22:45",
    "경기종료"
   ],
-  "data_status": "scan_2245_no_pick",
-  "data_source_note": "12-07 08:08~08:12 베트맨 구매투표지(발매중 35경기·발매전 28경기) 전수 실측. 해외 대조는 ESPN·DraftKings·FanDuel·BetMGM·Pinnacle·Oddsbunch·SoccerBets·statosphere 12북. 발매전 28경기는 배당 미공개.",
+  "data_status": "settled_1445",
+  "data_source_note": "2026-12-08 14:30 정기 채점 — 145회차 야간·오전 12경기 최종 스코어(ESPN 공식·KBL 공식/연합뉴스)와 마감 라인(ESPN·DraftKings pickcenter close: 1X2·토털·스프레드 open/close) 대조. NBA 7938은 실전 2폴더(BA1D) 1다리로 별도 채점.",
   "betting_deadline": "2026-12-08T23:00:00+09:00",
   "buy_window": "12/7 08:00 ~ 12/8 23:00 (회차마감 12/8 23:00)",
   "tier_rules": {
@@ -25,8 +25,8 @@
    "round_cap": "회차당 100,000원 (145회차 신규 한도 실측 100,000원)"
   },
   "recommendation_state": "pass",
-  "no_pick_banner": "22:45 마감전 최종 — 살 만한 픽 없음 (관망)",
-  "no_pick_note": "오늘 23:00 일괄 마감 8경기(AFC CL2 5 · 세리에A 2 · 라리가 1) 전수 재측정. 승무패·핸디·U/O 3방향 스캔 최선은 7896 베네치아-사수올로 언더 2.5 1.85의 EV -6.5%, 그다음이 7892 알와슬 승 -7.9%·7917 피오렌티나-칼리아리 언더 -8.3%. v1.6 Tier S(+3.0%)은 물론 Tier A(-2.0%)에도 못 미쳐 구매 0건. 08:08 대비 7892은 알와슬 2.08→1.94, 7922은 세비야 1.36→1.32로 베트맨이 시장 쪽으로 붙어 괴리가 줄었다. 다음 창구: 12/8 08:00 재개(발매전 28경기 가격 공개).",
+  "no_pick_banner": "145회차 실전 1건 진행 — 7938 언더 적중 · 7946 정관장 -10.5 19:00 대기",
+  "no_pick_note": "145회차는 Tier S·A 확정 픽 0건이었고, 혁산님 직접 지시로 08:12 2폴더(BA1D, 17,700원)만 집행됐다. 1다리 7938 시카고-브루클린 230.5 언더는 브루클린 118-91(총 209점)로 21.5점 여유 적중, 2다리 7946 정관장 -10.5는 19:00 경기 대기. 야간 축구·KBL 12건 페이퍼 채점은 5승 7패 — AFC CL 알사드 6-1 오버·알힐랄 1-0·알와슬 4-2·피오렌티나 3-1·LG 85-61 언더가 적중했고, 세비야 6-1(무), 베네치아 2-1(언더), 알카디시야 3-2(언더), 에스테그랄 1-1(네프치 패), 파흐타코르 3-2(트락토르 패)가 불발.",
   "pundit_consensus": {
    "Basketball": "NBA는 밤사이 OKC-LAL 라인이 LAL -2.5 → OKC -1.5로 4점 역방향 이동(샤프 OKC). MIN-LAC는 DK -7.5, 토털 217.5. KBL은 픽스티비·스코어베이스 모두 LG 우세+언더(예상 157~162점)로 일치하지만 베트맨 가격이 그 방향으로 이미 깎여 있다.",
    "Football": "UCL 7경기 컨센서스(바르사·PSG·나폴리·로마·맨유 우세)는 베트맨 승무패와 방향이 같고, 가격은 전 구간 해외 최고가 대비 9~13% 열위. AFC 파흐타코르-트락토르는 트락토르 30~33%로 출처 편차가 크나 베트맨 2.95가 시장 3.28보다 짧다."
@@ -47,6 +47,13 @@
     "picks": 0,
     "note": "23:00 마감 8경기 전수 3방향 스캔. 최선 7896 언더 2.5 1.85 EV -6.5%. 구매 0건.",
     "checked_at": "2026-12-07T22:49:00+09:00"
+   },
+   {
+    "id": "settle_145_1445",
+    "label": "12-08 14:45 일일 채점 — 페이퍼 12건 + 실전 1다리",
+    "summary": "Brier 0.2415(n=38) · CLV+ 47.1%(16/34) · 총득점 편향 -11.22pt(n=9)",
+    "void_reason": "총득점 표본 9건으로 자동 보정 기준(10건) 미달 → model v1.6 유지",
+    "checked_at": "2026-12-08T14:45:00+09:00"
    }
   ],
   "newly_opened": [
@@ -424,7 +431,10 @@
    "line_direction": "가격 비교",
    "verified_ev": -11.1,
    "tier": "Pass",
-   "price_checked_at": "2026-12-07T08:12:00+09:00"
+   "price_checked_at": "2026-12-07T08:12:00+09:00",
+   "result": "W",
+   "actual_score": "창원LG 85-61 서울SK · LG 승 적중 (마감 시장 1.80 대비 1.72 열위)",
+   "settled_at": "2026-12-08T14:45:00+09:00"
   },
   {
    "game_no": "7875",
@@ -451,7 +461,10 @@
    "line_direction": "동일 라인",
    "verified_ev": -13.7,
    "tier": "Pass",
-   "price_checked_at": "2026-12-07T08:12:00+09:00"
+   "price_checked_at": "2026-12-07T08:12:00+09:00",
+   "result": "W",
+   "actual_score": "총 146점 · 163.5 언더 17.5점 여유 적중 (마감 1.89 대비 1.74 열위)",
+   "settled_at": "2026-12-08T14:45:00+09:00"
   },
   {
    "game_no": "7882",
@@ -478,7 +491,10 @@
    "line_direction": "가격 비교",
    "verified_ev": -10.9,
    "tier": "Pass",
-   "price_checked_at": "2026-12-07T08:12:00+09:00"
+   "price_checked_at": "2026-12-07T08:12:00+09:00",
+   "result": "L",
+   "actual_score": "파흐타코르 3-2 트락토르 · 패(트락토르) 불발 (마감 2.80 대비 2.95 우위)",
+   "settled_at": "2026-12-08T14:45:00+09:00"
   },
   {
    "game_no": "8059",
@@ -559,7 +575,10 @@
    "line_direction": "가격 비교",
    "verified_ev": -11.5,
    "tier": "Pass",
-   "price_checked_at": "2026-12-07T22:49:00+09:00"
+   "price_checked_at": "2026-12-07T22:49:00+09:00",
+   "result": "L",
+   "actual_score": "알카디시야 3-2 알샤말 (총 5골) · 3.5 언더 불발 (마감 1.87 대비 1.70 열위)",
+   "settled_at": "2026-12-08T14:45:00+09:00"
   },
   {
    "game_no": "7892",
@@ -586,7 +605,10 @@
    "line_direction": "가격 비교",
    "verified_ev": -7.9,
    "tier": "Pass",
-   "price_checked_at": "2026-12-07T22:49:00+09:00"
+   "price_checked_at": "2026-12-07T22:49:00+09:00",
+   "result": "W",
+   "actual_score": "알와슬 4-2 알이티하드 · 승 적중 (마감 2.05로 다시 상승, 매수 1.94 열위)",
+   "settled_at": "2026-12-08T14:45:00+09:00"
   },
   {
    "game_no": "7896",
@@ -613,7 +635,10 @@
    "line_direction": "가격 비교",
    "verified_ev": -6.5,
    "tier": "Pass",
-   "price_checked_at": "2026-12-07T22:49:00+09:00"
+   "price_checked_at": "2026-12-07T22:49:00+09:00",
+   "result": "L",
+   "actual_score": "베네치아 2-1 사수올로 (총 3골) · 2.5 언더 불발 (마감 1.91 대비 1.85 열위)",
+   "settled_at": "2026-12-08T14:45:00+09:00"
   },
   {
    "game_no": "7901",
@@ -640,7 +665,10 @@
    "line_direction": "가격 비교",
    "verified_ev": -12.2,
    "tier": "Pass",
-   "price_checked_at": "2026-12-07T22:49:00+09:00"
+   "price_checked_at": "2026-12-07T22:49:00+09:00",
+   "result": "W",
+   "actual_score": "알사드 6-1 알쿠와 (총 7골) · 3.5 오버 적중 (마감과 라인·가격 동일)",
+   "settled_at": "2026-12-08T14:45:00+09:00"
   },
   {
    "game_no": "7907",
@@ -667,7 +695,10 @@
    "line_direction": "가격 비교",
    "verified_ev": -11.6,
    "tier": "Pass",
-   "price_checked_at": "2026-12-07T22:49:00+09:00"
+   "price_checked_at": "2026-12-07T22:49:00+09:00",
+   "result": "W",
+   "actual_score": "알힐랄 1-0 알아인 · 승 적중 (마감 1.29 동일)",
+   "settled_at": "2026-12-08T14:45:00+09:00"
   },
   {
    "game_no": "7913",
@@ -694,7 +725,10 @@
    "line_direction": "가격 비교",
    "verified_ev": -8.8,
    "tier": "Pass",
-   "price_checked_at": "2026-12-07T22:49:00+09:00"
+   "price_checked_at": "2026-12-07T22:49:00+09:00",
+   "result": "L",
+   "actual_score": "에스테그랄 1-1 네프치 · 패 불발 (마감 3.00 동일)",
+   "settled_at": "2026-12-08T14:45:00+09:00"
   },
   {
    "game_no": "7917",
@@ -721,7 +755,10 @@
    "line_direction": "가격 비교",
    "verified_ev": -8.3,
    "tier": "Pass",
-   "price_checked_at": "2026-12-07T22:49:00+09:00"
+   "price_checked_at": "2026-12-07T22:49:00+09:00",
+   "result": "W",
+   "actual_score": "피오렌티나 3-1 칼리아리 · 승 적중 (마감 1.67 대비 1.55 열위) / 2.5 언더는 총 4골로 불발",
+   "settled_at": "2026-12-08T14:45:00+09:00"
   },
   {
    "game_no": "7922",
@@ -748,7 +785,10 @@
    "line_direction": "가격 비교",
    "verified_ev": -10.5,
    "tier": "Pass",
-   "price_checked_at": "2026-12-07T22:49:00+09:00"
+   "price_checked_at": "2026-12-07T22:49:00+09:00",
+   "result": "L",
+   "actual_score": "세비야 6-1 말라가 · 무 불발 (마감 4.60 대비 4.20 열위)",
+   "settled_at": "2026-12-08T14:45:00+09:00"
   }
  ],
  "games": [
@@ -2892,7 +2932,10 @@
      "market": "U/O 230.5",
      "selection": "언더",
      "odds": 1.72,
-     "kickoff": "2026-12-08T10:00:00+09:00"
+     "kickoff": "2026-12-08T10:00:00+09:00",
+     "result": "W",
+     "actual_score": "브루클린 118-91 시카고 (총 209점)",
+     "clv": "라인 +4.0점(마감 DK 226.5) · 가격 1.72 vs 1.87 열위"
     },
     {
      "game_no": "7946",
@@ -2901,7 +2944,9 @@
      "odds": 1.73,
      "kickoff": "2026-12-08T19:00:00+09:00"
     }
-   ]
+   ],
+   "result_note": "1다리 7938 적중(브루클린 118-91 시카고 · 총 209점 · 230.5 언더 21.5점 여유) · 2다리 7946 정관장 -10.5 19:00 대기",
+   "settled_score": "7938: Brooklyn 118-91 Chicago (209)"
   },
   {
    "ticket_no": "8A1D-41C8-5809-D470",
@@ -3129,85 +3174,63 @@
    "total_staked": 186300,
    "total_return": 214450,
    "roi_pct": 15.1,
-   "pending_count": 0,
-   "pending_stake": 0,
-   "basis": "141~144회차 실전(actual_bet) 누적, 정산 완료 17건"
+   "pending_count": 1,
+   "pending_stake": 17700,
+   "basis": "141~145회차 실전(actual_bet) 누적 — 정산 완료 17건 9W-8L · 145회차 BA1D 17,700원 1건 대기(1다리 적중)"
   },
   "paper_summary": {
-   "tracked_count": 17,
-   "pending_count": 6,
-   "wins": 3,
-   "losses": 13,
+   "tracked_count": 32,
+   "pending_count": 2,
+   "wins": 10,
+   "losses": 19,
    "void_count": 1,
-   "hit_rate": 0.188,
-   "note": "145회차 12/7 오전 NBA 6건 채점 완료(전부 미적중). 관망 판정이 6건 모두 맞았다 — 실제로 걸었다면 -6.0유닛. 145회차 잔여 관망 후보 6건은 KBL 19:00·파흐타코르 22:45·12/8~9 유럽."
+   "hit_rate": 0.345,
+   "note": "145회차 12/7~12/8 페이퍼 13건 채점(신규 12건 6승 6패 + 7938 다리 1승) — 오늘 7승 6패, 평탄 ROI -9.3%. 관망 판정은 6건 적중·6건 오판(적중했는데 안 산 것: LG 승·LG-SK 언더·알와슬·알사드 오버·알힐랄·피오렌티나 승). 잔여 대기 2건은 12/9 UCL PSG·나폴리."
   },
   "segments": [
    {
     "key": "1x2",
     "label": "승무패(1X2)",
-    "samples": 4,
-    "wins": 0,
-    "losses": 4,
-    "pending": 1,
-    "hit_rate": 0.0,
-    "clv_beat_rate": null,
-    "roi_pct": null
+    "samples": 10,
+    "wins": 4,
+    "losses": 6,
+    "pending": 0,
+    "hit_rate": 0.4,
+    "clv_beat_rate": 0.333,
+    "roi_pct": -21.7
    },
    {
     "key": "draw",
     "label": "승무패 무",
-    "samples": 1,
-    "wins": 1,
-    "losses": 0,
-    "pending": 0,
-    "hit_rate": 1.0,
-    "clv_beat_rate": null,
-    "roi_pct": null
-   },
-   {
-    "key": "handicap",
-    "label": "핸디캡",
     "samples": 2,
     "wins": 1,
     "losses": 1,
     "pending": 0,
     "hit_rate": 0.5,
-    "clv_beat_rate": null,
-    "roi_pct": null
+    "clv_beat_rate": 0.0,
+    "roi_pct": 65.0
    },
    {
     "key": "ml_upset",
     "label": "역배(ML)",
-    "samples": 5,
-    "wins": 1,
-    "losses": 4,
+    "samples": 7,
+    "wins": 2,
+    "losses": 5,
     "pending": 0,
-    "hit_rate": 0.2,
-    "clv_beat_rate": null,
-    "roi_pct": null
-   },
-   {
-    "key": "parlay_2fold",
-    "label": "2폴더 조합",
-    "samples": 1,
-    "wins": 0,
-    "losses": 1,
-    "pending": 0,
-    "hit_rate": 0.0,
-    "clv_beat_rate": null,
-    "roi_pct": null
+    "hit_rate": 0.286,
+    "clv_beat_rate": 0.429,
+    "roi_pct": -26.1
    },
    {
     "key": "spread",
     "label": "스프레드·핸디",
-    "samples": 6,
-    "wins": 2,
-    "losses": 4,
+    "samples": 11,
+    "wins": 3,
+    "losses": 8,
     "pending": 0,
-    "hit_rate": 0.333,
-    "clv_beat_rate": null,
-    "roi_pct": null
+    "hit_rate": 0.273,
+    "clv_beat_rate": 0.5,
+    "roi_pct": -53.0
    },
    {
     "key": "total",
@@ -3218,18 +3241,29 @@
     "pending": 0,
     "hit_rate": 1.0,
     "clv_beat_rate": null,
-    "roi_pct": null
+    "roi_pct": 76.0
    },
    {
     "key": "under",
     "label": "언더오버",
-    "samples": 6,
-    "wins": 5,
-    "losses": 1,
+    "samples": 14,
+    "wins": 8,
+    "losses": 6,
     "pending": 0,
-    "hit_rate": 0.833,
+    "hit_rate": 0.571,
+    "clv_beat_rate": 0.538,
+    "roi_pct": -1.7
+   },
+   {
+    "key": "parlay_2fold",
+    "label": "2폴더 조합",
+    "samples": 1,
+    "wins": 0,
+    "losses": 1,
+    "pending": 1,
+    "hit_rate": 0.0,
     "clv_beat_rate": null,
-    "roi_pct": null
+    "roi_pct": -100.0
    }
   ],
   "weekly": {
@@ -3265,7 +3299,8 @@
    "paper_track": "12건 중 6건 정산(0승 6패) · 나머지 6건 대기",
    "real_bet": "145회차 구매 0건 (Tier S·A 0건, 최선 7799 EV -4.1%)",
    "checkpoint": "21:45 KBL LG-SK 마감 전 재확인 · 22:45 파흐타코르"
-  }
+  },
+  "segments_note": "calibrate.py와 동일 집계(정산 완료 전체 47건, 마켓 라벨 통합 HANDICAP→SPREAD·ML_UPSET→ML). 페이퍼·실전 구분 없이 flat 1유닛 투자 가정. 145회차 22:45 스윕 8건은 원 라벨 \"스캔 최선\"을 선택지 내용으로 재분류(언더·승무패·무)."
  },
  "calibration_history": [
   {
@@ -3311,6 +3346,17 @@
    "total_bias_pts": -8.86,
    "total_mae_pts": 11.71,
    "note": "145회차 12/7 오전 NBA 6건 채점(0W-6L, CLV+ 2/6). 관망 판정 6/6 적중 — DEN -13.5는 13점차로 0.5점 미달(룰10 큰 마핸 금지 재확인). 누적 n=33 Brier 0.2497, CLV+ 54.2%, 총득점 편향 -8.86pt(n=7)로 자동 보정은 표본 미달 보류."
+  },
+  {
+   "date": "2026-12-08",
+   "model_version": "v1.6",
+   "settled": 47,
+   "brier_score": 0.2415,
+   "accuracy_index": 51.7,
+   "clv_positive_rate": 0.471,
+   "total_bias_pts": -11.22,
+   "total_mae_pts": 13.44,
+   "note": "145회차 12/8 채점 13건(페이퍼 12 + 7938 다리) 반영 — 누적 47건 Brier 0.2415(0.2497에서 개선)·Accuracy 51.7·CLV+ 47.1%(16/34). 총득점 표본 9건(KBL 146·NBA 209 포함)으로 자동 보정 기준 10건 미달 → v1.6 유지(편향 -11.22pt, 보정 델타 예상 -1.5pt). 마켓별: 언더오버 8W-6L ROI -1.7% · 승무패 4W-6L -28.8% · 핸디 3W-8L -53.0% · 역배 2W-5L -26.1% · 2폴더 0W-1L."
   }
  ]
 }
