@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-09T08:25:00+09:00",
+  "updated_at": "2026-12-09T08:26:00+09:00",
   "entries": [
     {
       "id": "144-7723",
@@ -1306,17 +1306,19 @@
       "pinnacle_line": "DK 총 217.5 (오버 -110/언더 -110) — 베트맨 2.0점 높음",
       "fair_prob": 0.543,
       "ev": -6.05,
-      "tier": "Pass",
+      "tier": "기준 밖(사용자 직접 지시)",
       "single_eligible": true,
-      "actual_bet": false,
-      "stake": 0,
+      "actual_bet": true,
+      "stake": 15000,
       "kickoff_kst": "2026-12-09T11:30:00+09:00",
       "status": "pending",
       "result": null,
       "actual_score": null,
       "clv_positive": null,
       "total_error": null,
-      "notes": "146회차 08:10 오픈 스캔 페이퍼. 오늘 NBA 최선이지만 2.0점 괴리(≈5.7%p)로 1.73 손익분기 57.8%를 못 넘음(자체 sd 18.5, 공정 54.3%). MEM 제롬·그랜트·파펜Jr·부저 OUT, SAS 코넷·해리스·콴탠스 OUT."
+      "notes": "146회차 08:10 오픈 스캔 페이퍼. 오늘 NBA 최선이지만 2.0점 괴리(≈5.7%p)로 1.73 손익분기 57.8%를 못 넘음(자체 sd 18.5, 공정 54.3%). MEM 제롬·그랜트·파펜Jr·부저 OUT, SAS 코넷·해리스·콴탠스 OUT. | 실전 집행: 혁산님 직접 지시로 08:24:02 한경기(단폴) 15,000원 구매(티켓 FA06-2311-9911-DDB0, 예상적중 25,950원). 결제는 벳머니 5,000원 + 예치금 10,000원 혼합('예치금 5천원도 써' 지시, 벳머니 12/15 소멸분 소진). EV -6.05%로 Tier A(-2.0%) 미달 — 스캔 판정은 Pass, 집행은 지시에 따른 것.",
+      "ticket_no": "FA06-2311-9911-DDB0",
+      "expected_payout": 25950
     },
     {
       "id": "146-7958p",
