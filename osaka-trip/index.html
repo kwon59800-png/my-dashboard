@@ -36,7 +36,6 @@
     margin:0;background:var(--bg);color:var(--ink);
     font-family:"Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
     font-size:14px;line-height:1.5;-webkit-font-smoothing:antialiased;
-    padding-bottom:calc(72px + env(safe-area-inset-bottom));
   }
   .mono{font-family:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-variant-numeric:tabular-nums}
   .serif{font-family:"Hiragino Mincho ProN","Yu Mincho","Noto Serif KR","Apple SD Gothic Neo",serif}
@@ -82,11 +81,21 @@
   .pf .role{font-size:9px;color:var(--dim2);font-weight:500}
 
   /* ================= NAV ================= */
+  /* v44 · 하단 독(dock) — iOS 26 Safari/PWA 는 position:fixed;bottom:0 요소를
+     스크롤 몇 번 뒤 화면 중간에 붙여 그린다(WebKit 312149·315992: CSSOM 좌표는
+     맞는데 페인트만 어긋나 JS 보정도 통하지 않음). 그래서 fixed 대신
+     '문서 전체 높이 독 + 하단 sticky' 로 고정한다. sticky 는 일반 레이아웃
+     파이프라인으로 계산돼 앵커가 어긋나지 않는다. */
+  #dock{
+    position:absolute;inset:0;z-index:40;min-height:100vh;min-height:100dvh;
+    display:flex;flex-direction:column;justify-content:flex-end;
+    pointer-events:none;
+  }
+  #dockIn{position:sticky;bottom:0;display:flex;flex-direction:column;gap:10px;pointer-events:none}
   nav{
-    position:fixed;left:0;right:0;bottom:0;z-index:40;
+    position:relative;z-index:40;pointer-events:auto;flex:none;
     display:grid;grid-template-columns:repeat(6,1fr);
-    background:rgba(253,250,243,.94);backdrop-filter:blur(18px) saturate(150%);
-    -webkit-backdrop-filter:blur(18px) saturate(150%);
+    background:rgba(253,250,243,.99);
     border-top:1px solid var(--line);
     padding:6px 4px calc(5px + env(safe-area-inset-bottom));
   }
@@ -96,7 +105,7 @@
   nav button.on .ic{filter:none;transform:translateY(-1px)}
 
   /* ================= SHELL ================= */
-  main{padding:14px 14px 26px}
+  main{padding:14px 14px calc(84px + env(safe-area-inset-bottom))}
   .tab{display:none}
   .tab.on{display:block;animation:fade .2s ease}
   @keyframes fade{from{opacity:.4;transform:translateY(4px)}to{opacity:1;transform:none}}
@@ -392,7 +401,7 @@
   .trstep button{width:27px;height:25px;display:grid;place-items:center;border:0;background:#fff;color:#B23A31;font-size:14px;font-weight:800;line-height:1}
   .trstep button:active{background:#FDECE8}
   .trstep b{min-width:18px;text-align:center;font-size:11px;font-weight:800;color:#B23A31;font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:0}
-  .trcartbar{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 58px);z-index:70;display:none;align-items:center;gap:9px;padding:9px 10px 9px 12px;border-radius:16px;background:rgba(255,253,249,.97);border:1px solid #EADCC6;box-shadow:0 14px 30px -12px rgba(60,40,20,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:trmIn .18s ease}
+  .trcartbar{position:relative;margin:0 10px;z-index:70;display:none;pointer-events:auto;align-items:center;gap:9px;padding:9px 10px 9px 12px;border-radius:16px;background:rgba(255,253,249,.97);border:1px solid #EADCC6;box-shadow:0 14px 30px -12px rgba(60,40,20,.5);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:trmIn .18s ease}
   .trcartbar[hidden]{display:none!important}
   body.tr-mode .trcartbar:not([hidden]){display:flex}
   body.tr-mode.tr-hascart #tab-translate{padding-bottom:66px}
@@ -1400,8 +1409,9 @@ body[data-p="3"] nav button.on .ic{filter:none}
 /* ==========================================================================
    🎨 배경 모션 컨트롤 (우하단 작은 칩 → 팝오버)
    ========================================================================== */
+.mowrap{position:relative;flex:none;align-self:flex-end;margin:0 12px 0 0;z-index:60;pointer-events:auto}
 .mo-btn{
-  position:fixed;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:60;
+  position:relative;z-index:60;
   display:flex;align-items:center;gap:5px;height:36px;padding:0 12px 0 10px;
   border-radius:999px;border:1px solid rgba(255,255,255,.6);
   background:rgba(255,253,249,.96);color:#4A423A;
@@ -1415,7 +1425,7 @@ body[data-p="3"] .mo-btn{background:rgba(28,20,24,.72);border-color:rgba(255,255
 body[data-p="3"] .mo-btn .lb{color:#D8C9B8}
 
 .mo-panel{
-  position:fixed;right:12px;bottom:calc(124px + env(safe-area-inset-bottom));z-index:61;
+  position:absolute;right:0;bottom:calc(100% + 8px);z-index:61;
   width:258px;max-width:calc(100vw - 24px);
   padding:11px 11px 10px;border-radius:17px;display:none;
   background:rgba(253,250,243,.97);border:1px solid rgba(234,227,214,.95);
@@ -1445,6 +1455,14 @@ body[data-p="3"] .mo-btn .lb{color:#D8C9B8}
 .mo-int button.on{background:#FFFDF9;color:var(--coral);box-shadow:0 2px 6px -3px rgba(70,55,38,.5)}
 .mo-foot{margin:8px 2px 0;font-size:8.5px;color:#9A9186;line-height:1.45;letter-spacing:-.01em}
 @media (max-width:360px){.mo-panel{width:244px}}
+/* 데스크톱(≥960px)은 하단 독을 풀고 예전처럼 상단 탭 + 우하단 칩으로 되돌린다 */
+@media (min-width:960px){
+  #dock,#dockIn,.mowrap{display:contents}
+  #dock,#dockIn{min-height:0;pointer-events:auto}
+  .mo-btn{position:fixed;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:60}
+  .mo-panel{position:fixed;right:12px;bottom:calc(124px + env(safe-area-inset-bottom))}
+  .trcartbar{position:fixed;left:10px;right:10px;bottom:calc(env(safe-area-inset-bottom) + 58px);margin:0}
+}
 
 /* ==========================================================================
    ✨ 모션그래픽 v3 — P9 테두리 빛(BorderBeam) · P2 제목 스태거 · D-day 점
@@ -1882,19 +1900,50 @@ h1 .ch{display:inline-block;animation:h1rise .58s cubic-bezier(.34,1.56,.64,1) b
 
   <div id="nextBar" aria-live="polite"></div>
 
-  <div class="trcartbar" id="trCartBar" hidden>
-    <span class="inf"><b id="trCartBtn1">🛒 주문 장바구니</b><em id="trCartBtn2"></em></span>
-    <button type="button" class="go" id="trCartOpen">일본어 주문서 보기 ›</button>
-  </div>
+  <!-- ===== 하단 독 ===== 모바일에서 sticky 로 화면 최하단에 고정 (iOS fixed 앵커 드리프트 회피 · v44) -->
+  <div id="dock">
+   <div id="dockIn">
+    <div class="mowrap">
+      <button class="mo-btn" id="moBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="배경 모션 설정">
+        <span id="moIc">🕐</span><span class="lb" id="moLb">시간</span><span class="dot"></span>
+      </button>
+      <div class="mo-panel" id="moPanel" role="dialog" aria-label="배경 모션 선택">
+        <div class="mhd"><b>🎨 배경 모션</b><span>3장면 · v2</span></div>
+        <div class="mhint" id="moHint">—</div>
+        <div class="mlb">장면</div>
+        <div class="mo-modes" id="moModes">
+          <button type="button" data-mp="1">🏮 도톤보리<em>오후 · 강물</em></button>
+          <button type="button" data-mp="2">🍁 오사카성<em>석양 · 단풍</em></button>
+          <button type="button" data-mp="3">🍢 우라난바<em>밤 · 골목</em></button>
+          <button type="button" data-mp="4">🌇 하루 흐름<em>8초 순환</em></button>
+          <button type="button" data-mp="5">🕐 시간 맞춤<em>지금 시각</em></button>
+          <button type="button" data-mp="off">⏹ 끄기<em>정적 배경</em></button>
+        </div>
+        <div class="mlb">강도</div>
+        <div class="mo-int" id="moInt">
+          <button type="button" data-mi="0">은은함</button>
+          <button type="button" data-mi="1">보통</button>
+          <button type="button" data-mi="2">화려함</button>
+        </div>
+        <p class="mo-foot">06–16시 도톤보리 · 16–18시 오사카성 · 18–06시 우라난바</p>
+      </div>
+    </div>
 
-  <nav id="nav">
-    <button data-tab="plan" class="on"><span class="ic">📅</span>일정</button>
-    <button data-tab="map"><span class="ic">🗺️</span>지도</button>
-    <button data-tab="food"><span class="ic">🥃</span>맛집·위스키</button>
-    <button data-tab="budget"><span class="ic">💰</span>경비</button>
-    <button data-tab="prep"><span class="ic">🎒</span>준비</button>
-    <button data-tab="translate"><span class="ic">📸</span>번역</button>
-  </nav>
+    <div class="trcartbar" id="trCartBar" hidden>
+      <span class="inf"><b id="trCartBtn1">🛒 주문 장바구니</b><em id="trCartBtn2"></em></span>
+      <button type="button" class="go" id="trCartOpen">일본어 주문서 보기 ›</button>
+    </div>
+
+    <nav id="nav">
+      <button data-tab="plan" class="on"><span class="ic">📅</span>일정</button>
+      <button data-tab="map"><span class="ic">🗺️</span>지도</button>
+      <button data-tab="food"><span class="ic">🥃</span>맛집·위스키</button>
+      <button data-tab="budget"><span class="ic">💰</span>경비</button>
+      <button data-tab="prep"><span class="ic">🎒</span>준비</button>
+      <button data-tab="translate"><span class="ic">📸</span>번역</button>
+    </nav>
+   </div>
+  </div>
 
   <div class="shell">
     <main>
@@ -2020,31 +2069,6 @@ h1 .ch{display:inline-block;animation:h1rise .58s cubic-bezier(.34,1.56,.64,1) b
 
   <div id="toast"></div>
 
-  <!-- ===== 🎨 배경 모션 컨트롤 ===== -->
-  <button class="mo-btn" id="moBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-label="배경 모션 설정">
-    <span id="moIc">🕐</span><span class="lb" id="moLb">시간</span><span class="dot"></span>
-  </button>
-  <div class="mo-panel" id="moPanel" role="dialog" aria-label="배경 모션 선택">
-    <div class="mhd"><b>🎨 배경 모션</b><span>3장면 · v2</span></div>
-    <div class="mhint" id="moHint">—</div>
-    <div class="mlb">장면</div>
-    <div class="mo-modes" id="moModes">
-      <button type="button" data-mp="1">🏮 도톤보리<em>오후 · 강물</em></button>
-      <button type="button" data-mp="2">🍁 오사카성<em>석양 · 단풍</em></button>
-      <button type="button" data-mp="3">🍢 우라난바<em>밤 · 골목</em></button>
-      <button type="button" data-mp="4">🌇 하루 흐름<em>8초 순환</em></button>
-      <button type="button" data-mp="5">🕐 시간 맞춤<em>지금 시각</em></button>
-      <button type="button" data-mp="off">⏹ 끄기<em>정적 배경</em></button>
-    </div>
-    <div class="mlb">강도</div>
-    <div class="mo-int" id="moInt">
-      <button type="button" data-mi="0">은은함</button>
-      <button type="button" data-mi="1">보통</button>
-      <button type="button" data-mi="2">화려함</button>
-    </div>
-    <p class="mo-foot">06–16시 도톤보리 · 16–18시 오사카성 · 18–06시 우라난바</p>
-  </div>
-  
 
   <!-- place detail sheet -->
   <div class="jpmodal" id="jpModal" role="dialog" aria-modal="true" aria-label="직원에게 보여주기">
@@ -2213,7 +2237,7 @@ h1 .ch{display:inline-block;animation:h1rise .58s cubic-bezier(.34,1.56,.64,1) b
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <!-- 데이터 파일은 메인 스크립트보다 먼저 동기 로드 (UI/로직은 이 파일에만) -->
 <script src="./qr-data.js?v=24"></script>
-<script src="./data.js?v=43"></script>
+<script src="./data.js?v=44"></script>
 <script>
 /* ============================================================
    오사카 2박 3일 · 2026-12-08 ~ 12-10
@@ -4673,7 +4697,7 @@ function renderPrep(){
 
     '<div class="sec"><h2>📝 ' + esc(mm.name) + ' 개인 메모</h2><span>자동 저장</span></div>' +
     '<textarea class="inp" id="memo" placeholder="쇼핑 리스트, 사온 것, 정산할 것…">' + esc(m.memo || '') + '</textarea>' +
-    '<p class="footnote">정보 기준 2026-12-05 · <b>앱 v43</b>(2026-12-09 09:15 갱신) — 버전 숫자가 v43이 아니면 <b>탭을 아래로 당겨 새로고침</b>하면 바로 갱신됩니다. 홈 화면에 추가하면 앱처럼 열려요 — Safari 공유 → <b>홈 화면에 추가</b>. 저장 데이터는 이 기기 브라우저에만 남습니다. 같은 링크를 4명이 각자 열면 체크리스트·메모·면세 계산기는 각자 폰에 따로 저장돼요.</p>';
+    '<p class="footnote">정보 기준 2026-12-05 · <b>앱 v44</b>(2026-12-09 12:05 갱신) — 버전 숫자가 v44가 아니면 <b>탭을 아래로 당겨 새로고침</b>하면 바로 갱신됩니다. 홈 화면에 추가하면 앱처럼 열려요 — Safari 공유 → <b>홈 화면에 추가</b>. 저장 데이터는 이 기기 브라우저에만 남습니다. 같은 링크를 4명이 각자 열면 체크리스트·메모·면세 계산기는 각자 폰에 따로 저장돼요.</p>';
 
   $('#prepbody').innerHTML = html;
 
@@ -5209,7 +5233,7 @@ if('serviceWorker' in navigator){
       swReloaded = true;
       location.reload();
     });
-    navigator.serviceWorker.register('./sw.js?v=43').then(function(reg){
+    navigator.serviceWorker.register('./sw.js?v=44').then(function(reg){
       var kick = function(){ try{ reg.update(); }catch(e){} };
       kick();
       setTimeout(kick, 3000);
