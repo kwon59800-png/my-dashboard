@@ -163,8 +163,17 @@
     transition:transform .12s;
   }
   .pin:active{transform:scale(.9)}
-  /* 지도 좌표가 없는 일정(집 출발·공항 이동 등) — 누를 수 없는 자리 표시 */
-  .pin.nomap{background:transparent;color:var(--dim2);border:1.5px dashed var(--line2);box-shadow:none;font-size:10px;cursor:default}
+  /* 지도 좌표가 없는 일정(부산 전야·공항 이동 등) — 지도 핀은 없지만 일정 레일의
+     자리는 비우지 않습니다. 같은 크기의 원을 당일 색으로 또렷하게 그리고 가운데 점으로
+     '지도에 찍히지 않는 일정'임을 알립니다(누를 수는 없음). */
+  .pin.nomap{
+    background:#fff;background:color-mix(in srgb,var(--dc) 18%,#fff);
+    border:1.5px solid var(--dc);                                 /* color-mix 미지원 브라우저 폴백 */
+    border-color:color-mix(in srgb,var(--dc) 62%,#fff);
+    color:transparent;font-size:0;cursor:default;
+    box-shadow:0 0 0 3px #fff,0 3px 8px rgba(70,55,38,.16);
+  }
+  .pin.nomap:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--dc)}
   .pin.nomap:active{transform:none}
   .card2{
     background:var(--paper);border:1px solid var(--line);border-radius:14px;
@@ -215,6 +224,45 @@
   .showbox.big .sbrow{font-size:11.5px}
   .showbox.big .sbrow span{font-size:10.5px}
   .showbox.big .sbhead span{font-size:11px}
+
+  /* ================= 요도바시 매장 수령 (맥미니 픽업 QR) ================= */
+  .pickupbox{margin-top:9px;border:1.5px solid #8A6A22;border-radius:13px;
+    background:linear-gradient(180deg,#FFFDF6,#FBF6E8);padding:9px 10px 8px;box-shadow:0 1px 0 rgba(138,106,34,.06)}
+  .pickupbox .pbhead{display:flex;align-items:baseline;justify-content:space-between;gap:6px;
+    border-bottom:1px dashed #E6D9B8;padding-bottom:5px}
+  .pickupbox .pbhead span{font-size:9.5px;font-weight:800;color:#7A5D18;letter-spacing:-.01em}
+  .pickupbox .pbhead em{font-style:normal;font-size:8.5px;color:#A59363;letter-spacing:-.01em;white-space:nowrap}
+  .pickupbox .pbtop{display:flex;gap:9px;margin-top:7px;align-items:center}
+  .pickupbox .pbqr{width:84px;height:84px;flex:none;background:#fff;border:1px solid #E6D9B8;border-radius:10px;padding:4px;cursor:pointer}
+  .pickupbox .pbqr img{width:100%;height:100%;display:block;image-rendering:pixelated}
+  .pickupbox .pbno{flex:1;min-width:0}
+  .pickupbox .pbno .lb{display:block;font-size:8.5px;font-weight:800;color:#A59363;letter-spacing:-.01em}
+  .pickupbox .pbno b{display:block;font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:14.5px;font-weight:700;
+    letter-spacing:.02em;color:#3A2E10;line-height:1.2;font-variant-numeric:tabular-nums;word-break:break-all}
+  .pickupbox .pbno b + .lb{margin-top:5px}
+  .pickupbox .pbrow{display:flex;gap:7px;font-size:10px;margin-top:4px;line-height:1.4}
+  .pickupbox .pbrow span{flex:0 0 62px;color:#A59363;font-weight:700;font-size:9.5px}
+  .pickupbox .pbrow b{color:#1D1915;font-weight:700;letter-spacing:-.01em;word-break:keep-all}
+  .pickupbox .pbrow b.warn{color:#B23A31}
+  .pickupbox .pbfoot{margin-top:7px;padding-top:5px;border-top:1px dashed #E6D9B8;font-size:9px;color:#6E665C;font-weight:600}
+  .pickupbox .pbblk + .pbblk{margin-top:7px;padding-top:7px;border-top:1px dashed #E6D9B8}
+  .pickupbox .pbwho{display:flex;align-items:center;gap:5px;margin-top:6px;font-size:9.5px;font-weight:800;color:#7A5D18;letter-spacing:-.01em}
+  .pickupbox .pbwho i{width:7px;height:7px;border-radius:50%;display:inline-block;flex:none}
+  .pickupbox .pbwho em{font-style:normal;margin-left:auto;font-size:8.5px;font-weight:700;color:#A59363}
+  .pickupbox .pbnone{width:84px;flex:none;align-self:stretch;display:flex;align-items:center;justify-content:center;text-align:center;
+    border:1px dashed #E6D9B8;border-radius:10px;background:#FFFDF6;padding:4px;font-size:8.5px;font-weight:700;color:#A59363;line-height:1.35}
+  .pickupbox.big .pbnone{width:108px;font-size:9.5px}
+  .pickupbox .pbno b.pend{font-family:inherit;font-size:11.5px;letter-spacing:-.02em;color:#B23A31}
+  .pickupbox.big .pbno b.pend{font-size:14px}
+  .pickupbox.big .pbqr{width:108px;height:108px}
+  .pickupbox.big .pbno b{font-size:18px}
+  .pickupbox.big .pbrow{font-size:11.5px}
+  .pickupbox.big .pbrow span{font-size:10.5px}
+  .pacts{display:flex;gap:5px;margin-top:8px;flex-wrap:wrap}
+  .pacts .btn{flex:1;justify-content:center;text-align:center;font-size:11px;padding:8px 6px;border-radius:10px;white-space:nowrap}
+  .ypick{margin:9px 0 0;padding:8px 10px;border-radius:11px;background:#FCF6E8;border:1px solid #EADCBE;font-size:9.5px;line-height:1.55;color:var(--dim)}
+  .ypick b{color:#8A6A16;font-weight:750}
+  .ypick .jn{font-family:"IBM Plex Mono",monospace;letter-spacing:.01em;color:#6B5313;word-break:break-all}
 
   /* ================= WEATHER ================= */
   .wx{background:linear-gradient(158deg,#F2F8FC 0%,#FFFFFF 72%);border:1px solid #D9E5EF;border-radius:16px;
@@ -269,6 +317,7 @@
   .btn:active{transform:scale(.97)}
   .btn.pri{color:#fff;background:var(--coral);border-color:var(--coral)}
   .btn.ghost{background:transparent}
+  .btn.promo,.btn.coupon{color:#7A4A05;background:#FDEFD6;border-color:#E6C892;font-weight:750}
 
   /* ================= 📸 사진 번역 ================= */
   .trhead{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:13px 13px 12px;box-shadow:var(--sh)}
@@ -596,7 +645,7 @@
   .bhero .big small{font-size:13px;font-weight:650;color:var(--dim);margin-left:3px}
   .bhero .bsub{font-size:10.5px;color:var(--dim);margin-top:3px}
   .bhero .bsub b{font-weight:700;color:var(--ink)}
-  /* 현지 지출(환전·트래블월렛) 블록 */
+  /* 현지 지출(엔화 현금) 블록 */
   .bhero .lbox{margin-top:9px;border:1px solid #BFD8D4;background:linear-gradient(150deg,#EAF6F4 0%,#F4FBFA 100%);border-radius:13px;padding:9px 11px}
   .bhero .lhead{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
   .bhero .lhead b{font-size:10.5px;font-weight:750;color:#1F5E55;letter-spacing:-.01em}
@@ -832,6 +881,7 @@
   .sact button{border:1px solid var(--line2);background:var(--card);color:var(--ink);font-weight:650}
   .sact button.pri{background:var(--coral);border-color:var(--coral);color:#fff}
   .sact a.lnk{flex:1 1 100%;justify-content:center;padding:10px 8px;font-size:12px;border-radius:11px;color:#A96A1B;background:#FBF0DE;border-color:#EBD9BC;font-weight:700}
+  .sact a.lnk.promo,.sact a.lnk.coupon{color:#7A4A05;background:#FDEFD6;border-color:#E6C892;font-weight:800}
   .btn.lnk{color:#A96A1B;background:#FBF0DE;border-color:#EBD9BC}
   .mmemo{width:100%;margin-top:10px;border:1px solid var(--line2);background:#FCF8F0;border-radius:11px;padding:10px;font-family:inherit;font-size:12px;line-height:1.55;min-height:64px;resize:vertical;color:var(--ink)}
   .mmemo:focus{outline:none;border-color:var(--coral);background:#fff}
@@ -2066,6 +2116,7 @@ h1 .ch{display:inline-block;animation:h1rise .58s cubic-bezier(.34,1.56,.64,1) b
       <div class="srow" id="spNoteRow"><span class="k">메모</span><span class="v" id="spNote">—</span></div>
       <div class="srow" id="spBadgeRow" style="display:none"><span class="k">확인</span><span class="v" id="spBadge">—</span></div>
       <div id="spShowBox"></div>
+      <div id="spPickupBox"></div>
       <div id="spTrackBox"></div>
       <div class="mnbox" id="spMenuBox" style="display:none;margin:8px 0 0">
         <div class="mnhead"><span>추천 메뉴 · 실측 가격</span></div>
@@ -2078,6 +2129,8 @@ h1 .ch{display:inline-block;animation:h1rise .58s cubic-bezier(.34,1.56,.64,1) b
         <span class="cap"><span id="spPhotoCap"></span><em>사진 크게 보기</em></span>
       </button>
       <div class="sact">
+        <a class="btn lnk coupon" id="spCoupon" target="_blank" rel="noopener" style="display:none">🎟️ 빅카메라 주류 3% 쿠폰</a>
+        <a class="btn lnk promo" id="spPromo" target="_blank" rel="noopener" style="display:none">💳 현대카드 5% 할인 바로가기</a>
         <a class="btn lnk" id="spLink" target="_blank" rel="noopener">🔗 후기·예약</a>
         <button class="pri" id="spMap">🗺️ 길찾기</button>
         <button id="spCopy">📋 주소 복사</button>
@@ -2159,8 +2212,8 @@ h1 .ch{display:inline-block;animation:h1rise .58s cubic-bezier(.34,1.56,.64,1) b
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <!-- 데이터 파일은 메인 스크립트보다 먼저 동기 로드 (UI/로직은 이 파일에만) -->
-<script src="./qr-data.js?v=18"></script>
-<script src="./data.js?v=20"></script>
+<script src="./qr-data.js?v=24"></script>
+<script src="./data.js?v=43"></script>
 <script>
 /* ============================================================
    오사카 2박 3일 · 2026-12-08 ~ 12-10
@@ -2494,7 +2547,11 @@ function num(n){ return (Math.round(n||0)).toLocaleString('ko-KR'); }
 function yen(n){ return '¥' + num(n); }
 function won(n){ return num(n) + '원'; }
 function krwOf(item){ return item.cur === 'JPY' ? item.amt * state.rate / 100 : item.amt; }
-function gmap(q){ return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q || ''); }
+function gmap(q){
+  /* v42: 목적지가 숙소 카드처럼 차량 네비 목적지가 따로 있는 경우 s.nav(좌표)를 우선한다 */
+  if(q && typeof q === 'object') q = q.nav || q.q || q.title;
+  return 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(q || '');
+}
 function fm(mins){
   if(!mins) return '0분';
   var h = Math.floor(mins/60), m = mins%60;
@@ -2604,10 +2661,19 @@ function qrHas(pid, slot){ return !!qrData(pid, slot); }
 function qrHasAny(pid){ return qrHas(pid,'vjw') || qrHas(pid,'joypass') || qrHas(pid,'flight_bx617') || qrHas(pid,'flight_bx608'); }
 function qrKB(url){ return Math.max(1, Math.round((url.length - url.indexOf(',') - 1) * 3 / 4 / 1024)); }
 function qrSlotKey(){ return 'flight_' + qrFlight; }
-function qrFlightName(){ return qrFlight === 'bx617' ? 'BX617 · 김해→간사이 12/8' : 'BX608 · 간사이→김해 12/10'; }
+/* 탑승권 좌석 — 모바일 탑승권(BCBP)에서 확인한 값. 없는 사람은 라벨에 좌석을 붙이지 않는다 */
+var BP_SEAT = { hyeoksan:{ bx617:'51A' }, hyerang:{ bx617:'51B' }, sangwoo:{ bx617:'51C' }, jieun:{ bx617:'51D' } };
+function bpSeat(pid){ var s = BP_SEAT[pid]; return (s && s[qrFlight]) || ''; }
+function qrFlightName(pid){
+  var p = pid || state.profile;
+  var base = qrFlight === 'bx617' ? 'BX617 · 김해→간사이 12/8' : 'BX608 · 간사이→김해 12/10';
+  var seat = bpSeat(p);
+  return base + (seat ? ' · 좌석 ' + seat : '');
+}
 function qrSlotLabel(slot){
   if(slot === 'vjw') return '입국심사·세관 QR';
   if(slot === 'joypass') return '간사이 조이 패스 QR';
+  if(slot === 'yodobashi') return '요도바시 매장 수령 QR · 맥미니 M6';
   return '탑승권 QR · ' + (slot.indexOf('bx608') >= 0 ? 'BX608' : 'BX617');
 }
 
@@ -2746,14 +2812,49 @@ function joypassSlotHtml(pid){
   var extra = '<div class="jpass">' +
     '<b>티켓 <span class="jn">' + esc(jp.no || '') + '</span></b> · KKday #' + esc(jp.order || '') + '<br>' +
     '유효 <span class="jn">' + JOYPASS_VALID + '</span> · 첫 스캔 후 7일<br>' +
-    '시설 입구에서 이 QR을 보여주고 <b>1회 차감</b> — 같은 시설은 두 번 못 들어가요. 3개 시설까지 쓸 수 있어요.' +
+    '시설 입구에서 이 QR을 보여주고 <b>1회 차감</b> — 같은 시설은 두 번 못 들어가요. 3개 시설까지 쓸 수 있어요.<br>' +
+    '빅카메라 난바는 <b>1F 종합안내 카운터</b>에서 <b>¥1,000 상품권</b>으로 교환(여권 원본·1인 1매) — 주류에도 쓸 수 있어요.' +
   '</div>';
   return qrSlotHtml(pid, 'joypass', '🎟️', '간사이 조이 패스 (3개 시설)', 'Have Fun in Kansai · Ticket ' + (jp.no || ''), extra);
 }
 
+/* 요도바시 슬롯 — 프로필별(권혁산·이상우) 주문·수령번호·보관기한·수령장소·원문 링크 */
+function pickupOf(pid){
+  return (typeof PICKUP !== 'undefined' && PICKUP[pid]) ? PICKUP[pid] : null;
+}
+function yodobashiSlotHtml(pid){
+  var p = pickupOf(pid);
+  if(!p) return '';
+  var extra = '<div class="ypick">' +
+    '注文 <b class="jn">' + esc(p.order) + '</b>' +
+    (p.no ? ' · 受取 <b class="jn">' + esc(p.no) + '</b>' : ' · 受取 <b class="jn">안내 메일 대기</b>') + '<br>' +
+    esc(p.item) + ' · <b>' + esc(p.price) + '</b><br>' +
+    (p.keep ? '受取期限 <b class="jn">' + esc(p.keep) + '</b>' : '受取期限 <b class="jn">안내 메일에서 확정</b>') + ' · ' + esc(p.place) + '<br>' +
+    (p.pending ? esc(p.pending) + '<br>' : '') +
+    'QR은 <b>1회용</b>이에요. 직원이 스캔하고, 여권(본인확인)을 보여 달라거나 「受け取りのお願いメール」 확인을 요청할 수 있어요.' +
+  '</div>' +
+  '<div class="pacts">' +
+    (p.url ? '<a class="btn lnk" target="_blank" rel="noopener" href="' + p.url + '">🔗 원문 QR 페이지</a>' : '') +
+    (p.no ? '<button class="btn" data-copy="' + esc(p.no) + '">📋 受取番号 복사</button>' : '') +
+  '</div>';
+  return qrSlotHtml(pid, 'yodobashi', '🛒', '요도바시 매장 수령 · 맥미니 M6', '注文 ' + p.order + (p.no ? ' · 受取 ' + p.no : ' · 受取番号 대기'), extra);
+}
+
+/* 탑승권 슬롯 부가 안내 — 좌석·탑승구·탑승 마감(BX617: 탑승구 8 · 16:05 탑승 시작 · 16:30 출발) */
+function flightExtra(pid){
+  var seat = bpSeat(pid);
+  if(!seat) return '';
+  var b617 = qrFlight === 'bx617';
+  return '<div class="jpass">' +
+    '<b>좌석 <span class="jn">' + esc(seat) + '</span></b> · 에어부산 ' + (b617 ? 'BX617' : 'BX608') +
+      (b617 ? ' · 탑승구 <span class="jn">8</span>' : '') + '<br>' +
+    (b617 ? '16:05 탑승 시작 · <b>16:20 탑승 마감</b>(출발 10분 전) · 탑승구는 바뀔 수 있어 공항 안내를 한 번 더 확인해요.<br>' : '') +
+    '게이트에서 이 QR을 그대로 스캐너에 비춰 주세요. 화면 밝기를 올리고 미리 띄워 두면 오프라인에서도 열려요.' +
+  '</div>';
+}
 function renderQR(){
   var pid = state.profile, m = member(pid) || MEMBERS[0];
-  var total = (qrHas(pid,'vjw')?1:0) + (qrHas(pid,'joypass')?1:0) + (qrHas(pid,'flight_bx617')?1:0) + (qrHas(pid,'flight_bx608')?1:0) + (yamatoHas(pid)?1:0);
+  var total = (qrHas(pid,'vjw')?1:0) + (qrHas(pid,'joypass')?1:0) + (qrHas(pid,'flight_bx617')?1:0) + (qrHas(pid,'flight_bx608')?1:0) + (yamatoHas(pid)?1:0) + ((pickupOf(pid) && qrHas(pid,'yodobashi'))?1:0);
   var seg = '<div class="qseg">' +
     '<button class="' + (qrFlight === 'bx617' ? 'on' : '') + '" data-qract="flight" data-f="bx617">✈️ BX617 출국 12/8' + (qrHas(pid,'flight_bx617') ? '<i class="qhas"></i>' : '') + '</button>' +
     '<button class="' + (qrFlight === 'bx608' ? 'on' : '') + '" data-qract="flight" data-f="bx608">✈️ BX608 귀국 12/10' + (qrHas(pid,'flight_bx608') ? '<i class="qhas"></i>' : '') + '</button>' +
@@ -2767,9 +2868,10 @@ function renderQR(){
     '</div>' +
     qrSlotHtml(pid, 'vjw', '🛂', '일본 입국심사·세관', 'VISIT JAPAN WEB · 입국·세관', '') +
     joypassSlotHtml(pid) +
-    qrSlotHtml(pid, qrSlotKey(), '✈️', '항공 모바일 탑승권', qrFlightName(), seg) +
+    (pickupOf(pid) ? yodobashiSlotHtml(pid) : '') +
+    qrSlotHtml(pid, qrSlotKey(), '✈️', '항공 모바일 탑승권', qrFlightName(pid), flightExtra(pid) + seg) +
     yamatoSlotHtml(pid) +
-    '<p class="qnote"><b>바로 열려요.</b> 입국심사·세관 QR과 간사이 조이 패스 QR은 앱에 미리 담겨 있어 코드 입력 없이 바로 뜹니다. <b>교체</b>로 올린 이미지는 이 브라우저(localStorage)에만 저장되고 다른 사람 폰에서는 보이지 않아요. <b>삭제</b>하면 기본 QR도 숨겨지고, 그 아래 <b>기본 QR 다시 표시</b>로 되돌릴 수 있습니다. (등록 ' + total + '개)</p>' +
+    '<p class="qnote"><b>바로 열려요.</b> 입국심사·세관 QR과 간사이 조이 패스 QR, BX617 탑승권 QR은 앱에 미리 담겨 있어 코드 입력 없이 바로 뜹니다. <b>교체</b>로 올린 이미지는 이 브라우저(localStorage)에만 저장되고 다른 사람 폰에서는 보이지 않아요. <b>삭제</b>하면 기본 QR도 숨겨지고, 그 아래 <b>기본 QR 다시 표시</b>로 되돌릴 수 있습니다. (등록 ' + total + '개)</p>' +
     '<div class="sact"><button class="pri" data-qract="close">닫기</button></div>';
 }
 
@@ -2960,6 +3062,53 @@ function showBoxHTML(s, big){
               : (s.resv ? '<div class="sbfoot">핫페퍼 예약 · 취소 규정: 당일 14시 이후 1인 ¥2,000</div>' : '')) +
   '</div>';
 }
+/* ------------------------------------------------------------
+   🛒 요도바시 매장 수령 (맥미니 M6 2대) — 주문·수령번호·보관기한·QR
+   QR 은 QR_DEFAULT.<프로필>.yodobashi 내장(1회용). 사람별로 자기 QR 만 자기 슬롯에 뜬다.
+   이상우 님 건도 12/06 14:27 「受け取りのお願いメール」 도착 — 受取 3384015987000010 · QR 반영 완료.
+   ------------------------------------------------------------ */
+function pickupQR(pid){
+  var h = (typeof QR_DEFAULT !== 'undefined' && QR_DEFAULT[pid]) ? QR_DEFAULT[pid].yodobashi : null;
+  return (h && h.img) ? h.img : '';
+}
+function pickupPersons(){
+  if(typeof PICKUP === 'undefined') return [];
+  return MEMBERS.filter(function(m){ return !!PICKUP[m.id]; });
+}
+function pickupBlockHtml(p, m, big){
+  var qr = pickupQR(m.id);
+  return '<div class="pbblk">' +
+    '<div class="pbwho"><i style="background:' + m.color + '"></i>' + esc(m.name) + ' 님' +
+      '<em>' + (p.pending ? '受取番号·QR 대기' : '수령 준비 완료') + '</em></div>' +
+    '<div class="pbtop">' +
+      (qr ? '<button class="pbqr" data-qract="open" data-slot="yodobashi" data-pid="' + m.id + '" aria-label="' + esc(m.name) + ' 요도바시 수령 QR 크게 보기"><img src="' + qr + '" alt="' + esc(m.name) + ' 요도바시 매장 수령 QR"></button>'
+          : '<div class="pbnone">' + esc(m.name) + ' 님 QR<br>受取番号와 함께<br>도착 예정</div>') +
+      '<div class="pbno">' +
+        '<span class="lb">注文番号</span><b>' + esc(p.order) + '</b>' +
+        '<span class="lb">受取番号</span><b' + (p.no ? '' : ' class="pend"') + '>' + (p.no ? esc(p.no) : '안내 메일 대기') + '</b>' +
+      '</div>' +
+    '</div>' +
+    '<div class="pbrow"><span>商品</span><b>' + esc(p.item) + ' · ' + esc(p.price) + '</b></div>' +
+    '<div class="pbrow"><span>受取期限</span>' + (p.keep ? '<b class="warn">' + esc(p.keep) + '까지 보관</b>' : '<b>안내 메일에서 확정</b>') + '</div>' +
+    '<div class="pacts">' +
+      '<button class="btn pri" data-qract="open" data-slot="yodobashi" data-pid="' + m.id + '">📲 ' + esc(m.name) + ' QR 크게 보기</button>' +
+      (p.url ? '<a class="btn lnk" target="_blank" rel="noopener" href="' + p.url + '">🔗 원문 QR</a>' : '') +
+      (p.no ? '<button class="btn" data-copy="' + esc(p.no) + '">📋 受取番号 복사</button>' : '') +
+    '</div>' +
+    (p.pending ? '<div class="pbrow"><span>상태</span><b>' + esc(p.pending) + '</b></div>' : '') +
+  '</div>';
+}
+function pickupBoxHTML(s, big){
+  if(!s || !s.pickup || typeof PICKUP === 'undefined') return '';
+  var ps = pickupPersons();
+  if(!ps.length) return '';
+  return '<div class="pickupbox' + (big ? ' big' : '') + '">' +
+    '<div class="pbhead"><span>🛒 요도바시 매장 수령 · 맥미니 M6' + (ps.length > 1 ? ' ×' + ps.length : '') + '</span><em>店舗受取QR</em></div>' +
+    ps.map(function(m){ return pickupBlockHtml(PICKUP[m.id], m, big); }).join('') +
+    '<div class="pbrow"><span>受取場所</span><b>' + esc(PICKUP[ps[0].id].place) + '</b></div>' +
+    '<div class="pbfoot">QR은 <b>1회용</b> — 카운터에서 직원이 스캔해요. 어느 주문이든 주문자명은 KWON HYUKSAN으로 되어 있어 본인확인은 여권(주문자 이름) 기준으로 확인될 수 있어요. 「받으러 오라는 안내 메일」 확인을 요청할 수도 있어요.</div>' +
+  '</div>';
+}
 function resvHTML(s){
   if(!s.resv) return '';
   return '<div class="resv"><span class="rt">🎫 예약 완료</span><b>' + esc(s.resv) + '</b>' +
@@ -3066,7 +3215,7 @@ function wxPaint(data, mode, ts){
     wxCell(WX_DAYS[2], 'kansai', '12/10 목', '간사이공항', data, fb);
   var n = (data && data.osaka && data.osaka[WX_DAYS[1]]) ? data.osaka[WX_DAYS[1]].night : null;
   var night = n ? ('🌙 12/9 밤 오사카 <b>' + n.t + '°</b> · ' + wxLabel(n.code) +
-    (n.pop != null ? ' · 강수 ' + n.pop + '%' : '') + ' — 하루카스 → 진베에 이동 시간대') : '';
+    (n.pop != null ? ' · 강수 ' + n.pop + '%' : '') + ' — 빅카메라 → 진베에 이동 시간대') : '';
   var pops = [], hasPop = false;
   [['osaka',0],['kyoto',1],['kansai',2]].forEach(function(x){
     var v = (data && data[x[0]] && data[x[0]][WX_DAYS[x[1]]]) ? data[x[0]][WX_DAYS[x[1]]] : null;
@@ -3133,9 +3282,9 @@ var OV = [
   { id:'air',  label:'FLIGHT', title:'BX617 → BX608', meta:'12/8 16:30 김해 · 12/10 11:00 간사이', pill:'확정', ok:true, goto:'air' },
   { id:'busan', label:'STAY', title:'토요코인 부산역1 · 부산 전야', meta:'12/7(월) 18:00 체크인 → 12/8(화) 10:00 · 1실 69,000원 현지 결제', pill:'확정', ok:true, goto:'busan' },
   { id:'stay', label:'STAY', title:'Hotel Links Namba', meta:'1인 1실 × 4 · ¥47,976 · 12/7까지 무료취소', pill:'확정', ok:true, goto:'stay' },
-  { id:'car',  label:'CAR', title:'Travel CAR RENT · 프리우스', meta:'12/8 18:30 인수 → 12/10 10:00 반납 · 75,859원', pill:'확정', ok:true, goto:'car' },
+  { id:'car',  label:'CAR', title:'Travel CAR RENT · 프리우스', meta:'12/8 18:30 인수 → 12/10 10:00 반납 · 이즈미사노 영업소(시모카와라야 4-1-15)', pill:'확정', ok:true, goto:'car' },
   { id:'tour', label:'TOUR', title:'산토리 교토 맥주공장', meta:'12/9 13:50–15:20 · 4명 ¥4,000 선결제 · 셔틀', pill:'확정', ok:true, goto:'tour' },
-  { id:'dine', ic:'🍽️', label:'DINING', title:'식당 예약 3곳 + 1일차 2차는 워크인', meta:'12/8 21:15 스시 토후지 · 22:45 스미야키 陽(예약 없음) / 12/9 19:15 야키니쿠 긴 · 21:30 진베에', pill:'3곳 확정', ok:true, goto:'dine' }
+  { id:'dine', ic:'🍽️', label:'DINING', title:'식당 예약 3곳 + 1일차 2차는 워크인', meta:'12/8 21:15 스시 토후지 · 22:45 스미야키 陽(예약 없음) / 12/9 19:15 야키니쿠 긴 · 22:00 진베에(21:30→변경)', pill:'3곳 확정', ok:true, goto:'dine' }
 ];
 function renderOV(){
   $('#ovcards').innerHTML = OV.map(function(o, i){
@@ -3273,7 +3422,7 @@ function itemHTML(s){
   return leg + '<div class="item">' +
     '<div class="rail">' + (s._n != null
         ? '<button class="pin" data-pin="' + s.id + '" aria-label="지도에서 보기">' + s._n + '</button>'
-        : '<span class="pin nomap" aria-hidden="true">·</span>') + '</div>' +
+        : '<span class="pin nomap" aria-hidden="true"></span>') + '</div>' +
     '<div class="card2 ' + (s.badgeType==='warn'?'warn':'') + spotTimeClass(s) + '" data-open="' + s.id + '">' +
       '<div class="ctop"><span class="time">' + s.t + '</span>' + (isNowSpot(s) ? '<span class="nowdot" aria-label="지금 일정"></span>' : '') + '<span class="chip ' + s.kind + '">' + esc(s.tag) + '</span>' +
         (s.cuisine ? '<span class="cuis">' + esc(s.cuisine) + '</span>' : '') +
@@ -3282,12 +3431,15 @@ function itemHTML(s){
       (s.sub ? '<div class="sub">' + esc(s.sub) + '</div>' : '') +
       (s.badge ? '<div class="badge ' + (s.badgeType||'info') + '">' + (s.badgeType==='warn'?'⚠️ ':s.badgeType==='ok'?'✓ ':'ℹ️ ') + esc(s.badge) + '</div>' : '') +
       showBoxHTML(s) +
+      pickupBoxHTML(s) +
       trackBoxHTML(s) +
       (s.note ? '<p class="note">' + esc(s.note) + '</p>' : '') +
       menuHTML(s) +
       spotPhotoHTML(s) +
       '<div class="acts">' +
-        (s.q ? '<a class="btn" target="_blank" rel="noopener" href="' + gmap(s.q) + '">🗺️ 길찾기</a>' : '') +
+        (s.q ? '<a class="btn" target="_blank" rel="noopener" href="' + gmap(s) + '">🗺️ 길찾기</a>' : '') +
+        (s.coupon ? '<a class="btn coupon" target="_blank" rel="noopener" href="' + s.coupon.u + '" title="' + esc(s.coupon.t) + '">🎟️ 빅카메라 주류 3% 쿠폰</a>' : '') +
+        (s.promo ? '<a class="btn promo" target="_blank" rel="noopener" href="' + s.promo.u + '" title="' + esc(s.promo.t) + '">💳 현대카드 5% 할인 바로가기</a>' : '') +
         (s.link ? '<a class="btn lnk" target="_blank" rel="noopener" href="' + s.link.u + '" title="' + esc(s.link.t) + '에서 후기·예약 보기">🔗 후기·예약</a>' : '') +
         (s.jp ? '<button class="btn" data-copy="' + esc(s.jp) + '">📋 주소</button>' : '') +
         (JP_SHOW[s.id] ? '<button class="btn" data-jp="' + s.id + '">🇯🇵 보여주기</button>' : '') +
@@ -3487,7 +3639,7 @@ function drawMap(key, extraId){
     var mk = L.marker([s.lat, s.lng], { icon:icon }).addTo(M.group);
     mk.bindPopup('<b>' + esc(s.title) + '</b><br><span class="pm">' + esc(s.t || '') + (s.day ? ' · DAY ' + s.day : '') + '</span><br>' +
       (s.id && String(s.id).indexOf('shop') !== 0 ? '<a href="#" data-open="' + s.id + '">장소 상세 보기 →</a>' : '') +
-      '<a href="' + gmap(s.q || s.title) + '" target="_blank" rel="noopener" style="margin-left:8px">길찾기 →</a>');
+      '<a href="' + gmap(s) + '" target="_blank" rel="noopener" style="margin-left:8px">길찾기 →</a>');
     M.markers[s.id] = mk;
     pts.push([s.lat, s.lng]);
   });
@@ -3530,7 +3682,7 @@ function renderMapList(){
     var sub = s.day === 0 ? '리쿼샵' : ('DAY ' + s.day + ' · ' + s.t);
     return '<div class="spotrow" data-focus="' + s.id + '"><span class="num" style="--c:' + c + '">' + (s._n || (idx + 1)) + '</span>' +
       '<div><div class="nm">' + esc(s.title) + '</div><div class="tm">' + esc(sub) + '</div></div>' +
-      (s.q ? '<a class="go" target="_blank" rel="noopener" href="' + gmap(s.q) + '">길찾기</a>' : '') + '</div>';
+      (s.q ? '<a class="go" target="_blank" rel="noopener" href="' + gmap(s) + '">길찾기</a>' : '') + '</div>';
   }).join('');
 }
 
@@ -3576,7 +3728,8 @@ function openSpot(id){
   if(!s) return;
   curSpot = s;
   var m = me();
-  $('#spPin').textContent = s._n || '·';
+  $('#spPin').textContent = s._n != null ? s._n : '';
+  $('#spPin').classList.toggle('nomap', s._n == null);   /* 지도 핀 없는 일정도 레일과 같은 원으로 */
   $('#spPin').style.setProperty('--dc', DAY[s.day].color);
   $('#spDay').textContent = 'DAY ' + s.day + ' · ' + DAY[s.day].date + ' · ' + s.t + ' · ' + s.tag;
   $('#spTitle').textContent = s.title;
@@ -3592,6 +3745,7 @@ function openSpot(id){
     $('#spBadgeRow').style.display = 'none';
   }
   $('#spShowBox').innerHTML = showBoxHTML(s, true);
+  $('#spPickupBox').innerHTML = pickupBoxHTML(s, true);
   $('#spTrackBox').innerHTML = trackBoxHTML(s);
   var smb = $('#spMenuBox');
   if(s.menu && s.menu.length){
@@ -3604,7 +3758,7 @@ function openSpot(id){
   }
   $('#spMemo').value = (m.spotNotes && m.spotNotes[s.id]) || '';
   renderSpotPhoto();
-  $('#spMap').onclick = function(){ window.open(gmap(s.q || s.title), '_blank', 'noopener'); };
+  $('#spMap').onclick = function(){ window.open(gmap(s), '_blank', 'noopener'); };
   $('#spCopy').onclick = function(){ if(s.jp) copyText(s.jp); };
   var jpD = JP_SHOW[s.id];
   var jb = $('#spJpShow');
@@ -3617,6 +3771,12 @@ function openSpot(id){
   var lk = $('#spLink');
   if(s.link){ lk.href = s.link.u; lk.title = s.link.t + '에서 후기·예약 보기'; lk.style.display = ''; }
   else { lk.removeAttribute('href'); lk.style.display = 'none'; }
+  var cp = $('#spCoupon');
+  if(s.coupon){ cp.href = s.coupon.u; cp.title = s.coupon.t; cp.style.display = ''; }
+  else { cp.removeAttribute('href'); cp.style.display = 'none'; }
+  var pr = $('#spPromo');
+  if(s.promo){ pr.href = s.promo.u; pr.title = s.promo.t; pr.style.display = ''; }
+  else { pr.removeAttribute('href'); pr.style.display = 'none'; }
   $('#spotSheet').classList.add('on');
 }
 function closeSpot(){ $('#spotSheet').classList.remove('on'); }
@@ -3647,7 +3807,7 @@ function renderFood(){
       menuHTML(s) +
       (s.alt ? '<div class="altline">' + esc(s.alt) + '</div>' : '') +
       '<div class="acts" style="display:flex;gap:5px;margin-top:8px">' +
-        '<a class="btn" target="_blank" rel="noopener" href="' + gmap(s.q) + '">🗺️ 길찾기</a>' +
+        '<a class="btn" target="_blank" rel="noopener" href="' + gmap(s) + '">🗺️ 길찾기</a>' +
         (s.link ? '<a class="btn lnk" target="_blank" rel="noopener" href="' + s.link.u + '" title="' + esc(s.link.t) + '에서 후기·예약 보기">🔗 후기·예약</a>' : '') +
         '<button class="btn" data-copy="' + esc(s.jp) + '">📋 주소 복사</button>' +
       '</div></div>';
@@ -3661,7 +3821,7 @@ function renderFood(){
       '<p class="fdesc">' + esc(s.d) + '</p>' +
       bannerHTML(s.id, s.ph) +
       '<div class="acts" style="display:flex;gap:5px;margin-top:8px">' +
-        '<a class="btn" target="_blank" rel="noopener" href="' + gmap(s.q) + '">🗺️ 길찾기</a>' +
+        '<a class="btn" target="_blank" rel="noopener" href="' + gmap(s) + '">🗺️ 길찾기</a>' +
         '<button class="btn" data-copy="' + esc(s.jp) + '">📋 주소 복사</button></div></div>';
   }).join('');
 
@@ -3871,10 +4031,6 @@ var PLAN_B = {
     { n:'오사카 역사박물관 (大阪歴史博物館)', d:'실내 · 9:30–17:00(입장 16:30까지) · 어른 ¥600 · 12/9(수) 개관 (화요일 휴관) · 오사카성 도보 5분', q:'大阪歴史博物館 大阪市中央区大手前4-1-32' },
     { n:'난바 워크 지하상가 (なんばウォーク)', d:'지하 715m · 230여 개 점포 · 물판 10:00–21:00, 음식점 10:00–22:00 · 난바역 직결', q:'なんばウォーク 大阪市中央区千日前2-1-15' }
   ]},
-  'd2-4b': { why:'비 오면 오르지 말고 초입만 — 16:15 출발은 그대로 (30분 압축 일정)', places:[
-    { n:'겟케이칸 오쿠라 기념관 (月桂冠大倉記念館)', d:'사케 박물관 실내 · 9:30–16:30(접수 16:00까지) · 20세↑ ¥600(시음 3종+기념품) · 캐시리스만 · 중서지마역 도보 5분', q:'月桂冠大倉記念館 京都市伏見区南浜町247' },
-    { n:'교토역 포르타 지하상가 (京都駅前地下街ポルタ)', d:'교토역 직결 지하상가 · 음식점 11:00–22:00 · 물판 10:00~ (점포별 상이) · 비 안 맞고 식사·쇼핑', q:'京都駅前地下街ポルタ 京都市下京区東塩小路町902' }
-  ]},
   'd2-5b': { why:'우천·결항 시 실내로 — 도톤보리 2곳', places:[
     { n:'돈키호테 도톤보리점 (ドン・キホーテ 道頓堀店)', d:'24시간 대형 할인점 · 면세 쇼핑 · 난바역 14번 출구 도보 5분 · 관람차 있는 소에몬초점', q:'ドン・キホーテ 道頓堀店 大阪市中央区宗右衛門町7-13' },
     { n:'신사이바시 스지 상점가 (心斎橋筋商店街)', d:'전 구간 지붕 아케이드(약 580m) · 비 안 맞고 쇼핑 · 점포 10:00–22:00 (점포별 상이) · 도톤보리 직결', q:'心斎橋筋商店街 大阪市中央区心斎橋筋2-2-22' }
@@ -3898,15 +4054,16 @@ function togglePlanB(id, btn){
 
 /* ---- v4: 렌터카 대시보드 (2026-11-27 확인 기준 · 요금은 현지 표지판 우선) ---- */
 var CAR_PARK = [
-  { area:'호텔 링크스 난바 (12/8 밤 · 12/9 아침)', note:'호텔: 大阪市浪速区稲荷1-9-27', opts:[
-    { rank:'1순위', n:'미쓰이 리파크 이나리 1초메 제5 (三井のリパーク 稲荷1丁目第5)', d:'호텔과 같은 동네 · 24시간 · 20분 ¥220 · 입고 후 24시간 최대 ¥1,400(반복) · 39대 · 높이 2m', q:'三井のリパーク 稲荷1丁目第5 大阪市浪速区稲荷1-6-22' },
-    { rank:'2순위', n:'타임즈 이나리 1초메 제2 (タイムズ稲荷1丁目第2)', d:'호텔 바로 옆 동네 · 24시간 · 30분 ¥220(8:00–24:00) · 24시간 최대 ¥1,200 · 6대 · 높이 2.1m', q:'タイムズ稲荷1丁目第2 大阪市浪速区稲荷1-11' }
+  { area:'호텔 링크스 난바 (12/8 밤 · 12/9 밤 · 12/10 아침)', note:'목적지: 호텔 도보 1분 주차장 · 호텔 주소 大阪市浪速区稲荷1-9-27 (전용 주차장 없음)', opts:[
+    { rank:'1순위', n:'パーキングプレイスN゜77 NAMBA (파킹 플레이스 N゜77 난바)', d:'호텔 바로 옆 · 24시간 · 20분 ¥200 · 입고 후 24시간 최대 ¥1,400(1회 적용) · 4대 · 높이 2.0m·폭 1.9m·길이 5.0m·2t · 06-6473-9911 · 34.6650111, 135.4913073 — 네비 목적지는 여기로', q:'34.6650111,135.4913073' },
+    { rank:'2순위', n:'ONE PARK 稲荷 (원파크 이나리 · 만차 시 바로 옆)', d:'稲荷1-8-8 · 23대 · 24시간 · 8:00–24:00 30분 ¥200 / 24:00–8:00 60분 ¥100 · 24시간 최대 ¥1,400(반복) · 34.6650545, 135.4918243', q:'34.6650545,135.4918243' },
+    { rank:'3순위', n:'미쓰이 리파크 이나리 1초메 제5 (三井のリパーク 稲荷1丁目第5)', d:'호텔과 같은 동네 · 24시간 · 20분 ¥220 · 입고 후 24시간 최대 ¥1,400(반복) · 39대 · 높이 2m', q:'三井のリパーク 稲荷1丁目第5 大阪市浪速区稲荷1-6-22' }
   ]},
-  { area:'빅카메라 난바점 (12/9 10:00)', note:'千日前2-10-1 · 쇼핑 겸용', opts:[
+  { area:'빅카메라 난바점 · 日本橋船着場 (12/9 17:36 주차)', note:'千日前2-10-1 · 크루즈 선착장 도보 8분 · 21:20 빅카메라에서 차로 5분', opts:[
     { rank:'1순위', n:'에스칼 난바 주차장 (エスカール難波駐車場)', d:'빅카메라 제휴 · 8:00–24:00 · 30분 ¥400 · ¥3,000↑ 1시간 무료, ¥6,000↑ 2시간 무료(당일 레시트+주차권 제시) · 72대', q:'エスカールなんば駐車場 大阪市中央区千日前2-10-1' },
     { rank:'2순위', n:'타임즈 호텔 로열 클래식 오사카 (タイムズホテルロイヤルクラシック大阪)', d:'7:00–24:00 · 30분 ¥400 · 평일 최대 ¥1,500 / 토·일·축 ¥2,300 · 79대 · 높이 2m · 빅카메라 도보권', q:'タイムズホテルロイヤルクラシック大阪 大阪市中央区難波4-3' }
   ]},
-  { area:'오사카성 공원 (12/9 10:40)', note:'고자부네 승선 전 주차', opts:[
+  { area:'오사카성 공원 (12/9 10:45~11:06 주차)', note:'고자부네 승선 전 주차 — 매표소까지 도보 14분', opts:[
     { rank:'1순위', n:'오사카성 모리노미야 주차장 (大阪城森ノ宮駐車場)', d:'24시간 · 평일 60분 ¥400 / 토·일·축 ¥500 · 22:00–8:00 60분 ¥200 · 최대 요금 없음(12/9 수요일 2시간 ≈ ¥800) · 143대 · 옆에 오사카성공원역 앞 주차장(171대, 같은 요금)도 있음', q:'大阪城森ノ宮駐車場 大阪市中央区大阪城' },
     { rank:'2순위', n:'타임즈 모리노미야역 앞 (タイムズ森ノ宮駅前)', d:'24시간 · 20분 ¥200 · 24시간 최대 ¥1,500 · 18:00–9:00 ¥500 · 15대 · 높이 2.1m · 장시간 주차에 유리', q:'タイムズ森ノ宮駅前 大阪市中央区森ノ宮中央1-2' }
   ]},
@@ -3914,13 +4071,12 @@ var CAR_PARK = [
     { rank:'1순위', n:'산토리 교토공장 방문자 주차장', d:'공장 내 주차장 있음 · 대수 제한 · 공식은 대중교통 권장 · 요금은 공식 미명시(무료라는 2차 정보만 있음) · 시설 9:30–17:00', q:'サントリー 天然水のビール工場 京都 長岡京市調子3-1-1' },
     { rank:'2순위', n:'JR 나가오카쿄역 무료 셔틀버스', d:'역–공장 무료 셔틀 운행 · 운전자는 시음 불가라 시음이 목적이면 셔틀 이용 · 렌터카는 역 주변 코인파킹에 두고 이동', q:'JR長岡京駅 京都府長岡京市' }
   ]},
-  { area:'후시미 이나리 대사 (12/9 15:45)', note:'경내 무료 주차장 있음', opts:[
-    { rank:'1순위', n:'후시미 이나리 대사 경내 주차장 (伏見稲荷大社 境内駐車場)', d:'무료 · 24시간 · 참배자 전용 · 약 200대 · 주말·연휴엔 바로 만차, 혼잡 시 폐쇄될 수 있음', q:'伏見稲荷大社 境内駐車場 京都市伏見区深草藪之内町61' },
-    { rank:'2순위', n:'타임즈 후시미 이나리 대사 앞 (タイムズ伏見稲荷大社前)', d:'신사에서 265m · 24시간 · 평일 20분 ¥330(8:00–18:00) · 평일 주간 최대 ¥1,300 · 25대 · 높이 2.1m', q:'タイムズ伏見稲荷大社前 京都市伏見区深草稲荷御前町80' }
-  ]},
-  { area:'유니클로 교토 · 미나京都 (12/9 16:30)', note:'35분 짧은 정차 — 미나京都 계약 주차장(1시간 무료)이 기본값', opts:[
+  { area:'유니클로 교토 · 미나京都 (12/9 15:50)', note:'35분 쇼핑 — 미나京都 계약 주차장(1시간 무료)이 기본값', opts:[
     { rank:'1순위', n:'오이케 지하주차장 (御池地下駐車場 · 제스트 오이케)', d:'미나京都 계약 주차장 · 750대 · 24시간 · 주간(7:00–22:00) 30분 ¥300 · 주간 최대 ¥1,800 · 높이 2.1m·길이 5.0m · 미나京都 1개 점포 ¥3,000(세금 포함) 이상 구매 시 입고부터 1시간 무료(1회 한정, 7F·8~9F 제외) · 매장까지 도보 약 5분', q:'御池地下駐車場 京都市中京区河原町通三条下ル大黒町' },
-    { rank:'2순위', n:'카와라마치 산조 파킹 (河原町三条パーキング · キョウテク)', d:'미나京都 바로 옆 대쿠로초 · 24시간 · 13대 · 20분 ¥300 · 입고 후 4시간 이내 최대 ¥1,600(반복) · 할인 서비스 없음 · 35분 정차면 약 ¥600 · 도보 1~2분', q:'河原町三条パーキング 京都市中京区大黒町59' }
+    { rank:'2순위', n:'카와라마치 산조 파킹 (河原町三条パーキング · キョウテク)', d:'미나京都 바로 옆 대쿠로초 · 24시간 · 13대 · 20분 ¥300 · 입고 후 4시간 이내 최대 ¥1,600(반복) · 할인 서비스 없음 · 20분 정차면 약 ¥300 · 도보 1~2분', q:'河原町三条パーキング 京都市中京区大黒町59' }
+  ]},
+  { area:'요도바시 우메다 (12/9 09:30)', note:'맥미니 2대 ¥267,600 구매 → 주차 3시간 무료 · 1F 인터넷 주문 수령 카운터', opts:[
+    { rank:'1순위', n:'요도바시카메라 멀티미디어 우메다 전용 주차장 (ヨドバシカメラ マルチメディア梅田)', d:'15분 ¥300 · 평일 당일 최대 ¥2,000(토·일·축 ¥3,000) · 입체 680대(9~12F · 8:00–24:00 · 최종 입고 22:30) + 지하 420대(B2~B4 · 24시간) · ¥5,000↑ 1시간 / ¥10,000↑ 2시간 / ¥50,000↑ 3시간 무료(1F·B1·2F 인포메이션에서 처리 · 골드포인트카드 플러스는 평일 1시간 무료와 중복 불가) · JR오사카·한큐우메다역 지하 직결 · 06-4802-1010', q:'ヨドバシカメラ マルチメディア梅田 大阪市北区大深町1-1' }
   ]}
 ];
 var CAR_GAS = [
@@ -3929,9 +4085,23 @@ var CAR_GAS = [
 ];
 function carSheetHTML(){
   var h = '<div class="car-sec"><h4>🚗 Travel CAR RENT · 도요타 프리우스(또는 동급)</h4>' +
-    '<p class="cs-sub">예약 <b class="mono">1400831131916716</b> · 12/8 18:30 인수 → 12/10 반납(08:30 반납 예정) · 75,859원 사전결제 · 인수 위치·보험은 강혜랑 님 측 확인 중</p></div>';
-  h += '<div class="car-sec"><h4>🅿️ 일정별 주차장 1·2순위</h4>' +
-    '<p class="cs-sub">2026-11-27 확인 기준 — 요금은 예고 없이 바뀌니 현지 표지판 우선으로 봐줘.</p>';
+    '<p class="cs-sub">예약 <b class="mono">1400831131916716</b> · 12/8 18:30 인수 → 12/10 10:00 반납(08:30 예정) · 75,859원 사전결제</p></div>';
+  h += '<div class="car-sec"><h4>📍 반납 장소 — 이즈미사노 시모카와라야 4-1-15</h4>' +
+    '<p class="cs-sub"><b>大阪府泉佐野市下瓦屋4丁目1-15</b> 〒598-0062 · 좌표 34.4211, 135.3304 — <b>인수한 영업소와 같은 곳</b>이에요. 공항 에어로플라자로 가면 안 돼요.<br>공항 1터미널에서 차로 15~20분(셔틀·택시). 반납 뒤 1터미널로 돌아가는 셔틀 시간은 반납 전에 카운터에서 확인.</p>' +
+    '<div class="acts" style="display:flex;gap:5px;flex-wrap:wrap"><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=34.4211,135.3304">🗺️ 반납 장소 지도</a>' +
+    '<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=34.4211,135.3304">🧭 반납 길찾기</a>' +
+    '<button class="btn" data-copy="大阪府泉佐野市下瓦屋4丁目1-15">📋 주소 복사</button></div></div>';
+  /* v42: 숙소 주차 목적지 — 호텔 건물 앞 대신 호텔 도보 1분 주차장으로 네비를 찍는다 */
+  h += '<div class="car-sec"><h4>🅿️ 숙소 주차 목적지 — パーキングプレイスN゜77 NAMBA</h4>' +
+    '<p class="cs-sub">Hotel Links Namba(大阪市浪速区稲荷1-9-27)는 전용 주차장이 없어요. 네비 목적지는 건물 앞이 아니라 <b>호텔 도보 1분</b> 24시간 코인파킹 <b>パーキングプレイスN゜77 NAMBA</b> (稲荷1-10 · 20분 ¥200 · 입고 후 24시간 최대 ¥1,400 · 4대 · 높이 2.0m · 06-6473-9911) <b class="mono">34.6650111, 135.4913073</b>으로 찍으세요. 세우고 나면 호텔 입구까지 도보 1분이에요.<br>4대뿐이라 만차면 바로 옆 <b>ONE PARK 稲荷</b> (稲荷1-8-8 · 23대 · 8:00–24:00 30분 ¥200 / 24:00–8:00 60분 ¥100 · 24시간 최대 ¥1,400 반복) <b class="mono">34.6650545, 135.4918243</b>로 들어가면 돼요.</p>' +
+    '<div class="acts" style="display:flex;gap:5px;flex-wrap:wrap">' +
+    '<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=34.6650111,135.4913073&travelmode=driving">🧭 주차장 길찾기</a>' +
+    '<a class="btn" target="_blank" rel="noopener" href="https://maps.google.com/?cid=18408616837214972643">🗺️ 주차장 정보</a>' +
+    '<a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=34.6650545,135.4918243&travelmode=driving">🧭 만차 시 ONE PARK</a>' +
+    '<button class="btn" data-copy="大阪市浪速区稲荷1-10">📋 주차장 주소</button>' +
+    '<button class="btn" data-copy="大阪市浪速区稲荷1-9-27">📋 호텔 주소</button></div></div>';
+  h += '<div class="car-sec"><h4>🅿️ 일정별 주차장 1~3순위</h4>' +
+    '<p class="cs-sub">2026-12-08 확인 기준 — 요금은 예고 없이 바뀌니 현지 표지판 우선으로 봐줘.</p>';
   CAR_PARK.forEach(function(sec){
     h += '<h4 style="margin:12px 0 2px;font-size:12.5px">📍 ' + esc(sec.area) + '</h4>' +
       '<p class="cs-sub">' + esc(sec.note) + '</p>';
@@ -3942,7 +4112,7 @@ function carSheetHTML(){
   });
   h += '</div>';
   h += '<div class="car-sec"><h4>⛽ 반납 전 주유 — 12/10 아침</h4>' +
-    '<p class="cs-sub">간사이공항 섬 안에는 일반인이 쓸 수 있는 주유소가 없어. 연락교를 건너기 전 <b>린쿠타운에서 만땅 주유</b>하고 돌아가야 해. 레귤러 휘발유 · Full 주유 · <b>영수증 보관</b> 필수.</p>';
+    '<p class="cs-sub">반납지가 공항이 아니라 이즈미사노 영업소라 공항 섬까지 차를 몰고 갈 필요가 없어. 난바에서 오는 길에 <b>린쿠타운에서 만땅 주유</b>하고 영업소로 가면 돼. 레귤러 휘발유 · Full 주유 · <b>영수증 보관</b> 필수.</p>';
   CAR_GAS.forEach(function(g){
     h += '<div class="car-park"><b>' + esc(g.n) + '</b><p>' + esc(g.d) + '</p>' +
       '<div class="acts" style="display:flex;gap:5px"><a class="btn" target="_blank" rel="noopener" href="' + gmap(g.q) + '">🗺️ 구글맵</a></div></div>';
@@ -3991,7 +4161,7 @@ function myTotals(pid){
   });
   return { jpy:jpy, krw:krw, total: jpy * state.rate / 100 + krw };
 }
-/* --- 현지 지출(환전·트래블월렛 필요액) — 사전결제(prepaid) 항목은 뺀다 --- */
+/* --- 현지 지출(엔화 현금 필요액) — 사전결제(prepaid) 항목은 뺀다 --- */
 function isPrepaid(c){ return !!c.prepaid; }
 function localTotals(){
   var jpy = 0, krw = 0;
@@ -4014,7 +4184,7 @@ function myLocal(pid){
 function localBoxHTML(){
   var lt = localTotals(), ml = myLocal(state.profile);
   return '<div class="lbox" id="localBox">' +
-    '<div class="lhead"><b>🇯🇵 현지 지출 (환전·트래블월렛 필요)</b><span class="ltag">사전결제 제외</span></div>' +
+    '<div class="lhead"><b>🇯🇵 현지 지출 (엔화 현금 필요)</b><span class="ltag">사전결제 제외</span></div>' +
     '<div class="lmain"><span class="lyen" id="localYen">¥' + num(Math.round(lt.jpy)) + '</span><span class="lkrw" id="localKrw">' + won(lt.total) + '</span></div>' +
     '<div class="lmine" id="localMine">' + esc(member(state.profile).name) + ' 몫 <b>¥' + num(Math.round(ml.jpy)) + '</b> · <b>' + won(ml.total) + '</b></div>' +
     '<div class="lnote">사전결제·12/3 온라인 결제 제외 · 현지 결제 기준 (위스키·면세 쇼핑 별도)</div>' +
@@ -4224,7 +4394,7 @@ function renderBudget(){
     '<div class="sec"><h2>📊 경비 총괄</h2><span>4인 전체</span></div>' +
     '<div class="btable">' +
       '<div class="btrow"><span>예상 지출 총액</span><b id="tbTotal">' + num(t.total) + '원</b></div>' +
-      '<div class="btrow loc"><span>└ 현지 지출 (환전·트래블월렛)</span><b id="tbLocal">' + num(lt.total) + '원</b></div>' +
+      '<div class="btrow loc"><span>└ 현지 지출 (엔화 현금)</span><b id="tbLocal">' + num(lt.total) + '원</b></div>' +
       '<div class="btrow soft"><span>└ 선결제 (한국에서 결제 완료)</span><b id="tbPre">' + num(t.total - lt.total) + '원</b></div>' +
       '<div class="btrow hi' + (left < 0 ? ' over' : '') + '"><span id="tbLeftLab">' + (left >= 0 ? '예산(한국 약값) 대비 여유' : '예산(한국 약값) 초과') + '</span><b id="tbLeft">' + num(Math.abs(left)) + '원</b></div>' +
     '</div>' +
@@ -4427,7 +4597,7 @@ function renderPrep(){
   var html = '' +
     '<div class="urgent">' +
       '<div class="ut">⚠️ 출발 전 꼭 처리</div>' +
-      '<p><b>렌터카 인수 위치·보험 확인</b> — Travel CAR RENT(트립닷컴) 예약 <b class="mono">1400831131916716</b> · 도요타 프리우스 또는 동급. 12/8 <b class="mono">18:30</b> 인수 → 12/10 <b class="mono">10:00</b> 반납으로 변경 완료(75,859원 사전결제 · 4인 분담 · 12/7 18:30까지 무료취소). 인수 카운터 위치와 보험 조건은 강혜랑 님 측에서 확인 중입니다.</p>' +
+      '<p><b>렌터카 인수·반납 장소</b> — Travel CAR RENT(트립닷컴) 예약 <b class="mono">1400831131916716</b> · 도요타 프리우스 또는 동급. 12/8 <b class="mono">18:30</b> 인수 → 12/10 <b class="mono">10:00</b> 반납(08:30 예정), 둘 다 <b>大阪府泉佐野市下瓦屋4丁目1-15</b> 이즈미사노 영업소예요 — 공항 에어로플라자가 아니에요. 공항 1터미널에서 셔틀·택시 15~20분, 반납 뒤 같은 셔틀로 1터미널 복귀. (75,859원 사전결제 · 4인 분담)</p>' +
       '<div class="acts" style="display:flex;gap:6px;margin-top:9px"><button class="btn" data-copy="1400831131916716">📋 예약번호 복사</button>' +
       '<a class="btn" target="_blank" rel="noopener" href="https://www.trip.com/">트립닷컴 열기</a>' +
       '<button class="btn" data-car>🚗 주차·주유 대시보드</button></div>' +
@@ -4448,7 +4618,7 @@ function renderPrep(){
 
     '<div class="sec" style="margin-top:18px"><h2>📲 내 QR 월렛</h2><span>' + esc(mm.name) + ' · 바로 열기</span></div>' +
     '<div class="qcard">' + qrPrepRows() + '</div>' +
-    '<p class="footnote" style="margin-top:8px">입국심사·세관 QR은 미리 담겨 있어 공항에서 두 번 탭이면 바로 떠요. 탑승권 QR은 <b>＋ QR 이미지 올리기</b>로 <b>' + esc(mm.name) + '</b> 님 기기에만 저장되고 다른 사람 폰에는 보이지 않습니다.</p>' +
+    '<p class="footnote" style="margin-top:8px">입국심사·세관 QR과 조이 패스 QR, BX617 탑승권 QR(혁산·상우·지은)은 앱에 미리 담겨 있어 공항에서 두 번 탭이면 바로 떠요. BX608(귀국) 탑승권 QR은 <b>＋ QR 이미지 올리기</b>로 <b>' + esc(mm.name) + '</b> 님 기기에만 저장되고 다른 사람 폰에는 보이지 않습니다.</p>' +
 
     '<div class="sec"><h2>🗓️ 사전 준비 타임라인</h2><span>11/27 기준</span></div>' +
     '<div class="steps">' + PREP_STEPS.map(function(s){
@@ -4470,7 +4640,7 @@ function renderPrep(){
         b.rows.map(function(r){ return '<div class="row"><span>' + esc(r[0]) + '</span><span>' + esc(r[1]) + '</span></div>'; }).join('') +
         '<div class="acts" style="display:flex;gap:5px;margin-top:8px">' +
           (b.jp ? '<button class="btn" data-copy="' + esc(b.jp) + '">📋 주소 복사</button>' : '') +
-          (b.q ? '<a class="btn" target="_blank" rel="noopener" href="' + gmap(b.q) + '">🗺️ 길찾기</a>' : '') +
+          (b.q ? '<a class="btn" target="_blank" rel="noopener" href="' + gmap(b) + '">🗺️ 길찾기</a>' : '') +
         '</div></div>';
     }).join('') +
 
@@ -4492,9 +4662,9 @@ function renderPrep(){
 
     '<div class="sec"><h2>🏧 간사이공항 T1 ATM · 엔화 인출</h2><span>착륙 후 첫 동선</span></div>' +
     '<div class="fcard" style="border-left:3px solid #C79A00">' +
-      '<p class="fdesc" style="margin-top:0"><b>1층 국제선 도착 로비 — 세븐뱅크(SEVEN BANK) ATM</b><br>24시간 · 한국어 화면 · 기기 수수료 110~220엔</p>' +
-      '<p class="fdesc"><b>2층 (렌터카·철도 연결통로 이동 동선) — 이온은행(AEON) ATM</b><br>24시간 · 트래블월렛 VISA로 기기 수수료 무료 사례 다수</p>' +
-      '<p class="fdesc">· 트래블월렛 <b>실물 카드</b> 지참 + 앱에서 <b>엔화 미리 충전</b> 필수<br>· ATM 통화 선택은 반드시 <b>엔화(JPY)</b> — 원화(KRW) 선택하면 이중환전<br>· 톨비·야마토 착불 <b>¥1,335</b>까지 생각해 <b>1~2만 엔</b> 인출 권장</p>' +
+      '<p class="fdesc" style="margin-top:0"><b>1층 국제선 도착 로비 (10번 부스·에스컬레이터 앞) — 세븐뱅크(SEVEN BANK) ATM</b><br>24시간 · 한국어 화면 · 줄이 길 수 있어요</p>' +
+      '<p class="fdesc"><b>2층 중앙 (23번 부스 · ANA 카운터/Tasty Street 맞은편) — 세븐뱅크(SEVEN BANK) ATM</b><br>24시간 · 렌터카·철도 연결통로 동선이라 한가해요</p>' +
+      '<p class="fdesc">· 토스뱅크 <b>체크카드 + 외화통장</b> 연결 → 세븐뱅크 출금 수수료 <b>0엔</b> (월 5회·US$700까지)<br>· 카드 삽입 → 한국어 → 출금 → 보통예금 → <b>엔화(JPY) 선택</b> (원화 KRW 선택은 이중환전)<br>· 엔화가 모자라면 토스 앱에서 원화→엔화 즉시 환전 후 인출<br>· 톨비·야마토 착불 <b>¥1,335</b>까지 생각해 <b>1~2만 엔</b> 인출 권장</p>' +
       '<div class="acts" style="display:flex;gap:6px;margin-top:9px">' +
         '<a class="btn" target="_blank" rel="noopener" href="' + gmap('関西国際空港 第1ターミナル セブン銀行ATM') + '">🗺️ T1 ATM 길찾기</a>' +
         '<button class="btn" data-qract="open" data-slot="yamato">📦 야마토 수령번호</button>' +
@@ -4503,7 +4673,7 @@ function renderPrep(){
 
     '<div class="sec"><h2>📝 ' + esc(mm.name) + ' 개인 메모</h2><span>자동 저장</span></div>' +
     '<textarea class="inp" id="memo" placeholder="쇼핑 리스트, 사온 것, 정산할 것…">' + esc(m.memo || '') + '</textarea>' +
-    '<p class="footnote">정보 기준 2026-12-05. 홈 화면에 추가하면 앱처럼 열려요 — Safari 공유 → <b>홈 화면에 추가</b>. 저장 데이터는 이 기기 브라우저에만 남습니다. 같은 링크를 4명이 각자 열면 체크리스트·메모·면세 계산기는 각자 폰에 따로 저장돼요.</p>';
+    '<p class="footnote">정보 기준 2026-12-05 · <b>앱 v43</b>(2026-12-09 09:15 갱신) — 버전 숫자가 v43이 아니면 <b>탭을 아래로 당겨 새로고침</b>하면 바로 갱신됩니다. 홈 화면에 추가하면 앱처럼 열려요 — Safari 공유 → <b>홈 화면에 추가</b>. 저장 데이터는 이 기기 브라우저에만 남습니다. 같은 링크를 4명이 각자 열면 체크리스트·메모·면세 계산기는 각자 폰에 따로 저장돼요.</p>';
 
   $('#prepbody').innerHTML = html;
 
@@ -4635,7 +4805,20 @@ document.addEventListener('click', function(e){
     var act = qa.getAttribute('data-qract');
     var qs = qa.getAttribute('data-slot') || qrSlotKey();
     if(act === 'close'){ closeQR(); return; }
-    if(act === 'open'){ openQR(qa.getAttribute('data-slot')); return; }
+    if(act === 'open'){
+      var oSlot = qa.getAttribute('data-slot');
+      /* 요도바시 수령 QR 은 사람별 슬롯 — 다른 프로필에서 눌렀으면 그 사람 프로필로 먼저 바꾼다 */
+      var oPid = qa.getAttribute('data-pid');
+      if(oPid && state.profile !== oPid){
+        state.profile = oPid; save(); renderProfiles();
+        if($('#tab-food').classList.contains('on')) renderCalc();
+        if($('#tab-prep').classList.contains('on')) renderPrep();
+        if($('#tab-budget').classList.contains('on')) renderBudget();
+      }
+      if($('#spotSheet').classList.contains('on')) closeSpot();
+      openQR(oSlot);
+      return;
+    }
     if(act === 'pick'){ qrPickFile(state.profile, qs); return; }
     if(act === 'del'){ qrDelete(qs); return; }
     if(act === 'view'){ openQRView(qs); return; }
@@ -4804,7 +4987,9 @@ document.addEventListener('visibilitychange', function(){
 /* ================= v3 · 다음 일정 바 · 일본어 모달 · N빵 정산 · 타임라인 · 바운스 ================= */
 var JP_SHOW = {
   'd1-7':  { ja:'着払いの荷物を受け取りに来ました。（名前：KWON HYUKSAN）', ko:'착불 택배 수령하러 왔어요. (이름: KWON HYUKSAN)', tel:'072-460-2955' },
-  'd2-1b': { ja:'駐車サービスをお願いします。', ko:'주차 정산 부탁해요. 영수증과 주차권을 함께 드릴게요.', tel:null },
+  'd2-1':  { ja:'ネットで注文した商品を受け取りに来ました。（注文番号 7582274357）', ko:'인터넷으로 주문한 상품을 받으러 왔어요. (주문번호 7582274357)', tel:'06-4802-1010' },
+  'd2-1b': { ja:'4名です。', ko:'4명이에요.', tel:null },
+  'd2-4e': { ja:'免税でお願いします。', ko:'면세로 부탁해요.', tel:'06-6634-1111' },
   'd1-10': { ja:'予約なしですが、4名入れますか？', ko:'예약 없이 왔는데, 4명 들어갈 수 있을까요?', tel:null },
   'd1-8':  { ja:'チェックインをお願いします。（予約名：KWON HYUKSAN）', ko:'체크인 부탁해요. (예약자명: KWON HYUKSAN)', tel:null }
 };
@@ -4851,7 +5036,7 @@ function renderNextBar(){
     return;
   }
   var remain = spotDate(s).getTime() - now.getTime();
-  bar.innerHTML = '<span class="nb-tag">다음 일정 · ' + fmtRemain(remain) + '</span><span class="nb-txt"><b>' + s.t + '</b> ' + esc(shortTitle(s)) + '</span><a class="nb-go" target="_blank" rel="noopener" href="' + gmap(s.q || s.title) + '">길찾기</a>' + (SIM ? '<button class="nb-sim" id="nbSimOff" type="button">끄기</button>' : '');
+  bar.innerHTML = '<span class="nb-tag">다음 일정 · ' + fmtRemain(remain) + '</span><span class="nb-txt"><b>' + s.t + '</b> ' + esc(shortTitle(s)) + '</span><a class="nb-go" target="_blank" rel="noopener" href="' + gmap(s) + '">길찾기</a>' + (SIM ? '<button class="nb-sim" id="nbSimOff" type="button">끄기</button>' : '');
   var off2 = $('#nbSimOff'); if(off2) off2.onclick = clearSim;
 }
 function isNowSpot(s){
@@ -5014,7 +5199,24 @@ document.addEventListener('change', function(e){
   if(e.target && e.target.type === 'checkbox'){ popEl(e.target.closest('label') || e.target); }
 });
 if('serviceWorker' in navigator){
-  try{ navigator.serviceWorker.register('./sw.js').catch(function(){}); }catch(e){}
+  try{
+    /* 앱 업데이트가 홈화면에 설치한 폰에도 바로 반영되도록:
+       ① sw.js?v= 로 서비스워커 자체도 매번 새로 확인 ② 표시될 때마다 update() ③ 새 워커가 제어를 잡으면 한 번 새로고침 */
+    var swReloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function(){
+      if(swReloaded) return;
+      try{ if(sessionStorage.getItem('osaka.sw.reload') === '1') return; sessionStorage.setItem('osaka.sw.reload','1'); }catch(e){}
+      swReloaded = true;
+      location.reload();
+    });
+    navigator.serviceWorker.register('./sw.js?v=43').then(function(reg){
+      var kick = function(){ try{ reg.update(); }catch(e){} };
+      kick();
+      setTimeout(kick, 3000);
+      setInterval(kick, 30 * 60 * 1000);
+      document.addEventListener('visibilitychange', function(){ if(!document.hidden) kick(); });
+    }).catch(function(){});
+  }catch(e){}
 }
 renderNextBar();
 setInterval(renderNextBar, 30000);

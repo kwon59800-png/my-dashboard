@@ -2,7 +2,7 @@
    전략: Network-First — 네트워크를 먼저 시도하고, 실패하면 캐시.
    앱 업데이트가 바로 반영되고, 비행기 모드·지하철에서도 열립니다.
    캐시 버전을 올리면(v1 → v2) 예전 캐시는 자동 정리됩니다. */
-var CACHE = 'osaka-trip-v21';
+var CACHE = 'osaka-trip-v43';
 
 var CORE = [
   './',
@@ -24,14 +24,15 @@ var CORE = [
   './images/d2-1.jpg',
   './images/d2-2.jpg',
   './images/d2-4.jpg',
-  './images/d2-4b.jpg',
   './images/d2-5.jpg',
   './images/d2-7.jpg',
   './images/d3-2.jpg',
   './images/d3-3.jpg',
   './images/d3-4.jpg',
   './images/d3-5.jpg',
-  './images/shop-biccamera.jpg'
+  './images/shop-biccamera.jpg',
+  './images/yodobashi-macmini-qr.png',
+  './images/yodobashi-macmini-leesangu-qr.png'
 ];
 
 self.addEventListener('install', function (e) {
@@ -55,6 +56,19 @@ self.addEventListener('activate', function (e) {
   );
 });
 
+/* HTML·JS(그리고 ?v= 쿼리가 붙은 파일)는 브라우저 HTTP 캐시를 건너뛰고 서버에서 바로 받아옵니다.
+   iOS 홈화면 앱이 옛 index.html·data.js를 붙잡고 있는 경우를 막는 핵심입니다. */
+function freshFetch(req, url) {
+  var isDoc = req.mode === 'navigate';
+  var isCode = /\.(?:html|js)$/i.test(url.pathname) || /[?&]v=/.test(url.search);
+  if (!isDoc && !isCode) return fetch(req);
+  try {
+    return fetch(req.url, { cache: 'no-store', credentials: 'same-origin' });
+  } catch (err) {
+    return fetch(req);
+  }
+}
+
 self.addEventListener('fetch', function (e) {
   var req = e.request;
   if (req.method !== 'GET') return; /* POST(번역 API)는 서비스 워커가 건드리지 않고 그대로 통과 */
@@ -65,7 +79,7 @@ self.addEventListener('fetch', function (e) {
   if (url.origin !== self.location.origin) return; /* 외부(CDN 등)는 건드리지 않음 */
 
   e.respondWith(
-    fetch(req).then(function (res) {
+    freshFetch(req, url).then(function (res) {
       /* 네트워크 성공 → 캐시에 저장하고 그대로 반환 (업데이트 즉시 반영) */
       if (res && (res.status === 200 || res.type === 'opaque')) {
         var copy = res.clone();
