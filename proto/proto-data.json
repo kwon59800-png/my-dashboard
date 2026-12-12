@@ -26,10 +26,10 @@
   },
   "recommendation_state": "pass",
   "no_pick_banner": "147회차 08:10 NBA·일요일 스캔 — Tier S 0건 · 관망",
-  "no_pick_note": "NBA 7경기 56선택지 + 일요일 축구 36경기 312선택지 계산. 무마진 EV 최선은 8981 인테르-토리노 패 10.00(+2.17%)·8978 선덜랜드-노팅엄 H+2.0 패 10.50(+2.15%)로 둘 다 장기옵션·환급률 86.0% 필터 제외 구간(모델 오차 ±2%p 내). NBA 최선은 8862 애틀랜타 +2.5 1.75(EV -0.47%~-5.68%, 앵커 갈림)·8838 샬럿 +1.5 1.65(-1.56%~-4.64%, 조합 전용). 핸디는 4경기에서 베트맨이 DK보다 1.0점(WSH-CHA 3.0점) 유리하게 멈춰 있으나 87% 환급률(마진 13%)을 넘지 못했다.",
+  "no_pick_note": "NBA 7경기 56선택지 + 일요일 축구 36경기 312선택지 계산. 무마진 EV 최선은 8981 인테르-토리노 패 10.00(+2.17%)·8978 선덜랜드-노팅엄 H+2.0 패 10.50(+2.15%)로 둘 다 장기옵션·환급률 86.0% 필터 제외 구간(모델 오차 ±2%p 내). NBA는 DK·Pinnacle 2북 앵커로 재계산 — 최선이 8838 샬럿 +1.5 1.65(-0.33~-4.64%, 조합 전용)·8862 애틀랜타 +2.5 1.75(-0.47~-8.71%). 핸디는 6경기에서 베트맨이 두 북보다 0.5~3.0점 뒤처져 있으나 87% 환급률(마진 13%)을 넘지 못했다. 정배·토털은 전부 -6% 이하.",
   "pundit_consensus": {
-   "Basketball": "NBA 7경기 DK 현재: WSH-CHA CHA -1.5/215.5(베트맨 WSH -1.5/216.5 — 3.0점 미반영), PHI-ORL PHI -1.5/213.5(베트맨 -2.5/214.5), CLE-GSW -2.5/233.5(베트맨 -2.5/234.5), MIA-NYK -2.5/222.5(베트맨 -2.5/223.5), PHX-MIN MIN -1.5/215.5(베트맨 +2.5/217.5), UTA-DEN DEN -5.5/236.5(베트맨 +6.5/234.5), POR-ATL POR -1.5/227.5(베트맨 -2.5/226.5). 토털은 6경기에서 베트맨이 1.0~2.0점 높다(언더 완충) — 마진 13% 대비 부족.",
-   "Football": "일요일 36경기 312선택지 재대조. 1X2·AH 모두 최선 +2.17%(인테르-토리노 패 10.00)·+2.15%(선덜랜드 H+2.0 패 10.50)로 장기옵션에만 미세 플러스, 정배·중간 배당은 전부 마이너스. 22:40 스캔 1위였던 9041 아약스 -2.0 패 1.87은 DK 이동으로 EV -4.70%까지 악화."
+   "Basketball": "NBA 7경기 DK·Pinnacle 현재 라인: WSH-CHA DK WSH+1.5/PIN +1.0(총 215.5/216.0) vs 베트맨 WSH -1.5/216.5 — 2.5~3.0점 미반영, PHI-ORL DK -1.5/PIN -2.0(213.5/213.5) vs 베트맨 -2.5/214.5, CLE-GSW DK -2.5/PIN -3.0(233.5/234.5) vs 베트맨 -2.5/234.5, MIA-NYK -2.5/-2.5(222.5/222.0) vs 223.5, PHX-MIN DK +1.5/PIN +1.5(215.5/216.0) vs 베트맨 +2.5/217.5, UTA-DEN DK +5.5/PIN +6.0(236.5/235.5) vs 베트맨 +6.5/234.5, POR-ATL -1.5/-1.5(227.5/228.0) vs 베트맨 -2.5/226.5. 2북 합의는 DK와 일치 — 베트맨이 홈팀에 1점 더 얹은 형태. 환급률 87% 대비 라인 우위 0.5~1.0점으로 부족.",
+   "Football": "일요일 36경기 312선택지 재대조. 1X2·AH 최선 +2.17%(인테르-토리노 패 10.00)·+2.15%(선덜랜드 H+2.0 패 10.50) — 장기옵션에만 미세 플러스이고 정배·중간 배당은 전부 마이너스. 22:40 1위였던 9041 아약스 -2.0 패 1.87은 현재 1.87→DK 이동으로 EV -4.70%."
   },
   "newly_opened": [
    {
@@ -160,14 +160,14 @@
    "market": "AH -2.5",
    "pick": "원정(ATL) +2.5",
    "filter_reason": "EV -0.47% · 환급률 87.0%",
-   "trend_note": "DK POR -1.5 · ML 앵커 56.9%(EV -0.47%) / 스프레드 앵커 53.9%(EV -5.68%)",
+   "trend_note": "DK/PIN 모두 POR -1.5 · ML 앵커 56.9%(EV -0.47%) / 스프레드 앵커 53.9%(EV -8.71%)",
    "betman_odds": {
     "market": "AH -2.5",
     "odds": 1.75
    },
    "overseas_odds": {
-    "source": "DraftKings (ESPN pickcenter 08:20)",
-    "odds": "DK POR -1.5 · ML 앵커 56.9%(EV -0.47%) / 스프레드 앵커 53.9%(EV -5.68%)",
+    "source": "DraftKings + Pinnacle (2026-12-13 08:20/08:35)",
+    "odds": "DK POR -1.5 · PIN POR -1.5",
     "fair_prob": 56.9
    },
    "line_diff": null,
@@ -189,18 +189,18 @@
    "market": "AH -1.5",
    "pick": "원정(CHA) +1.5",
    "filter_reason": "EV -1.56% · 환급률 87.0%",
-   "trend_note": "DK CHA -1.5(3.0점 역전 미반영) · 스프레드 앵커 59.7%(EV -1.56%) / ML 앵커 57.8%(EV -4.64%) · 조합 전용",
+   "trend_note": "DK WSH +1.5/PIN +1.0 — 베트맨만 WSH -1.5(2.5~3.0점 미반영). 공정 57.8~59.7%, EV -0.33~-4.64% · 조합 전용",
    "betman_odds": {
     "market": "AH -1.5",
     "odds": 1.65
    },
    "overseas_odds": {
-    "source": "DraftKings (ESPN pickcenter 08:20)",
-    "odds": "DK CHA -1.5(3.0점 역전 미반영) · 스프레드 앵커 59.7%(EV -1.56%) / ML 앵커 57.8%(EV -4.64%) · 조합 전용",
+    "source": "DraftKings + Pinnacle",
+    "odds": "DK WSH +1.5 · PIN WSH +1.0",
     "fair_prob": 59.7
    },
    "line_diff": null,
-   "verified_ev": -1.56,
+   "verified_ev": -4.64,
    "tier": "관망",
    "price_checked_at": "2026-12-13T08:17:00+09:00",
    "result": null,
@@ -218,18 +218,18 @@
    "market": "AH -2.5",
    "pick": "원정(ORL) +2.5",
    "filter_reason": "EV -1.93% · 환급률 87.0%",
-   "trend_note": "DK PHI -1.5 · ML 앵커 55.4%(EV -1.93%) / 스프레드 앵커 52.2%(EV -7.66%)",
+   "trend_note": "DK -1.5/PIN -2.0 vs 베트맨 -2.5 · 공정 52.2~55.4%, EV -1.93~-7.66%",
    "betman_odds": {
     "market": "AH -2.5",
     "odds": 1.77
    },
    "overseas_odds": {
-    "source": "DraftKings (ESPN pickcenter 08:20)",
-    "odds": "DK PHI -1.5 · ML 앵커 55.4%(EV -1.93%) / 스프레드 앵커 52.2%(EV -7.66%)",
-    "fair_prob": 55.4
+    "source": "DraftKings + Pinnacle",
+    "odds": "DK PHI -1.5 · PIN PHI -2.0",
+    "fair_prob": 52.2
    },
    "line_diff": null,
-   "verified_ev": -1.93,
+   "verified_ev": -7.66,
    "tier": "관망",
    "price_checked_at": "2026-12-13T08:17:00+09:00",
    "result": null,
@@ -247,18 +247,18 @@
    "market": "AH +6.5",
    "pick": "홈(UTA) +6.5",
    "filter_reason": "EV -4.08% · 환급률 87.0%",
-   "trend_note": "DK DEN -5.5 · ML 앵커 55.1%(EV -4.08%) / 스프레드 앵커 52.3%(EV -9.03%)",
+   "trend_note": "DK +5.5/PIN +6.0 vs 베트맨 +6.5 · 공정 52.3~55.1%, EV -3.15~-10.39%",
    "betman_odds": {
     "market": "AH +6.5",
     "odds": 1.74
    },
    "overseas_odds": {
-    "source": "DraftKings (ESPN pickcenter 08:20)",
-    "odds": "DK DEN -5.5 · ML 앵커 55.1%(EV -4.08%) / 스프레드 앵커 52.3%(EV -9.03%)",
-    "fair_prob": 55.1
+    "source": "DraftKings + Pinnacle",
+    "odds": "DK DEN -5.5 · PIN DEN -6.0",
+    "fair_prob": 52.3
    },
    "line_diff": null,
-   "verified_ev": -4.08,
+   "verified_ev": -10.39,
    "tier": "관망",
    "price_checked_at": "2026-12-13T08:17:00+09:00",
    "result": null,
