@@ -1,0 +1,73 @@
+{
+  "version": "v1.11",
+  "updated_at": "2026-12-14T08:51:20+09:00",
+  "nba": {
+    "pace_weight": 0.5,
+    "ortg_drtg_weight": 0.5,
+    "home_court_pts": 2.4,
+    "b2b_penalty_pts": -2.5,
+    "three_in_four_penalty_pts": -1.5,
+    "total_bias_correction_pts": -7.5,
+    "std_total": 18.5,
+    "std_spread": 11.5
+  },
+  "soccer": {
+    "home_advantage_xg": 0.25,
+    "total_bias_correction_xg": 0.0
+  },
+  "cutoffs": {
+    "tier_s_ev": 0.03,
+    "tier_s_gold_ev": 0.05,
+    "contrarian_public_pct": 75.0,
+    "clv_surge_threshold": 0.15,
+    "kelly_fraction": 0.25,
+    "min_odds": 1.21
+  },
+  "history": [
+    {
+      "version": "v1.3",
+      "date": "2026-12-03",
+      "note": "오버·언더 양방향 스캔, 자체 공정선 2중 필터, NBA 23시 Questionable 블라인드 금지"
+    },
+    {
+      "version": "v1.4",
+      "date": "2026-12-03",
+      "note": "143회차 19경기 시뮬레이션"
+    },
+    {
+      "version": "v1.5",
+      "date": "2026-12-03",
+      "note": "1개월 1,080경기 실측 반영: +EV(+3.0%/+5.0%), 대중 75%+ 역행, CLV +15%+ 급변, 0.25 켈리"
+    },
+    {
+      "version": "v1.6",
+      "date": "2026-12-03",
+      "note": "중복 조건 정리: 환급률 86% 필터·배당대별 마이너스 EV 예외 4종·소표본(-9.5 마핸 금지/+1.5%p 보너스) 폐기, 실측 3대 기준(+EV 3%+, 대중 75%+ 역행, CLV +15%+)으로 단순화"
+    },
+    {
+      "version": "v1.7",
+      "date": "2026-12-09",
+      "note": "자동 보정(n=10, 평균오차 -11.95점) → total_bias_correction_pts +0.00->-1.50"
+    },
+    {
+      "version": "v1.8",
+      "date": "2026-12-10",
+      "note": "자동 보정(n=10, 평균오차 -11.95점) → total_bias_correction_pts -1.50->-3.00"
+    },
+    {
+      "version": "v1.9",
+      "date": "2026-12-11",
+      "note": "자동 보정(n=11, 평균오차 -12.00점) → total_bias_correction_pts -3.00->-4.50"
+    },
+    {
+      "version": "v1.10",
+      "date": "2026-12-12",
+      "note": "자동 보정(n=12, 평균오차 -9.79점) → total_bias_correction_pts -4.50->-6.00"
+    },
+    {
+      "version": "v1.11",
+      "date": "2026-12-14",
+      "note": "자동 보정(n=19, 평균오차 -5.89점) → total_bias_correction_pts -6.00->-7.50"
+    }
+  ]
+}
