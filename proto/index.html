@@ -2784,7 +2784,7 @@ function renderPicks(){
     return '<article class="pick' + (isUp ? " up" : "") + '" data-pick="' + esc(p.id) + '">'
       + '<div class="pk-top">'
       +   '<div class="pk-meta"><span class="pk-l">' + esc(pickTopLabel(p)) + '</span>' + evMini + tierBadge(p.tier) + '</div>'
-      +   '<div class="pk-nums"><span class="pk-odds mono">' + odds.toFixed(2) + '배</span>' + tag + '</div>'
+      +   '<div class="pk-nums"><span class="pk-odds mono">' + (odds > 0 ? odds.toFixed(2) + '배' : '배당 대기') + '</span>' + tag + '</div>'
       + '</div>'
       + '<div class="pk-title segtext">' + formatPickBadgeHtml(p.selection_summary) + '</div>'
       + '<div class="pk-kick">' + kickRow(p.kickoff || p.start_time, p.deadline) + '</div>'
@@ -2854,6 +2854,7 @@ function renderPicks(){
 }
 function sendLabel(stake, odds){
   const v = Number(stake) || 0;
+  if(!(Number(odds) > 0)) return "배당 확인 후 →";
   return "예상 " + (v > 0 ? fmtWon(payoutFor(v, odds)) : "—") + " · 요청 →";
 }
 
