@@ -3,1112 +3,1152 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>AI 에이전트 4대장 한눈에 비교 가이드 | AI 머니브리프</title>
-  <meta name="description" content="닷츠, 뮤즈, 클로드 듀엣, 피클 — 이름도 모양도 비슷한 AI 에이전트 4개의 핵심 기능, 능력치, 작동 방식, 가격을 인포그래픽으로 한눈에 비교합니다.">
+  <title>AI 에이전트 4대장 한눈에 비교 가이드 | @ai.money.brief</title>
+  <meta name="description" content="닷츠, 메타 뮤즈, 클로드 듀엣, 피클 — 4가지 AI 에이전트의 실제 작동 방식과 강점을 한눈에 비교해 보세요.">
   <meta property="og:title" content="AI 에이전트 4대장 한눈에 비교 가이드">
-  <meta property="og:description" content="닷츠 · 뮤즈 · 클로드 듀엣 · 피클 — 나에게 맞는 AI 에이전트는?">
-  <meta property="og:type" content="article">
-  <meta name="theme-color" content="#ffffff">
-  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <meta property="og:description" content="닷츠 · 뮤즈 · 클로드 듀엣 · 피클 — 나에게 딱 맞는 AI 비서 찾기">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
   <style>
     :root {
-      --bg: #f4f6fb;
-      --card-bg: #ffffff;
-      --text-main: #0f172a;
-      --text-sub: #475569;
-      --text-muted: #94a3b8;
-      --primary: #2563eb;
-      --primary-light: #eff6ff;
-      --border: #e2e8f0;
-      --radius-sm: 10px;
-      --radius-md: 16px;
-      --radius-lg: 22px;
-      --shadow-sm: 0 2px 6px rgba(15, 23, 42, 0.04);
-      --shadow-md: 0 8px 20px rgba(15, 23, 42, 0.06);
-      --ig-grad: linear-gradient(135deg, #833ab4 0%, #fd1d1d 50%, #fcb045 100%);
+      --bg-base: #fbf8f2;
+      --ink: #1d2438;
+      --ink-sub: #525d76;
+      --ink-muted: #8490a8;
+      --node-bg: rgba(255, 255, 255, 0.80);
+      --node-border: rgba(255, 255, 255, 0.85);
+      --node-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 1px 2px rgba(29, 36, 56, 0.05), 0 18px 40px -18px rgba(29, 36, 56, 0.20);
+      --inner-bg: rgba(255, 255, 255, 0.88);
+      --inner-shadow: 0 2px 10px -2px rgba(29, 36, 56, 0.06), 0 0 0 1px rgba(29, 36, 56, 0.05);
+
+      --dots: #10a37f;
+      --dots-bg: #eaf8f3;
+      --muse: #0081fb;
+      --muse-bg: #edf5ff;
+      --duet: #d97757;
+      --duet-bg: #fdf2ee;
+      --pickle: #f43f5e;
+      --pickle-bg: #fff1f3;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
     }
 
     body {
-      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
-      background-color: var(--bg);
-      color: var(--text-main);
-      line-height: 1.6;
-      word-break: keep-all;
-      letter-spacing: -0.02em;
-      padding-bottom: 80px;
-      overflow-x: hidden;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(55% 38% at 0% 0%, #f8cfe1, transparent 70%),
+        radial-gradient(55% 40% at 100% 15%, #cfe0f8, transparent 70%),
+        radial-gradient(60% 40% at 20% 55%, #fbe6d2, transparent 70%),
+        radial-gradient(55% 40% at 95% 80%, #e3dbfa, transparent 70%),
+        radial-gradient(rgba(29, 36, 56, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+      background-attachment: fixed;
+      padding: 14px 14px 56px;
     }
 
-    .container {
-      max-width: 580px;
+    .canvas {
+      max-width: 560px;
       margin: 0 auto;
-      padding: 16px 16px;
     }
 
-    /* Animations */
-    @keyframes floatSlow {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-4px); }
-    }
-    @keyframes shimmer {
-      0% { transform: translateX(-120%) skewX(-20deg); }
-      100% { transform: translateX(220%) skewX(-20deg); }
-    }
-    @keyframes pulseDot {
-      0%, 100% { opacity: 0.4; transform: scale(0.9); }
-      50% { opacity: 1; transform: scale(1.15); }
-    }
-    @keyframes flowArrow {
-      0% { transform: translateX(-2px); opacity: 0.5; }
-      50% { transform: translateX(3px); opacity: 1; }
-      100% { transform: translateX(-2px); opacity: 0.5; }
-    }
-
-    .reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Prominent Top Instagram Follow Banner */
-    .top-ig-banner {
+    /* Floating Top Pill Bar */
+    .top-pill-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 60;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      background: #0f172a;
-      color: #ffffff;
-      padding: 12px 14px;
-      border-radius: var(--radius-md);
-      margin-bottom: 20px;
-      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
-      position: relative;
-      overflow: hidden;
+      padding: 8px 10px 8px 14px;
+      margin-bottom: 18px;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 999px;
+      box-shadow: 0 10px 28px -12px rgba(29, 36, 56, 0.18), 0 1px 2px rgba(29, 36, 56, 0.05);
     }
-    .top-ig-left {
+
+    .brand-left {
       display: flex;
       align-items: center;
       gap: 10px;
       min-width: 0;
     }
-    .ig-avatar-ring {
-      width: 38px;
-      height: 38px;
+
+    .brand-avatar {
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
-      background: var(--ig-grad);
-      padding: 2px;
+      background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
       flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      box-shadow: 0 3px 10px rgba(220, 39, 67, 0.25);
     }
-    .ig-avatar-inner {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      background: #1e293b;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-    }
-    .top-ig-info {
+
+    .brand-meta {
       min-width: 0;
     }
-    .top-ig-handle {
+
+    .brand-handle {
       font-size: 13.5px;
       font-weight: 800;
-      color: #ffffff;
-      display: flex;
-      align-items: center;
-      gap: 4px;
+      color: var(--ink);
+      letter-spacing: -0.02em;
     }
-    .top-ig-sub {
+
+    .brand-desc {
       font-size: 11px;
-      color: #94a3b8;
+      color: var(--ink-muted);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .top-ig-btn {
-      position: relative;
-      overflow: hidden;
+
+    .follow-pill-btn {
+      flex-shrink: 0;
       display: inline-flex;
       align-items: center;
       gap: 5px;
-      background: var(--ig-grad);
-      color: #ffffff;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 55%, #fcb045 100%);
+      color: #fff;
       font-size: 12.5px;
       font-weight: 800;
-      padding: 8px 14px;
-      border-radius: 10px;
       text-decoration: none;
-      flex-shrink: 0;
-      box-shadow: 0 4px 12px rgba(253, 29, 29, 0.35);
+      box-shadow: 0 6px 16px -4px rgba(253, 29, 29, 0.35);
       transition: transform 0.15s ease;
     }
-    .top-ig-btn::after {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; width: 45%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.45), transparent);
-      animation: shimmer 2.8s infinite;
-    }
-    .top-ig-btn:active {
-      transform: scale(0.96);
-    }
 
-    /* Header */
-    .header {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 22px 20px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow-sm);
+    .follow-pill-btn:active { transform: scale(0.95); }
+
+    /* Node Card (PromptWhat Style) */
+    .node {
+      background: var(--node-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--node-border);
+      border-radius: 26px;
+      box-shadow: var(--node-shadow);
+      padding: 20px 18px;
       position: relative;
-      overflow: hidden;
-    }
-    .header-top-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-    }
-    .header-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      color: var(--primary);
-      background: var(--primary-light);
-      font-size: 11.5px;
-      font-weight: 800;
-      padding: 4px 10px;
-      border-radius: 20px;
-    }
-    .date-badge {
-      font-size: 11.5px;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-    .header-title {
-      font-size: 25px;
-      font-weight: 800;
-      line-height: 1.32;
-      color: var(--text-main);
-      margin-bottom: 10px;
-    }
-    .header-desc {
-      font-size: 14px;
-      color: var(--text-sub);
-      line-height: 1.55;
-      margin-bottom: 18px;
     }
 
-    /* Hero 4-Logo Strip */
-    .hero-logos {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: var(--radius-md);
-      padding: 12px 8px;
-    }
-    .hero-logo-item {
+    /* Dashed Node Connector */
+    .connector {
+      height: 28px;
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 5px;
-      text-decoration: none;
-      color: var(--text-main);
+      justify-content: center;
+      position: relative;
     }
-    .hero-logo-circle {
-      width: 42px;
-      height: 42px;
+
+    .conn-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2.5px solid #ec4899;
+      z-index: 2;
+      box-shadow: 0 2px 5px rgba(236, 72, 153, 0.25);
+    }
+
+    .conn-dot.blue { border-color: #3b82f6; box-shadow: 0 2px 5px rgba(59, 130, 246, 0.25); }
+    .conn-dot.amber { border-color: #f59e0b; box-shadow: 0 2px 5px rgba(245, 158, 11, 0.25); }
+    .conn-dot.emerald { border-color: #10b981; box-shadow: 0 2px 5px rgba(16, 185, 129, 0.25); }
+
+    .conn-line {
+      width: 0;
+      height: 14px;
+      border-left: 2px dashed rgba(132, 144, 168, 0.45);
+    }
+
+    /* Node Header */
+    .node-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .node-badge {
+      width: 38px;
+      height: 38px;
       border-radius: 13px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.06);
-      animation: floatSlow 3.6s ease-in-out infinite;
-    }
-    .hero-logo-item:nth-child(2) .hero-logo-circle { animation-delay: 0.4s; }
-    .hero-logo-item:nth-child(3) .hero-logo-circle { animation-delay: 0.8s; }
-    .hero-logo-item:nth-child(4) .hero-logo-circle { animation-delay: 1.2s; }
-    .hero-logo-name {
-      font-size: 11.5px;
-      font-weight: 700;
+      font-size: 18px;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px -4px rgba(29, 36, 56, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.45);
     }
 
-    /* Callout Summary */
-    .callout {
-      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
-      border: 1px solid #bfdbfe;
-      border-radius: var(--radius-md);
-      padding: 16px;
-      margin-bottom: 24px;
+    .badge-pink { background: linear-gradient(135deg, #f472b6, #db2777); }
+    .badge-blue { background: linear-gradient(135deg, #60a5fa, #2563eb); }
+    .badge-amber { background: linear-gradient(135deg, #fbbf24, #d97706); }
+    .badge-emerald { background: linear-gradient(135deg, #34d399, #059669); }
+    .badge-violet { background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+
+    .node-title-wrap {
+      flex: 1;
+      min-width: 0;
     }
-    .callout-title {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 14px;
+
+    .node-title {
+      font-size: 17px;
       font-weight: 800;
-      color: #1e40af;
-      margin-bottom: 10px;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      line-height: 1.25;
     }
-    .callout-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .callout-chip {
-      background: rgba(255,255,255,0.85);
-      border: 1px solid rgba(191,219,254,0.8);
-      border-radius: 10px;
-      padding: 8px 10px;
+
+    .node-sub {
       font-size: 12px;
-      line-height: 1.4;
-      color: var(--text-sub);
-    }
-    .callout-chip strong {
-      display: block;
-      color: var(--text-main);
-      font-size: 12.5px;
+      color: var(--ink-muted);
       margin-top: 2px;
     }
 
-    /* Section Titles */
-    .section-title {
-      font-size: 18px;
-      font-weight: 800;
-      color: var(--text-main);
-      margin: 28px 0 6px;
-      display: flex;
+    /* Hero Card */
+    .hero-pill-date {
+      display: inline-flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(29, 36, 56, 0.05);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      margin-bottom: 12px;
     }
-    .section-subtitle {
-      font-size: 13px;
-      color: var(--text-muted);
+
+    .hero-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+      margin-bottom: 8px;
+    }
+
+    .hero-desc {
+      font-size: 13.5px;
+      color: var(--ink-sub);
       margin-bottom: 16px;
     }
 
-    /* Agent Card */
-    .agent-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px 18px;
-      margin-bottom: 18px;
-      box-shadow: var(--shadow-md);
-      position: relative;
-      overflow: hidden;
+    /* Official Icons Strip (PromptWhat style pill bar) */
+    .official-strip {
+      background: var(--inner-bg);
+      border-radius: 22px;
+      padding: 12px;
+      box-shadow: var(--inner-shadow);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
     }
-    .agent-card::before {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; right: 0;
-      height: 4px;
-    }
-    .card-dots::before { background: linear-gradient(90deg, #10a37f, #34d399); }
-    .card-muse::before { background: linear-gradient(90deg, #0284c7, #38bdf8); }
-    .card-duet::before { background: linear-gradient(90deg, #d97706, #fbbf24); }
-    .card-pickle::before { background: linear-gradient(90deg, #e11d48, #fb7185); }
 
-    .agent-header {
+    .agent-chip {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      margin-bottom: 12px;
-      padding-top: 4px;
+      gap: 6px;
+      padding: 10px 4px;
+      border-radius: 18px;
+      text-decoration: none;
+      color: var(--ink);
+      background: rgba(251, 248, 242, 0.7);
+      border: 1px solid rgba(29, 36, 56, 0.05);
+      transition: transform 0.15s ease, background 0.15s ease;
     }
-    .agent-identity {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-    }
-    .agent-icon {
-      width: 46px;
-      height: 46px;
+
+    .agent-chip:active { transform: scale(0.95); }
+
+    .official-icon-wrap {
+      width: 40px;
+      height: 40px;
       border-radius: 14px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px -2px rgba(29, 36, 56, 0.10);
+      overflow: hidden;
+      padding: 6px;
+    }
+
+    .official-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .official-icon-wrap.pickle-wrap {
+      padding: 0;
+    }
+
+    .official-icon-wrap.pickle-wrap img {
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .agent-chip-name {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    /* Unified Curved Pill Comparison (No Sharp Table!) */
+    .pill-matrix {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .matrix-row-pill {
+      background: var(--inner-bg);
+      border-radius: 22px;
+      padding: 13px 14px;
+      box-shadow: var(--inner-shadow);
+    }
+
+    .matrix-row-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-sub);
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .matrix-pills-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    .m-pill {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: #fbf8f2;
+      border: 1px solid rgba(29, 36, 56, 0.06);
+      font-size: 12px;
+    }
+
+    .m-pill.highlight {
+      background: #fff1f3;
+      border-color: rgba(244, 63, 94, 0.22);
+    }
+
+    .m-pill.highlight-blue {
+      background: #edf5ff;
+      border-color: rgba(0, 129, 251, 0.2);
+    }
+
+    .m-pill-ico {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      padding: 2px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
     }
-    .bg-dots { background: #ecfdf5; border: 1px solid #a7f3d0; }
-    .bg-muse { background: #f0f9ff; border: 1px solid #bae6fd; }
-    .bg-duet { background: #fffbeb; border: 1px solid #fde68a; }
-    .bg-pickle { background: #fff1f2; border: 1px solid #fecdd3; }
 
-    .agent-title-wrap h3 {
-      font-size: 18px;
+    .m-pill-ico img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .m-pill-ico.pickle-mini { padding: 0; overflow: hidden; }
+    .m-pill-ico.pickle-mini img { object-fit: cover; }
+
+    .m-pill-name {
+      font-weight: 700;
+      color: var(--ink-muted);
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    .m-pill-val {
       font-weight: 800;
-      color: var(--text-main);
+      color: var(--ink);
+      margin-left: auto;
+      font-size: 11.5px;
+      white-space: nowrap;
     }
-    .agent-category {
-      font-size: 12px;
-      color: var(--text-muted);
-      font-weight: 500;
+
+    /* Agent Detail Cards inside Node */
+    .agent-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
     }
-    .price-pill {
+
+    .agent-pill-card {
+      background: var(--inner-bg);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: var(--inner-shadow);
+      scroll-margin-top: 76px;
+    }
+
+    .ac-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .ac-id {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ac-name {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .ac-org {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .ac-price-pill {
+      padding: 5px 11px;
+      border-radius: 999px;
       font-size: 11.5px;
       font-weight: 800;
-      padding: 5px 9px;
-      border-radius: 8px;
+      background: rgba(29, 36, 56, 0.06);
+      color: var(--ink-sub);
+      white-space: nowrap;
     }
-    .pill-free { background: #dcfce7; color: #15803d; }
-    .pill-paid { background: #f1f5f9; color: #334155; }
 
-    .agent-hook {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 14px;
-      padding: 10px 12px;
-      background: #f8fafc;
-      border-radius: 10px;
-      border-left: 3px solid #cbd5e1;
+    .ac-price-pill.free {
+      background: #dcfce7;
+      color: #15803d;
     }
-    .card-dots .agent-hook { border-left-color: #10a37f; }
-    .card-muse .agent-hook { border-left-color: #0284c7; }
-    .card-duet .agent-hook { border-left-color: #d97706; }
-    .card-pickle .agent-hook { border-left-color: #e11d48; }
 
-    /* Workflow Infographic inside each card */
-    .workflow-box {
+    .ac-quote-pill {
+      padding: 10px 14px;
+      border-radius: 16px;
+      background: #fbf8f2;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    /* Curved 3-Step Workflow Pill */
+    .workflow-pill {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 4px;
-      background: #f8fafc;
-      border: 1px dashed #cbd5e1;
-      border-radius: 12px;
-      padding: 10px 8px;
-      margin-bottom: 14px;
-    }
-    .wf-step {
-      flex: 1;
-      text-align: center;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--text-main);
-      line-height: 1.3;
-    }
-    .wf-step span {
-      display: block;
-      font-size: 16px;
-      margin-bottom: 3px;
-    }
-    .wf-arrow {
-      color: #94a3b8;
-      font-size: 13px;
-      font-weight: 800;
-      animation: flowArrow 1.8s infinite;
+      padding: 10px 10px;
+      border-radius: 20px;
+      background: rgba(29, 36, 56, 0.03);
+      margin-bottom: 12px;
     }
 
-    /* Animated Capability Bars */
-    .stat-bars {
-      margin-bottom: 14px;
+    .wf-node {
+      flex: 1;
+      text-align: center;
+      background: #fff;
+      border-radius: 14px;
+      padding: 7px 4px;
+      box-shadow: 0 2px 6px rgba(29, 36, 56, 0.04);
+    }
+
+    .wf-emo { font-size: 15px; display: block; margin-bottom: 2px; }
+    .wf-txt { font-size: 10.5px; font-weight: 700; color: var(--ink-sub); line-height: 1.25; }
+    .wf-arrow { color: var(--ink-muted); font-size: 11px; font-weight: 800; flex-shrink: 0; }
+
+    /* Stat Bars */
+    .stats-wrap {
       display: flex;
       flex-direction: column;
       gap: 7px;
+      margin-bottom: 12px;
     }
+
     .stat-row {
       display: flex;
       align-items: center;
       gap: 8px;
       font-size: 11.5px;
     }
+
     .stat-label {
-      width: 72px;
-      color: var(--text-sub);
-      font-weight: 600;
+      width: 78px;
+      font-weight: 700;
+      color: var(--ink-sub);
       flex-shrink: 0;
     }
+
     .stat-track {
       flex: 1;
       height: 8px;
-      background: #f1f5f9;
-      border-radius: 99px;
+      background: rgba(29, 36, 56, 0.07);
+      border-radius: 999px;
       overflow: hidden;
     }
+
     .stat-fill {
       height: 100%;
-      width: 0%;
-      border-radius: 99px;
-      transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+      width: 0;
+      border-radius: 999px;
+      transition: width 0.85s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .fill-dots { background: linear-gradient(90deg, #10a37f, #34d399); }
-    .fill-muse { background: linear-gradient(90deg, #0284c7, #38bdf8); }
-    .fill-duet { background: linear-gradient(90deg, #d97706, #fbbf24); }
-    .fill-pickle { background: linear-gradient(90deg, #e11d48, #fb7185); }
-    .stat-score {
-      width: 32px;
+
+    .fill-dots { background: linear-gradient(90deg, #34d399, #10a37f); }
+    .fill-muse { background: linear-gradient(90deg, #60a5fa, #0081fb); }
+    .fill-duet { background: linear-gradient(90deg, #f59e0b, #d97757); }
+    .fill-pickle { background: linear-gradient(90deg, #fb7185, #f43f5e); }
+
+    .stat-num {
+      width: 26px;
       text-align: right;
-      font-weight: 700;
-      color: var(--text-main);
-      font-size: 11px;
-    }
-
-    .feature-list {
-      list-style: none;
-      margin-bottom: 14px;
-    }
-    .feature-list li {
-      font-size: 13px;
-      color: var(--text-sub);
-      padding: 3px 0;
-      display: flex;
-      align-items: flex-start;
-      gap: 6px;
-    }
-    .feature-list li::before {
-      content: "✓";
-      color: var(--primary);
       font-weight: 800;
+      color: var(--ink);
+      font-size: 11.5px;
     }
 
-    /* Prompt Box with Copy */
-    .prompt-box {
-      background: #0f172a;
-      color: #f1f5f9;
-      border-radius: var(--radius-sm);
-      padding: 12px;
-      position: relative;
-    }
-    .prompt-label {
-      font-size: 10.5px;
-      font-weight: 700;
-      color: #38bdf8;
-      letter-spacing: 0.04em;
-      margin-bottom: 5px;
+    /* Prompt Pill Box */
+    .prompt-pill {
       display: flex;
       align-items: center;
-      gap: 5px;
-    }
-    .live-dot {
-      width: 6px; height: 6px;
-      border-radius: 50%;
-      background: #22c55e;
-      animation: pulseDot 1.5s infinite;
-    }
-    .prompt-text {
-      font-size: 12.5px;
-      line-height: 1.5;
-      color: #e2e8f0;
-      padding-right: 54px;
-    }
-    .copy-btn {
-      position: absolute;
-      right: 10px;
-      bottom: 10px;
-      background: #334155;
-      border: 1px solid #475569;
-      color: #f8fafc;
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 7px;
-      cursor: pointer;
-      transition: background 0.15s;
-    }
-    .copy-btn:active {
-      background: var(--primary);
-    }
-
-    /* Comparison Matrix Table */
-    .table-card {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px 12px;
-      overflow-x: auto;
-      box-shadow: var(--shadow-sm);
-      margin-bottom: 24px;
-    }
-    .matrix-table {
-      width: 100%;
-      min-width: 470px;
-      border-collapse: collapse;
-      font-size: 12.5px;
-    }
-    .matrix-table th {
-      background: #f8fafc;
-      padding: 10px 6px;
-      font-weight: 800;
-      color: var(--text-main);
-      text-align: center;
-      border-bottom: 2px solid var(--border);
-    }
-    .matrix-table td {
-      padding: 11px 6px;
-      text-align: center;
-      border-bottom: 1px solid #f1f5f9;
-      color: var(--text-sub);
-    }
-    .matrix-table td.feature-name {
-      text-align: left;
-      font-weight: 700;
-      color: var(--text-main);
-      padding-left: 8px;
-    }
-    .badge-ok {
-      display: inline-block;
-      background: #dcfce7;
-      color: #15803d;
-      font-weight: 800;
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 6px;
-    }
-    .badge-mid {
-      display: inline-block;
-      background: #f1f5f9;
-      color: #475569;
-      font-weight: 700;
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 6px;
-    }
-    .badge-no {
-      color: #cbd5e1;
-      font-weight: 700;
-    }
-
-    /* Decision Guide */
-    .decision-box {
-      background: var(--card-bg);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      margin-bottom: 28px;
-      box-shadow: var(--shadow-sm);
-    }
-    .decision-item {
-      display: flex;
-      align-items: flex-start;
+      justify-content: space-between;
       gap: 10px;
-      padding: 10px 0;
-      border-bottom: 1px dashed var(--border);
-    }
-    .decision-item:last-child { border-bottom: none; padding-bottom: 0; }
-    .decision-badge {
-      font-size: 11px;
-      font-weight: 800;
-      padding: 4px 8px;
-      border-radius: 6px;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-    .badge-dots { background: #dcfce7; color: #15803d; }
-    .badge-muse { background: #e0f2fe; color: #0284c7; }
-    .badge-duet { background: #fef3c7; color: #b45309; }
-    .badge-pickle { background: #ffe4e6; color: #be123c; }
-    .decision-text {
-      font-size: 13px;
-      color: var(--text-main);
-      line-height: 1.48;
+      padding: 11px 12px 11px 14px;
+      border-radius: 18px;
+      background: #1d2438;
+      color: #f8fafc;
     }
 
-    /* Bottom Footer CTA */
-    .footer-cta {
-      background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
-      color: #f8fafc;
-      border-radius: var(--radius-lg);
-      padding: 24px 20px;
-      text-align: center;
-      box-shadow: var(--shadow-md);
+    .prompt-text {
+      font-size: 12px;
+      line-height: 1.45;
+      color: #e2e8f0;
     }
-    .cta-title {
-      font-size: 18px;
+
+    .prompt-tag {
+      display: block;
+      font-size: 10px;
       font-weight: 800;
-      margin-bottom: 6px;
+      color: #93c5fd;
+      margin-bottom: 2px;
     }
-    .cta-desc {
-      font-size: 13px;
-      color: #94a3b8;
-      line-height: 1.5;
-      margin-bottom: 18px;
+
+    .copy-pill-btn {
+      flex-shrink: 0;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
     }
-    .cta-btn {
-      position: relative;
-      overflow: hidden;
+
+    .copy-pill-btn.copied {
+      background: #10b981;
+    }
+
+    /* Quick Pick Pill Rows */
+    .pick-pills {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .pick-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: var(--inner-bg);
+      box-shadow: var(--inner-shadow);
+      font-size: 12.5px;
+    }
+
+    .pick-row strong { color: var(--ink); }
+    .pick-row span { color: var(--ink-sub); }
+
+    /* Bottom CTA Node */
+    .bottom-cta-node {
+      text-align: center;
+      padding: 24px 18px;
+    }
+
+    .bottom-cta-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       width: 100%;
-      background: var(--ig-grad);
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 800;
+      margin-top: 14px;
       padding: 14px 20px;
-      border-radius: 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 55%, #fcb045 100%);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 800;
       text-decoration: none;
-      box-shadow: 0 6px 16px rgba(225, 29, 72, 0.35);
-    }
-    .cta-btn::after {
-      content: "";
-      position: absolute;
-      top: 0; left: 0; width: 45%; height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
-      animation: shimmer 2.8s infinite;
-    }
-    .footer-legal {
-      margin-top: 20px;
-      text-align: center;
-      font-size: 11px;
-      color: var(--text-muted);
-      line-height: 1.5;
+      box-shadow: 0 10px 22px -6px rgba(253, 29, 29, 0.35);
     }
 
-    /* Toast */
-    #toast {
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 20px;
+    }
+
+    .toast {
       position: fixed;
       bottom: 24px;
       left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      background: rgba(15, 23, 42, 0.94);
-      backdrop-filter: blur(8px);
-      color: #ffffff;
-      font-size: 13px;
-      font-weight: 700;
+      transform: translateX(-50%) translateY(16px);
+      background: #1d2438;
+      color: #fff;
       padding: 10px 18px;
-      border-radius: 24px;
-      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
       opacity: 0;
       pointer-events: none;
-      z-index: 999;
+      transition: all 0.25s ease;
+      z-index: 100;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
     }
-    #toast.show {
-      transform: translateX(-50%) translateY(0);
+
+    .toast.show {
       opacity: 1;
+      transform: translateX(-50%) translateY(0);
     }
   </style>
 </head>
 <body>
+  <div class="canvas">
 
-  <div class="container">
-
-    <!-- Prominent Top Instagram Follow Banner -->
-    <div class="top-ig-banner">
-      <div class="top-ig-left">
-        <div class="ig-avatar-ring">
-          <div class="ig-avatar-inner">📈</div>
-        </div>
-        <div class="top-ig-info">
-          <div class="top-ig-handle">@ai.money.brief</div>
-          <div class="top-ig-sub">매일 아침 1분 AI 뉴스 & 실전 툴</div>
+    <!-- Floating Top Pill Bar -->
+    <div class="top-pill-bar">
+      <div class="brand-left">
+        <div class="brand-avatar">AI</div>
+        <div class="brand-meta">
+          <div class="brand-handle">@ai.money.brief</div>
+          <div class="brand-desc">매일 아침 1분 AI 뉴스 · 무료 자료실</div>
         </div>
       </div>
-      <a href="https://www.instagram.com/ai.money.brief/" class="top-ig-btn" target="_blank">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+      <a class="follow-pill-btn" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener">
         팔로우하기
       </a>
     </div>
 
-    <!-- Header with 4-Logo Visual Strip -->
-    <header class="header reveal visible">
-      <div class="header-top-row">
-        <span class="header-tag">⚡ 인스타 릴스 독점 가이드</span>
-        <span class="date-badge">2026.12 기준</span>
-      </div>
-      <h1 class="header-title">AI 에이전트 4대장<br>인포그래픽 비교 가이드</h1>
-      <p class="header-desc">닷츠 · 뮤즈 · 클로드 듀엣 · 피클 — 각 에이전트가 실제로 일하는 방식과 강점을 한눈에 비교해 보세요.</p>
+    <!-- Node 1: Hero & Official Icons -->
+    <section class="node">
+      <div class="hero-pill-date">⚡ 인스타 릴스 독점 가이드 · 2026.12 기준</div>
+      <h1 class="hero-title">AI 에이전트 4대장<br>한눈에 비교 가이드</h1>
+      <p class="hero-desc">닷츠 · 메타 뮤즈 · 클로드 듀엣 · 피클 — 공식 아이콘을 눌러 각 에이전트의 작동 방식과 첫 테스트 문장을 바로 확인해 보세요.</p>
 
-      <div class="hero-logos">
-        <a href="#card-dots" class="hero-logo-item">
-          <div class="hero-logo-circle bg-dots">
-            <!-- Dots SVG Logo -->
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-              <circle cx="12" cy="12" r="8" fill="#10a37f"/>
-              <circle cx="9.5" cy="11" r="1.3" fill="#ffffff"/>
-              <circle cx="14.5" cy="11" r="1.3" fill="#ffffff"/>
-              <path d="M9.5 14.5C10.5 15.5 13.5 15.5 14.5 14.5" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
-            </svg>
+      <div class="official-strip">
+        <a class="agent-chip" href="#card-dots">
+          <div class="official-icon-wrap">
+            <img src="icons/openai.svg" alt="OpenAI Dots">
           </div>
-          <span class="hero-logo-name">닷츠</span>
+          <span class="agent-chip-name">닷츠</span>
         </a>
-        <a href="#card-muse" class="hero-logo-item">
-          <div class="hero-logo-circle bg-muse">
-            <!-- Muse SVG Logo -->
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-              <path d="M12 3C7.5 3 4 6.5 4 11C4 15.5 7.5 19 12 19C13.8 19 15.5 18.4 16.8 17.3L20 19L19.1 15.6C19.7 14.2 20 12.6 20 11C20 6.5 16.5 3 12 3Z" fill="#0284c7"/>
-              <path d="M12 7L13.2 10.2L16.5 11.2L13.2 12.2L12 15.5L10.8 12.2L7.5 11.2L10.8 10.2L12 7Z" fill="#ffffff"/>
-            </svg>
+        <a class="agent-chip" href="#card-muse">
+          <div class="official-icon-wrap">
+            <img src="icons/meta.svg" alt="Meta Muse">
           </div>
-          <span class="hero-logo-name">뮤즈</span>
+          <span class="agent-chip-name">메타 뮤즈</span>
         </a>
-        <a href="#card-duet" class="hero-logo-item">
-          <div class="hero-logo-circle bg-duet">
-            <!-- Claude Duet SVG Logo -->
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-              <path d="M12 2L14.2 9.2L21.5 11.5L14.2 13.8L12 21L9.8 13.8L2.5 11.5L9.8 9.2L12 2Z" fill="#d97706"/>
-              <circle cx="12" cy="11.5" r="2.2" fill="#ffffff"/>
-            </svg>
+        <a class="agent-chip" href="#card-duet">
+          <div class="official-icon-wrap">
+            <img src="icons/claude.svg" alt="Claude Duet">
           </div>
-          <span class="hero-logo-name">클로드 듀엣</span>
+          <span class="agent-chip-name">클로드 듀엣</span>
         </a>
-        <a href="#card-pickle" class="hero-logo-item">
-          <div class="hero-logo-circle bg-pickle">
-            <!-- Pickle SVG Logo -->
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-              <rect x="5" y="4" width="14" height="15" rx="7" fill="#e11d48"/>
-              <circle cx="9.5" cy="10.5" r="1.6" fill="#ffffff"/>
-              <circle cx="14.5" cy="10.5" r="1.6" fill="#ffffff"/>
-              <path d="M10 14C11 15 13 15 14 14" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M4 9.5C3 9.5 3 11.5 4 11.5M20 9.5C21 9.5 21 11.5 20 11.5" stroke="#e11d48" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
+        <a class="agent-chip" href="#card-pickle">
+          <div class="official-icon-wrap pickle-wrap">
+            <img src="icons/pickle.png" alt="Pickle">
           </div>
-          <span class="hero-logo-name">피클</span>
+          <span class="agent-chip-name">피클</span>
         </a>
       </div>
-    </header>
+    </section>
 
-    <!-- Callout 4-Grid -->
-    <div class="callout reveal">
-      <div class="callout-title"><span>💡</span> 3초 결론 — 나에게 딱 맞는 선택</div>
-      <div class="callout-grid">
-        <div class="callout-chip">💸 0원 시작<strong>뮤즈 · 피클</strong></div>
-        <div class="callout-chip">💬 ChatGPT 유저<strong>닷츠 (Dots)</strong></div>
-        <div class="callout-chip">📞 전화·예약 대행<strong>피클 (Pickle)</strong></div>
-        <div class="callout-chip">💻 코딩·PC 자동화<strong>클로드 듀엣</strong></div>
-      </div>
+    <div class="connector">
+      <div class="conn-dot"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot blue"></div>
     </div>
 
-    <!-- Section 1: Cards with Infographic & Stat Bars -->
-    <div class="section-title reveal"><span>🔍</span> 에이전트별 능력치 & 워크플로우</div>
-    <div class="section-subtitle reveal">각 에이전트가 일을 처리하는 흐름과 핵심 능력치입니다.</div>
+    <!-- Node 2: Unified Curved Pill Matrix -->
+    <section class="node">
+      <div class="node-head">
+        <div class="node-badge badge-blue">📊</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">4대 에이전트 한눈에 묶어보기</h2>
+          <p class="node-sub">항목별로 4개 에이전트를 둥근 카드 하나로 비교했어요</p>
+        </div>
+      </div>
 
-    <!-- 1. Dots -->
-    <div id="card-dots" class="agent-card card-dots reveal">
-      <div class="agent-header">
-        <div class="agent-identity">
-          <div class="agent-icon bg-dots">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-              <circle cx="12" cy="12" r="8" fill="#10a37f"/>
-              <circle cx="9.5" cy="11" r="1.3" fill="#ffffff"/>
-              <circle cx="14.5" cy="11" r="1.3" fill="#ffffff"/>
-              <path d="M9.5 14.5C10.5 15.5 13.5 15.5 14.5 14.5" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div class="agent-title-wrap">
-            <h3>닷츠 (Dots)</h3>
-            <div class="agent-category">OpenAI · ChatGPT 상주형</div>
+      <div class="pill-matrix">
+        <!-- Row 1: Price -->
+        <div class="matrix-row-pill">
+          <div class="matrix-row-label">💳 시작 가격</div>
+          <div class="matrix-pills-grid">
+            <div class="m-pill">
+              <div class="m-pill-ico"><img src="icons/openai.svg" alt="닷츠"></div>
+              <span class="m-pill-name">닷츠</span>
+              <span class="m-pill-val">$20/월</span>
+            </div>
+            <div class="m-pill highlight-blue">
+              <div class="m-pill-ico"><img src="icons/meta.svg" alt="뮤즈"></div>
+              <span class="m-pill-name">뮤즈</span>
+              <span class="m-pill-val">무료</span>
+            </div>
+            <div class="m-pill">
+              <div class="m-pill-ico"><img src="icons/claude.svg" alt="듀엣"></div>
+              <span class="m-pill-name">듀엣</span>
+              <span class="m-pill-val">$20/월</span>
+            </div>
+            <div class="m-pill highlight">
+              <div class="m-pill-ico pickle-mini"><img src="icons/pickle.png" alt="피클"></div>
+              <span class="m-pill-name">피클</span>
+              <span class="m-pill-val">무료</span>
+            </div>
           </div>
         </div>
-        <div class="price-pill pill-paid">Plus $20/월~</div>
-      </div>
 
-      <div class="agent-hook">"ChatGPT 안에서 목표를 주면 앱을 연결해 끝까지 처리"</div>
-
-      <!-- Workflow Diagram -->
-      <div class="workflow-box">
-        <div class="wf-step"><span>💬</span>목표 입력</div>
-        <div class="wf-arrow">→</div>
-        <div class="wf-step"><span>🔗</span>앱 연동<br><small style="color:#64748b;font-weight:500;">(한국 8개 제휴)</small></div>
-        <div class="wf-arrow">→</div>
-        <div class="wf-step"><span>⚙️</span>백그라운드 완료</div>
-      </div>
-
-      <!-- Capability Bars -->
-      <div class="stat-bars">
-        <div class="stat-row"><span class="stat-label">업무 자동화</span><div class="stat-track"><div class="stat-fill fill-dots" data-width="88%"></div></div><span class="stat-score">88</span></div>
-        <div class="stat-row"><span class="stat-label">한국 앱 연동</span><div class="stat-track"><div class="stat-fill fill-dots" data-width="92%"></div></div><span class="stat-score">92</span></div>
-        <div class="stat-row"><span class="stat-label">현실 전화/실행</span><div class="stat-track"><div class="stat-fill fill-dots" data-width="30%"></div></div><span class="stat-score">30</span></div>
-      </div>
-
-      <ul class="feature-list">
-        <li>ChatGPT Plus 이용자라면 추가 설치 없이 바로 시작</li>
-        <li>노션, 구글 캘린더, 국내 주요 서비스 8종 연동 강점</li>
-      </ul>
-
-      <div class="prompt-box">
-        <div class="prompt-label"><span class="live-dot"></span>테스트 첫 문장</div>
-        <div class="prompt-text" id="p-dots">내 구글 캘린더와 노션 일정을 확인해서 이번 주 마감 업무 리스트를 표로 요약해 줘.</div>
-        <button class="copy-btn" onclick="copyText('p-dots')">복사</button>
-      </div>
-    </div>
-
-    <!-- 2. Muse -->
-    <div id="card-muse" class="agent-card card-muse reveal">
-      <div class="agent-header">
-        <div class="agent-identity">
-          <div class="agent-icon bg-muse">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-              <path d="M12 3C7.5 3 4 6.5 4 11C4 15.5 7.5 19 12 19C13.8 19 15.5 18.4 16.8 17.3L20 19L19.1 15.6C19.7 14.2 20 12.6 20 11C20 6.5 16.5 3 12 3Z" fill="#0284c7"/>
-              <path d="M12 7L13.2 10.2L16.5 11.2L13.2 12.2L12 15.5L10.8 12.2L7.5 11.2L10.8 10.2L12 7Z" fill="#ffffff"/>
-            </svg>
-          </div>
-          <div class="agent-title-wrap">
-            <h3>메타 뮤즈 (Muse)</h3>
-            <div class="agent-category">Meta · 일상 개인 비서</div>
+        <!-- Row 2: Execution Style -->
+        <div class="matrix-row-pill">
+          <div class="matrix-row-label">⚙️ 일하는 방식</div>
+          <div class="matrix-pills-grid">
+            <div class="m-pill">
+              <div class="m-pill-ico"><img src="icons/openai.svg" alt="닷츠"></div>
+              <span class="m-pill-name">닷츠</span>
+              <span class="m-pill-val">앱 연동</span>
+            </div>
+            <div class="m-pill">
+              <div class="m-pill-ico"><img src="icons/meta.svg" alt="뮤즈"></div>
+              <span class="m-pill-name">뮤즈</span>
+              <span class="m-pill-val">스킬 확장</span>
+            </div>
+            <div class="m-pill">
+              <div class="m-pill-ico"><img src="icons/claude.svg" alt="듀엣"></div>
+              <span class="m-pill-name">듀엣</span>
+              <span class="m-pill-val">가상 PC</span>
+            </div>
+            <div class="m-pill highlight">
+              <div class="m-pill-ico pickle-mini"><img src="icons/pickle.png" alt="피클"></div>
+              <span class="m-pill-name">피클</span>
+              <span class="m-pill-val">웹+전화</span>
+            </div>
           </div>
         </div>
-        <div class="price-pill pill-free">기본 무료</div>
-      </div>
 
-      <div class="agent-hook">"예약·쇼핑·서식·리마인더까지 챙겨주는 일상 비서"</div>
-
-      <div class="workflow-box">
-        <div class="wf-step"><span>🗣️</span>한국어 음성/대화</div>
-        <div class="wf-arrow">→</div>
-        <div class="wf-step"><span>🧩</span>스킬 학습<br><small style="color:#64748b;font-weight:500;">(확장 가능)</small></div>
-        <div class="wf-arrow">→</div>
-        <div class="wf-step"><span>📋</span>생활 행정 정리</div>
-      </div>
-
-      <div class="stat-bars">
-        <div class="stat-row"><span class="stat-label">일상 비서력</span><div class="stat-track"><div class="stat-fill fill-muse" data-width="92%"></div></div><span class="stat-score">92</span></div>
-        <div class="stat-row"><span class="stat-label">가성비(무료)</span><div class="stat-track"><div class="stat-fill fill-muse" data-width="98%"></div></div><span class="stat-score">98</span></div>
-        <div class="stat-row"><span class="stat-label">현실 전화/실행</span><div class="stat-track"><div class="stat-fill fill-muse" data-width="40%"></div></div><span class="stat-score">40</span></div>
-      </div>
-
-      <ul class="feature-list">
-        <li>한국 정식 출시로 자연스러운 한국어 음성 대화 지원</li>
-        <li>깃허브 공개 스킬(SKILL.md)을 붙여 나만의 비서로 업그레이드</li>
-      </ul>
-
-      <div class="prompt-box">
-        <div class="prompt-label"><span class="live-dot"></span>테스트 첫 문장</div>
-        <div class="prompt-text" id="p-muse">이번 주말 대전 유성구에서 주차 편하고 조용한 카페 3곳 찾아서 장단점 정리해 줘.</div>
-        <button class="copy-btn" onclick="copyText('p-muse')">복사</button>
-      </div>
-    </div>
-
-    <!-- 3. Claude Duet -->
-    <div id="card-duet" class="agent-card card-duet reveal">
-      <div class="agent-header">
-        <div class="agent-identity">
-          <div class="agent-icon bg-duet">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-              <path d="M12 2L14.2 9.2L21.5 11.5L14.2 13.8L12 21L9.8 13.8L2.5 11.5L9.8 9.2L12 2Z" fill="#d97706"/>
-              <circle cx="12" cy="11.5" r="2.2" fill="#ffffff"/>
-            </svg>
-          </div>
-          <div class="agent-title-wrap">
-            <h3>클로드 듀엣 (Duet)</h3>
-            <div class="agent-category">Anthropic · 클라우드 PC 기반</div>
+        <!-- Row 3: Real Phone Call -->
+        <div class="matrix-row-pill">
+          <div class="matrix-row-label">📞 AI 실제 전화 발신</div>
+          <div class="matrix-pills-grid">
+            <div class="m-pill">
+              <div class="m-pill-ico"><img src="icons/openai.svg" alt="닷츠"></div>
+              <span class="m-pill-name">닷츠</span>
+              <span class="m-pill-val">미지원</span>
+            </div>
+            <div class="m-pill">
+              <div class="m-pill-ico"><img src="icons/meta.svg" alt="뮤즈"></div>
+              <span class="m-pill-name">뮤즈</span>
+              <span class="m-pill-val">미지원</span>
+            </div>
+            <div class="m-pill">
+              <div class="m-pill-ico"><img src="icons/claude.svg" alt="듀엣"></div>
+              <span class="m-pill-name">듀엣</span>
+              <span class="m-pill-val">미지원</span>
+            </div>
+            <div class="m-pill highlight">
+              <div class="m-pill-ico pickle-mini"><img src="icons/pickle.png" alt="피클"></div>
+              <span class="m-pill-name">피클</span>
+              <span class="m-pill-val">✓ 직접 통화</span>
+            </div>
           </div>
         </div>
-        <div class="price-pill pill-paid">Pro $20 · Max $100</div>
-      </div>
 
-      <div class="agent-hook">"클라우드 PC를 켜두고 메일·일정을 먼저 훑는 선제 파트너"</div>
-
-      <div class="workflow-box">
-        <div class="wf-step"><span>🖥️</span>클라우드 PC</div>
-        <div class="wf-arrow">→</div>
-        <div class="wf-step"><span>👀</span>24시간 감시</div>
-        <div class="wf-arrow">→</div>
-        <div class="wf-step"><span>⚡</span>문서·코드 완성</div>
-      </div>
-
-      <div class="stat-bars">
-        <div class="stat-row"><span class="stat-label">추론·문서력</span><div class="stat-track"><div class="stat-fill fill-duet" data-width="99%"></div></div><span class="stat-score">99</span></div>
-        <div class="stat-row"><span class="stat-label">가상 PC 제어</span><div class="stat-track"><div class="stat-fill fill-duet" data-width="95%"></div></div><span class="stat-score">95</span></div>
-        <div class="stat-row"><span class="stat-label">가격 접근성</span><div class="stat-track"><div class="stat-fill fill-duet" data-width="50%"></div></div><span class="stat-score">50</span></div>
-      </div>
-
-      <ul class="feature-list">
-        <li>지시하기 전에 메일·일정·시스템 변화를 먼저 감지해 보고</li>
-        <li>복잡한 코딩, 대량 엑셀/문서 작업 완주 능력 최상위</li>
-      </ul>
-
-      <div class="prompt-box">
-        <div class="prompt-label"><span class="live-dot"></span>테스트 첫 문장</div>
-        <div class="prompt-text" id="p-duet">최근 받은 주문 확인 메일을 훑어서 고객명과 주문 번호, 배송지 주소를 엑셀 형식으로 추출해 줘.</div>
-        <button class="copy-btn" onclick="copyText('p-duet')">복사</button>
-      </div>
-    </div>
-
-    <!-- 4. Pickle -->
-    <div id="card-pickle" class="agent-card card-pickle reveal">
-      <div class="agent-header">
-        <div class="agent-identity">
-          <div class="agent-icon bg-pickle">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-              <rect x="5" y="4" width="14" height="15" rx="7" fill="#e11d48"/>
-              <circle cx="9.5" cy="10.5" r="1.6" fill="#ffffff"/>
-              <circle cx="14.5" cy="10.5" r="1.6" fill="#ffffff"/>
-              <path d="M10 14C11 15 13 15 14 14" stroke="#ffffff" stroke-width="1.6" stroke-linecap="round"/>
-              <path d="M4 9.5C3 9.5 3 11.5 4 11.5M20 9.5C21 9.5 21 11.5 20 11.5" stroke="#e11d48" stroke-width="1.8" stroke-linecap="round"/>
-            </svg>
-          </div>
-          <div class="agent-title-wrap">
-            <h3>피클 (Pickle)</h3>
-            <div class="agent-category">Pickle, Inc. · 웹 + 전화 집행형</div>
+        <!-- Row 4: Core Strength -->
+        <div class="matrix-row-pill">
+          <div class="matrix-row-label">✨ 대표 한 줄 강점</div>
+          <div class="matrix-pills-grid">
+            <div class="m-pill">
+              <div class="m-pill-ico"><img src="icons/openai.svg" alt="닷츠"></div>
+              <span class="m-pill-name">닷츠</span>
+              <span class="m-pill-val">국내앱 제휴</span>
+            </div>
+            <div class="m-pill highlight-blue">
+              <div class="m-pill-ico"><img src="icons/meta.svg" alt="뮤즈"></div>
+              <span class="m-pill-name">뮤즈</span>
+              <span class="m-pill-val">스킬 학습</span>
+            </div>
+            <div class="m-pill">
+              <div class="m-pill-ico"><img src="icons/claude.svg" alt="듀엣"></div>
+              <span class="m-pill-name">듀엣</span>
+              <span class="m-pill-val">선제 감시</span>
+            </div>
+            <div class="m-pill highlight">
+              <div class="m-pill-ico pickle-mini"><img src="icons/pickle.png" alt="피클"></div>
+              <span class="m-pill-name">피클</span>
+              <span class="m-pill-val">현실 심부름</span>
+            </div>
           </div>
         </div>
-        <div class="price-pill pill-free">기본 무료</div>
       </div>
+    </section>
 
-      <div class="agent-hook">"웹 예약은 기본, 막히면 직접 전화까지 거는 현실 집행 비서"</div>
-
-      <div class="workflow-box">
-        <div class="wf-step"><span>🌐</span>웹 예약·주문</div>
-        <div class="wf-arrow">→</div>
-        <div class="wf-step"><span>📞</span>막히면 AI 전화</div>
-        <div class="wf-arrow">→</div>
-        <div class="wf-step"><span>✅</span>현실 업무 종결</div>
-      </div>
-
-      <div class="stat-bars">
-        <div class="stat-row"><span class="stat-label">현실 실행력</span><div class="stat-track"><div class="stat-fill fill-pickle" data-width="98%"></div></div><span class="stat-score">98</span></div>
-        <div class="stat-row"><span class="stat-label">AI 전화 발신</span><div class="stat-track"><div class="stat-fill fill-pickle" data-width="100%"></div></div><span class="stat-score">100</span></div>
-        <div class="stat-row"><span class="stat-label">가성비(무료)</span><div class="stat-track"><div class="stat-fill fill-pickle" data-width="96%"></div></div><span class="stat-score">96</span></div>
-      </div>
-
-      <ul class="feature-list">
-        <li>웹 예약이 안 되는 식당·병원·고객센터에 직접 전화해 조율</li>
-        <li>쇼핑 주문, 영수증 환불 추적, 일정 확인까지 원스톱 대행</li>
-      </ul>
-
-      <div class="prompt-box">
-        <div class="prompt-label"><span class="live-dot"></span>테스트 첫 문장</div>
-        <div class="prompt-text" id="p-pickle">오늘 저녁 7시 유성구 단체석 있는 식당에 전화해서 예약 가능한지 확인해 줘.</div>
-        <button class="copy-btn" onclick="copyText('p-pickle')">복사</button>
-      </div>
+    <div class="connector">
+      <div class="conn-dot blue"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot amber"></div>
     </div>
 
-    <!-- Section 2: Matrix -->
-    <div class="section-title reveal"><span>📊</span> 4대 에이전트 스펙 비교표</div>
-    <div class="section-subtitle reveal">표는 좌우로 밀어서 전체 항목을 확인할 수 있어요.</div>
+    <!-- Node 3: Agent Detailed Infographics -->
+    <section class="node">
+      <div class="node-head">
+        <div class="node-badge badge-amber">🔍</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">에이전트별 작동 흐름 & 첫 문장</h2>
+          <p class="node-sub">설치 후 바로 복사해서 테스트해 보세요</p>
+        </div>
+      </div>
 
-    <div class="table-card reveal">
-      <table class="matrix-table">
-        <thead>
-          <tr>
-            <th>항목</th>
-            <th>닷츠</th>
-            <th>뮤즈</th>
-            <th>클로드 듀엣</th>
-            <th>피클</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td class="feature-name">시작 가격</td>
-            <td><span class="badge-mid">$20/월</span></td>
-            <td><span class="badge-ok">무료</span></td>
-            <td><span class="badge-mid">$20/월</span></td>
-            <td><span class="badge-ok">무료</span></td>
-          </tr>
-          <tr>
-            <td class="feature-name">웹 조작</td>
-            <td>앱 연동형</td>
-            <td>검색·소싱</td>
-            <td>가상 PC</td>
-            <td><span class="badge-ok">직접 조작</span></td>
-          </tr>
-          <tr>
-            <td class="feature-name">AI 전화 발신</td>
-            <td><span class="badge-no">✕</span></td>
-            <td><span class="badge-no">✕</span></td>
-            <td><span class="badge-no">✕</span></td>
-            <td><span class="badge-ok">✓ 가능</span></td>
-          </tr>
-          <tr>
-            <td class="feature-name">한국어 음성</td>
-            <td><span class="badge-ok">✓</span></td>
-            <td><span class="badge-ok">✓</span></td>
-            <td><span class="badge-no">텍스트</span></td>
-            <td><span class="badge-ok">✓ 통화</span></td>
-          </tr>
-          <tr>
-            <td class="feature-name">핵심 강점</td>
-            <td>ChatGPT 연동</td>
-            <td>스킬 확장성</td>
-            <td>선제적 업무</td>
-            <td>현실 심부름</td>
-          </tr>
-        </tbody>
-      </table>
+      <div class="agent-stack">
+        <!-- 1. Dots -->
+        <div class="agent-pill-card" id="card-dots">
+          <div class="ac-top">
+            <div class="ac-id">
+              <div class="official-icon-wrap">
+                <img src="icons/openai.svg" alt="닷츠">
+              </div>
+              <div>
+                <div class="ac-name">닷츠 (Dots)</div>
+                <div class="ac-org">OpenAI · ChatGPT 상주형</div>
+              </div>
+            </div>
+            <div class="ac-price-pill">Plus $20/월~</div>
+          </div>
+          <div class="ac-quote-pill">"ChatGPT 안에서 목표를 주면 연결된 앱을 끝까지 처리"</div>
+          <div class="workflow-pill">
+            <div class="wf-node"><span class="wf-emo">💬</span><span class="wf-txt">목표 입력</span></div>
+            <span class="wf-arrow">→</span>
+            <div class="wf-node"><span class="wf-emo">🔗</span><span class="wf-txt">국내앱 8종 연동</span></div>
+            <span class="wf-arrow">→</span>
+            <div class="wf-node"><span class="wf-emo">⚙️</span><span class="wf-txt">자동 완료</span></div>
+          </div>
+          <div class="stats-wrap">
+            <div class="stat-row">
+              <span class="stat-label">업무 자동화</span>
+              <div class="stat-track"><div class="stat-fill fill-dots" data-w="88"></div></div>
+              <span class="stat-num">88</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">한국 앱 연동</span>
+              <div class="stat-track"><div class="stat-fill fill-dots" data-w="92"></div></div>
+              <span class="stat-num">92</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">현실 전화/실행</span>
+              <div class="stat-track"><div class="stat-fill fill-dots" data-w="30"></div></div>
+              <span class="stat-num">30</span>
+            </div>
+          </div>
+          <div class="prompt-pill">
+            <div class="prompt-text">
+              <span class="prompt-tag">테스트 첫 문장</span>
+              내 구글 캘린더와 노션 일정을 확인해서 이번 주 마감 업무 리스트를 표로 요약해 줘.
+            </div>
+            <button class="copy-pill-btn" onclick="copyPrompt(this)">복사</button>
+          </div>
+        </div>
+
+        <!-- 2. Muse -->
+        <div class="agent-pill-card" id="card-muse">
+          <div class="ac-top">
+            <div class="ac-id">
+              <div class="official-icon-wrap">
+                <img src="icons/meta.svg" alt="메타 뮤즈">
+              </div>
+              <div>
+                <div class="ac-name">메타 뮤즈 (Muse)</div>
+                <div class="ac-org">Meta · 일상 개인 비서</div>
+              </div>
+            </div>
+            <div class="ac-price-pill free">기본 무료</div>
+          </div>
+          <div class="ac-quote-pill">"한국어 음성 대화부터 공개 스킬 학습까지 챙기는 무료 비서"</div>
+          <div class="workflow-pill">
+            <div class="wf-node"><span class="wf-emo">🗣️</span><span class="wf-txt">한국어 음성</span></div>
+            <span class="wf-arrow">→</span>
+            <div class="wf-node"><span class="wf-emo">🧩</span><span class="wf-txt">스킬(SKILL) 학습</span></div>
+            <span class="wf-arrow">→</span>
+            <div class="wf-node"><span class="wf-emo">📋</span><span class="wf-txt">일상 정리</span></div>
+          </div>
+          <div class="stats-wrap">
+            <div class="stat-row">
+              <span class="stat-label">일상 비서력</span>
+              <div class="stat-track"><div class="stat-fill fill-muse" data-w="92"></div></div>
+              <span class="stat-num">92</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">가성비(무료)</span>
+              <div class="stat-track"><div class="stat-fill fill-muse" data-w="98"></div></div>
+              <span class="stat-num">98</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">현실 전화/실행</span>
+              <div class="stat-track"><div class="stat-fill fill-muse" data-w="40"></div></div>
+              <span class="stat-num">40</span>
+            </div>
+          </div>
+          <div class="prompt-pill">
+            <div class="prompt-text">
+              <span class="prompt-tag">테스트 첫 문장</span>
+              이번 주말 대전 유성구에서 주차 편하고 조용한 카페 3곳 찾아서 장단점 정리해 줘.
+            </div>
+            <button class="copy-pill-btn" onclick="copyPrompt(this)">복사</button>
+          </div>
+        </div>
+
+        <!-- 3. Claude Duet -->
+        <div class="agent-pill-card" id="card-duet">
+          <div class="ac-top">
+            <div class="ac-id">
+              <div class="official-icon-wrap">
+                <img src="icons/claude.svg" alt="클로드 듀엣">
+              </div>
+              <div>
+                <div class="ac-name">클로드 듀엣 (Duet)</div>
+                <div class="ac-org">Anthropic · 클라우드 PC 기반</div>
+              </div>
+            </div>
+            <div class="ac-price-pill">Pro $20 · Max $100</div>
+          </div>
+          <div class="ac-quote-pill">"클라우드 PC를 켜두고 메일·일정을 먼저 훑는 선제 파트너"</div>
+          <div class="workflow-pill">
+            <div class="wf-node"><span class="wf-emo">🖥️</span><span class="wf-txt">가상 PC</span></div>
+            <span class="wf-arrow">→</span>
+            <div class="wf-node"><span class="wf-emo">👀</span><span class="wf-txt">24시간 감시</span></div>
+            <span class="wf-arrow">→</span>
+            <div class="wf-node"><span class="wf-emo">⚡</span><span class="wf-txt">문서·코드 완성</span></div>
+          </div>
+          <div class="stats-wrap">
+            <div class="stat-row">
+              <span class="stat-label">추론·문서력</span>
+              <div class="stat-track"><div class="stat-fill fill-duet" data-w="99"></div></div>
+              <span class="stat-num">99</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">가상 PC 제어</span>
+              <div class="stat-track"><div class="stat-fill fill-duet" data-w="95"></div></div>
+              <span class="stat-num">95</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">가격 접근성</span>
+              <div class="stat-track"><div class="stat-fill fill-duet" data-w="50"></div></div>
+              <span class="stat-num">50</span>
+            </div>
+          </div>
+          <div class="prompt-pill">
+            <div class="prompt-text">
+              <span class="prompt-tag">테스트 첫 문장</span>
+              최근 받은 주문 확인 메일을 훑어서 고객명과 주문 번호, 배송지 주소를 엑셀 형식으로 추출해 줘.
+            </div>
+            <button class="copy-pill-btn" onclick="copyPrompt(this)">복사</button>
+          </div>
+        </div>
+
+        <!-- 4. Pickle -->
+        <div class="agent-pill-card" id="card-pickle">
+          <div class="ac-top">
+            <div class="ac-id">
+              <div class="official-icon-wrap pickle-wrap">
+                <img src="icons/pickle.png" alt="피클">
+              </div>
+              <div>
+                <div class="ac-name">피클 (Pickle)</div>
+                <div class="ac-org">Pickle, Inc. · 웹 + 전화 집행형</div>
+              </div>
+            </div>
+            <div class="ac-price-pill free">기본 무료</div>
+          </div>
+          <div class="ac-quote-pill">"웹 예약은 기본, 막히면 직접 전화까지 거는 현실 집행 비서"</div>
+          <div class="workflow-pill">
+            <div class="wf-node"><span class="wf-emo">🌐</span><span class="wf-txt">웹 예약·주문</span></div>
+            <span class="wf-arrow">→</span>
+            <div class="wf-node"><span class="wf-emo">📞</span><span class="wf-txt">막히면 AI 전화</span></div>
+            <span class="wf-arrow">→</span>
+            <div class="wf-node"><span class="wf-emo">✅</span><span class="wf-txt">현실 업무 종결</span></div>
+          </div>
+          <div class="stats-wrap">
+            <div class="stat-row">
+              <span class="stat-label">현실 실행력</span>
+              <div class="stat-track"><div class="stat-fill fill-pickle" data-w="98"></div></div>
+              <span class="stat-num">98</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">AI 전화 발신</span>
+              <div class="stat-track"><div class="stat-fill fill-pickle" data-w="100"></div></div>
+              <span class="stat-num">100</span>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">가성비(무료)</span>
+              <div class="stat-track"><div class="stat-fill fill-pickle" data-w="96"></div></div>
+              <span class="stat-num">96</span>
+            </div>
+          </div>
+          <div class="prompt-pill">
+            <div class="prompt-text">
+              <span class="prompt-tag">테스트 첫 문장</span>
+              오늘 저녁 7시 유성구 단체석 있는 식당에 전화해서 예약 가능한지 확인해 줘.
+            </div>
+            <button class="copy-pill-btn" onclick="copyPrompt(this)">복사</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot amber"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot emerald"></div>
     </div>
 
-    <!-- Section 3: Recommendation Guide -->
-    <div class="section-title reveal"><span>🎯</span> 3초 선택 가이드</div>
-    <div class="section-subtitle reveal">지금 나에게 가장 필요한 역할로 골라보세요.</div>
+    <!-- Node 4: 3-second Pick & Bottom Follow -->
+    <section class="node bottom-cta-node">
+      <div class="node-head" style="text-align:left;">
+        <div class="node-badge badge-emerald">🎯</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">3초 선택 가이드</h2>
+          <p class="node-sub">지금 내 상황에 딱 맞는 에이전트 고르기</p>
+        </div>
+      </div>
 
-    <div class="decision-box reveal">
-      <div class="decision-item">
-        <span class="decision-badge badge-dots">닷츠</span>
-        <div class="decision-text">이미 <strong>ChatGPT Plus</strong>를 구독 중이고 업무 앱을 하나로 묶고 싶을 때</div>
+      <div class="pick-pills" style="text-align:left; margin-bottom:18px;">
+        <div class="pick-row">
+          <div class="m-pill-ico"><img src="icons/openai.svg" alt="닷츠"></div>
+          <span><strong>닷츠</strong> · ChatGPT Plus 유저 & 국내 앱 연동 필요할 때</span>
+        </div>
+        <div class="pick-row">
+          <div class="m-pill-ico"><img src="icons/meta.svg" alt="뮤즈"></div>
+          <span><strong>뮤즈</strong> · 비용 없이 무료로 가벼운 비서부터 시작할 때</span>
+        </div>
+        <div class="pick-row">
+          <div class="m-pill-ico"><img src="icons/claude.svg" alt="듀엣"></div>
+          <span><strong>듀엣</strong> · 코딩·엑셀·메일 감시 등 무거운 업무 맡길 때</span>
+        </div>
+        <div class="pick-row">
+          <div class="m-pill-ico pickle-mini"><img src="icons/pickle.png" alt="피클"></div>
+          <span><strong>피클</strong> · 식당 예약 전화·생활 행정까지 끝내고 싶을 때</span>
+        </div>
       </div>
-      <div class="decision-item">
-        <span class="decision-badge badge-muse">뮤즈</span>
-        <div class="decision-text"><strong>비용 없이 무료</strong>로 일상 검색·스케줄·스킬 확장을 써보고 싶을 때</div>
-      </div>
-      <div class="decision-item">
-        <span class="decision-badge badge-duet">듀엣</span>
-        <div class="decision-text">클라우드 PC에서 <strong>코딩·엑셀·메일 감시</strong> 등 무거운 업무를 맡길 때</div>
-      </div>
-      <div class="decision-item">
-        <span class="decision-badge badge-pickle">피클</span>
-        <div class="decision-text">웹 예약은 물론 <strong>식당 예약 전화·생활 행정</strong>까지 한 번에 끝낼 때</div>
-      </div>
-    </div>
 
-    <!-- Bottom Footer CTA -->
-    <div class="footer-cta reveal">
-      <div class="cta-title">매일 아침 가장 빠른 AI 뉴스</div>
-      <p class="cta-desc">
-        새로운 AI 도구 활용법과 실전 자동화 가이드를<br>
-        <strong>@ai.money.brief</strong> 인스타그램에서 계속 받아보세요.
-      </p>
-      <a href="https://www.instagram.com/ai.money.brief/" class="cta-btn" target="_blank">
-        <span>@ai.money.brief 팔로우하기</span>
-        <span>→</span>
+      <a class="bottom-cta-btn" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener">
+        @ai.money.brief 팔로우하고 매일 AI 소식 받기 →
       </a>
-    </div>
+    </section>
 
-    <div class="footer-legal">
-      ※ 요금 및 지원 기능은 각 사 정책에 따라 변경될 수 있습니다.<br>
-      © 2026 AI 머니브리프 (@ai.money.brief). All rights reserved.
+    <div class="footer-note">
+      ※ 요금 및 지원 기능은 각 사 정책에 따라 변경될 수 있습니다. · © 2026 AI 머니브리프 (@ai.money.brief)
     </div>
-
   </div>
 
-  <div id="toast">✓ 프롬프트가 복사되었습니다!</div>
+  <div class="toast" id="toast">✓ 프롬프트가 복사되었습니다!</div>
 
   <script>
-    function copyText(elementId) {
-      const text = document.getElementById(elementId).innerText;
-      navigator.clipboard.writeText(text).then(() => {
-        const toast = document.getElementById('toast');
-        toast.classList.add('show');
-        setTimeout(() => toast.classList.remove('show'), 2200);
-      });
+    function copyPrompt(btn) {
+      const box = btn.closest('.prompt-pill');
+      const clone = box.querySelector('.prompt-text').cloneNode(true);
+      const tag = clone.querySelector('.prompt-tag');
+      if (tag) tag.remove();
+      const text = clone.textContent.trim();
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showCopied(btn)).catch(() => fallbackCopy(text, btn));
+      } else {
+        fallbackCopy(text, btn);
+      }
     }
 
-    // Animate stat bars and reveal cards on scroll
+    function fallbackCopy(text, btn) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showCopied(btn);
+    }
+
+    function showCopied(btn) {
+      btn.textContent = '복사됨 ✓';
+      btn.classList.add('copied');
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => {
+        btn.textContent = '복사';
+        btn.classList.remove('copied');
+      }, 1800);
+      setTimeout(() => toast.classList.remove('show'), 2000);
+    }
+
     const observer = new IntersectionObserver((entries) => {
-      entries.forEach(entry => {
+      entries.forEach((entry) => {
         if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          entry.target.querySelectorAll('.stat-fill').forEach(bar => {
-            bar.style.width = bar.getAttribute('data-width');
+          entry.target.querySelectorAll('.stat-fill').forEach((bar) => {
+            bar.style.width = bar.dataset.w + '%';
           });
+          observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
+    }, { threshold: 0.15 });
 
-    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    document.querySelectorAll('.agent-pill-card').forEach((card) => observer.observe(card));
   </script>
 </body>
 </html>
