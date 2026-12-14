@@ -750,19 +750,25 @@
       display: block;
     }
     .muse-inline-clip {
-      margin: 12px 0 6px;
-      border-radius: 18px;
+      margin: 14px auto 8px;
+      max-width: 280px;
+      border-radius: 22px;
       overflow: hidden;
-      border: 1.5px solid rgba(255,255,255,0.95);
-      box-shadow: 0 10px 24px -12px rgba(29, 36, 56, 0.28);
-      background: #111827;
+      border: 2px solid #fff;
+      box-shadow: 0 12px 28px -10px rgba(29, 36, 56, 0.28);
+      background: #f1f5f9;
       position: relative;
     }
     .muse-inline-clip video {
       width: 100%;
-      max-height: 175px;
+      height: auto;
+      aspect-ratio: 1 / 1;
       object-fit: cover;
       display: block;
+    }
+    .muse-inline-clip.reels-clip video {
+      aspect-ratio: 330 / 450;
+      max-height: 260px;
     }
     .muse-clip-badge {
       position: absolute;
@@ -989,7 +995,7 @@
         <div class="agent-pill-card" id="card-dm">
           <div class="ac-top"><div class="ac-id"><div class="official-icon-wrap"><img src="icons/instagram.png" alt="인스타"></div><div><div class="ac-name">② 인스타·메신저 동선</div><div class="ac-org">저장해 둔 릴스 활용</div></div></div></div>
           <div class="ac-quote-pill">"저장만 해둔 맛집 릴스가 주말 코스로"</div>
-          <div class="muse-inline-clip">
+          <div class="muse-inline-clip reels-clip">
             <span class="muse-clip-badge"><span class="muse-clip-dot"></span>저장 릴스 → 주말 코스</span>
             <video src="media/muse_reels.mp4" autoplay loop muted playsinline preload="metadata"></video>
           </div>
