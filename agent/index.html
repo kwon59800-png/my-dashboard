@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AI 에이전트 4대장 한눈에 비교 가이드 | AI 머니브리프</title>
+  <meta name="description" content="닷츠, 뮤즈, 클로드 듀엣, 피클 — 이름도 모양도 비슷한 AI 에이전트 4개의 핵심 기능, 가격, 추천 대상을 한눈에 비교합니다.">
+  <meta property="og:title" content="AI 에이전트 4대장 한눈에 비교 가이드">
+  <meta property="og:description" content="닷츠 · 뮤즈 · 클로드 듀엣 · 피클 — 나에게 맞는 AI 에이전트는?">
+  <meta property="og:type" content="article">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card-bg: #ffffff;
+      --text-main: #0f172a;
+      --text-sub: #475569;
+      --text-muted: #94a3b8;
+      --primary: #2563eb;
+      --primary-light: #eff6ff;
+      --border: #e2e8f0;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+      --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+      --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, system-ui, Roboto, sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.6;
+      word-break: keep-all;
+      letter-spacing: -0.02em;
+      padding-bottom: 80px;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 20px 18px;
+    }
+
+    /* Top Nav */
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 0 24px;
+    }
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #1e293b;
+      color: #f8fafc;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 20px;
+      text-decoration: none;
+    }
+    .brand-badge span {
+      color: #38bdf8;
+    }
+    .date-badge {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Header */
+    .header {
+      margin-bottom: 28px;
+    }
+    .header-tag {
+      display: inline-block;
+      color: var(--primary);
+      background: var(--primary-light);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .header-title {
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+    .header-desc {
+      font-size: 15px;
+      color: var(--text-sub);
+      line-height: 1.55;
+    }
+
+    /* Callout Box */
+    .callout {
+      background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: var(--radius-md);
+      padding: 16px;
+      margin-bottom: 28px;
+    }
+    .callout-title {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1e40af;
+      margin-bottom: 8px;
+    }
+    .callout-text {
+      font-size: 13.5px;
+      color: #1e293b;
+      line-height: 1.55;
+    }
+    .callout-text strong {
+      color: #0369a1;
+      font-weight: 700;
+    }
+
+    /* Quick Matrix / Section Titles */
+    .section-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 32px 0 14px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-subtitle {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: -8px;
+      margin-bottom: 16px;
+    }
+
+    /* Agent Card */
+    .agent-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .agent-card:active {
+      transform: scale(0.99);
+    }
+    .agent-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .agent-identity {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .agent-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+    .icon-dots { background: #f1f5f9; color: #10a37f; }
+    .icon-muse { background: #e0f2fe; color: #0284c7; }
+    .icon-duet { background: #fef3c7; color: #d97706; }
+    .icon-pickle { background: #fce7f3; color: #db2777; }
+
+    .agent-title-wrap h3 {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .agent-category {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .price-pill {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 6px;
+    }
+    .pill-free { background: #dcfce7; color: #15803d; }
+    .pill-paid { background: #f1f5f9; color: #475569; }
+
+    .agent-hook {
+      font-size: 14.5px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 10px;
+      line-height: 1.45;
+    }
+
+    .feature-list {
+      list-style: none;
+      margin-bottom: 14px;
+    }
+    .feature-list li {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      padding: 3px 0;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+    .feature-list li::before {
+      content: "•";
+      color: var(--primary);
+      font-weight: bold;
+    }
+
+    .spec-table {
+      width: 100%;
+      background: #f8fafc;
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+    }
+    .spec-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 3px 0;
+    }
+    .spec-label {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+    .spec-val {
+      color: var(--text-main);
+      font-weight: 600;
+      text-align: right;
+    }
+
+    /* Prompt Box with Copy */
+    .prompt-box {
+      background: #1e293b;
+      color: #f1f5f9;
+      border-radius: var(--radius-sm);
+      padding: 12px;
+      position: relative;
+    }
+    .prompt-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: #94a3b8;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .prompt-text {
+      font-size: 13px;
+      line-height: 1.5;
+      color: #e2e8f0;
+      padding-right: 40px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+    .copy-btn {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: #334155;
+      border: none;
+      color: #f8fafc;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 9px;
+      border-radius: 5px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      transition: background 0.15s;
+    }
+    .copy-btn:hover {
+      background: var(--primary);
+    }
+    .copy-btn.copied {
+      background: #10b981;
+    }
+
+    /* Comparison Matrix Table */
+    .table-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px 14px;
+      overflow-x: auto;
+      box-shadow: var(--shadow-sm);
+      margin-bottom: 28px;
+    }
+    .matrix-table {
+      width: 100%;
+      min-width: 480px;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+    .matrix-table th {
+      background: #f8fafc;
+      padding: 10px 8px;
+      font-weight: 700;
+      color: var(--text-main);
+      text-align: center;
+      border-bottom: 2px solid var(--border);
+    }
+    .matrix-table td {
+      padding: 11px 8px;
+      text-align: center;
+      border-bottom: 1px solid #f1f5f9;
+      color: var(--text-sub);
+    }
+    .matrix-table td.feature-name {
+      text-align: left;
+      font-weight: 700;
+      color: var(--text-main);
+      background: #fdfdfe;
+    }
+    .highlight-agent {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* Guide Box (Who should use what) */
+    .decision-box {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      margin-bottom: 30px;
+    }
+    .decision-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 10px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .decision-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .decision-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 5px;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .badge-dots { background: #dcfce7; color: #15803d; }
+    .badge-muse { background: #e0f2fe; color: #0284c7; }
+    .badge-duet { background: #fef3c7; color: #b45309; }
+    .badge-pickle { background: #fce7f3; color: #be185d; }
+
+    .decision-text {
+      font-size: 13.5px;
+      color: var(--text-main);
+      line-height: 1.45;
+    }
+    .decision-text strong {
+      color: var(--primary);
+    }
+
+    /* Footer CTA */
+    .footer-cta {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+      color: #f8fafc;
+      border-radius: var(--radius-lg);
+      padding: 24px 20px;
+      text-align: center;
+      margin-top: 40px;
+    }
+    .cta-logo {
+      display: inline-block;
+      font-size: 28px;
+      margin-bottom: 8px;
+    }
+    .cta-title {
+      font-size: 18px;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .cta-desc {
+      font-size: 13.5px;
+      color: #94a3b8;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      background: #e11d48;
+      background: linear-gradient(135deg, #f43f5e 0%, #e11d48 100%);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      padding: 14px 20px;
+      border-radius: var(--radius-md);
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(225, 29, 72, 0.35);
+      transition: opacity 0.15s;
+    }
+    .cta-btn:active {
+      opacity: 0.9;
+    }
+    .footer-legal {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Toast Notification */
+    #toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(8px);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 18px;
+      border-radius: 24px;
+      box-shadow: var(--shadow-lg);
+      transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 999;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    #toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    
+    <!-- Top Nav -->
+    <nav class="top-nav">
+      <a href="https://www.instagram.com/ai.money.brief/" class="brand-badge" target="_blank">
+        @ai.money.brief <span>Official</span>
+      </a>
+      <div class="date-badge">2026.12 기준</div>
+    </nav>
+
+    <!-- Header -->
+    <header class="header">
+      <div class="header-tag">인스타 릴스 독점 해설판</div>
+      <h1 class="header-title">AI 에이전트 4대장<br>한눈에 비교 가이드</h1>
+      <p class="header-desc">이름도 모양도 비슷해서 헷갈리는 4개 서비스. 핵심 차이점부터 가격, 나에게 딱 맞는 에이전트까지 한눈에 정리했습니다.</p>
+    </header>
+
+    <!-- Callout Summary -->
+    <div class="callout">
+      <div class="callout-title">
+        <span>💡</span> 3초 핵심 요약
+      </div>
+      <div class="callout-text">
+        • <strong>무료로 시작</strong>하고 싶다면: <strong>뮤즈</strong> 또는 <strong>피클</strong><br>
+        • <strong>ChatGPT Plus</strong>를 이미 쓴다면: <strong>닷츠</strong><br>
+        • <strong>전화 통화·오프라인 예약</strong>까지: <strong>피클</strong><br>
+        • <strong>상시 켜두는 업무 파트너</strong>는: <strong>클로드 듀엣</strong>
+      </div>
+    </div>
+
+    <!-- Section 1: Detailed Agent Breakdown -->
+    <div class="section-title">
+      <span>🔍</span> 에이전트별 특징 & 프롬프트
+    </div>
+    <div class="section-subtitle">복사 버튼을 눌러 에이전트에 바로 명령을 테스트해 보세요.</div>
+
+    <!-- 1. Dots -->
+    <div class="agent-card">
+      <div class="agent-header">
+        <div class="agent-identity">
+          <div class="agent-icon icon-dots">●</div>
+          <div class="agent-title-wrap">
+            <h3>닷츠 <span style="font-size:13px; font-weight:normal; color:#64748b;">(Dots)</span></h3>
+            <div class="agent-category">OpenAI · ChatGPT 기반</div>
+          </div>
+        </div>
+        <div class="price-pill pill-paid">Plus $20/월~</div>
+      </div>
+      <div class="agent-hook">"ChatGPT 안에 늘 켜져 있는 업무 자동화 비서"</div>
+      <ul class="feature-list">
+        <li><strong>지속 업무형:</strong> 목표를 던져두면 백그라운드에서 끝날 때까지 수행</li>
+        <li><strong>한국 주요 툴 제휴:</strong> 카카오, 네이버, 노션 등 국내 서비스 연동 지원</li>
+        <li><strong>앱 스위칭 불필요:</strong> 대화창에서 바로 문서·이메일·시트를 직접 수정</li>
+      </ul>
+      <div class="spec-table">
+        <div class="spec-row"><span class="spec-label">추천 사용자</span><span class="spec-val">이미 ChatGPT Plus를 구독 중인 직장인</span></div>
+        <div class="spec-row"><span class="spec-label">주요 강점</span><span class="spec-val">OpenAI 생태계와의 완벽한 일체감</span></div>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-label">
+          <span>테스트 프롬프트</span>
+        </div>
+        <div class="prompt-text" id="p-dots">내 구글 캘린더와 노션 일정을 확인해서 이번 주 마감 업무 리스트를 표로 요약해 줘.</div>
+        <button class="copy-btn" onclick="copyText('p-dots')">복사</button>
+      </div>
+    </div>
+
+    <!-- 2. Muse -->
+    <div class="agent-card">
+      <div class="agent-header">
+        <div class="agent-identity">
+          <div class="agent-icon icon-muse">M</div>
+          <div class="agent-title-wrap">
+            <h3>메타 뮤즈 <span style="font-size:13px; font-weight:normal; color:#64748b;">(Muse)</span></h3>
+            <div class="agent-category">Meta · 인스타그램/웹 연동</div>
+          </div>
+        </div>
+        <div class="price-pill pill-free">기본 무료</div>
+      </div>
+      <div class="agent-hook">"예약부터 쇼핑·서식까지 챙겨주는 일상 비서"</div>
+      <ul class="feature-list">
+        <li><strong>한국 정식 출시:</strong> 한국어 음성 대화 및 모바일 완벽 지원</li>
+        <li><strong>일상 행정 대행:</strong> 식당/숙소 조사, 상품 소싱, 서식 작성 및 일정 관리</li>
+        <li><strong>에이전트 스킬 확장:</strong> 깃허브 공개 스킬(SKILL.md)을 학습시켜 기능 무한 확장</li>
+      </ul>
+      <div class="spec-table">
+        <div class="spec-row"><span class="spec-label">추천 사용자</span><span class="spec-val">부담 없이 무료로 AI 비서를 써보고 싶은 누구나</span></div>
+        <div class="spec-row"><span class="spec-label">주요 강점</span><span class="spec-val">0원 시작 가능, 높은 대화 품질 & 일상 친화성</span></div>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-label">
+          <span>테스트 프롬프트</span>
+        </div>
+        <div class="prompt-text" id="p-muse">이번 주말 대전 유성구에서 주차 편하고 조용한 카페 3곳 찾아서 장단점 정리해 줘.</div>
+        <button class="copy-btn" onclick="copyText('p-muse')">복사</button>
+      </div>
+    </div>
+
+    <!-- 3. Claude Duet -->
+    <div class="agent-card">
+      <div class="agent-header">
+        <div class="agent-identity">
+          <div class="agent-icon icon-duet">✦</div>
+          <div class="agent-title-wrap">
+            <h3>클로드 듀엣 <span style="font-size:13px; font-weight:normal; color:#64748b;">(Duet)</span></h3>
+            <div class="agent-category">Anthropic · PC/클라우드 가상환경</div>
+          </div>
+        </div>
+        <div class="price-pill pill-paid">Pro $20 · Max $100</div>
+      </div>
+      <div class="agent-hook">"시키기 전에 먼저 챙겨주는 상시 가동 업무 파트너"</div>
+      <ul class="feature-list">
+        <li><strong>가상 PC 가동:</strong> 클라우드 가상 컴퓨터에서 브라우저와 터미널을 직접 제어</li>
+        <li><strong>선제적 감시:</strong> 메일 수신, 결제 승인, 시스템 오류를 24시간 감시하고 대응</li>
+        <li><strong>엔지니어링·고급문서:</strong> 코드 작성, 복잡한 스프레드시트 수식, 보고서 완성도 최상</li>
+      </ul>
+      <div class="spec-table">
+        <div class="spec-row"><span class="spec-label">추천 사용자</span><span class="spec-val">개발자, 1인 사업자, 장시간 반복 업무 종사자</span></div>
+        <div class="spec-row"><span class="spec-label">주요 강점</span><span class="spec-val">압도적 지능과 복잡한 작업 완주 능력</span></div>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-label">
+          <span>테스트 프롬프트</span>
+        </div>
+        <div class="prompt-text" id="p-duet">최근 받은 주문 확인 메일을 훑어서 고객명과 주문 번호, 배송지 주소를 엑셀 형식으로 추출해 줘.</div>
+        <button class="copy-btn" onclick="copyText('p-duet')">복사</button>
+      </div>
+    </div>
+
+    <!-- 4. Pickle -->
+    <div class="agent-card">
+      <div class="agent-header">
+        <div class="agent-identity">
+          <div class="agent-icon icon-pickle">P</div>
+          <div class="agent-title-wrap">
+            <h3>피클 <span style="font-size:13px; font-weight:normal; color:#64748b;">(Pickle)</span></h3>
+            <div class="agent-category">Pickle, Inc. · 모바일 3D 파트너</div>
+          </div>
+        </div>
+        <div class="price-pill pill-free">기본 무료</div>
+      </div>
+      <div class="agent-hook">"웹 예약은 기본, 막히면 전화까지 거는 현실 집행형 비서"</div>
+      <ul class="feature-list">
+        <li><strong>AI 전화 발신:</strong> 웹 예약창이 없는 식당, 병원, 거래처에 직접 통화해 조율</li>
+        <li><strong>현실 행정 대행:</strong> 쿠팡 배송 문제 해결, 항공권·열차 체크, 영수증 환불 추적</li>
+        <li><strong>3D 파트너:</strong> 음성 통화와 화면 상호작용으로 가장 친근한 1:1 전담 비서 경험</li>
+      </ul>
+      <div class="spec-table">
+        <div class="spec-row"><span class="spec-label">추천 사용자</span><span class="spec-val">귀찮은 예약, 문의 전화, 웹 심부름을 완전히 넘기고 싶은 분</span></div>
+        <div class="spec-row"><span class="spec-label">주요 강점</span><span class="spec-val">음성 통화 대행 + 현실 행정 원스톱 실행력</span></div>
+      </div>
+      <div class="prompt-box">
+        <div class="prompt-label">
+          <span>테스트 프롬프트</span>
+        </div>
+        <div class="prompt-text" id="p-pickle">오늘 저녁 7시 유성구 단체석 있는 식당에 전화해서 예약 가능한지 확인해 줘.</div>
+        <button class="copy-btn" onclick="copyText('p-pickle')">복사</button>
+      </div>
+    </div>
+
+    <!-- Section 2: Comparison Table -->
+    <div class="section-title">
+      <span>📊</span> 한눈에 보는 비교표
+    </div>
+    <div class="section-subtitle">좌우로 스크롤하여 4대 에이전트를 비교해 보세요.</div>
+
+    <div class="table-card">
+      <table class="matrix-table">
+        <thead>
+          <tr>
+            <th>비교 항목</th>
+            <th>닷츠</th>
+            <th>뮤즈</th>
+            <th>클로드 듀엣</th>
+            <th>피클</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="feature-name">주요 역할</td>
+            <td>업무 자동화</td>
+            <td>일상 비서</td>
+            <td>선제적 업무 파트너</td>
+            <td>현실 집행 비서</td>
+          </tr>
+          <tr>
+            <td class="feature-name">시작 비용</td>
+            <td>$20/월</td>
+            <td class="highlight-agent">무료</td>
+            <td>$20/월</td>
+            <td class="highlight-agent">무료</td>
+          </tr>
+          <tr>
+            <td class="feature-name">웹 실행력</td>
+            <td>보통 (앱 연동)</td>
+            <td>양호 (검색·소싱)</td>
+            <td>우수 (가상 PC)</td>
+            <td class="highlight-agent">우수 (직접 조작)</td>
+          </tr>
+          <tr>
+            <td class="feature-name">전화 통화</td>
+            <td>불가</td>
+            <td>불가</td>
+            <td>불가</td>
+            <td class="highlight-agent">직접 발신 가능</td>
+          </tr>
+          <tr>
+            <td class="feature-name">한국어 음성</td>
+            <td>지원</td>
+            <td>지원</td>
+            <td>미지원 (텍스트)</td>
+            <td class="highlight-agent">자연스러운 통화</td>
+          </tr>
+          <tr>
+            <td class="feature-name">핵심 추천</td>
+            <td>ChatGPT 유저</td>
+            <td>가벼운 일상 비서</td>
+            <td>개발·사업가</td>
+            <td>현실 심부름 올인원</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <!-- Section 3: Recommendation Guide -->
+    <div class="section-title">
+      <span>🎯</span> 나에게 맞는 에이전트는?
+    </div>
+    <div class="section-subtitle">상황별로 가장 만족도가 높은 선택지입니다.</div>
+
+    <div class="decision-box">
+      <div class="decision-item">
+        <span class="decision-badge badge-dots">닷츠 추천</span>
+        <div class="decision-text">
+          이미 <strong>ChatGPT Plus($20)</strong>를 결제해서 쓰고 있고, 슬랙·구글 캘린더·노션 연동 업무를 하나로 묶고 싶을 때
+        </div>
+      </div>
+      <div class="decision-item">
+        <span class="decision-badge badge-muse">뮤즈 추천</span>
+        <div class="decision-text">
+          <strong>비용 지출 없이 무료</strong>로 시작하고 싶고, 일상 검색·스케줄·간단한 글 작성 비서가 필요할 때
+        </div>
+      </div>
+      <div class="decision-item">
+        <span class="decision-badge badge-duet">듀엣 추천</span>
+        <div class="decision-text">
+          코딩, 대용량 데이터 시트 정리, 24시간 가상 PC에서 <strong>무거운 백그라운드 업무</strong>를 돌려야 할 때
+        </div>
+      </div>
+      <div class="decision-item">
+        <span class="decision-badge badge-pickle">피클 추천</span>
+        <div class="decision-text">
+          웹 브라우징은 물론 <strong>식당 예약 전화, 택배 환불 처리, 복잡한 생활 행정</strong>을 손 하나 안 대고 끝내고 싶을 때
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer CTA -->
+    <div class="footer-cta">
+      <div class="cta-logo">📈</div>
+      <h3 class="cta-title">매일 아침 가장 빠른 AI 뉴스</h3>
+      <p class="cta-desc">
+        새로운 AI 도구 활용법과 자동화 팁을<br>
+        <strong>@ai.money.brief</strong> 인스타그램에서 매일 전해드립니다.
+      </p>
+      <a href="https://www.instagram.com/ai.money.brief/" class="cta-btn" target="_blank">
+        <span>인스타그램 팔로우하기</span>
+        <span>→</span>
+      </a>
+    </div>
+
+    <div class="footer-legal">
+      ※ 요금 및 지원 기능은 각 사 정책에 따라 변경될 수 있습니다.<br>
+      © 2026 AI 머니브리프 (@ai.money.brief). All rights reserved.
+    </div>
+
+  </div>
+
+  <!-- Toast Element -->
+  <div id="toast">
+    <span>✓</span> 프롬프트가 복사되었습니다!
+  </div>
+
+  <script>
+    function copyText(elementId) {
+      const text = document.getElementById(elementId).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        showToast();
+      }).catch(err => {
+        console.error('Failed to copy: ', err);
+      });
+    }
+
+    function showToast() {
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2200);
+    }
+  </script>
+</body>
+</html>
