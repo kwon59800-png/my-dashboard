@@ -1,17 +1,17 @@
 /* 프로토 어시스턴트 서비스 워커 — 앱 셸 캐시 + JSON stale-while-revalidate */
-const CACHE = "proto-pwa-v33-148-personal-cap";
+const CACHE_NAME = "proto-pwa-v34-148-settled";
 const SHELL = ["./index.html", "./manifest.json", "./icon.svg", "./apple-touch-icon.png", "./icon-192.png", "./icon-512.png", "./proto-data.json"];
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
-    caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting())
   );
 });
 
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
 });
@@ -29,7 +29,7 @@ self.addEventListener("fetch", (e) => {
         .then((res) => {
           if (res && res.ok) {
             const copy = res.clone();
-            caches.open(CACHE).then((c) => c.put(e.request, copy));
+            caches.open(CACHE_NAME).then((c) => c.put(e.request, copy));
           }
           return res;
         })
@@ -43,7 +43,7 @@ self.addEventListener("fetch", (e) => {
   if (url.pathname.endsWith("proto-data.json")) {
     const key = new Request(url.origin + url.pathname); // 쿼리는 무시하고 한 키로만 캐시
     e.respondWith(
-      caches.open(CACHE).then(async (cache) => {
+      caches.open(CACHE_NAME).then(async (cache) => {
         const cached = await cache.match(key);
         const fresh = () =>
           fetch(e.request).then((res) => {
@@ -67,7 +67,7 @@ self.addEventListener("fetch", (e) => {
       return fetch(e.request).then((res) => {
         if (res && res.ok) {
           const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put(e.request, copy));
+          caches.open(CACHE_NAME).then((c) => c.put(e.request, copy));
         }
         return res;
       });

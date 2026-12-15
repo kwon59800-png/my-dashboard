@@ -1,13 +1,13 @@
 {
-  "version": "v1.11",
-  "updated_at": "2026-12-14T08:51:20+09:00",
+  "version": "v1.13",
+  "updated_at": "2026-12-15T14:35:13+09:00",
   "nba": {
     "pace_weight": 0.5,
     "ortg_drtg_weight": 0.5,
     "home_court_pts": 2.4,
     "b2b_penalty_pts": -2.5,
     "three_in_four_penalty_pts": -1.5,
-    "total_bias_correction_pts": -7.5,
+    "total_bias_correction_pts": -10.5,
     "std_total": 18.5,
     "std_spread": 11.5
   },
@@ -68,6 +68,16 @@
       "version": "v1.11",
       "date": "2026-12-14",
       "note": "자동 보정(n=19, 평균오차 -5.89점) → total_bias_correction_pts -6.00->-7.50"
+    },
+    {
+      "version": "v1.12",
+      "date": "2026-12-14",
+      "note": "자동 보정(n=20, 평균오차 -5.83점) → total_bias_correction_pts -7.50->-9.00"
+    },
+    {
+      "version": "v1.13",
+      "date": "2026-12-15",
+      "note": "자동 보정(n=22, 평균오차 -5.25점) → total_bias_correction_pts -9.00->-10.50"
     }
   ]
 }
