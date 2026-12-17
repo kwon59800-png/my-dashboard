@@ -897,7 +897,7 @@
         meta.data.forEach(function(pt, i){
           var v = ds.data[i];
           if(v===null || v===undefined) return;
-          ctx.fillText(v + suffix, pt.x, pt.y - 9);
+          ctx.fillText(Number(v).toFixed(1) + suffix, pt.x, pt.y - 9);
         });
         ctx.restore();
       }
@@ -939,7 +939,7 @@
       layout:{ padding:{ top:28, right:4 } },
       scales: {
         x: { grid:{ display:false }, ticks:{ color:'#CBD5E1', font:{ weight:'600' } } },
-        y: { beginAtZero:true, suggestedMax:400, title:{ display:true, text:'명', color:'#94A3B8' }, grid:{ color:'rgba(148,163,184,.08)' }, ticks:{ precision:0 } },
+        y: { beginAtZero:true, suggestedMax:400, grid:{ color:'rgba(148,163,184,.08)' }, ticks:{ precision:0 } },
         y1: { position:'right', min:40, max:80, grid:{ display:false }, title:{ display:true, text:'연구직 비중(%)', color:C.amber }, ticks:{ callback:function(v){ return v + '%'; }, color:C.amber } }
       },
       plugins: {
@@ -967,6 +967,7 @@
     chart1.data.datasets[0].data = s.vol;
     chart1.data.datasets[1].data = s.invol;
     chart1.data.datasets[2].data = s.share;
+    chart1.options.scales.y.suggestedMax = (trendMode === 'annual') ? 400 : 200;
     chart1.update();
   }
   bindToggle('trend', function(mode){ trendMode = mode; applyTrend(); });
@@ -1241,7 +1242,7 @@
       interaction:{ mode:'index', intersect:false },
       scales: {
         x: { grid:{ display:false }, ticks:{ color:'#CBD5E1' } },
-        y: { beginAtZero:true, suggestedMax:65, title:{ display:true, text:'명', color:'#94A3B8' }, grid:{ color:'rgba(148,163,184,.08)' }, ticks:{ precision:0 } }
+        y: { beginAtZero:true, suggestedMax:65, grid:{ color:'rgba(148,163,184,.08)' }, ticks:{ precision:0 } }
       },
       plugins: {
         legend:{ position:'bottom' },
@@ -1275,7 +1276,7 @@
       layout:{ padding:{ top:22 } },
       scales: {
         x: { grid:{ display:false }, ticks:{ color:'#CBD5E1', font:{ weight:'600' } } },
-        y: { beginAtZero:true, suggestedMax:210, title:{ display:true, text:'명', color:'#94A3B8' }, grid:{ color:'rgba(148,163,184,.08)' }, ticks:{ precision:0 } }
+        y: { beginAtZero:true, max:200, grid:{ color:'rgba(148,163,184,.08)' }, ticks:{ precision:0, stepSize:50 } }
       },
       plugins: {
         legend:{ position:'bottom' },
