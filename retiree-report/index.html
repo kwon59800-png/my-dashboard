@@ -1,0 +1,1414 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>출연연 정규직 퇴직자 현황 및 연구현장 인력 이탈 심화 분석 보고서 (2022~2026.06)</title>
+<meta name="description" content="황정아 의원실 요구자료 기반 23개 출연연 정규직 퇴직자 2,553명 전수 분석 — 자발적 퇴직의 연구직 집중, 학계 유출, 2030 조기 이탈, 정년퇴직 급증" />
+<meta name="color-scheme" content="dark" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+  :root{
+    --bg:#0B1120;
+    --card:#111827;
+    --card2:#0F172A;
+    --line:rgba(148,163,184,.16);
+    --line-soft:rgba(148,163,184,.09);
+    --tx:#E5E7EB;
+    --muted:#94A3B8;
+    --dim:#64748B;
+    --blue:#38BDF8;
+    --rose:#F43F5E;
+    --amber:#F59E0B;
+    --violet:#A78BFA;
+    --green:#34D399;
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    background:
+      radial-gradient(1200px 600px at 85% -10%, rgba(56,189,248,.10), transparent 60%),
+      radial-gradient(900px 500px at -10% 10%, rgba(244,63,94,.08), transparent 60%),
+      var(--bg);
+    color:var(--tx);
+    font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+    font-size:15px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+  }
+  .wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+  .num{font-variant-numeric:tabular-nums}
+  h1,h2,h3,p{margin:0}
+  a{color:inherit;text-decoration:none}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(11,17,32,.86);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line-soft)}
+  .topbar-in{display:flex;align-items:center;gap:16px;height:56px}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:14px;letter-spacing:-.01em;white-space:nowrap}
+  .brand-dot{width:9px;height:9px;border-radius:50%;background:var(--rose);box-shadow:0 0 0 4px rgba(244,63,94,.18)}
+  .brand-sub{color:var(--muted);font-weight:500;font-size:12px}
+  .nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{font-size:12.5px;color:var(--muted);padding:6px 9px;border-radius:8px;white-space:nowrap;transition:.15s}
+  .nav a:hover{color:var(--tx);background:rgba(148,163,184,.10)}
+  .print-btn{flex:none;border:1px solid var(--line);background:transparent;color:var(--tx);font:inherit;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  .print-btn:hover{border-color:var(--blue);color:var(--blue)}
+
+  /* ---------- hero ---------- */
+  .hero{padding:52px 0 20px}
+  .hero-tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+  .tag{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;letter-spacing:.02em;padding:4px 11px;border-radius:999px;border:1px solid var(--line)}
+  .tag.rose{color:#FDA4AF;border-color:rgba(244,63,94,.38);background:rgba(244,63,94,.10)}
+  .tag.blue{color:#7DD3FC;border-color:rgba(56,189,248,.38);background:rgba(56,189,248,.10)}
+  .tag.amber{color:#FCD34D;border-color:rgba(245,158,11,.38);background:rgba(245,158,11,.10)}
+  .hero h1{font-size:clamp(28px,4.4vw,46px);line-height:1.24;font-weight:800;letter-spacing:-.025em}
+  .hero h1 .hl{color:var(--blue)}
+  .hero h1 .hl2{color:var(--rose)}
+  .hero-sub{margin-top:16px;color:var(--muted);font-size:clamp(14px,1.7vw,17px);max-width:860px;line-height:1.7}
+  .hero-sub b{color:var(--tx);font-weight:700}
+  .meta-strip{margin-top:28px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .meta-item{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:14px 16px}
+  .meta-item .k{font-size:11.5px;color:var(--dim);font-weight:700;letter-spacing:.04em;margin-bottom:4px}
+  .meta-item .v{font-size:13.5px;color:var(--tx);font-weight:600;line-height:1.45}
+  .meta-item .v small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+
+  /* ---------- KPI ---------- */
+  .kpi-grid{margin-top:26px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .kpi{position:relative;background:var(--card);border:1px solid var(--line-soft);border-radius:16px;padding:16px 16px 15px;overflow:hidden}
+  .kpi::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--blue);opacity:.9}
+  .kpi.k-rose::before{background:var(--rose)}
+  .kpi.k-amber::before{background:var(--amber)}
+  .kpi.k-violet::before{background:var(--violet)}
+  .kpi-label{font-size:12px;color:var(--muted);font-weight:600;line-height:1.4;min-height:34px}
+  .kpi-value{margin-top:6px;font-size:clamp(24px,2.6vw,32px);font-weight:800;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums}
+  .kpi-value .u{font-size:14px;font-weight:600;color:var(--muted);margin-left:3px}
+  .kpi-value .ar{font-size:18px;color:var(--dim);margin:0 5px;font-weight:600}
+  .kpi-sub{margin-top:6px;font-size:12px;color:var(--muted);line-height:1.45;font-variant-numeric:tabular-nums}
+  .kpi-sub .up{color:#FDA4AF;font-weight:600}
+  .kpi-sub .dn{color:#7DD3FC;font-weight:600}
+
+  /* ---------- sections ---------- */
+  section.section{padding:46px 0 6px;scroll-margin-top:66px}
+  .sec-head{display:flex;align-items:flex-start;gap:14px;margin-bottom:18px}
+  .sec-no{flex:none;font-size:12px;font-weight:800;letter-spacing:.06em;color:var(--blue);border:1px solid rgba(56,189,248,.35);background:rgba(56,189,248,.08);padding:4px 9px;border-radius:8px;margin-top:5px;font-variant-numeric:tabular-nums}
+  .sec-head h2{font-size:clamp(21px,2.6vw,27px);letter-spacing:-.02em;font-weight:800;line-height:1.32}
+  .sec-head .lead{margin-top:6px;color:var(--muted);font-size:14.5px;max-width:880px}
+
+  .card{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);padding:20px 20px 18px}
+  .chart-card .card-head{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:6px}
+  .chart-card h3{font-size:16.5px;font-weight:700;letter-spacing:-.01em}
+  .chart-card .sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+  .chart-tools{margin-left:auto;display:flex;gap:8px;align-items:center}
+  .seg{display:inline-flex;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px}
+  .seg button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:12.5px;font-weight:700;padding:6px 13px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:.15s}
+  .seg button:hover{color:var(--tx)}
+  .seg button.active{background:var(--blue);color:#06131F}
+  .chart-box{position:relative;height:360px;margin-top:10px}
+  .chart-box.h-sm{height:300px}
+  .chart-box.h-xs{height:260px}
+  .chart-note{margin-top:10px;font-size:12px;color:var(--dim);line-height:1.5}
+  .two-col{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+
+  /* message box */
+  .msg-box{margin-top:14px;border-radius:14px;padding:16px 18px 15px;background:linear-gradient(90deg,rgba(56,189,248,.13),rgba(56,189,248,.02) 70%);border:1px solid rgba(56,189,248,.22);border-left:4px solid var(--blue)}
+  .msg-box.rose{background:linear-gradient(90deg,rgba(244,63,94,.14),rgba(244,63,94,.02) 70%);border-color:rgba(244,63,94,.25);border-left-color:var(--rose)}
+  .msg-box.amber{background:linear-gradient(90deg,rgba(245,158,11,.13),rgba(245,158,11,.02) 70%);border-color:rgba(245,158,11,.24);border-left-color:var(--amber)}
+  .msg-label{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.08em;color:var(--blue);margin-bottom:5px}
+  .msg-box.rose .msg-label{color:#FDA4AF}
+  .msg-box.amber .msg-label{color:#FCD34D}
+  .msg-quote{font-size:clamp(15.5px,1.9vw,18.5px);font-weight:800;letter-spacing:-.015em;line-height:1.5;color:#F8FAFC}
+  .msg-sub{margin-top:8px;font-size:13px;color:var(--muted);line-height:1.65}
+  .msg-sub b{color:var(--tx);font-weight:700}
+
+  /* detail lists */
+  .detail{margin-top:12px;display:grid;gap:8px}
+  .detail-row{display:flex;gap:10px;font-size:13.5px;color:var(--muted);line-height:1.6}
+  .detail-row::before{content:'';flex:none;width:5px;height:5px;border-radius:50%;background:var(--dim);margin-top:8px}
+  .detail-row b{color:var(--tx);font-weight:700}
+  .detail-row .hi-rose{color:#FDA4AF;font-weight:700}
+  .detail-row .hi-blue{color:#7DD3FC;font-weight:700}
+
+  /* exec summary */
+  .fact-box{background:linear-gradient(135deg,rgba(245,158,11,.10),rgba(17,24,39,0) 60%),var(--card);border:1px solid rgba(245,158,11,.26);border-radius:var(--radius);padding:20px 22px}
+  .fact-box .fl{font-size:11.5px;font-weight:800;letter-spacing:.08em;color:#FCD34D;margin-bottom:8px}
+  .fact-box p{font-size:15px;line-height:1.8;color:#CBD5E1}
+  .fact-box p b{color:#F8FAFC;font-weight:800}
+  .fact-box p .r{color:#FDA4AF;font-weight:800}
+  .fact-box p .b{color:#7DD3FC;font-weight:800}
+  .fact-box .fact-flow{margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .fact-flow .chip{border:1px solid var(--line);border-radius:999px;padding:4px 10px;background:rgba(11,17,32,.5)}
+  .fact-flow .chip b{color:var(--tx)}
+  .fact-flow .arr{color:var(--dim)}
+
+  .findings{margin-top:14px;display:grid;gap:10px}
+  .finding{display:grid;grid-template-columns:44px 1fr;gap:14px;background:var(--card);border:1px solid var(--line-soft);border-radius:16px;padding:16px 18px}
+  .finding .fn{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:var(--blue);background:rgba(56,189,248,.10);border:1px solid rgba(56,189,248,.28);font-variant-numeric:tabular-nums}
+  .finding:nth-child(2) .fn{color:#FDA4AF;background:rgba(244,63,94,.10);border-color:rgba(244,63,94,.30)}
+  .finding:nth-child(3) .fn{color:#FCD34D;background:rgba(245,158,11,.10);border-color:rgba(245,158,11,.30)}
+  .finding:nth-child(4) .fn{color:#C4B5FD;background:rgba(167,139,250,.10);border-color:rgba(167,139,250,.30)}
+  .finding:nth-child(5) .fn{color:#6EE7B7;background:rgba(52,211,153,.10);border-color:rgba(52,211,153,.30)}
+  .finding h3{font-size:15.5px;font-weight:800;letter-spacing:-.01em}
+  .finding .stat{margin-top:3px;font-size:13.5px;font-weight:700;color:var(--blue);font-variant-numeric:tabular-nums}
+  .finding:nth-child(2) .stat{color:#FDA4AF}
+  .finding:nth-child(3) .stat{color:#FCD34D}
+  .finding:nth-child(4) .stat{color:#C4B5FD}
+  .finding:nth-child(5) .stat{color:#6EE7B7}
+  .finding p{margin-top:5px;font-size:13.5px;color:var(--muted);line-height:1.65}
+  .finding p b{color:var(--tx);font-weight:700}
+
+  /* stat chips (cumulative field etc.) */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .stat-chip{display:inline-flex;align-items:baseline;gap:7px;border:1px solid var(--line);background:rgba(11,17,32,.55);border-radius:12px;padding:8px 12px;font-size:12.5px;color:var(--muted)}
+  .stat-chip b{font-size:16px;color:var(--tx);font-weight:800;font-variant-numeric:tabular-nums}
+  .stat-chip i{font-style:normal;font-weight:700;font-variant-numeric:tabular-nums}
+  .stat-chip.rose i,.stat-chip.rose b{color:#FDA4AF}
+  .stat-chip.blue i{color:#7DD3FC}
+  .stat-chip.amber i{color:#FCD34D}
+
+  /* mini stat table */
+  .mini-table{margin-top:14px;width:100%;border-collapse:collapse;font-size:13px}
+  .mini-table th,.mini-table td{padding:9px 10px;border-bottom:1px solid var(--line-soft);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .mini-table th:first-child,.mini-table td:first-child{text-align:left;color:var(--muted);font-weight:600}
+  .mini-table thead th{color:var(--dim);font-size:11.5px;font-weight:700;letter-spacing:.03em}
+  .mini-table td{color:var(--tx);font-weight:600}
+  .mini-table td.em{color:#FCD34D}
+  .table-scroll{overflow-x:auto;margin-top:14px;-webkit-overflow-scrolling:touch}
+
+  /* org table */
+  .table-card .table-tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+  .search{flex:1;min-width:200px;position:relative}
+  .search input{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;color:var(--tx);font:inherit;font-size:13.5px;padding:9px 12px 9px 34px;outline:none}
+  .search input:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(56,189,248,.15)}
+  .search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:15px;height:15px;stroke:var(--muted);fill:none;stroke-width:2}
+  .table-count{font-size:12.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .org-table{width:100%;min-width:920px;border-collapse:separate;border-spacing:0;font-size:13px;margin-top:12px}
+  .org-table th{position:sticky;top:0;background:#0E1629;color:var(--muted);font-size:11.5px;font-weight:700;letter-spacing:.02em;padding:10px 8px;text-align:right;border-bottom:1px solid var(--line);cursor:pointer;user-select:none;white-space:nowrap}
+  .org-table th:first-child{text-align:left;padding-left:12px;border-top-left-radius:10px}
+  .org-table th:last-child{border-top-right-radius:10px}
+  .org-table th:hover{color:var(--tx)}
+  .org-table th .sort-ind{display:inline-block;margin-left:4px;font-size:9px;color:var(--dim);width:8px}
+  .org-table th.sorted{color:var(--blue)}
+  .org-table th.sorted .sort-ind{color:var(--blue)}
+  .org-table td{padding:9px 8px;text-align:right;border-bottom:1px solid var(--line-soft);font-variant-numeric:tabular-nums;color:#CBD5E1;white-space:nowrap}
+  .org-table td:first-child{text-align:left;padding-left:12px;font-weight:700;color:var(--tx)}
+  .org-table tbody tr:hover td{background:rgba(56,189,248,.05)}
+  .org-table tbody tr.hot td{background:rgba(244,63,94,.06)}
+  .org-table tbody tr.hot:hover td{background:rgba(244,63,94,.10)}
+  .org-table tbody tr.hot td:first-child{box-shadow:inset 3px 0 0 var(--rose)}
+  .org-table td.up{color:#FDA4AF;font-weight:700}
+  .org-table td.down{color:#7DD3FC;font-weight:700}
+  .org-table td.zero{color:var(--dim)}
+  .org-table td.total{color:#F8FAFC;font-weight:800}
+  .org-table tfoot td{padding:11px 8px;border-top:1px solid var(--line);border-bottom:0;color:var(--tx);font-weight:800;background:rgba(11,17,32,.5)}
+  .org-table tfoot td:first-child{color:var(--tx)}
+  .pill{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:1px;letter-spacing:.01em}
+  .pill-rose{color:#FDA4AF;background:rgba(244,63,94,.14);border:1px solid rgba(244,63,94,.38)}
+  .pill-blue{color:#7DD3FC;background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.34)}
+  .pill-amber{color:#FCD34D;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.34)}
+  .pill-slate{color:#CBD5E1;background:rgba(148,163,184,.12);border:1px solid rgba(148,163,184,.3)}
+  .org-name-cell{display:flex;align-items:center;flex-wrap:wrap;gap:0}
+
+  /* diagnosis */
+  .diagnosis-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:14px;align-items:stretch}
+  .diag-points{display:grid;gap:10px;align-content:start}
+  .diag-point{background:var(--card);border:1px solid var(--line-soft);border-radius:14px;padding:13px 15px}
+  .diag-point .dk{font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#FDA4AF;margin-bottom:3px}
+  .diag-point .dv{font-size:15px;font-weight:800;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+  .diag-point p{margin-top:3px;font-size:12.5px;color:var(--muted);line-height:1.6}
+
+  /* policy */
+  .policy-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:6px}
+  .policy{background:var(--card);border:1px solid var(--line-soft);border-radius:16px;padding:16px 18px;display:flex;gap:12px}
+  .policy .pn{flex:none;width:30px;height:30px;border-radius:9px;background:rgba(56,189,248,.10);border:1px solid rgba(56,189,248,.3);color:var(--blue);font-weight:800;font-size:13px;display:flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
+  .policy h3{font-size:14.5px;font-weight:800;letter-spacing:-.01em}
+  .policy p{margin-top:4px;font-size:13px;color:var(--muted);line-height:1.65}
+  .policy p b{color:var(--tx);font-weight:700}
+  .note-box{margin-top:12px;border:1px dashed var(--line);border-radius:12px;padding:11px 14px;font-size:12.5px;color:var(--dim);line-height:1.6}
+
+  /* notes / footer */
+  .notes{background:var(--card);border:1px solid var(--line-soft);border-radius:var(--radius);padding:18px 20px}
+  .notes h3{font-size:14px;font-weight:800;margin-bottom:8px;color:var(--muted)}
+  .notes ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+  .notes li{font-size:12.5px;color:var(--muted);line-height:1.6;padding-left:12px;position:relative}
+  .notes li::before{content:'';position:absolute;left:0;top:8px;width:4px;height:4px;border-radius:50%;background:var(--dim)}
+  .notes li b{color:#CBD5E1}
+  footer{padding:30px 0 46px;color:var(--dim);font-size:12px;line-height:1.7}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between}
+
+  /* ---------- responsive ---------- */
+  @media (max-width: 980px){
+    .meta-strip{grid-template-columns:repeat(2,1fr)}
+    .kpi-grid{grid-template-columns:repeat(2,1fr)}
+    .diagnosis-grid{grid-template-columns:1fr}
+    .two-col{grid-template-columns:1fr}
+    .nav{display:none}
+  }
+  @media (max-width: 640px){
+    .wrap{padding:0 16px}
+    .hero{padding:34px 0 12px}
+    .kpi-grid{gap:10px}
+    .kpi{padding:13px 13px 12px}
+    .kpi-label{min-height:0}
+    .kpi-value{font-size:24px}
+    .chart-box{height:300px}
+    .chart-box.h-sm{height:270px}
+    .card{padding:16px 14px 14px;border-radius:16px}
+    .policy-grid{grid-template-columns:1fr}
+    .finding{grid-template-columns:38px 1fr;gap:11px;padding:14px}
+    .finding .fn{width:38px;height:38px;font-size:13px}
+    .chart-tools{margin-left:0;width:100%}
+    .seg{width:100%}
+    .seg button{flex:1;padding:7px 8px;font-size:12px}
+    .sec-head{gap:10px}
+    .msg-quote{font-size:15px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+  }
+
+  /* ---------- print ---------- */
+  @media print{
+    @page{size:A4;margin:11mm 9mm}
+    html{scroll-behavior:auto}
+    body{background:#0B1120 !important;-webkit-print-color-adjust:exact;print-color-adjust:exact;font-size:12px}
+    .no-print,.topbar,.chart-tools,.table-tools .search{display:none !important}
+    .wrap{max-width:none;padding:0}
+    .hero{padding:0 0 10px}
+    .hero h1{font-size:26px}
+    .meta-strip{grid-template-columns:repeat(4,1fr);gap:6px}
+    .kpi-grid{grid-template-columns:repeat(4,1fr);gap:6px}
+    .kpi{padding:10px 10px}
+    .kpi-value{font-size:20px}
+    .kpi-label{min-height:0;font-size:10.5px}
+    section.section{padding:18px 0 2px;break-inside:auto}
+    .card,.kpi,.msg-box,.finding,.fact-box,.policy,.diag-point,.notes{break-inside:avoid}
+    .chart-card{break-inside:avoid}
+    .chart-box{height:300px}
+    .chart-box.h-sm{height:250px}
+    .chart-box.h-xs{height:220px}
+    .two-col,.diagnosis-grid{grid-template-columns:1fr 1fr}
+    .diagnosis-grid{grid-template-columns:1.1fr .9fr}
+    .table-scroll{overflow:visible}
+    .org-table{min-width:0;font-size:9.5px}
+    .org-table th,.org-table td{padding:5px 4px}
+    .pill{font-size:8.5px;padding:1px 4px;margin-left:3px}
+    .sec-head h2{font-size:19px}
+    footer{padding:14px 0 0}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand"><span class="brand-dot"></span>출연연 퇴직자 분석 보고서<span class="brand-sub">2022~2026.06</span></div>
+    <nav class="nav" aria-label="목차">
+      <a href="#summary">핵심요약</a>
+      <a href="#trend">퇴직 추이</a>
+      <a href="#job">직종 집중</a>
+      <a href="#field">이직처</a>
+      <a href="#tenure">근속·연령</a>
+      <a href="#season">계절성</a>
+      <a href="#org">기관별</a>
+      <a href="#diagnosis">이중 공동화</a>
+      <a href="#policy">시사점</a>
+    </nav>
+    <button class="print-btn no-print" type="button" onclick="window.print()">인쇄 · PDF</button>
+  </div>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-tags">
+      <span class="tag rose">정책 브리핑 자료</span>
+      <span class="tag blue">황정아 의원실 요구자료 기반</span>
+      <span class="tag amber">23개 출연연 · 정규직 퇴직자 2,553명 전수 분석</span>
+    </div>
+    <h1>출연연 정규직 퇴직자 현황 및<br/><span class="hl2">연구현장 인력 이탈 심화</span> 분석 보고서</h1>
+    <p class="hero-sub">총량은 줄었지만 질(質)은 달라졌다. 자발적 퇴직 규모가 완만히 감소·정체되는 가운데, <b>연구직 집중 이탈 · 학계 유출 · 2030 조기 이탈 · 정년퇴직 급증</b>이라는 질적·구조적 이탈이 연구현장에서 뚜렷이 가속·심화되고 있다. (2022 ~ 2026.06)</p>
+
+    <div class="meta-strip">
+      <div class="meta-item"><div class="k">분석 기간</div><div class="v">2022. 1. ~ 2026. 6.<small>2026년은 상반기 실적(7월 이후 2건 포함)</small></div></div>
+      <div class="meta-item"><div class="k">분석 대상</div><div class="v">23개 출연연 정규직 퇴직자 2,553명<small>원자료 2,514행 · 황정아 의원실 요구자료</small></div></div>
+      <div class="meta-item"><div class="k">퇴직 구분</div><div class="v">자발적 1,157명 · 비자발적 1,396명<small>비자발적 54.7% · 자발적 45.3%</small></div></div>
+      <div class="meta-item"><div class="k">비교 원칙</div><div class="v">연간 추이 + 상반기 동기간 병행<small>2026년은 1~6월 동일 기간 기준으로 비교</small></div></div>
+    </div>
+
+    <!-- KPI -->
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-label">전체 정규직 퇴직자<br/>(2022~2026.06)</div>
+        <div class="kpi-value">2,553<span class="u">명</span></div>
+        <div class="kpi-sub">자발적 1,157 · 비자발적 1,396명</div>
+      </div>
+      <div class="kpi k-amber">
+        <div class="kpi-label">자발적 퇴직 연간 추이<br/>(2022 → 2025)</div>
+        <div class="kpi-value">298<span class="ar">→</span>227<span class="u">명</span></div>
+        <div class="kpi-sub">2026년 상반기 113명 · <span class="dn">완만한 감소·정체</span></div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">자발적 퇴직 중<br/>연구직 비중 (2026 H1)</div>
+        <div class="kpi-value">68.4<span class="u">%</span></div>
+        <div class="kpi-sub">2022년 61.7% → 2025년 68.3% · <span class="up">고착적 상승</span></div>
+      </div>
+      <div class="kpi k-rose">
+        <div class="kpi-label">연구직 자발적 퇴직 중<br/>학계 이동 비중 (2026 H1)</div>
+        <div class="kpi-value">57.7<span class="u">%</span></div>
+        <div class="kpi-sub">2025년 62.6% · 산업계는 16.3%(2022)→7.7%</div>
+      </div>
+      <div class="kpi k-violet">
+        <div class="kpi-label">연구직 자발적 퇴직 중<br/>입사 5년 미만 (2026 H1)</div>
+        <div class="kpi-value">39.7<span class="u">%</span></div>
+        <div class="kpi-sub">3년 미만 21.8% · 2023년 5년 미만 49.0%</div>
+      </div>
+      <div class="kpi k-rose">
+        <div class="kpi-label">자발적 퇴직 중<br/>2030세대 (2026 H1)</div>
+        <div class="kpi-value">59.6<span class="u">%</span></div>
+        <div class="kpi-sub">5년 누적 736명 / 1,157명 = <span class="up">63.6%</span></div>
+      </div>
+      <div class="kpi k-amber">
+        <div class="kpi-label">상반기 비자발적 퇴직<br/>(2026 H1)</div>
+        <div class="kpi-value">173<span class="u">명</span></div>
+        <div class="kpi-sub">2023 H1 126명 대비 <span class="up">+37.3%</span> · 3년 연속 증가</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-label">기관별 5년 누적<br/>자발적 퇴직 1위</div>
+        <div class="kpi-value">ETRI 182<span class="u">명</span></div>
+        <div class="kpi-sub">2위 KIST 104명 · 2026 H1 22명(최다)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SUMMARY ================= -->
+<section class="section" id="summary">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">SUMMARY</span>
+      <div>
+        <h2>핵심 요약 — 총량은 줄었지만, 이탈의 질은 악화됐다</h2>
+        <p class="lead">먼저 전체 자발적 퇴직 총량이 완만히 줄거나 정체돼 있다는 사실을 그대로 밝힌다. 그 위에서, 총량 감소가 '이탈 완화'가 아니라 <b style="color:#E5E7EB">연구직으로 응축된 질적·구조적 심화</b>임을 5개 근거로 제시한다.</p>
+      </div>
+    </div>
+
+    <div class="fact-box">
+      <div class="fl">먼저 짚어야 할 사실 — 자발적 퇴직 총량 추이</div>
+      <p>23개 출연연 정규직 자발적 퇴직자는 <b>2022년 298명 → 2023년 247명 → 2024년 271명 → 2025년 227명 → 2026년 상반기 113명</b>으로, 총량만 보면 완만히 줄거나 정체돼 있다. 이 점은 숨기지 않는다. 그러나 감소분은 주로 <span class="b">행정·기술·기능직(비연구직)</span>에서 나왔고, <span class="r">연구직 이탈은 비중·질적 지표 모두에서 오히려 심화</span>됐다. 즉 <b>총량 감소에도 불구하고 ① 핵심 연구직 집중 이탈, ② 학계(대학) 유출 고착, ③ 2030세대·5년 미만 조기 이탈, ④ 정년퇴직 급증이라는 질적·구조적 이탈이 연구현장에서 뚜렷이 가속·심화</b>되고 있다.</p>
+      <div class="fact-flow" aria-label="자발적 퇴직 총량 추이">
+        <span class="chip">2022 <b>298명</b></span><span class="arr">→</span>
+        <span class="chip">2023 <b>247명</b></span><span class="arr">→</span>
+        <span class="chip">2024 <b>271명</b></span><span class="arr">→</span>
+        <span class="chip">2025 <b>227명</b></span><span class="arr">→</span>
+        <span class="chip">2026 H1 <b>113명</b></span>
+        <span class="arr">│</span>
+        <span class="chip">상반기 동기간: 2022 H1 <b>140명</b> → 2025 H1 <b>121명</b> → 2026 H1 <b>113명</b></span>
+      </div>
+    </div>
+
+    <div class="findings">
+      <div class="finding">
+        <div class="fn">01</div>
+        <div>
+          <h3>자발적 퇴직의 연구직 집중도 급등</h3>
+          <div class="stat">61.7%(2022) → 57.9%(2023) → 61.3%(2024) → 68.3%(2025) → 68.4%(2026 H1)</div>
+          <p>상반기 동기간 기준으로도 <b>62.1%(2022 H1) → 71.1%(2025 H1) → 69.0%(2026 H1)</b>. 같은 기간 비연구직 자발적 퇴직은 2022년 114명 → 2025년 72명(−36.8%)으로 크게 줄었지만 연구직은 184명 → 155명(−15.8%)에 그쳐, <b>퇴직 3명 중 2명은 연구직</b>인 구조가 고착됐다.</p>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="fn">02</div>
+        <div>
+          <h3>학계(대학) 두뇌 유출 고착화</h3>
+          <div class="stat">연구직 자발적 퇴직 중 학계 이동: 51.1%(2022) → 63.6%(2023) → 59.6%(2024) → 62.6%(2025) → 57.7%(2026 H1)</div>
+          <p><b>연구직 자발적 퇴직 10명 중 6명꼴로 대학으로 직행</b>하고 있다(5년 누적 426명 / 726명 = 58.7%). 반면 산업계로의 이동은 <b>16.3%(2022) → 8.4%(2025) → 7.7%(2026 H1)</b>로 반토막 났다.</p>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="fn">03</div>
+        <div>
+          <h3>2030 핵심 허리 &amp; 5년 미만 조기 이탈</h3>
+          <div class="stat">자발적 퇴직자의 63.6%가 2030세대(5년 누적 736명) · 연구직 5년 미만 이탈 37.3~49.0% · 3년 미만 21.7~30.8%</div>
+          <p>연구직 자발적 퇴직자의 <b>37~49%가 입사 5년 미만, 22~31%가 3년 미만</b> 조기 이탈이다. 중앙 근속연수는 <b>5.22~6.64년</b>(평균 7.60~9.05년)에 머물러, 경력을 쌓기 전 '핵심 허리'가 빠져나가고 있다.</p>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="fn">04</div>
+        <div>
+          <h3>비자발적(정년) 퇴직 급증과의 이중 공동화</h3>
+          <div class="stat">상반기 비자발적 퇴직: 2023 H1 126명 → 2024 H1 137명 → 2025 H1 150명 → 2026 H1 173명 (+37.3%)</div>
+          <p>2023년 상반기를 저점으로 3년 연속 증가해 <b>2026 H1은 상반기 자발적 퇴직(113명)보다 60명 많은 173명</b>. 정년으로 나가는 인력이 늘어나는 가운데 젊은 연구직 이탈이 겹쳐 <b>세대 단절·이중 공동화</b>가 심화되고 있다.</p>
+        </div>
+      </div>
+      <div class="finding">
+        <div class="fn">05</div>
+        <div>
+          <h3>주요 출연연별 이탈 급증</h3>
+          <div class="stat">원자력연 8명(2023) → 22명(2025) → 13명(2026 H1) · 독성연 2명(2024) → 4명(2025) → 9명(2026 H1) · 철도연 6명 → 12명 · 국보연 3명 → 11명 · 기계연 3명 → 10명</div>
+          <p>ETRI는 5년 누적 <b>182명</b>(연구직 140명)으로 1위, 2026 H1에도 <b>22명</b>으로 가장 많다. 최근 2년 새 특정 기관에 이탈이 집중되는 <b>'기관별 쏠림'</b>이 뚜렷하다.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 01 TREND ================= -->
+<section class="section" id="trend">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">01</span>
+      <div>
+        <h2>연도별·상반기 동기간 퇴직 추이 — 자발적 vs 비자발적</h2>
+        <p class="lead">2026년은 1~6월 상반기 실적이므로, 연간 추이와 상반기 동기간(1~6월) 비교를 토글로 나란히 본다. 막대는 자발적·비자발적 퇴직 인원, 주황색 선은 자발적 퇴직자 중 연구직 비중이다.</p>
+      </div>
+    </div>
+    <div class="card chart-card">
+      <div class="card-head">
+        <div>
+          <h3>출연연 정규직 퇴직자 추이 및 연구직 비중</h3>
+          <div class="sub">단위: 명 · 선: 자발적 퇴직 중 연구직 비중(%)</div>
+        </div>
+        <div class="chart-tools no-print">
+          <div class="seg" data-toggle="trend" role="group" aria-label="조회 기준 선택">
+            <button type="button" class="active" data-mode="annual">연간 추이</button>
+            <button type="button" data-mode="h1">상반기 동기간 비교</button>
+          </div>
+        </div>
+      </div>
+      <div class="chart-box"><canvas id="chart1" aria-label="연도별 자발적·비자발적 퇴직 추이 및 연구직 비중 차트"></canvas></div>
+      <p class="chart-note note" data-note="annual">연간 기준 · 2026년(*)은 1~7월 누계(7월 이후 2건 포함: 전체 288명, 자발적 114명)로 연간 확정치가 아니다. 그래서 상반기 동기간 비교를 병행한다.</p>
+      <p class="chart-note note" data-note="h1" hidden>상반기(1~6월) 동기간 기준 · 모든 연도 같은 기간(1~6월)만 비교한 값이다.</p>
+      <div class="msg-box">
+        <span class="msg-label">한 줄 요약</span>
+        <p class="msg-quote">“2026년 상반기 자발적 퇴직 113명, 그중 69.0%가 연구직 — 퇴직 총량이 줄어도 이탈의 무게중심은 연구직으로 옮겨졌다.”</p>
+        <p class="msg-sub">연간 <b>자발적 퇴직은 298명(2022) → 227명(2025)</b>으로 완만히 감소했고 2026 H1은 113명으로 전년 동기(121명) 대비 8명 줄었다. 그러나 같은 기간 <b>비자발적 퇴직은 2023 H1 126명 → 2026 H1 173명(+37.3%)</b>으로 급증하며, 2026 H1에는 비자발적(173명)이 자발적(113명)보다 <b>60명 많다</b>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 02 JOB ================= -->
+<section class="section" id="job">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">02</span>
+      <div>
+        <h2>자발적 퇴직자 직종별 비중 변화 — 연구직 집중도 상승</h2>
+        <p class="lead">자발적 퇴직자를 직종(연구직·행정직·기술직·기능직)별로 100% 누적 막대로 비교한다. 막대 위 숫자는 연구직 비중.</p>
+      </div>
+    </div>
+    <div class="card chart-card">
+      <div class="card-head">
+        <div>
+          <h3>자발적 퇴직자 직종별 구성비</h3>
+          <div class="sub">단위: % (해당 연도 자발적 퇴직자 대비) · 막대 위: 연구직 비중</div>
+        </div>
+        <div class="chart-tools no-print">
+          <div class="seg" data-toggle="job" role="group" aria-label="조회 기준 선택">
+            <button type="button" class="active" data-mode="annual">연간 추이</button>
+            <button type="button" data-mode="h1">상반기 동기간 비교</button>
+          </div>
+        </div>
+      </div>
+      <div class="chart-box"><canvas id="chart2" aria-label="자발적 퇴직자 직종별 비중 변화 차트"></canvas></div>
+      <p class="chart-note note" data-note="annual">연간 기준 · 2026년(*)은 1~7월 누계.</p>
+      <p class="chart-note note" data-note="h1" hidden>상반기(1~6월) 동기간 기준.</p>
+      <div class="msg-box rose">
+        <span class="msg-label">한 줄 요약</span>
+        <p class="msg-quote">“자발적 퇴직 3명 중 2명은 연구직 — 연구직 비중은 2022년 61.7%에서 2026년 상반기 68.4%로 뛰었다.”</p>
+        <p class="msg-sub">2022년 → 2025년 자발적 퇴직을 직종별로 보면 <b>행정직 40명 → 27명(−32.5%)</b>, <b>기능직 49명 → 23명(−53.1%)</b>, 기술직 25명 → 22명(−12.0%)으로 비연구직 합계가 <b>114명 → 72명(−36.8%)</b> 줄었다. 같은 기간 연구직은 <b>184명 → 155명(−15.8%)</b>에 그쳐 상대적 집중이 심해졌다. 상반기 기준으로는 연구직 <b>87명(2022 H1) → 78명(2026 H1, −10.3%)</b>, 비연구직 53명 → 35명(−34.0%). 2026 H1 직종별 인원은 연구직 78명, 행정직 15명, 기능직 13명, 기술직 7명이다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 03 FIELD ================= -->
+<section class="section" id="field">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">03</span>
+      <div>
+        <h2>연구직 자발적 퇴직자 이직처 분포 — 학계 쏠림 vs 산업계 급감</h2>
+        <p class="lead">연구직 자발적 퇴직자가 어디로 갔는지를 이직처별 비중으로 본다. 대학(학계)으로의 쏠림이 60% 안팎에서 고착된 반면, 산업계로의 이동은 급감했다.</p>
+      </div>
+    </div>
+    <div class="card chart-card">
+      <div class="card-head">
+        <div>
+          <h3>연구직 자발적 퇴직자 이직처별 구성비</h3>
+          <div class="sub">단위: % (해당 연도 연구직 자발적 퇴직자 대비) · 단위: 명</div>
+        </div>
+      </div>
+      <div class="chart-box"><canvas id="chart3" aria-label="연구직 자발적 퇴직자 이직처 분포 차트"></canvas></div>
+      <div class="chips" aria-label="5년 누적 이직처 분포">
+        <span class="stat-chip rose">학계 <b>426명</b><i>58.7%</i></span>
+        <span class="stat-chip">기타 <b>162명</b><i>22.3%</i></span>
+        <span class="stat-chip blue">산업계 <b>97명</b><i>13.4%</i></span>
+        <span class="stat-chip amber">정부연 <b>37명</b><i>5.1%</i></span>
+        <span class="stat-chip">민간연 <b>4명</b><i>0.6%</i></span>
+      </div>
+      <p class="chart-note">2022~2026.06 연구직 자발적 퇴직 726명 기준 · 2026년(*)은 1~7월 누계 · '기타'는 원자료 분류 명칭 그대로임.</p>
+      <div class="msg-box rose">
+        <span class="msg-label">한 줄 요약</span>
+        <p class="msg-quote">“연구직 이탈 10명 중 6명은 대학으로 — 학계 이동 57.7~63.6%, 산업계 행선지는 16.3%→7.7%로 반토막.”</p>
+        <p class="msg-sub">연구직 자발적 퇴직자 중 학계 이동 비중은 2022년 51.1%에서 2023년 63.6%로 급등한 뒤 <b>59.6%(2024) → 62.6%(2025) → 57.7%(2026 H1)</b>로 5년 내내 50~60%대를 유지하고 있다(5년 누적 426명, 58.7%). 반면 산업계는 <b>16.3%(2022) → 14.0%(2023) → 16.9%(2024) → 8.4%(2025) → 7.7%(2026 H1)</b>로 반감했다. 정부연은 4.3%(2022) → 8.4%(2025) → 6.4%(2026 H1), 기타는 27.7%(2022) → 20.0%(2025) → 28.2%(2026 H1)이다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 TENURE & AGE ================= -->
+<section class="section" id="tenure">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">04</span>
+      <div>
+        <h2>연구직 근속연수 분포 &amp; 연령대 — 2030 핵심 허리의 조기 이탈</h2>
+        <p class="lead">왼쪽은 연구직 자발적 퇴직자의 근속연수 구간별 비중, 오른쪽은 자발적 퇴직자의 연령대별 비중이다. 막대 위 숫자는 각각 '5년 미만', '2030세대' 비중.</p>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card chart-card">
+        <div class="card-head">
+          <div>
+            <h3>연구직 자발적 퇴직자 근속연수 분포</h3>
+            <div class="sub">단위: % (해당 연도 연구직 자발적 퇴직자 대비) · 막대 위: 5년 미만 비중</div>
+          </div>
+        </div>
+        <div class="chart-box h-sm"><canvas id="chart4a" aria-label="연구직 자발적 퇴직자 근속연수 분포 차트"></canvas></div>
+      </div>
+      <div class="card chart-card">
+        <div class="card-head">
+          <div>
+            <h3>자발적 퇴직자 연령대별 분포</h3>
+            <div class="sub">단위: % (해당 연도 자발적 퇴직자 대비) · 막대 위: 2030세대(20·30대) 비중</div>
+          </div>
+        </div>
+        <div class="chart-box h-sm"><canvas id="chart4b" aria-label="자발적 퇴직자 연령대별 분포 차트"></canvas></div>
+      </div>
+    </div>
+
+    <div class="card" style="margin-top:14px">
+      <div class="table-scroll" style="margin-top:0">
+        <table class="mini-table" aria-label="연구직 자발적 퇴직자 주요 지표">
+          <thead>
+            <tr><th>주요 지표</th><th>2022</th><th>2023</th><th>2024</th><th>2025</th><th>2026*</th><th>범위</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>중앙 근속연수</td><td>6.16년</td><td>5.22년</td><td>6.64년</td><td>5.69년</td><td>6.41년</td><td class="em">5.22~6.64년</td></tr>
+            <tr><td>평균 근속연수</td><td>8.67년</td><td>7.60년</td><td>9.05년</td><td>7.63년</td><td>8.91년</td><td>7.60~9.05년</td></tr>
+            <tr><td>5년 미만 비중</td><td>42.9%</td><td>49.0%</td><td>37.3%</td><td>41.9%</td><td>39.7%</td><td class="em">37.3~49.0%</td></tr>
+            <tr><td>3년 미만 비중</td><td>21.7%</td><td>30.8%</td><td>21.7%</td><td>26.5%</td><td>21.8%</td><td class="em">21.7~30.8%</td></tr>
+            <tr><td>연구직 중 2030세대 비중</td><td>59.8%</td><td>63.6%</td><td>48.2%</td><td>61.9%</td><td>53.8%</td><td>48.2~63.6%</td></tr>
+            <tr><td>자발적 퇴직 중 2030세대 비중</td><td>65.1%</td><td>70.9%</td><td>55.4%</td><td>65.6%</td><td>59.6%</td><td class="em">55.4~70.9%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="chart-note">* 2026년은 1~7월 누계 기준(상반기 실적) · 연구직 자발적 퇴직자 총 726명(2022~2026.06).</p>
+      <div class="msg-box amber">
+        <span class="msg-label">한 줄 요약</span>
+        <p class="msg-quote">“젊은 연구자가 떠난다 — 연구직 자발적 퇴직자의 37~49%가 입사 5년 미만, 22~31%가 3년 미만. 자발적 퇴직자의 63.6%는 2030세대.”</p>
+        <p class="msg-sub">연구직 자발적 퇴직자(726명) 중 <b>5년 미만 이탈은 2022년 42.9%, 2023년 49.0%, 2024년 37.3%, 2025년 41.9%, 2026 H1 39.7%</b>다. 그중 <b>3년 미만 이탈이 21.7~30.8%</b>. 중앙 근속연수는 5.22~6.64년으로, 경력이 충분히 축적되기 전의 연구자들이 주로 떠나고 있다. 자발적 퇴직 전체(1,157명)에서는 <b>2030세대가 736명(63.6%)</b>으로 가장 큰 비중을 차지한다(4·50대 385명 33.3%, 60대 36명 3.1%).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 SEASON ================= -->
+<section class="section" id="season">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">05</span>
+      <div>
+        <h2>월별 연구직 이탈 계절성 — 2월·8월 대학 임용 시즌 스파이크</h2>
+        <p class="lead">연구직 자발적 퇴직자의 월별 인원(2022~2026). 붉은 음영은 대학 임용 시즌인 2월과 8월.</p>
+      </div>
+    </div>
+    <div class="card chart-card">
+      <div class="card-head">
+        <div>
+          <h3>월별 연구직 자발적 퇴직자 인원</h3>
+          <div class="sub">단위: 명 · 2026년은 1~6월 자료만 존재</div>
+        </div>
+      </div>
+      <div class="chart-box"><canvas id="chart5" aria-label="월별 연구직 자발적 퇴직자 인원 차트"></canvas></div>
+      <div class="chips" aria-label="2월·8월 집중도">
+        <span class="stat-chip">2022 <b>100명</b><i>54.3%</i></span>
+        <span class="stat-chip">2023 <b>87명</b><i>60.8%</i></span>
+        <span class="stat-chip">2024 <b>93명</b><i>56.0%</i></span>
+        <span class="stat-chip rose">2025 <b>104명</b><i>67.1%</i></span>
+        <span class="stat-chip rose">2026 H1 2월 <b>51명</b><i>65.4%</i></span>
+      </div>
+      <p class="chart-note">상단 칩은 해당 연도 연구직 자발적 퇴직자 중 2월+8월 인원(2026 H1은 1~6월 중 2월 비중). 2월 단월 최다는 2025년 61명, 8월 최다는 2022년 51명.</p>
+      <div class="msg-box">
+        <span class="msg-label">한 줄 요약</span>
+        <p class="msg-quote">“매년 2월·8월, 대학 임용 시즌에 이탈이 집중 — 2025년에는 2월(61명)·8월(43명)에 연간 연구직 이탈의 67.1%가 몰렸다.”</p>
+        <p class="msg-sub">2월·8월 두 달에 연간 연구직 이탈의 <b>54.3%(2022) → 60.8%(2023) → 56.0%(2024) → 67.1%(2025)</b>가 집중됐고, 2026년에도 상반기(1~6월) 이탈 78명 중 <b>2월에만 51명(65.4%)</b>이 나왔다. 나머지 달은 대체로 월 2~13명 수준이다. 이는 학계 이동 비중 60% 안팎과 맞물려 <b>'대학 임용 시즌에 맞춘 이탈'</b>이 구조화됐음을 보여준다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 06 ORG TABLE ================= -->
+<section class="section" id="org">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">06</span>
+      <div>
+        <h2>23개 출연연별 자발적 퇴직 추이 — 검색·정렬 테이블</h2>
+        <p class="lead">기관별 자발적 퇴직자 수(전체·연구직 누적)를 연도별로 정리했다. 열 제목을 누르면 정렬되고, 기관명을 검색할 수 있다. 최근 급증 기관은 붉은색으로 강조했다.</p>
+      </div>
+    </div>
+    <div class="card table-card">
+      <div class="table-tools">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+          <input id="orgSearch" type="search" placeholder="기관명 검색 (예: ETRI, 원자력연)" aria-label="기관명 검색" autocomplete="off" />
+        </label>
+        <span class="table-count" id="orgCount"></span>
+      </div>
+      <div class="table-scroll">
+        <table class="org-table" id="orgTable" aria-label="23개 출연연 자발적 퇴직 추이">
+          <thead><tr id="orgHead"></tr></thead>
+          <tbody id="orgBody"></tbody>
+          <tfoot id="orgFoot"></tfoot>
+        </table>
+      </div>
+      <p class="chart-note">* 2026년 값은 1~7월 누계(2026 H1은 1~6월). H1 증감 = 2026 H1 − 2025 H1. 연구직 누적은 각 기관의 5년 누적 자발적 퇴직자 중 연구직 인원. '급증' 표시는 2024→2025년 또는 2025 H1→2026 H1 증가폭이 큰 기관을 분석자가 강조한 것임.</p>
+      <div class="msg-box rose">
+        <span class="msg-label">한 줄 요약</span>
+        <p class="msg-quote">“ETRI 5년 누적 182명 1위, 2026년 상반기에도 22명 — 원자력연·독성연·국보연·기계연·철도연은 최근 2년 새 이탈이 급증.”</p>
+        <p class="msg-sub">5년 누적 자발적 퇴직은 <b>ETRI 182명(연구직 140명) → KIST 104명(78명) → 생기원 87명(66명) → 원자력연 73명 → 생명연 73명 → 에기연 71명 → 화학연 69명</b> 순이다. 최근 급증 기관은 <b>원자력연(2023년 8명 → 2025년 22명 → 2026 H1 13명)</b>, <b>독성연(2024년 2명 → 2025년 4명 → 2026 H1 9명)</b>, <b>철도연(2024년 6명 → 2025년 12명)</b>, <b>국보연(2024년 3명 → 2025년 11명)</b>, <b>기계연(2024년 3명 → 2025년 10명)</b>, <b>ETRI(2026 H1 22명)</b>다. 반대로 생기원은 2024년 27명 → 2026 H1 2명으로 크게 줄었다.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 DIAGNOSIS ================= -->
+<section class="section" id="diagnosis">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">07</span>
+      <div>
+        <h2>이중 공동화 — 정년 퇴직 급증과 젊은 연구직 이탈의 겹침</h2>
+        <p class="lead">상반기 동기간(1~6월) 자발적 퇴직은 줄고 비자발적 퇴직은 늘어, 두 선이 엇갈린다. 정년으로 나가는 인력 증가와 3040 연구자 이탈이 동시에 진행되는 '이중 공동화' 구도다.</p>
+      </div>
+    </div>
+    <div class="diagnosis-grid">
+      <div class="card chart-card">
+        <div class="card-head">
+          <div>
+            <h3>상반기 자발적 vs 비자발적 퇴직 (2022 H1 ~ 2026 H1)</h3>
+            <div class="sub">단위: 명 · 막대 위: 해당 값</div>
+          </div>
+        </div>
+        <div class="chart-box h-sm"><canvas id="chart7" aria-label="상반기 자발적 대 비자발적 퇴직 비교 차트"></canvas></div>
+        <p class="chart-note">비자발적 퇴직 = 원자료상 비자발적 사유(정년 등) 분류. 2023 H1 이후 3년 연속 증가.</p>
+      </div>
+      <div class="diag-points">
+        <div class="diag-point">
+          <div class="dk">상반기 비자발적 퇴직</div>
+          <div class="dv">126명 → 173명 (+37.3%)</div>
+          <p>2023 H1 126명 → 2024 H1 137명 → 2025 H1 150명 → 2026 H1 173명. 2023년 상반기를 저점으로 3년 연속 증가.</p>
+        </div>
+        <div class="diag-point">
+          <div class="dk">상반기 자발적 퇴직</div>
+          <div class="dv">140명 → 113명 (−19.3%, 2022 H1 대비)</div>
+          <p>2025 H1 121명 → 2026 H1 113명(−6.6%). 총량은 줄었지만 그 안의 연구직 비중은 69.0%다.</p>
+        </div>
+        <div class="diag-point">
+          <div class="dk">상반기 격차 (비자발적 − 자발적)</div>
+          <div class="dv">0명(2023 H1) → +1 → +29 → +60명</div>
+          <p>자발적 퇴직이 줄고 비자발적 퇴직이 늘면서 2023 H1 이후 격차가 매년 확대되고 있다.</p>
+        </div>
+      </div>
+    </div>
+    <div class="msg-box rose" style="margin-top:14px">
+      <span class="msg-label">한 줄 요약</span>
+      <p class="msg-quote">“정년으로 나가는 사람은 늘고, 젊은 연구자는 다른 일터로 간다 — 출연연 인력의 이중 공동화가 진행 중이다.”</p>
+      <p class="msg-sub">2026 H1 기준 비자발적 퇴직 173명, 자발적 퇴직 113명(연구직 78명, 그중 5년 미만 31명·2030세대 42명). 정년 퇴직 증가로 인력의 위쪽이 빠지고, 동시에 30~40대 연구직이 대학 등으로 떠나며 <b>중간 세대와 후속 세대의 연결고리가 끊길 위험</b>이 커지고 있다. 전체 퇴직 2,553명 중 비자발적 1,396명(54.7%)·자발적 1,157명(45.3%)이다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 08 POLICY ================= -->
+<section class="section" id="policy">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="sec-no">08</span>
+      <div>
+        <h2>정책 시사점 — 연구현장 인력 이탈에 대한 6가지 제언</h2>
+        <p class="lead">아래 제언은 위 데이터에서 확인된 사실을 바탕으로 한 분석적 해석·제언이며, 데이터 자체에 포함된 값이 아니다.</p>
+      </div>
+    </div>
+    <div class="policy-grid">
+      <div class="policy"><div class="pn">1</div><div><h3>연구직 이탈 원인에 대한 정면 진단</h3><p>자발적 퇴직의 <b>68%가 연구직</b>인 만큼, 이탈을 개인 사정으로 볼 수 없다. 연구비·처우·평가 부담 등 연구환경 전반에 대한 <b>출연연 종사자 대상 실태조사</b>가 필요하다.</p></div></div>
+      <div class="policy"><div class="pn">2</div><div><h3>학계 유출의 양면성과 산업계 경로 약화</h3><p>대학 임용은 연구자 경력의 정상 경로일 수 있으나, <b>학계 이동 60% 쏠림 + 2·8월 집중</b>은 출연연이 '대학 진출 전 중간 정거장'으로 기능할 위험을 보여준다. 산업계 이동이 <b>7.7%</b>로 줄어든 것도 성과 확산 경로 약화로 점검이 필요하다.</p></div></div>
+      <div class="policy"><div class="pn">3</div><div><h3>2030·5년 미만 조기 이탈 대응</h3><p>입사 <b>5년 미만 37~49%</b>, <b>3년 미만 22~31%</b>. 경력 초기 연구몰입 환경(평가 부담, 연구비 수혜, 경력 경로)을 집중 점검하고 <b>초기 경력 연구자 지원 트랙</b>을 설계해야 한다.</p></div></div>
+      <div class="policy"><div class="pn">4</div><div><h3>정년 퇴직 급증에 대비한 지식 전수·세대 연결</h3><p>비자발적 퇴직이 <b>2023 H1 126명 → 2026 H1 173명(+37.3%)</b>으로 늘며 정년 퇴직이 가속되고 있다. 숙련 연구자의 지식·연구자산 전수 체계와 <b>연구인력 재배치·정년 활용 방안</b>을 병행 논의할 시점이다.</p></div></div>
+      <div class="policy"><div class="pn">5</div><div><h3>기관별 맞춤형 원인 분석</h3><p><b>ETRI(5년 182명·2026 H1 22명)</b>, <b>원자력연(2025년 22명)</b>, <b>독성연(2026 H1 9명)</b>, 국보연·기계연·철도연 등 급증 기관에 대해서는 기관별 이탈 원인·직급·이직처를 분해한 맞춤형 진단이 필요하다.</p></div></div>
+      <div class="policy"><div class="pn">6</div><div><h3>출연연 인력 통계의 정기 공시 확대</h3><p>이번 자료는 요구자료 형태로 확보됐다. 연령·근속·직종·이직처를 교차한 <b>출연연 인력 유출 통계의 정기 공시</b>가 정책 근거의 재현성과 신뢰성을 높인다.</p></div></div>
+    </div>
+    <div class="note-box">※ 위 6개 제언은 데이터에서 확인된 수치를 근거로 한 분석·제언이며, 원자료의 공식 입장이 아니다. 모든 수치는 황정아 의원실 요구자료 요약값만 사용했고 임의 추정·과장은 배제했다.</div>
+  </div>
+</section>
+
+<!-- ================= NOTES ================= -->
+<section class="section" id="notes">
+  <div class="wrap">
+    <div class="notes">
+      <h3>데이터 출처 및 유의사항</h3>
+      <ul>
+        <li><b>출처</b>: 황정아 의원실 요구자료 — 23개 출연연 정규직 퇴직자 2,553명(원자료 2,514행) 요약 데이터. 본 보고서의 모든 수치는 이 요약 데이터에 있는 실제 집계값만 사용했다.</li>
+        <li><b>2026년 처리</b>: 2026년은 1~6월 상반기 실적(7월 이후 2건 포함: 전체 288명, 자발적 114명, 비자발적 174명)이므로, 상반기 동기간(1~6월) 비교를 병행했다. 연간 표시에서 2026년(*)은 1~7월 누계다.</li>
+        <li><b>비율 계산</b>: 비율은 각 연도 해당 모집단 기준으로 소수 첫째 자리에서 반올림했다. 반올림으로 누적 막대 합계가 100.0%와 ±0.1%p 차이날 수 있다.</li>
+        <li><b>분류 명칭</b>: '자발적/비자발적 퇴직', '연구직·행정직·기술직·기능직', 이직처 '학계·산업계·정부연·민연·기타'는 원자료 분류 명칭을 그대로 사용했다.</li>
+        <li><b>근속연수 구간</b>: '3~5년'은 5년 미만 중 3년 이상(= 5년 미만 − 3년 미만)으로 계산했다.</li>
+        <li><b>30·40 통계</b>: 자발적 퇴직자 5년 누적 1,157명 중 20·30대 736명(63.6%), 40·50대 385명(33.3%), 60대 36명(3.1%).</li>
+      </ul>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>출연연 정규직 퇴직자 현황 및 연구현장 인력 이탈 심화 분석 보고서 (2022~2026.06)</span>
+    <span>출처: 황정아 의원실 요구자료 · 인터랙티브 분석보고서</span>
+  </div>
+</footer>
+
+<script id="raw-data" type="application/json">{"meta":{"title":"출연연 정규직 퇴직자 현황 분석 (2022~2026.06)","source":"황정아 의원실 요구자료 (23개 출연연, 총 2,553명 / 2,514행)","total_headcount":2553,"voluntary_total":1157,"involuntary_total":1396,"org_count":23,"note_2026":"2026년은 1~6월 상반기 실적(7월 이후 2건 포함)이므로 상반기 동기간(1~6월) 비교를 병행함."},"yearly":{"2022":{"total":644,"voluntary":298,"involuntary":346,"h1_total":310,"h1_voluntary":140,"h1_involuntary":170,"vol_by_job":{"연구직":184,"기능직":49,"행정직":40,"기술직":25},"h1_vol_by_job":{"연구직":87,"기능직":20,"행정직":19,"기술직":14},"vol_by_age":{"30대":165,"20대":29,"50대":24,"40대":72,"60대":8},"h1_vol_by_age":{"30대":73,"20대":15,"40대":37,"50대":12,"60대":3},"vol_by_field":{"산업계":41,"기타":135,"학계":99,"정부연":22,"민간연":1},"h1_vol_by_field":{"산업계":22,"기타":68,"학계":44,"정부연":5,"민간연":1},"res_vol_total":184,"h1_res_vol_total":87,"res_vol_by_field":{"산업계":30,"기타":51,"학계":94,"정부연":8,"민간연":1},"res_vol_by_age":{"30대":104,"20대":6,"50대":19,"40대":49,"60대":6},"res_vol_avg_tenure":8.67,"res_vol_med_tenure":6.16,"res_vol_under3y":40,"res_vol_under5y":79,"res_vol_5to10y":45,"res_vol_over10y":60},"2023":{"total":531,"voluntary":247,"involuntary":284,"h1_total":252,"h1_voluntary":126,"h1_involuntary":126,"vol_by_job":{"연구직":143,"행정직":37,"기술직":30,"기능직":37},"h1_vol_by_job":{"연구직":74,"행정직":16,"기능직":21,"기술직":15},"vol_by_age":{"50대":26,"30대":148,"40대":38,"20대":27,"60대":8},"h1_vol_by_age":{"30대":69,"40대":24,"20대":14,"60대":5,"50대":14},"vol_by_field":{"산업계":29,"학계":96,"기타":104,"정부연":16,"민간연":2},"h1_vol_by_field":{"산업계":12,"학계":54,"기타":56,"정부연":3,"민간연":1},"res_vol_total":143,"h1_res_vol_total":74,"res_vol_by_field":{"산업계":20,"학계":91,"정부연":6,"기타":26},"res_vol_by_age":{"50대":12,"30대":88,"40대":33,"60대":7,"20대":3},"res_vol_avg_tenure":7.6,"res_vol_med_tenure":5.22,"res_vol_under3y":44,"res_vol_under5y":70,"res_vol_5to10y":43,"res_vol_over10y":30},"2024":{"total":597,"voluntary":271,"involuntary":326,"h1_total":273,"h1_voluntary":136,"h1_involuntary":137,"vol_by_job":{"연구직":166,"행정직":41,"기술직":30,"기능직":34},"h1_vol_by_job":{"연구직":84,"행정직":22,"기술직":14,"기능직":16},"vol_by_age":{"30대":131,"40대":89,"20대":19,"50대":21,"60대":11},"h1_vol_by_age":{"30대":63,"40대":50,"20대":10,"50대":9,"60대":4},"vol_by_field":{"학계":103,"산업계":44,"정부연":20,"기타":102,"민간연":2},"h1_vol_by_field":{"학계":56,"산업계":20,"정부연":9,"기타":49,"민간연":2},"res_vol_total":166,"h1_res_vol_total":84,"res_vol_by_field":{"학계":99,"산업계":28,"정부연":5,"기타":32,"민간연":2},"res_vol_by_age":{"30대":77,"40대":64,"20대":3,"50대":14,"60대":8},"res_vol_avg_tenure":9.05,"res_vol_med_tenure":6.64,"res_vol_under3y":36,"res_vol_under5y":62,"res_vol_5to10y":45,"res_vol_over10y":59},"2025":{"total":493,"voluntary":227,"involuntary":266,"h1_total":271,"h1_voluntary":121,"h1_involuntary":150,"vol_by_job":{"행정직":27,"연구직":155,"기능직":23,"기술직":22},"h1_vol_by_job":{"기능직":12,"연구직":86,"행정직":13,"기술직":10},"vol_by_age":{"20대":21,"30대":128,"40대":57,"60대":3,"50대":18},"h1_vol_by_age":{"20대":15,"30대":65,"40대":31,"50대":9,"60대":1},"vol_by_field":{"정부연":25,"학계":100,"기타":81,"산업계":19,"민간연":2},"h1_vol_by_field":{"기타":46,"학계":55,"산업계":10,"정부연":10},"res_vol_total":155,"h1_res_vol_total":86,"res_vol_by_field":{"학계":97,"산업계":13,"기타":31,"정부연":13,"민간연":1},"res_vol_by_age":{"30대":91,"20대":5,"40대":46,"60대":3,"50대":10},"res_vol_avg_tenure":7.63,"res_vol_med_tenure":5.69,"res_vol_under3y":41,"res_vol_under5y":65,"res_vol_5to10y":53,"res_vol_over10y":37},"2026":{"total":288,"voluntary":114,"involuntary":174,"h1_total":286,"h1_voluntary":113,"h1_involuntary":173,"vol_by_job":{"연구직":78,"행정직":15,"기능직":13,"기술직":8},"h1_vol_by_job":{"연구직":78,"행정직":15,"기능직":13,"기술직":7},"vol_by_age":{"50대":15,"30대":62,"40대":25,"20대":6,"60대":6},"h1_vol_by_age":{"50대":15,"30대":61,"40대":25,"20대":6,"60대":6},"vol_by_field":{"기타":48,"정부연":13,"학계":46,"산업계":7},"h1_vol_by_field":{"기타":47,"정부연":13,"학계":46,"산업계":7},"res_vol_total":78,"h1_res_vol_total":78,"res_vol_by_field":{"기타":22,"학계":45,"산업계":6,"정부연":5},"res_vol_by_age":{"50대":10,"40대":23,"30대":38,"20대":4,"60대":3},"res_vol_avg_tenure":8.91,"res_vol_med_tenure":6.41,"res_vol_under3y":17,"res_vol_under5y":31,"res_vol_5to10y":25,"res_vol_over10y":22}},"org_voluntary":{"ETRI":{"2022":39,"2023":37,"2024":49,"2025":35,"2026":22,"h1_2025":20,"h1_2026":22,"total":182},"KIST":{"2022":28,"2023":18,"2024":23,"2025":24,"2026":11,"h1_2025":14,"h1_2026":11,"total":104},"KISTI":{"2022":9,"2023":11,"2024":18,"2025":5,"2026":3,"h1_2025":3,"h1_2026":3,"total":46},"건설연":{"2022":14,"2023":8,"2024":10,"2025":4,"2026":3,"h1_2025":1,"h1_2026":3,"total":39},"국보연":{"2022":12,"2023":7,"2024":3,"2025":11,"2026":3,"h1_2025":4,"h1_2026":3,"total":36},"기계연":{"2022":9,"2023":6,"2024":3,"2025":10,"2026":4,"h1_2025":6,"h1_2026":4,"total":32},"기초연":{"2022":4,"2023":8,"2024":10,"2025":5,"2026":1,"h1_2025":5,"h1_2026":1,"total":28},"김치연":{"2022":3,"2023":1,"2024":1,"2025":2,"2026":2,"h1_2025":1,"h1_2026":2,"total":9},"녹색연":{"2022":6,"2023":5,"2024":1,"2025":2,"2026":3,"h1_2025":2,"h1_2026":3,"total":17},"독성연":{"2022":11,"2023":6,"2024":2,"2025":4,"2026":9,"h1_2025":2,"h1_2026":9,"total":32},"생기원":{"2022":18,"2023":23,"2024":27,"2025":17,"2026":2,"h1_2025":10,"h1_2026":2,"total":87},"생명연":{"2022":21,"2023":11,"2024":19,"2025":16,"2026":6,"h1_2025":5,"h1_2026":6,"total":73},"식품연":{"2022":15,"2023":9,"2024":10,"2025":3,"2026":5,"h1_2025":1,"h1_2026":5,"total":42},"에기연":{"2022":23,"2023":20,"2024":15,"2025":8,"2026":5,"h1_2025":8,"h1_2026":5,"total":71},"원자력연":{"2022":20,"2023":8,"2024":10,"2025":22,"2026":13,"h1_2025":10,"h1_2026":13,"total":73},"재료연":{"2022":8,"2023":10,"2024":9,"2025":11,"2026":4,"h1_2025":4,"h1_2026":4,"total":42},"전기연":{"2022":12,"2023":18,"2024":14,"2025":9,"2026":6,"h1_2025":5,"h1_2026":5,"total":59},"지자연":{"2022":6,"2023":6,"2024":5,"2025":3,"2026":2,"h1_2025":2,"h1_2026":2,"total":22},"철도연":{"2022":6,"2023":5,"2024":6,"2025":12,"2026":3,"h1_2025":7,"h1_2026":3,"total":32},"표준연":{"2022":5,"2023":4,"2024":10,"2025":6,"2026":2,"h1_2025":2,"h1_2026":2,"total":27},"한의학연":{"2022":5,"2023":7,"2024":1,"2025":4,"2026":1,"h1_2025":2,"h1_2026":1,"total":18},"핵융합연":{"2022":5,"2023":4,"2024":5,"2025":2,"2026":1,"h1_2025":0,"h1_2026":1,"total":17},"화학연":{"2022":19,"2023":15,"2024":20,"2025":12,"2026":3,"h1_2025":7,"h1_2026":3,"total":69}},"org_research_voluntary":{"ETRI":{"2022":33,"2023":26,"2024":35,"2025":30,"2026":16,"total":140},"KIST":{"2022":23,"2023":14,"2024":16,"2025":17,"2026":8,"total":78},"KISTI":{"2022":4,"2023":8,"2024":7,"2025":2,"2026":2,"total":23},"건설연":{"2022":6,"2023":5,"2024":6,"2025":3,"2026":3,"total":23},"국보연":{"2022":9,"2023":7,"2024":1,"2025":9,"2026":3,"total":29},"기계연":{"2022":7,"2023":4,"2024":2,"2025":9,"2026":3,"total":25},"기초연":{"2022":2,"2023":2,"2024":3,"2025":1,"2026":0,"total":8},"김치연":{"2022":1,"2023":1,"2024":1,"2025":0,"2026":2,"total":5},"녹색연":{"2022":6,"2023":4,"2024":1,"2025":2,"2026":1,"total":14},"독성연":{"2022":2,"2023":2,"2024":1,"2025":1,"2026":7,"total":13},"생기원":{"2022":14,"2023":17,"2024":21,"2025":13,"2026":1,"total":66},"생명연":{"2022":8,"2023":4,"2024":5,"2025":5,"2026":3,"total":25},"식품연":{"2022":7,"2023":1,"2024":1,"2025":0,"2026":1,"total":10},"에기연":{"2022":15,"2023":14,"2024":11,"2025":6,"2026":5,"total":51},"원자력연":{"2022":11,"2023":5,"2024":9,"2025":16,"2026":9,"total":50},"재료연":{"2022":8,"2023":5,"2024":7,"2025":7,"2026":3,"total":30},"전기연":{"2022":3,"2023":5,"2024":4,"2025":4,"2026":4,"total":20},"지자연":{"2022":3,"2023":2,"2024":4,"2025":1,"2026":1,"total":11},"철도연":{"2022":4,"2023":4,"2024":6,"2025":10,"2026":2,"total":26},"표준연":{"2022":2,"2023":3,"2024":9,"2025":5,"2026":0,"total":19},"한의학연":{"2022":3,"2023":2,"2024":1,"2025":4,"2026":0,"total":10},"핵융합연":{"2022":2,"2023":0,"2024":2,"2025":1,"2026":1,"total":6},"화학연":{"2022":11,"2023":8,"2024":13,"2025":9,"2026":3,"total":44}},"monthly_voluntary_research":{"2022":{"3":11,"4":6,"11":4,"8":51,"12":13,"9":10,"2":49,"7":10,"5":8,"10":9,"1":6,"6":7},"2023":{"10":4,"6":3,"2":45,"8":42,"12":11,"3":9,"4":4,"5":4,"7":5,"9":5,"1":9,"11":2},"2024":{"2":49,"1":9,"10":9,"9":8,"8":44,"12":10,"5":3,"3":10,"11":5,"6":6,"7":6,"4":7},"2025":{"8":43,"2":61,"5":4,"3":8,"9":8,"1":6,"6":3,"11":5,"4":4,"10":3,"12":4,"7":6},"2026":{"2":51,"3":5,"6":5,"5":8,"1":6,"4":3}}}</script>
+<script>
+(function(){
+  'use strict';
+  var RAW = JSON.parse(document.getElementById('raw-data').textContent);
+  var Y = ['2022','2023','2024','2025','2026'];
+  var C = { blue:'#38BDF8', rose:'#F43F5E', amber:'#F59E0B', slate:'#64748B', violet:'#A78BFA', dim:'#64748B', pale:'#CBD5E1' };
+  function pct(a,b){ return b ? Math.round(a/b*1000)/10 : 0; }
+  function nf(n){ return (n===null||n===undefined||isNaN(n)) ? '–' : Number(n).toLocaleString('ko-KR'); }
+  var FONT = Chart.defaults.font.family;
+
+  Chart.defaults.color = '#94A3B8';
+  Chart.defaults.font.family = "'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',sans-serif";
+  Chart.defaults.font.size = 12;
+  Chart.defaults.borderColor = 'rgba(148,163,184,.12)';
+  Chart.defaults.plugins.legend.labels.usePointStyle = true;
+  Chart.defaults.plugins.legend.labels.pointStyle = 'rectRounded';
+  Chart.defaults.plugins.legend.labels.boxWidth = 10;
+  Chart.defaults.plugins.legend.labels.boxHeight = 10;
+  Chart.defaults.plugins.legend.labels.padding = 14;
+  Chart.defaults.plugins.legend.labels.color = '#CBD5E1';
+  Chart.defaults.plugins.tooltip.backgroundColor = '#0B1120';
+  Chart.defaults.plugins.tooltip.borderColor = 'rgba(148,163,184,.3)';
+  Chart.defaults.plugins.tooltip.borderWidth = 1;
+  Chart.defaults.plugins.tooltip.padding = 10;
+  Chart.defaults.plugins.tooltip.titleColor = '#E5E7EB';
+  Chart.defaults.plugins.tooltip.bodyColor = '#CBD5E1';
+  Chart.defaults.plugins.tooltip.cornerRadius = 10;
+  Chart.defaults.plugins.tooltip.boxPadding = 4;
+
+  /* -------- shared plugins -------- */
+  function topLabelPlugin(getText, color){
+    return {
+      id: 'topLabel' + Math.random().toString(36).slice(2,7),
+      afterDatasetsDraw: function(chart){
+        var area = chart.chartArea, scales = chart.scales;
+        if(!area || !scales.x) return;
+        var ctx = chart.ctx;
+        var texts = getText(chart);
+        ctx.save();
+        ctx.font = '700 12px ' + FONT;
+        ctx.fillStyle = color || '#E5E7EB';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        for(var i=0;i<texts.length;i++){
+          var t = texts[i];
+          if(t===null || t===undefined) continue;
+          var px = scales.x.getPixelForValue(i);
+          ctx.fillText(t, px, area.top - 8);
+        }
+        ctx.restore();
+      }
+    };
+  }
+  var barValuePlugin = {
+    id: 'barValues',
+    afterDatasetsDraw: function(chart){
+      var ctx = chart.ctx;
+      ctx.save();
+      ctx.font = '700 11px ' + FONT;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'bottom';
+      chart.data.datasets.forEach(function(ds, di){
+        var meta = chart.getDatasetMeta(di);
+        if(!meta || meta.hidden) return;
+        ctx.fillStyle = ds.labelColor || ds.backgroundColor || '#E5E7EB';
+        meta.data.forEach(function(bar, i){
+          var v = ds.data[i];
+          if(v===null || v===undefined) return;
+          ctx.fillText(String(v), bar.x, bar.y - 5);
+        });
+      });
+      ctx.restore();
+    }
+  };
+  var seasonPlugin = {
+    id: 'seasonBands',
+    beforeDatasetsDraw: function(chart){
+      var area = chart.chartArea, x = chart.scales.x;
+      if(!area || !x) return;
+      var ctx = chart.ctx;
+      var step = x.getPixelForValue(1) - x.getPixelForValue(0);
+      var w = step * 0.78;
+      [1,7].forEach(function(i){
+        var center = x.getPixelForValue(i);
+        ctx.save();
+        ctx.fillStyle = 'rgba(244,63,94,.09)';
+        ctx.fillRect(center - w/2, area.top, w, area.bottom - area.top);
+        ctx.fillStyle = 'rgba(244,63,94,.75)';
+        ctx.font = '700 11px ' + FONT;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'top';
+        ctx.fillText((i+1) + '월', center, area.top + 4);
+        ctx.restore();
+      });
+    }
+  };
+
+  function linePointLabels(datasetIndex, color, suffix){
+    return {
+      id: 'ptLabels' + datasetIndex + Math.random().toString(36).slice(2,6),
+      afterDatasetsDraw: function(chart){
+        var meta = chart.getDatasetMeta(datasetIndex);
+        if(!meta || meta.hidden) return;
+        var ds = chart.data.datasets[datasetIndex];
+        var ctx = chart.ctx;
+        ctx.save();
+        ctx.font = '700 12px ' + FONT;
+        ctx.fillStyle = color;
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'bottom';
+        meta.data.forEach(function(pt, i){
+          var v = ds.data[i];
+          if(v===null || v===undefined) return;
+          ctx.fillText(v + suffix, pt.x, pt.y - 9);
+        });
+        ctx.restore();
+      }
+    };
+  }
+
+  function byId(id){ return document.getElementById(id); }
+
+  /* ================= CHART 1 : trend ================= */
+  var trendMode = 'annual';
+  function trendSeries(mode){
+    var labels = mode==='annual'
+      ? ['2022','2023','2024','2025','2026*']
+      : ['2022 H1','2023 H1','2024 H1','2025 H1','2026 H1'];
+    var vol=[], invol=[], share=[], res=[];
+    Y.forEach(function(y){
+      var d = RAW.yearly[y];
+      var v = mode==='annual' ? d.voluntary : d.h1_voluntary;
+      var iv = mode==='annual' ? d.involuntary : d.h1_involuntary;
+      var r = mode==='annual' ? d.vol_by_job['연구직'] : d.h1_vol_by_job['연구직'];
+      vol.push(v); invol.push(iv); share.push(pct(r,v)); res.push(r);
+    });
+    return { labels:labels, vol:vol, invol:invol, share:share, res:res };
+  }
+  var s0 = trendSeries('annual');
+  var chart1 = new Chart(byId('chart1'), {
+    type: 'bar',
+    data: {
+      labels: s0.labels,
+      datasets: [
+        { type:'bar', label:'자발적 퇴직', data:s0.vol, backgroundColor:C.blue, borderRadius:6, maxBarThickness:34, order:2 },
+        { type:'bar', label:'비자발적 퇴직', data:s0.invol, backgroundColor:'rgba(244,63,94,.45)', borderColor:C.rose, borderWidth:1, borderRadius:6, maxBarThickness:34, order:3 },
+        { type:'line', label:'연구직 비중(%)', data:s0.share, yAxisID:'y1', borderColor:C.amber, backgroundColor:C.amber, borderWidth:2.5, tension:.3, pointRadius:4, pointHoverRadius:6, pointBackgroundColor:'#0B1120', pointBorderColor:C.amber, pointBorderWidth:2, order:1, labelColor:C.amber }
+      ]
+    },
+    options: {
+      responsive:true, maintainAspectRatio:false,
+      interaction:{ mode:'index', intersect:false },
+      layout:{ padding:{ top:28, right:4 } },
+      scales: {
+        x: { grid:{ display:false }, ticks:{ color:'#CBD5E1', font:{ weight:'600' } } },
+        y: { beginAtZero:true, suggestedMax:400, title:{ display:true, text:'명', color:'#94A3B8' }, grid:{ color:'rgba(148,163,184,.08)' }, ticks:{ precision:0 } },
+        y1: { position:'right', min:40, max:80, grid:{ display:false }, title:{ display:true, text:'연구직 비중(%)', color:C.amber }, ticks:{ callback:function(v){ return v + '%'; }, color:C.amber } }
+      },
+      plugins: {
+        legend:{ position:'bottom' },
+        tooltip:{
+          callbacks:{
+            label: function(ctx){
+              if(ctx.dataset.yAxisID === 'y1') return ' 연구직 비중 ' + ctx.parsed.y.toFixed(1) + '%';
+              return ' ' + ctx.dataset.label + ' ' + nf(ctx.parsed.y) + '명';
+            },
+            footer: function(items){
+              if(!items.length) return '';
+              var i = items[0].dataIndex, s = trendSeries(trendMode);
+              return '합계 ' + nf(s.vol[i] + s.invol[i]) + '명 · 연구직 ' + nf(s.res[i]) + '명(' + s.share[i].toFixed(1) + '%)';
+            }
+          }
+        }
+      }
+    },
+    plugins: [ linePointLabels(2, C.amber, '%') ]
+  });
+  function applyTrend(){
+    var s = trendSeries(trendMode);
+    chart1.data.labels = s.labels;
+    chart1.data.datasets[0].data = s.vol;
+    chart1.data.datasets[1].data = s.invol;
+    chart1.data.datasets[2].data = s.share;
+    chart1.update();
+  }
+  bindToggle('trend', function(mode){ trendMode = mode; applyTrend(); });
+
+  function bindToggle(name, cb){
+    var wrap = document.querySelector('[data-toggle="' + name + '"]');
+    if(!wrap) return;
+    wrap.addEventListener('click', function(e){
+      var b = e.target.closest('button');
+      if(!b || !b.dataset.mode) return;
+      var btns = wrap.querySelectorAll('button');
+      for(var i=0;i<btns.length;i++) btns[i].classList.toggle('active', btns[i] === b);
+      var card = wrap.closest('.chart-card');
+      if(card){
+        var notes = card.querySelectorAll('.note[data-note]');
+        for(var j=0;j<notes.length;j++) notes[j].hidden = notes[j].dataset.note !== b.dataset.mode;
+      }
+      cb(b.dataset.mode);
+    });
+  }
+
+  /* ================= CHART 2 : job mix ================= */
+  var JOB = [['연구직', C.blue], ['행정직', C.amber], ['기술직', C.violet], ['기능직', C.slate]];
+  var jobMode = 'annual';
+  function jobCounts(mode, y){
+    var d = RAW.yearly[y];
+    return (mode==='annual' ? d.vol_by_job : d.h1_vol_by_job) || {};
+  }
+  function jobTotal(mode, y){
+    var d = RAW.yearly[y];
+    return mode==='annual' ? d.voluntary : d.h1_voluntary;
+  }
+  function jobDatasets(mode){
+    return JOB.map(function(j){
+      return {
+        label: j[0],
+        data: Y.map(function(y){ return pct(jobCounts(mode,y)[j[0]] || 0, jobTotal(mode,y)); }),
+        backgroundColor: j[1],
+        borderWidth: 0,
+        barPercentage: .62,
+        categoryPercentage: .82
+      };
+    });
+  }
+  var chart2 = new Chart(byId('chart2'), {
+    type: 'bar',
+    data: {
+      labels: Y.map(function(y){ return y==='2026' ? '2026*' : y; }),
+      datasets: jobDatasets('annual')
+    },
+    options: {
+      responsive:true, maintainAspectRatio:false,
+      interaction:{ mode:'index', intersect:false },
+      layout:{ padding:{ top:26 } },
+      scales: {
+        x: { stacked:true, grid:{ display:false }, ticks:{ color:'#CBD5E1', font:{ weight:'600' } } },
+        y: { stacked:true, min:0, max:100, grid:{ color:'rgba(148,163,184,.08)' }, ticks:{ callback:function(v){ return v + '%'; }, stepSize:20 } }
+      },
+      plugins: {
+        legend:{ position:'bottom' },
+        tooltip:{
+          callbacks:{
+            label: function(ctx){
+              var y = Y[ctx.dataIndex];
+              var cnt = jobCounts(jobMode, y)[ctx.dataset.label] || 0;
+              return ' ' + ctx.dataset.label + ' ' + nf(cnt) + '명 (' + ctx.parsed.y.toFixed(1) + '%)';
+            },
+            footer: function(items){
+              if(!items.length) return '';
+              var y = Y[items[0].dataIndex];
+              return '자발적 퇴직 합계 ' + nf(jobTotal(jobMode, y)) + '명';
+            }
+          }
+        }
+      }
+    },
+    plugins: [ topLabelPlugin(function(chart){
+      return chart.data.datasets[0].data.map(function(v){ return '연구직 ' + Number(v).toFixed(1) + '%'; });
+    }, C.blue) ]
+  });
+  bindToggle('job', function(mode){
+    jobMode = mode;
+    var ds = jobDatasets(mode);
+    chart2.data.labels = Y.map(function(y){ return y==='2026' ? (mode==='annual' ? '2026*' : '2026 H1') : (mode==='annual' ? y : y + ' H1'); });
+    ds.forEach(function(d, i){ chart2.data.datasets[i].data = d.data; });
+    chart2.update();
+  });
+
+  /* ================= CHART 3 : destination ================= */
+  var FIELD = [['학계', '#F43F5E'], ['기타', '#475569'], ['산업계', C.blue], ['정부연', C.amber], ['민간연', C.violet]];
+  function fieldCount(y, f){ return (RAW.yearly[y].res_vol_by_field || {})[f] || 0; }
+  function fieldTotal(y){ return RAW.yearly[y].res_vol_total; }
+  var chart3 = new Chart(byId('chart3'), {
+    type: 'bar',
+    data: {
+      labels: Y.map(function(y){ return y==='2026' ? '2026*' : y; }),
+      datasets: FIELD.map(function(f){
+        return {
+          label: f[0],
+          data: Y.map(function(y){ return pct(fieldCount(y, f[0]), fieldTotal(y)); }),
+          backgroundColor: f[1],
+          borderWidth: 0,
+          barPercentage: .6,
+          categoryPercentage: .8
+        };
+      })
+    },
+    options: {
+      responsive:true, maintainAspectRatio:false,
+      interaction:{ mode:'index', intersect:false },
+      layout:{ padding:{ top:26 } },
+      scales: {
+        x: { stacked:true, grid:{ display:false }, ticks:{ color:'#CBD5E1', font:{ weight:'600' } } },
+        y: { stacked:true, min:0, max:100, grid:{ color:'rgba(148,163,184,.08)' }, ticks:{ callback:function(v){ return v + '%'; }, stepSize:20 } }
+      },
+      plugins: {
+        legend:{ position:'bottom' },
+        tooltip:{
+          callbacks:{
+            label: function(ctx){
+              var y = Y[ctx.dataIndex];
+              return ' ' + ctx.dataset.label + ' ' + nf(fieldCount(y, ctx.dataset.label)) + '명 (' + ctx.parsed.y.toFixed(1) + '%)';
+            },
+            footer: function(items){
+              if(!items.length) return '';
+              var y = Y[items[0].dataIndex];
+              return '연구직 자발적 퇴직 ' + nf(fieldTotal(y)) + '명';
+            }
+          }
+        }
+      }
+    },
+    plugins: [ topLabelPlugin(function(chart){
+      return chart.data.datasets[0].data.map(function(v){ return '학계 ' + Number(v).toFixed(1) + '%'; });
+    }, '#FDA4AF') ]
+  });
+
+  /* ================= CHART 4a : tenure ================= */
+  var TEN = [['3년 미만', C.rose], ['3~5년', C.amber], ['5~10년', C.blue], ['10년 이상', C.slate]];
+  function tenCounts(y){
+    var d = RAW.yearly[y];
+    return [ d.res_vol_under3y, d.res_vol_under5y - d.res_vol_under3y, d.res_vol_5to10y, d.res_vol_over10y ];
+  }
+  var chart4a = new Chart(byId('chart4a'), {
+    type: 'bar',
+    data: {
+      labels: Y.map(function(y){ return y==='2026' ? '2026*' : y; }),
+      datasets: TEN.map(function(t, i){
+        return {
+          label: t[0],
+          data: Y.map(function(y){ return pct(tenCounts(y)[i], RAW.yearly[y].res_vol_total); }),
+          backgroundColor: t[1],
+          borderWidth: 0,
+          barPercentage: .62,
+          categoryPercentage: .82
+        };
+      })
+    },
+    options: {
+      responsive:true, maintainAspectRatio:false,
+      interaction:{ mode:'index', intersect:false },
+      layout:{ padding:{ top:26 } },
+      scales: {
+        x: { stacked:true, grid:{ display:false }, ticks:{ color:'#CBD5E1', font:{ weight:'600' } } },
+        y: { stacked:true, min:0, max:100, grid:{ color:'rgba(148,163,184,.08)' }, ticks:{ callback:function(v){ return v + '%'; }, stepSize:25 } }
+      },
+      plugins: {
+        legend:{ position:'bottom' },
+        tooltip:{
+          callbacks:{
+            label: function(ctx){
+              var y = Y[ctx.dataIndex];
+              var cnt = tenCounts(y)[ctx.datasetIndex];
+              return ' ' + ctx.dataset.label + ' ' + nf(cnt) + '명 (' + ctx.parsed.y.toFixed(1) + '%)';
+            },
+            footer: function(items){
+              if(!items.length) return '';
+              var y = Y[items[0].dataIndex];
+              return '연구직 자발적 퇴직 ' + nf(RAW.yearly[y].res_vol_total) + '명 · 중앙 근속 ' + RAW.yearly[y].res_vol_med_tenure + '년';
+            }
+          }
+        }
+      }
+    },
+    plugins: [ topLabelPlugin(function(chart){
+      return Y.map(function(y){ var d = RAW.yearly[y]; return '5년 미만 ' + pct(d.res_vol_under5y, d.res_vol_total).toFixed(1) + '%'; });
+    }, '#FCD34D') ]
+  });
+
+  /* ================= CHART 4b : age ================= */
+  var AGE = [['20대', '#FDA4AF'], ['30대', '#F43F5E'], ['40대', C.amber], ['50대', C.blue], ['60대', C.slate]];
+  function ageCount(y, a){ return (RAW.yearly[y].vol_by_age || {})[a] || 0; }
+  var chart4b = new Chart(byId('chart4b'), {
+    type: 'bar',
+    data: {
+      labels: Y.map(function(y){ return y==='2026' ? '2026*' : y; }),
+      datasets: AGE.map(function(a){
+        return {
+          label: a[0],
+          data: Y.map(function(y){ return pct(ageCount(y, a[0]), RAW.yearly[y].voluntary); }),
+          backgroundColor: a[1],
+          borderWidth: 0,
+          barPercentage: .62,
+          categoryPercentage: .82
+        };
+      })
+    },
+    options: {
+      responsive:true, maintainAspectRatio:false,
+      interaction:{ mode:'index', intersect:false },
+      layout:{ padding:{ top:26 } },
+      scales: {
+        x: { stacked:true, grid:{ display:false }, ticks:{ color:'#CBD5E1', font:{ weight:'600' } } },
+        y: { stacked:true, min:0, max:100, grid:{ color:'rgba(148,163,184,.08)' }, ticks:{ callback:function(v){ return v + '%'; }, stepSize:25 } }
+      },
+      plugins: {
+        legend:{ position:'bottom' },
+        tooltip:{
+          callbacks:{
+            label: function(ctx){
+              var y = Y[ctx.dataIndex];
+              return ' ' + ctx.dataset.label + ' ' + nf(ageCount(y, ctx.dataset.label)) + '명 (' + ctx.parsed.y.toFixed(1) + '%)';
+            },
+            footer: function(items){
+              if(!items.length) return '';
+              var y = Y[items[0].dataIndex];
+              var d = RAW.yearly[y];
+              var s = (d.vol_by_age['20대']||0) + (d.vol_by_age['30대']||0);
+              return '2030세대 ' + nf(s) + '명 (' + pct(s, d.voluntary).toFixed(1) + '%) · 자발적 퇴직 ' + nf(d.voluntary) + '명';
+            }
+          }
+        }
+      }
+    },
+    plugins: [ topLabelPlugin(function(chart){
+      return Y.map(function(y){
+        var d = RAW.yearly[y];
+        var s = (d.vol_by_age['20대']||0) + (d.vol_by_age['30대']||0);
+        return '2030 ' + pct(s, d.voluntary).toFixed(1) + '%';
+      });
+    }, '#FDA4AF') ]
+  });
+
+  /* ================= CHART 5 : monthly seasonality ================= */
+  var MCOL = { '2022':'#64748B', '2023':'#A78BFA', '2024':C.amber, '2025':C.blue, '2026':C.rose };
+  var months = [1,2,3,4,5,6,7,8,9,10,11,12];
+  var monthly = RAW.monthly_voluntary_research;
+  var chart5 = new Chart(byId('chart5'), {
+    type: 'line',
+    data: {
+      labels: months.map(function(m){ return m + '월'; }),
+      datasets: Y.map(function(y){
+        return {
+          label: y === '2026' ? '2026 (1~6월)' : y,
+          data: months.map(function(m){ return (monthly[y] && monthly[y][String(m)] !== undefined) ? monthly[y][String(m)] : null; }),
+          borderColor: MCOL[y],
+          backgroundColor: MCOL[y],
+          borderWidth: y === '2026' ? 3 : 2,
+          tension: .35,
+          spanGaps: false,
+          fill: false,
+          pointRadius: y === '2026' ? 4 : 3,
+          pointHoverRadius: 6,
+          pointBackgroundColor: '#0B1120',
+          pointBorderColor: MCOL[y],
+          pointBorderWidth: 2
+        };
+      })
+    },
+    options: {
+      responsive:true, maintainAspectRatio:false,
+      interaction:{ mode:'index', intersect:false },
+      scales: {
+        x: { grid:{ display:false }, ticks:{ color:'#CBD5E1' } },
+        y: { beginAtZero:true, suggestedMax:65, title:{ display:true, text:'명', color:'#94A3B8' }, grid:{ color:'rgba(148,163,184,.08)' }, ticks:{ precision:0 } }
+      },
+      plugins: {
+        legend:{ position:'bottom' },
+        tooltip:{
+          callbacks:{
+            label: function(ctx){
+              if(ctx.parsed.y === null) return undefined;
+              return ' ' + ctx.dataset.label + ' ' + nf(ctx.parsed.y) + '명';
+            }
+          }
+        }
+      }
+    },
+    plugins: [ seasonPlugin ]
+  });
+
+  /* ================= CHART 7 : H1 scissors ================= */
+  var h1Labels = ['2022 H1','2023 H1','2024 H1','2025 H1','2026 H1'];
+  var chart7 = new Chart(byId('chart7'), {
+    type: 'bar',
+    data: {
+      labels: h1Labels,
+      datasets: [
+        { label:'자발적 퇴직', data: Y.map(function(y){ return RAW.yearly[y].h1_voluntary; }), backgroundColor: C.blue, borderRadius:6, maxBarThickness:26, labelColor:C.blue },
+        { label:'비자발적 퇴직', data: Y.map(function(y){ return RAW.yearly[y].h1_involuntary; }), backgroundColor:'rgba(244,63,94,.72)', borderColor:C.rose, borderWidth:0, borderRadius:6, maxBarThickness:26, labelColor:'#FDA4AF' }
+      ]
+    },
+    options: {
+      responsive:true, maintainAspectRatio:false,
+      interaction:{ mode:'index', intersect:false },
+      layout:{ padding:{ top:22 } },
+      scales: {
+        x: { grid:{ display:false }, ticks:{ color:'#CBD5E1', font:{ weight:'600' } } },
+        y: { beginAtZero:true, suggestedMax:210, title:{ display:true, text:'명', color:'#94A3B8' }, grid:{ color:'rgba(148,163,184,.08)' }, ticks:{ precision:0 } }
+      },
+      plugins: {
+        legend:{ position:'bottom' },
+        tooltip:{
+          callbacks:{
+            label: function(ctx){ return ' ' + ctx.dataset.label + ' ' + nf(ctx.parsed.y) + '명'; },
+            footer: function(items){
+              if(!items.length) return '';
+              var i = items[0].dataIndex;
+              var gap = RAW.yearly[Y[i]].h1_involuntary - RAW.yearly[Y[i]].h1_voluntary;
+              return '격차(비자발적−자발적) ' + (gap >= 0 ? '+' : '') + gap + '명';
+            }
+          }
+        }
+      }
+    },
+    plugins: [ barValuePlugin ]
+  });
+
+  /* ================= ORG TABLE ================= */
+  var TAGS = {
+    'ETRI': [['5년 누적 1위','blue'], ['2026 H1 22명','rose']],
+    'KIST': [['5년 누적 2위','blue']],
+    '원자력연': [['2025년 급증','rose'], ['2026 H1 +3','amber']],
+    '독성연': [['2026 H1 급증','rose']],
+    '철도연': [['2025년 급증','rose']],
+    '국보연': [['2025년 급증','rose']],
+    '기계연': [['2025년 급증','rose']],
+    '식품연': [['2026 H1 +4','amber']]
+  };
+  var orgs = Object.keys(RAW.org_voluntary).map(function(name){
+    var o = RAW.org_voluntary[name];
+    var r = RAW.org_research_voluntary[name] || { total: 0 };
+    return {
+      name: name,
+      y22: o['2022'], y23: o['2023'], y24: o['2024'], y25: o['2025'], y26: o['2026'],
+      h25: o.h1_2025, h26: o.h1_2026,
+      dh1: o.h1_2026 - o.h1_2025,
+      total: o.total, rtotal: r.total
+    };
+  });
+  var COLS = [
+    { key:'name', label:'기관' },
+    { key:'y22', label:'2022' },
+    { key:'y23', label:'2023' },
+    { key:'y24', label:'2024' },
+    { key:'y25', label:'2025' },
+    { key:'y26', label:'2026*' },
+    { key:'h25', label:'2025 H1' },
+    { key:'h26', label:'2026 H1' },
+    { key:'dh1', label:'H1 증감' },
+    { key:'total', label:'5년 누적' },
+    { key:'rtotal', label:'연구직 누적' }
+  ];
+  var sortKey = 'total', sortDir = -1, query = '';
+  var headEl = byId('orgHead'), bodyEl = byId('orgBody'), footEl = byId('orgFoot'), countEl = byId('orgCount');
+  var searchEl = byId('orgSearch');
+
+  function renderHead(){
+    headEl.innerHTML = COLS.map(function(c){
+      var sorted = c.key === sortKey;
+      var ind = sorted ? (sortDir === -1 ? '▼' : '▲') : '';
+      return '<th data-key="' + c.key + '" class="' + (sorted ? 'sorted' : '') + '" scope="col" tabindex="0" aria-sort="' + (sorted ? (sortDir === -1 ? 'descending' : 'ascending') : 'none') + '">' + c.label + '<span class="sort-ind">' + ind + '</span></th>';
+    }).join('');
+  }
+  function renderBody(){
+    var list = orgs.filter(function(o){
+      if(!query) return true;
+      return o.name.toLowerCase().indexOf(query) !== -1;
+    });
+    list.sort(function(a,b){
+      var av = a[sortKey], bv = b[sortKey];
+      if(sortKey === 'name') return av.localeCompare(bv, 'ko') * sortDir;
+      if(av === bv) return b.total - a.total;
+      return (av - bv) * sortDir;
+    });
+    bodyEl.innerHTML = list.map(function(o){
+      var tags = TAGS[o.name] || [];
+      var hot = tags.some(function(t){ return t[1] === 'rose'; });
+      function dcls(v){ return v > 0 ? 'up' : (v < 0 ? 'down' : 'zero'); }
+      function dstr(v){ return v > 0 ? '+' + v : String(v); }
+      return '<tr class="' + (hot ? 'hot' : '') + '" data-org="' + o.name + '">' +
+        '<td><span class="org-name-cell">' + o.name + tags.map(function(t){ return '<span class="pill pill-' + t[1] + '">' + t[0] + '</span>'; }).join('') + '</span></td>' +
+        '<td>' + nf(o.y22) + '</td>' +
+        '<td>' + nf(o.y23) + '</td>' +
+        '<td>' + nf(o.y24) + '</td>' +
+        '<td>' + nf(o.y25) + '</td>' +
+        '<td>' + nf(o.y26) + '</td>' +
+        '<td>' + nf(o.h25) + '</td>' +
+        '<td>' + nf(o.h26) + '</td>' +
+        '<td class="' + dcls(o.dh1) + '">' + dstr(o.dh1) + '</td>' +
+        '<td class="total">' + nf(o.total) + '</td>' +
+        '<td>' + nf(o.rtotal) + '</td>' +
+      '</tr>';
+    }).join('');
+    countEl.textContent = list.length + ' / ' + orgs.length + '개 기관 표시';
+  }
+  function renderFoot(){
+    var keys = ['y22','y23','y24','y25','y26','h25','h26','dh1','total','rtotal'];
+    var sums = {};
+    keys.forEach(function(k){ sums[k] = orgs.reduce(function(a,o){ return a + o[k]; }, 0); });
+    footEl.innerHTML = '<tr>' +
+      '<td>합계 (23개 기관)</td>' +
+      '<td>' + nf(sums.y22) + '</td>' +
+      '<td>' + nf(sums.y23) + '</td>' +
+      '<td>' + nf(sums.y24) + '</td>' +
+      '<td>' + nf(sums.y25) + '</td>' +
+      '<td>' + nf(sums.y26) + '</td>' +
+      '<td>' + nf(sums.h25) + '</td>' +
+      '<td>' + nf(sums.h26) + '</td>' +
+      '<td class="' + (sums.dh1 > 0 ? 'up' : 'down') + '">' + (sums.dh1 > 0 ? '+' : '') + sums.dh1 + '</td>' +
+      '<td>' + nf(sums.total) + '</td>' +
+      '<td>' + nf(sums.rtotal) + '</td>' +
+    '</tr>';
+  }
+  function handleHeadClick(e){
+    var th = e.target.closest('th');
+    if(!th || !th.dataset.key) return;
+    var k = th.dataset.key;
+    if(sortKey === k){ sortDir = -sortDir; }
+    else { sortKey = k; sortDir = (k === 'name') ? 1 : -1; }
+    renderHead(); renderBody();
+  }
+  headEl.addEventListener('click', handleHeadClick);
+  headEl.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); handleHeadClick(e); } });
+  searchEl.addEventListener('input', function(){ query = searchEl.value.trim().toLowerCase(); renderBody(); });
+  renderHead(); renderBody(); renderFoot();
+
+  /* expose for print re-render safety */
+  window.addEventListener('beforeprint', function(){
+    try{ chart1.resize(); chart2.resize(); chart3.resize(); chart4a.resize(); chart4b.resize(); chart5.resize(); chart7.resize(); }catch(err){}
+  });
+})();
+</script>
+</body>
+</html>
