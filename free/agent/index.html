@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>AI 에이전트 4대장 한눈에 비교 가이드 | @ai.money.brief</title>
-  <meta name="description" content="닷츠, 메타 뮤즈, 클로드 듀엣, 피클 — 4가지 AI 에이전트의 실제 작동 방식과 강점을 한눈에 비교해 보세요.">
+  <meta name="description" content="닷츠, 메타 뮤즈, 클로드 듀엣, 피클 — 4가지 AI 에이전트의 실제 작동 방식과 강점을 한눈에 비교하고, 복사해서 바로 쓰는 협업 세팅 가이드까지 확인해 보세요.">
   <meta property="og:title" content="AI 에이전트 4대장 한눈에 비교 가이드">
   <meta property="og:description" content="닷츠 · 뮤즈 · 클로드 듀엣 · 피클 — 나에게 딱 맞는 AI 비서 찾기">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
@@ -173,6 +173,7 @@
     .conn-dot.blue { border-color: #3b82f6; box-shadow: 0 2px 5px rgba(59, 130, 246, 0.25); }
     .conn-dot.amber { border-color: #f59e0b; box-shadow: 0 2px 5px rgba(245, 158, 11, 0.25); }
     .conn-dot.emerald { border-color: #10b981; box-shadow: 0 2px 5px rgba(16, 185, 129, 0.25); }
+    .conn-dot.violet { border-color: #8b5cf6; box-shadow: 0 2px 5px rgba(139, 92, 246, 0.25); }
 
     .conn-line {
       width: 0;
@@ -247,6 +248,24 @@
       line-height: 1.3;
       margin-bottom: 8px;
     }
+
+    .hero-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+
+    .hero-pill-row .hero-pill-date { margin-bottom: 0; }
+
+    .hero-jump {
+      text-decoration: none;
+      background: #eef2ff;
+      color: #4338ca;
+      transition: transform 0.15s ease;
+    }
+
+    .hero-jump:active { transform: scale(0.96); }
 
     .hero-desc {
       font-size: 13.5px;
@@ -608,6 +627,203 @@
     .pick-row strong { color: var(--ink); }
     .pick-row span { color: var(--ink-sub); }
 
+    /* Setup Guide (Collaboration) */
+    .setup-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-card {
+      background: var(--inner-bg);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: var(--inner-shadow);
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #a78bfa, #7c3aed);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px -4px rgba(124, 58, 237, 0.4);
+    }
+
+    .step-num.rose {
+      background: linear-gradient(135deg, #fb7185, #e11d48);
+      box-shadow: 0 4px 10px -4px rgba(225, 29, 72, 0.4);
+    }
+
+    .step-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .step-desc {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    .role-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 16px;
+      background: #fbf8f2;
+      border: 1px solid rgba(29, 36, 56, 0.06);
+    }
+
+    .role-pill.role-dots { background: #eaf8f3; border-color: rgba(16, 163, 127, 0.18); }
+    .role-pill.role-muse { background: #edf5ff; border-color: rgba(0, 129, 251, 0.18); }
+    .role-pill.role-duet { background: #fdf2ee; border-color: rgba(217, 119, 87, 0.2); }
+    .role-pill.role-pickle { background: #fff1f3; border-color: rgba(244, 63, 94, 0.2); }
+
+    .role-pill .m-pill-ico { width: 22px; height: 22px; }
+
+    .role-txt {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+      min-width: 0;
+    }
+
+    .role-txt strong {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .role-txt span {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .folder-row {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-bottom: 8px;
+    }
+
+    .folder-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: #fbf8f2;
+      border: 1px solid rgba(29, 36, 56, 0.06);
+    }
+
+    .folder-pill.ready {
+      background: #f0fdf4;
+      border-color: rgba(16, 185, 129, 0.2);
+    }
+
+    .folder-ico { font-size: 17px; flex-shrink: 0; }
+
+    .folder-txt {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .folder-txt code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      background: #fff;
+      padding: 2px 8px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(29, 36, 56, 0.06);
+      overflow-wrap: anywhere;
+    }
+
+    .folder-txt span {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-sub);
+    }
+
+    .notify-pill {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(29, 36, 56, 0.03);
+      font-size: 11.5px;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .notify-pill strong { color: var(--ink); }
+    .notify-ico { flex-shrink: 0; }
+
+    .gate-pill { margin-bottom: 0; }
+
+    .wf-node.done-node {
+      background: #ecfdf5;
+      box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.25);
+    }
+
+    .wf-node.done-node .wf-txt { color: #047857; }
+
+    .prompt-pill.template-pill {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 20px;
+    }
+
+    .template-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .template-head .prompt-tag { margin-bottom: 0; }
+
+    .template-text {
+      white-space: pre-line;
+      font-size: 11.5px;
+      line-height: 1.6;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
     /* Bottom CTA Node */
     .bottom-cta-node {
       text-align: center;
@@ -681,7 +897,10 @@
 
     <!-- Node 1: Hero & Official Icons -->
     <section class="node">
-      <div class="hero-pill-date">⚡ 인스타 릴스 독점 가이드 · 2026.12 기준</div>
+      <div class="hero-pill-row">
+        <div class="hero-pill-date">⚡ 인스타 릴스 독점 가이드 · 2026.12 기준</div>
+        <a class="hero-pill-date hero-jump" href="#setup-guide">🛠️ 협업 세팅 가이드 바로가기 ↓</a>
+      </div>
       <h1 class="hero-title">AI 에이전트 4대장<br>한눈에 비교 가이드</h1>
       <p class="hero-desc">닷츠 · 메타 뮤즈 · 클로드 듀엣 · 피클 — 공식 아이콘을 눌러 각 에이전트의 작동 방식과 첫 테스트 문장을 바로 확인해 보세요.</p>
 
@@ -1054,10 +1273,145 @@
     <div class="connector">
       <div class="conn-dot amber"></div>
       <div class="conn-line"></div>
+      <div class="conn-dot violet"></div>
+    </div>
+
+    <!-- Node 4: 실전 AI 4인방 협업 세팅 가이드 -->
+    <section class="node" id="setup-guide">
+      <div class="node-head">
+        <div class="node-badge badge-violet">🛠️</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">실전 AI 4인방 협업 세팅 가이드</h2>
+          <p class="node-sub">비교만 하고 끝내지 말고, 3단계로 팀처럼 묶어서 돌려보세요</p>
+        </div>
+      </div>
+
+      <div class="setup-stack">
+        <!-- Step 1 -->
+        <div class="step-card">
+          <div class="step-top">
+            <span class="step-num">1단계</span>
+            <div class="step-title">4인방 역할 고정하기</div>
+          </div>
+          <p class="step-desc">한 명에게 전부 맡기면 품질이 들쭉날쭉해집니다. 역할이 겹치지 않게 1인 1역으로 고정해 두면 지시가 훨씬 빨라져요.</p>
+          <div class="role-grid">
+            <div class="role-pill role-dots">
+              <div class="m-pill-ico"><img src="icons/openai.svg" alt="닷츠"></div>
+              <div class="role-txt"><strong>닷츠</strong><span>리서치·팩트체크</span></div>
+            </div>
+            <div class="role-pill role-muse">
+              <div class="m-pill-ico"><img src="icons/meta.svg" alt="뮤즈"></div>
+              <div class="role-txt"><strong>뮤즈</strong><span>트렌드·채널</span></div>
+            </div>
+            <div class="role-pill role-duet">
+              <div class="m-pill-ico"><img src="icons/claude.svg" alt="클로드·듀엣"></div>
+              <div class="role-txt"><strong>클로드·듀엣</strong><span>제작·코딩</span></div>
+            </div>
+            <div class="role-pill role-pickle">
+              <div class="m-pill-ico pickle-mini"><img src="icons/pickle.png" alt="피클"></div>
+              <div class="role-txt"><strong>피클</strong><span>총괄·검수</span></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="step-card">
+          <div class="step-top">
+            <span class="step-num">2단계</span>
+            <div class="step-title">공용 작업 공간 연결하기</div>
+          </div>
+          <p class="step-desc">모든 에이전트가 같은 폴더 2개만 보게 통일하세요. 지시서는 여기로 들어가고, 결과물은 여기로 나옵니다.</p>
+          <div class="folder-row">
+            <div class="folder-pill">
+              <span class="folder-ico">📥</span>
+              <div class="folder-txt">
+                <code>00_orders/</code>
+                <span>작업 지시서 넣는 곳</span>
+              </div>
+            </div>
+            <div class="folder-pill ready">
+              <span class="folder-ico">📤</span>
+              <div class="folder-txt">
+                <code>02_ready_to_post/</code>
+                <span>결과물·미리보기 시트</span>
+              </div>
+            </div>
+          </div>
+          <div class="notify-pill">
+            <span class="notify-ico">🔔</span>
+            <span>완료 알림은 평소 쓰는 <strong>메일</strong>이나 <strong>채팅 채널</strong>로 받게 연결해 두세요.</span>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="step-card">
+          <div class="step-top">
+            <span class="step-num">3단계</span>
+            <div class="step-title">검수 게이트(G1 → G2) 루프 걸기</div>
+          </div>
+          <p class="step-desc">"최종본만 보내줘"라고 하면 방향이 어긋났을 때 처음부터 다시 해야 해요. 중간 시트로 방향을 먼저 잡고, 최종 마감으로 넘어가세요.</p>
+          <div class="workflow-pill gate-pill">
+            <div class="wf-node"><span class="wf-emo">🔍</span><span class="wf-txt">G1<br>중간 검수</span></div>
+            <span class="wf-arrow">→</span>
+            <div class="wf-node"><span class="wf-emo">✏️</span><span class="wf-txt">수정<br>지시</span></div>
+            <span class="wf-arrow">→</span>
+            <div class="wf-node"><span class="wf-emo">🎯</span><span class="wf-txt">G2<br>최종 마감</span></div>
+            <span class="wf-arrow">→</span>
+            <div class="wf-node done-node"><span class="wf-emo">✅</span><span class="wf-txt">DONE<br>완료</span></div>
+          </div>
+        </div>
+
+        <!-- Copy-ready template -->
+        <div class="step-card">
+          <div class="step-top">
+            <span class="step-num rose">복사용</span>
+            <div class="step-title">협업 발주서 템플릿</div>
+          </div>
+          <p class="step-desc">프로젝트 이름과 일정만 바꿔서 4인방에게 그대로 붙여넣으세요. 오른쪽 [복사] 버튼 한 번이면 끝.</p>
+          <div class="prompt-pill template-pill">
+            <div class="template-head">
+              <span class="prompt-tag">실전 협업 발주서</span>
+              <button class="copy-pill-btn" onclick="copyTemplate(this)">복사</button>
+            </div>
+            <div class="prompt-text template-text" id="collabTemplate">[협업 발주서]
+프로젝트: (예: 이번 주 카드뉴스 1편)
+목표: (누구에게 무엇을, 왜)
+일정: G1 오늘 17:00 / G2 내일 12:00
+
+■ 역할
+- 닷츠: 리서치·팩트체크 (출처 2곳 이상 교차 확인, 핵심 수치 3개)
+- 뮤즈: 트렌드·채널 (타깃 반응, 키워드, 게시 채널 정리)
+- 클로드·듀엣: 제작·코딩 (결과물 초안, 미리보기 시트)
+- 피클: 총괄·검수 (일정 관리, 최종 검수, 완료 보고)
+
+■ 작업 공간
+- 지시서: 00_orders/ (파일명 YYYYMMDD_제목.md)
+- 결과물: 02_ready_to_post/ (파일명 YYYYMMDD_제목_v1)
+- 완료 알림: (연결한 메일·채팅 채널)
+
+■ 검수 게이트
+- G1: 중간 시트 제출 → 피드백 반영 후 수정
+- G2: 최종본 제출 → DONE 표시
+
+■ 꼭 지킬 것
+- 결제·예약·외부 발송은 내 승인 후에만 진행
+- 출처 없는 수치와 개인정보는 넣지 않기
+- 막히면 임의로 바꾸지 말고 질문 남기기
+
+■ 완료 보고 형식
+한 일 / 산출물 경로 / 결정이 필요한 것 / 다음 할 일</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot violet"></div>
+      <div class="conn-line"></div>
       <div class="conn-dot emerald"></div>
     </div>
 
-    <!-- Node 4: 3-second Pick & Bottom Follow -->
+    <!-- Node 5: 3-second Pick & Bottom Follow -->
     <section class="node bottom-cta-node">
       <div class="node-head" style="text-align:left;">
         <div class="node-badge badge-emerald">🎯</div>
@@ -1105,6 +1459,18 @@
       const tag = clone.querySelector('.prompt-tag');
       if (tag) tag.remove();
       const text = clone.textContent.trim();
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showCopied(btn)).catch(() => fallbackCopy(text, btn));
+      } else {
+        fallbackCopy(text, btn);
+      }
+    }
+
+    function copyTemplate(btn) {
+      const el = document.getElementById('collabTemplate');
+      if (!el) return;
+      const text = el.textContent.replace(/\r/g, '').trim();
 
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(() => showCopied(btn)).catch(() => fallbackCopy(text, btn));
