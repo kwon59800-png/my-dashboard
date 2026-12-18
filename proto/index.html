@@ -140,6 +140,7 @@ main{max-width:672px; margin:0 auto; padding:4px 14px 0}
 .bdg.ta{background:rgba(59,130,246,.14); color:var(--blue-l); border:1px solid rgba(59,130,246,.55)}
 .bdg.tp{background:rgba(154,163,178,.08); color:#98a1b1; border:1px solid #2e3446}
 .bdg.tu{background:rgba(156,140,255,.14); color:#c3b9ff; border:1px solid rgba(156,140,255,.6)}
+.bdg.tsp{background:rgba(255,211,122,.2); color:#FFD37A; border:1px solid rgba(255,211,122,.85)}
 .pk-nums{flex:0 0 auto; display:flex; align-items:center; gap:6px}
 .pk-odds{font-size:19px; font-weight:800; letter-spacing:-.03em; color:var(--acc); line-height:1}
 .pk-tag{font-size:10px; font-weight:800; padding:2px 5px; border-radius:5px; white-space:nowrap; letter-spacing:-.02em}
@@ -416,7 +417,7 @@ details.setrow summary::-webkit-details-marker{display:none}
 .ru{display:flex; align-items:flex-start; gap:9px; padding:10px 0; border-bottom:1px solid var(--line)}
 .ru:last-child{border-bottom:none}
 .ru .k{flex:0 0 auto; width:100px; font-size:11.5px; font-weight:800; letter-spacing:-.02em}
-.ru.s .k{color:var(--amber)} .ru.a .k{color:var(--blue)} .ru.u .k{color:#c3b9ff} .ru.p .k{color:#98a1b1}
+.ru.sp .k{color:#FFD37A} .ru.s .k{color:var(--amber)} .ru.a .k{color:var(--blue)} .ru.u .k{color:#c3b9ff} .ru.p .k{color:#98a1b1}
 .ru .d{flex:1; min-width:0; font-size:11.5px; color:#c3cad8; line-height:1.4; word-break:keep-all}
 .ru .d em{font-style:normal; color:#fff; font-weight:800}
 .ru .d span{color:var(--faint)}
@@ -824,6 +825,7 @@ body{background:radial-gradient(1100px 520px at 50% -14%,#0B1A30 0%,#08101E 44%,
 .bdg i{width:4px; height:4px; border-radius:99px; background:currentColor; opacity:.85; display:block}
 .cd .ic .ico{width:11px; height:11px; stroke-width:2}
 .bdg.ts{border-color:rgba(255,176,32,.45); background:rgba(255,176,32,.1)}
+.bdg.tsp{border-color:rgba(255,211,122,.7); background:rgba(255,211,122,.16); color:#FFD37A}
 .bdg.ta{border-color:rgba(59,130,246,.42); background:rgba(59,130,246,.1)}
 .bdg.tu{border-color:rgba(156,140,255,.45); background:rgba(156,140,255,.1)}
 .pk-odds{font-size:20px; letter-spacing:-.045em}
@@ -1370,12 +1372,13 @@ body.hdr-min .hdr.hero .ticker{margin-top:3px}
     <button type="button" class="x" data-close="1">닫기 ✕</button>
   </div>
   <div class="rules">
-    <div class="ru s"><div class="k">강추 (S)</div><div class="d"><em>EV −2.5% 이상</em><br><span>라인·결장 근거가 뚜렷할 때만 (버퍼 −2.5%)</span></div></div>
-    <div class="ru a"><div class="k">추천 (A)</div><div class="d"><em>단일 −5.0% 이상</em> / <em>역배 2.00~2.49배 −10%·2.50배+ −14%</em><br><span>조합은 두 다리 합산 기대값으로 본다</span></div></div>
+    <div class="ru sp"><div class="k">강추+ (S+)</div><div class="d"><em>EV +3.0% 이상 · 고비중</em><br><span>기존 Tier S 상위 구간 — 비중 확대</span></div></div>
+    <div class="ru s"><div class="k">강추 (S)</div><div class="d"><em>EV +1.0% 이상</em><br><span>기존 0.0~+3.0% 구간 실측 62.5% · ROI +13.9% · CLV+ 100% 반영</span></div></div>
+    <div class="ru a"><div class="k">추천 (A)</div><div class="d"><em>NBA −3.5% 이상</em> · <em>축구 1X2·국농·배구 +0.0% 이상</em><br><span>NBA는 주전 결장·CLV+ 확실할 때 소액·2폴더 짝꿍용 · 축구 승무패·KBL·WKBL·KOVO는 EV 0.0% 이상(또는 해외 라인 괴리 2.5점+ &amp; 라인업 확정)일 때만 · 역배 2.00~2.49배 −10% · 2.50배+ −14%</span></div></div>
     <div class="ru u"><div class="k">이변·역배</div><div class="d"><em>배당 2.0배 이상</em> + 결장·상성 근거<br><span>5,000원 소액 재미 픽</span></div></div>
-    <div class="ru p"><div class="k">관망 (Pass)</div><div class="d"><em>기준 미달</em><br><span>-10% 미만 또는 방향 미확정</span></div></div>
+    <div class="ru p"><div class="k">관망 (Pass)</div><div class="d"><em>−5.0% 미만 절대 패스</em><br><span>−5.0% 미만 62건 실측 ROI −22.9% · 기준 미달·방향 미확정</span></div></div>
   </div>
-  <div class="rule-note">EV = 해외 무마진 공정확률 × 베트맨 배당 − 1. 해외 라인이 베트맨보다 유리하게 벌어졌으면 같은 EV라도 우선한다.</div>
+  <div class="rule-note">EV = 해외 무마진 공정확률 × 베트맨 배당 − 1. 해외 라인이 베트맨보다 유리하게 벌어졌으면 같은 EV라도 우선한다.<br><b>종목별 차등 필터(v1.16)</b> — 축구 승무패(1X2)·국내 농구(KBL·WKBL)·배구(KOVO)는 적중률·ROI 열위(축구 37.8%/−24.4%, 국농·배구 30.0%/−40%대)로 EV 0.0% 이상(또는 해외 대비 라인 괴리 2.5점+ &amp; 라인업 확정)일 때만 Tier A 이상 인정.</div>
 </section>
 
 <!-- 경기 상세 -->
@@ -1526,17 +1529,19 @@ function formatPickBadgeHtml(text, opt){
   return legs.map((leg, i) => (i ? '<span class="xsep" aria-hidden="true">×</span>' : "")
     + '<span class="part">' + badgeLegHtml(leg, size, arrow) + '</span>').join("");
 }
-// 등급 표기: Tier S/A/Pass/Upset 어느 표기로 와도 같은 뜻으로 읽는다
+// 등급 표기: Tier S+/S/A/Pass/Upset 어느 표기로 와도 같은 뜻으로 읽는다 (v1.16: S+ = +3.0% 이상 고비중, S = +1.0% 이상)
 function tierKind(t){
   const s = String(t==null?"":t).toUpperCase().replace(/\s+/g,"");
   if(s === "UPSET" || s.indexOf("이변") >= 0) return "upset";
+  if(s === "TIERS+" || s === "S+" || s.indexOf("강추+") >= 0 || s.indexOf("고비중") >= 0) return "S+";
   if(s === "TIERS" || s === "S" || s.indexOf("강추") >= 0) return "S";
   if(s === "TIERA" || s === "A" || s.indexOf("추천") >= 0) return "A";
   return "pass";
 }
-function tierRank(t){ const k = tierKind(t); return k === "S" ? 3 : (k === "A" ? 2 : 1); }
+function tierRank(t){ const k = tierKind(t); return k === "S+" ? 4 : (k === "S" ? 3 : (k === "A" ? 2 : 1)); }
 function tierBadge(t){
   const k = tierKind(t);
+  if(k === "S+") return '<span class="bdg tsp"><i></i>S+ 고비중</span>';
   if(k === "S") return '<span class="bdg ts"><i></i>강추</span>';
   if(k === "A") return '<span class="bdg ta"><i></i>추천</span>';
   if(k === "upset") return '<span class="bdg tu"><i></i>이변·역배</span>';
