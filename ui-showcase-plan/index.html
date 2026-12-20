@@ -1,0 +1,1288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>UI 쇼케이스 릴스 제작 파이프라인 보고서 — 맥 어사이드(맥미니 M6)용 프로그램·스킬·기능 설계</title>
+<meta name="description" content="@code.xr형 UX/UI 쇼케이스 릴스(5.6초 루프·4종 동시 시연·실사 배경 글래스·코드창)를 맥 어사이드가 제작할 수 있도록 필요한 프로그램·라이브러리·스킬·세션 권한과 6단계 제작·배포·전환 파이프라인을 정리한 보고서" />
+<meta name="color-scheme" content="dark" />
+<meta name="theme-color" content="#060A13" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap" />
+<style>
+  :root{
+    --bg:#060A13;
+    --bg2:#0A1020;
+    --card:#0E1628;
+    --card2:#111B30;
+    --line:rgba(148,163,184,.17);
+    --line2:rgba(148,163,184,.09);
+    --tx:#E8EDF7;
+    --tx2:#C7D2E4;
+    --muted:#94A3B8;
+    --dim:#64748B;
+    --cyan:#22D3EE;
+    --sky:#38BDF8;
+    --violet:#A78BFA;
+    --amber:#FBBF24;
+    --rose:#FB7185;
+    --green:#34D399;
+    --radius:20px;
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:
+      radial-gradient(900px 520px at 88% -6%, rgba(34,211,238,.11), transparent 62%),
+      radial-gradient(760px 480px at -12% 8%, rgba(167,139,250,.10), transparent 62%),
+      radial-gradient(700px 460px at 50% 60%, rgba(251,191,36,.035), transparent 60%),
+      var(--bg);
+    color:var(--tx);
+    font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+    font-size:14.5px;
+    line-height:1.68;
+    -webkit-font-smoothing:antialiased;
+    word-break:keep-all;
+    overflow-wrap:anywhere;
+  }
+  a{color:var(--sky);text-decoration:none}
+  a:hover{text-decoration:underline}
+  b,strong{font-weight:700;color:#F5F8FD}
+  code{font-family:var(--mono);font-size:.9em;background:rgba(34,211,238,.10);border:1px solid rgba(34,211,238,.16);padding:1px 5px;border-radius:6px;color:#9BE8F7;word-break:break-all}
+  pre{margin:10px 0;background:#04070E;border:1px solid var(--line);border-radius:14px;padding:13px 14px;overflow-x:auto;font-family:var(--mono);font-size:11.8px;line-height:1.62;color:#C9D6EA;-webkit-overflow-scrolling:touch}
+  pre code{background:none;border:none;padding:0;color:inherit;font-size:inherit;word-break:normal;white-space:pre}
+  pre .c{color:#64748B}
+  pre .k{color:#7DD3FC}
+  pre .s{color:#86EFAC}
+  pre .v{color:#FDE68A}
+  pre .p{color:#C4B5FD}
+  h1,h2,h3,h4,p,ul,ol{margin-top:0}
+  .wrap{max-width:960px;margin:0 auto;padding:0 16px}
+  @media(min-width:720px){.wrap{padding:0 24px}}
+
+  /* progress bar */
+  .progress{position:fixed;top:0;left:0;height:2px;width:0;background:linear-gradient(90deg,var(--cyan),var(--sky),var(--violet));z-index:100;transition:width .08s linear}
+
+  /* topbar */
+  .topbar{position:sticky;top:0;z-index:60;background:rgba(6,10,19,.84);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line2)}
+  .topbar-in{display:flex;align-items:center;gap:10px;height:52px}
+  .brand{display:flex;align-items:center;gap:8px;font-weight:800;font-size:12.5px;letter-spacing:.02em;white-space:nowrap}
+  .brand-dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 4px rgba(34,211,238,.16),0 0 14px rgba(34,211,238,.8)}
+  .brand small{font-weight:500;color:var(--dim);font-size:11px}
+  .nav{display:flex;gap:2px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+  .nav::-webkit-scrollbar{display:none}
+  .nav a{font-size:11.5px;color:var(--muted);padding:5px 8px;border-radius:999px;white-space:nowrap;transition:.15s}
+  .nav a:hover{color:var(--tx);background:rgba(148,163,184,.10);text-decoration:none}
+  .nav a.active{color:#04121C;background:linear-gradient(135deg,var(--cyan),var(--sky));font-weight:700}
+
+  /* hero */
+  .hero{position:relative;padding:34px 0 6px}
+  .eyebrow{display:inline-flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:.14em;color:#7DE3F4;background:rgba(34,211,238,.08);border:1px solid rgba(34,211,238,.24);padding:5px 11px;border-radius:999px}
+  h1{font-size:clamp(27px,7.4vw,44px);line-height:1.14;letter-spacing:-.03em;font-weight:800;margin:14px 0 12px;background:linear-gradient(180deg,#FFFFFF 30%,#B9C7DE 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+  h1 .hl{background:linear-gradient(100deg,var(--cyan),var(--sky) 45%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lead{font-size:15px;color:var(--tx2);line-height:1.72;max-width:760px;margin-bottom:0}
+  .meta-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .chip{font-size:11.5px;padding:5px 10px;border-radius:999px;border:1px solid var(--line);background:rgba(14,22,40,.72);color:var(--muted);white-space:nowrap}
+  .chip b{color:var(--tx2);font-weight:600}
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:22px 0 4px}
+  @media(min-width:700px){.stats{grid-template-columns:repeat(4,1fr)}}
+  .stat{position:relative;overflow:hidden;padding:14px 14px 12px;border-radius:16px;background:linear-gradient(160deg,rgba(20,32,58,.92),rgba(10,16,32,.92));border:1px solid var(--line)}
+  .stat::after{content:"";position:absolute;right:-20px;top:-20px;width:78px;height:78px;border-radius:50%;background:var(--glow,rgba(34,211,238,.22));filter:blur(20px)}
+  .stat b{display:block;font-size:21px;font-weight:800;letter-spacing:-.02em;font-variant-numeric:tabular-nums;line-height:1.25;position:relative;z-index:1}
+  .stat span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;position:relative;z-index:1}
+
+  /* toc */
+  .toc{display:flex;gap:6px;overflow-x:auto;padding:14px 0 6px;scrollbar-width:none}
+  .toc::-webkit-scrollbar{display:none}
+  .toc a{flex:none;font-size:12px;font-weight:600;color:var(--tx2);padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:rgba(14,22,40,.72);white-space:nowrap}
+  .toc a:hover{border-color:rgba(34,211,238,.4);text-decoration:none;color:#fff}
+  .toc a b{color:var(--cyan);margin-right:4px;font-variant-numeric:tabular-nums}
+
+  /* sections */
+  section{padding-top:44px;scroll-margin-top:62px}
+  .sec-head{display:flex;gap:12px;align-items:flex-start;margin-bottom:14px}
+  .sec-num{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:13.5px;background:linear-gradient(135deg,rgba(34,211,238,.16),rgba(167,139,250,.18));border:1px solid rgba(56,189,248,.3);color:#7DE3F4;font-variant-numeric:tabular-nums}
+  .sec-head h2{font-size:clamp(20px,5.2vw,26px);letter-spacing:-.02em;line-height:1.26;margin:0}
+  .sec-head p{margin:4px 0 0;color:var(--muted);font-size:13px;line-height:1.6}
+  h3{font-size:16.5px;letter-spacing:-.015em;margin:28px 0 10px;display:flex;align-items:center;gap:8px;line-height:1.4}
+  h3::before{content:"";flex:none;width:4px;height:16px;border-radius:2px;background:linear-gradient(var(--cyan),var(--violet))}
+  h4{font-size:13.5px;margin:16px 0 6px;color:#D5DFEE;letter-spacing:-.005em}
+  p{margin:8px 0;color:var(--tx2)}
+  ul,ol{margin:8px 0;padding-left:19px;color:var(--tx2)}
+  li{margin:4px 0}
+  li::marker{color:var(--dim)}
+  .small{font-size:12px;color:var(--muted)}
+  .tiny{font-size:11px;color:var(--dim)}
+
+  /* cards */
+  .card{background:linear-gradient(165deg,rgba(17,27,48,.92),rgba(10,17,33,.92));border:1px solid var(--line);border-radius:var(--radius);padding:16px}
+  .card + .card{margin-top:10px}
+  .grid2{display:grid;gap:10px;grid-template-columns:1fr}
+  .grid3{display:grid;gap:10px;grid-template-columns:1fr}
+  @media(min-width:720px){.grid2{grid-template-columns:1fr 1fr}.grid3{grid-template-columns:repeat(3,1fr)}}
+  .tldr{border-color:rgba(34,211,238,.26);background:linear-gradient(165deg,rgba(13,34,54,.92),rgba(9,17,33,.94))}
+  .tldr h3{margin-top:0}
+  .tldr ol{padding-left:20px}
+  .tldr li{margin:7px 0;color:#D6E0F0}
+
+  /* callouts */
+  .callout{border-left:3px solid var(--sky);background:rgba(56,189,248,.07);border-radius:0 14px 14px 0;padding:11px 14px;margin:12px 0;font-size:13px;color:#C9D6EA}
+  .callout.warn{border-left-color:var(--amber);background:rgba(251,191,36,.07)}
+  .callout.ok{border-left-color:var(--green);background:rgba(52,211,153,.07)}
+  .callout.rose{border-left-color:var(--rose);background:rgba(251,113,133,.07)}
+  .callout b{display:inline}
+
+  /* tables */
+  .tbl{border:1px solid var(--line);border-radius:16px;overflow-x:auto;-webkit-overflow-scrolling:touch;background:rgba(11,18,34,.78);margin:10px 0}
+  .tbl table{border-collapse:collapse;width:100%;font-size:12.6px;line-height:1.55}
+  .tbl th{font-size:11px;letter-spacing:.04em;color:var(--muted);font-weight:700;text-align:left;padding:10px 12px;background:rgba(20,32,58,.7);border-bottom:1px solid var(--line);white-space:nowrap}
+  .tbl td{padding:10px 12px;border-bottom:1px solid var(--line2);vertical-align:top;color:var(--tx2)}
+  .tbl tr:last-child td{border-bottom:none}
+  .tbl td:first-child{color:#F1F5FB;font-weight:600}
+  .tbl tr.grp td{background:rgba(34,211,238,.07);color:#8BE6F5;font-weight:800;font-size:11.5px;letter-spacing:.05em;padding:8px 12px}
+  .tbl .num{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tbl .nowrap{white-space:nowrap}
+  .tbl-note{font-size:11px;color:var(--dim);margin:-4px 0 4px 2px}
+  .yes{color:var(--green);font-weight:700}
+  .no{color:var(--rose);font-weight:700}
+  .mid{color:var(--amber);font-weight:700}
+
+  /* badges */
+  .b{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:999px;border:1px solid transparent;vertical-align:1px;white-space:nowrap}
+  .b-tom{background:rgba(251,113,133,.14);border-color:rgba(251,113,133,.32);color:#FDA4AF}
+  .b-mac{background:rgba(56,189,248,.13);border-color:rgba(56,189,248,.32);color:#7DD3FC}
+  .b-muse{background:rgba(167,139,250,.14);border-color:rgba(167,139,250,.34);color:#C4B5FD}
+  .b-user{background:rgba(251,191,36,.13);border-color:rgba(251,191,36,.32);color:#FCD34D}
+  .b-ok{background:rgba(52,211,153,.13);border-color:rgba(52,211,153,.32);color:#6EE7B7}
+  .b-new{background:rgba(251,191,36,.12);border-color:rgba(251,191,36,.28);color:#FCD34D}
+  .b-chk{background:rgba(148,163,184,.12);border-color:rgba(148,163,184,.26);color:#CBD5E1}
+  .b-hold{background:rgba(52,211,153,.11);border-color:rgba(52,211,153,.26);color:#6EE7B7}
+
+  /* phone mock */
+  .mock-row{display:flex;gap:18px;align-items:center;flex-wrap:wrap;margin:14px 0 4px}
+  .phone{width:206px;aspect-ratio:9/16;border-radius:28px;border:1px solid rgba(255,255,255,.2);overflow:hidden;background:#050608;position:relative;box-shadow:0 26px 60px rgba(0,0,0,.55),0 0 0 6px rgba(148,163,184,.06);flex:none}
+  .z-top{height:15.6%;background:linear-gradient(180deg,#020305,#07090E);display:flex;flex-direction:column;justify-content:flex-end;padding:0 11px 7px}
+  .z-top .t0{font-size:5.5px;letter-spacing:.16em;color:#7DE3F4;font-weight:700;margin-bottom:3px}
+  .z-top .t1{height:7px;width:84%;background:#F8FAFC;border-radius:3px}
+  .z-top .t2{height:4px;width:46%;background:rgba(255,255,255,.28);border-radius:2px;margin-top:4px}
+  .z-stage{height:58%;position:relative;overflow:hidden;background:
+      linear-gradient(180deg,rgba(0,0,0,.42),transparent 22%,transparent 74%,rgba(0,0,0,.5)),
+      radial-gradient(120px 72px at 74% 24%, rgba(255,205,130,.92), transparent 70%),
+      radial-gradient(90px 60px at 16% 30%, rgba(255,240,210,.45), transparent 70%),
+      radial-gradient(150px 90px at 22% 78%, rgba(140,96,58,.95), transparent 72%),
+      linear-gradient(128deg,#5E4029 0%,#B58451 42%,#3A2C21 76%,#1C1713 100%)}
+  .mini-grid{position:absolute;inset:16% 6.5%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:7px}
+  .mini{position:relative;border-radius:11px;background:linear-gradient(135deg,rgba(255,255,255,.20),rgba(255,255,255,.07));border:1px solid rgba(255,255,255,.36);-webkit-backdrop-filter:blur(7px) saturate(160%);backdrop-filter:blur(7px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 14px rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;gap:5px}
+  .mini i{display:block;width:22%;height:30%;border-radius:999px;background:rgba(255,255,255,.34)}
+  .mini i.on{background:#fff;box-shadow:0 0 10px rgba(125,249,255,.85)}
+  .mini em{position:absolute;top:5px;left:7px;font-style:normal;font-size:6px;font-weight:700;color:rgba(255,255,255,.82);letter-spacing:.04em}
+  .mini.m1{box-shadow:inset 0 -2px 0 rgba(125,249,255,.9),inset 0 1px 0 rgba(255,255,255,.5),0 0 16px rgba(125,249,255,.35)}
+  .mini.m2::after{content:"";position:absolute;left:18%;right:18%;top:0;height:14px;background:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.75),transparent 70%);border-radius:0 0 50% 50%;filter:blur(2px)}
+  .mini.m3 i.on{width:44%;border-radius:6px 2px 2px 6px;background:linear-gradient(90deg,#fff 0 46%,rgba(255,255,255,.25) 46% 54%,#fff 54% 100%)}
+  .mini.m4{background:rgba(248,242,232,.66);border-color:rgba(255,255,255,.65)}
+  .mini.m4 i{background:rgba(36,30,24,.28)} .mini.m4 i.on{background:#241E18;box-shadow:none} .mini.m4 em{color:#241E18}
+  .z-code{height:26.4%;background:#06080D;border-top:1px solid rgba(255,255,255,.1);padding:7px 9px 6px;position:relative}
+  .dots{display:flex;gap:3px;margin-bottom:6px;align-items:center}
+  .dots b{width:4.5px;height:4.5px;border-radius:50%;background:#FF5F57}
+  .dots b:nth-child(2){background:#FEBC2E}.dots b:nth-child(3){background:#28C840}
+  .dots span{margin-left:auto;font-family:var(--mono);font-size:6px;color:rgba(148,163,184,.75)}
+  .cl{height:3px;border-radius:2px;background:rgba(148,163,184,.32);margin:3.6px 0}
+  .cl.a{width:60%;background:rgba(56,189,248,.8)} .cl.b{width:84%} .cl.c{width:47%} .cl.d{width:72%;background:rgba(167,139,250,.7)} .cl.e{width:56%}
+  .z-code::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22px;background:linear-gradient(transparent,rgba(6,8,13,.96))}
+  .mock-legend{flex:1;min-width:220px}
+  .mock-legend .lg{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-bottom:1px dashed var(--line)}
+  .mock-legend .lg:last-child{border-bottom:none}
+  .zid{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:11px;font-weight:800;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.28);color:#7DE3F4}
+  .mock-legend h5{margin:0 0 2px;font-size:13px;color:#F1F5FB}
+  .mock-legend p{margin:0;font-size:12px;line-height:1.55;color:var(--muted)}
+  .mock-legend code{font-size:10.5px}
+
+  /* pipeline chips */
+  .pipe{display:flex;gap:6px;overflow-x:auto;padding:4px 0 8px;scrollbar-width:none}
+  .pipe::-webkit-scrollbar{display:none}
+  .pipe .pchip{flex:none;display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:700;padding:7px 11px;border-radius:12px;background:rgba(17,27,48,.9);border:1px solid var(--line);color:var(--tx2);white-space:nowrap}
+  .pipe .pchip b{color:var(--cyan);font-variant-numeric:tabular-nums}
+  .pipe .arr{flex:none;display:grid;place-items:center;color:var(--dim);font-size:12px}
+
+  /* steps */
+  .flow{position:relative;margin-top:12px}
+  .step{position:relative;padding:15px 15px 14px 56px;border-radius:18px;background:linear-gradient(165deg,rgba(17,27,48,.94),rgba(10,17,33,.94));border:1px solid var(--line);margin-bottom:10px}
+  .step .n{position:absolute;left:14px;top:15px;width:30px;height:30px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:12.5px;color:#04121C;background:linear-gradient(135deg,var(--cyan),var(--sky));font-variant-numeric:tabular-nums}
+  .step:nth-child(2) .n{background:linear-gradient(135deg,#38BDF8,#818CF8)}
+  .step:nth-child(3) .n{background:linear-gradient(135deg,#818CF8,#A78BFA)}
+  .step:nth-child(4) .n{background:linear-gradient(135deg,#A78BFA,#F472B6)}
+  .step:nth-child(5) .n{background:linear-gradient(135deg,#F472B6,#FB923C)}
+  .step:nth-child(6) .n{background:linear-gradient(135deg,#FB923C,#FBBF24);color:#241A00}
+  .step-h{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:6px}
+  .step-h h4{margin:0;font-size:15px;color:#F5F8FD;letter-spacing:-.01em}
+  .step-kv{display:grid;grid-template-columns:64px 1fr;gap:4px 10px;font-size:12.4px;line-height:1.58;margin-top:6px}
+  .step-kv dt{color:var(--dim);font-weight:700;font-size:11px;letter-spacing:.04em;padding-top:1px}
+  .step-kv dd{margin:0;color:var(--tx2)}
+  @media(min-width:560px){.step-kv{grid-template-columns:76px 1fr}}
+
+  /* reel variant demo */
+  .gd{position:relative;border-radius:18px;overflow:hidden;padding:18px 14px 16px;margin:12px 0;border:1px solid var(--line);background:
+      radial-gradient(180px 110px at 78% 18%, rgba(255,205,130,.85), transparent 70%),
+      radial-gradient(140px 90px at 12% 86%, rgba(140,96,58,.95), transparent 72%),
+      linear-gradient(130deg,#5A3D28 0%,#AE7C4B 45%,#342921 80%,#1E1813 100%)}
+  .gd-grid{display:grid;grid-template-columns:1fr;gap:12px}
+  @media(min-width:640px){.gd-grid{grid-template-columns:1fr 1fr}}
+  .gd-cell{padding:12px 10px 10px;border-radius:14px;background:rgba(6,10,19,.28);border:1px solid rgba(255,255,255,.12)}
+  .gd-cap{font-size:10.5px;font-weight:700;letter-spacing:.06em;color:rgba(255,255,255,.82);margin-bottom:8px;text-shadow:0 1px 4px rgba(0,0,0,.5)}
+  .bar{display:flex;align-items:center;gap:4px;padding:6px;border-radius:22px;background:linear-gradient(135deg,rgba(255,255,255,.18),rgba(255,255,255,.07));-webkit-backdrop-filter:blur(16px) saturate(180%);backdrop-filter:blur(16px) saturate(180%);border:1px solid rgba(255,255,255,.32);box-shadow:0 12px 30px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.45);position:relative;overflow:hidden}
+  .bar span{flex:1;text-align:center;font-size:11px;font-weight:700;color:rgba(255,255,255,.78);padding:7px 0;border-radius:16px;position:relative;z-index:1;white-space:nowrap}
+  .bar span.on{color:#fff}
+  .bar.v1 span.on{background:linear-gradient(120deg,rgba(125,249,255,.32),rgba(179,136,255,.30));text-shadow:0 0 12px rgba(125,249,255,.9);box-shadow:0 0 18px rgba(125,249,255,.45),inset 0 -2px 0 rgba(125,249,255,.95)}
+  .bar.v2::before{content:"";position:absolute;left:14%;right:14%;top:0;height:30px;background:radial-gradient(ellipse at 50% 0,rgba(255,255,255,.8),transparent 68%);filter:blur(4px);pointer-events:none}
+  .bar.v2 span.on{background:rgba(255,255,255,.20);box-shadow:inset 0 2px 0 rgba(255,255,255,.7),0 0 16px rgba(255,255,255,.35)}
+  .bar.v3 span.on{background:transparent;box-shadow:none}
+  .bar.v3 span.on::before,.bar.v3 span.on::after{content:"";position:absolute;top:1px;bottom:1px;width:44%;background:rgba(255,255,255,.24);border:1px solid rgba(255,255,255,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
+  .bar.v3 span.on::before{left:1px;border-radius:16px 6px 6px 16px;transform:translateX(-2px)}
+  .bar.v3 span.on::after{right:1px;border-radius:6px 16px 16px 6px;transform:translateX(2px)}
+  .bar.v4{background:rgba(248,242,232,.72);border-color:rgba(255,255,255,.7)}
+  .bar.v4 span{color:rgba(36,30,24,.62)} .bar.v4 span.on{color:#241E18;background:#fff;box-shadow:0 4px 12px rgba(36,30,24,.22)}
+  .gd-note{font-size:12px;color:var(--muted);margin-top:8px}
+
+  /* checklist */
+  .chk-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:6px 0 8px}
+  .chk-count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .chk-count b{color:var(--cyan)}
+  .chk-group{border:1px solid var(--line);border-radius:16px;background:rgba(11,18,34,.78);margin:9px 0;overflow:hidden}
+  .chk-group .gh{padding:9px 13px;font-size:12px;font-weight:800;letter-spacing:.03em;color:#A9E9F7;background:rgba(34,211,238,.07);border-bottom:1px solid var(--line2);display:flex;gap:8px;align-items:center}
+  .chk-group .gh .who{margin-left:auto}
+  .chk-item{display:flex;gap:10px;align-items:flex-start;padding:10px 13px;border-bottom:1px solid var(--line2);cursor:pointer}
+  .chk-item:last-child{border-bottom:none}
+  .chk-item input{appearance:none;-webkit-appearance:none;flex:none;width:19px;height:19px;margin:1px 0 0;border-radius:6px;border:1.5px solid rgba(148,163,184,.45);background:rgba(6,10,19,.6);display:grid;place-items:center;cursor:pointer;transition:.15s}
+  .chk-item input::after{content:"";width:10px;height:6px;border-left:2px solid #04121C;border-bottom:2px solid #04121C;transform:rotate(-45deg) scale(0);margin-top:-2px;transition:.12s}
+  .chk-item input:checked{background:linear-gradient(135deg,var(--cyan),var(--sky));border-color:transparent}
+  .chk-item input:checked::after{transform:rotate(-45deg) scale(1)}
+  .chk-item span{font-size:13px;line-height:1.58;color:var(--tx2)}
+  .chk-item span em{font-style:normal;color:var(--dim);font-size:11.5px;display:block;margin-top:1px}
+  .chk-item input:checked + span{color:var(--dim);text-decoration:line-through;text-decoration-color:rgba(100,116,139,.5)}
+
+  /* misc */
+  .kv2{display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:12.8px;margin:8px 0}
+  .kv2 dt{color:var(--dim);font-weight:700;font-size:11.5px;white-space:nowrap}
+  .kv2 dd{margin:0;color:var(--tx2)}
+  .divider{height:1px;background:linear-gradient(90deg,transparent,var(--line),transparent);margin:34px 0 0}
+  .filetree{font-size:11.8px;line-height:1.7}
+  .filetree .d{color:#7DD3FC}.filetree .f{color:#E2E8F0}.filetree .cm{color:#64748B}
+  footer{margin:52px 0 40px;padding-top:18px;border-top:1px solid var(--line2);color:var(--dim);font-size:11.5px;line-height:1.75}
+  footer b{color:var(--muted);font-weight:600}
+  .backtop{display:inline-block;margin-top:8px;font-size:11.5px;color:var(--muted);border:1px solid var(--line);padding:5px 11px;border-radius:999px}
+  .backtop:hover{text-decoration:none;color:#fff;border-color:rgba(34,211,238,.4)}
+  ::selection{background:rgba(34,211,238,.28)}
+</style>
+</head>
+<body>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <div class="brand"><span class="brand-dot"></span>UI SHOWCASE PIPELINE <small>맥 어사이드 발주 설계</small></div>
+    <nav class="nav" id="topnav" aria-label="섹션 이동">
+      <a href="#s1">개요</a>
+      <a href="#s2">자산 비교</a>
+      <a href="#s3">프로그램</a>
+      <a href="#s4">스킬 설계</a>
+      <a href="#s5">권한</a>
+      <a href="#s6">6단계</a>
+      <a href="#s7">체크리스트</a>
+      <a href="#appx">부록</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero" id="top" style="padding-top:34px">
+    <span class="eyebrow">REPORT · 2026-12-20 · 맥 어사이드(MAC MINI M6) 편</span>
+    <h1>UI 쇼케이스 릴스<br><span class="hl">제작 파이프라인 보고서</span></h1>
+    <p class="lead"><code>@code.xr</code>형 UX/UI 쇼케이스 릴스(5.6초 초단편 루프·4종 동시 시연·실사 배경 글래스·코드창)를 맥 어사이드가 바로 만들 수 있도록 <b>필요한 프로그램·라이브러리·스킬·기능·세션 권한</b>과 <b>6단계 제작·배포·전환 파이프라인</b>을 숫자 규격까지 정리했습니다. 부록에 코드 아트 릴스 확장 스택을 병행했습니다.</p>
+    <div class="meta-chips">
+      <span class="chip">대상 <b>맥 어사이드 · Mac mini M6</b></span>
+      <span class="chip">OS <b>macOS 27.2.1</b></span>
+      <span class="chip">채널 <b>@ai.money.brief</b></span>
+      <span class="chip">레퍼런스 <b>@code.xr · Glassy Navigation Tabs V5</b></span>
+      <span class="chip">작성 <b>토마토</b></span>
+    </div>
+    <div class="stats">
+      <div class="stat" style="--glow:rgba(34,211,238,.26)"><b>5.60초</b><span>336프레임 · 60fps 무결점 루프</span></div>
+      <div class="stat" style="--glow:rgba(167,139,250,.26)"><b>4종 동시</b><span>커서 1개 → 글래스 UI 4종 동시 반응</span></div>
+      <div class="stat" style="--glow:rgba(251,191,36,.22)"><b>1080×1920</b><span>3단 레이아웃 · H.264 High · 무음 마스터</span></div>
+      <div class="stat" style="--glow:rgba(52,211,153,.22)"><b>6단계</b><span>기획 → 배경 → 구현 → 캡처·QA → 배포 → 게시</span></div>
+    </div>
+
+    <nav class="toc" aria-label="목차">
+      <a href="#s1"><b>1</b>개요 &amp; 목표</a>
+      <a href="#s2"><b>2</b>보유 자산 vs 추가</a>
+      <a href="#s3"><b>3</b>프로그램 명세</a>
+      <a href="#s4"><b>4</b>신규 스킬 설계서</a>
+      <a href="#s5"><b>5</b>기능·세션 권한</a>
+      <a href="#s6"><b>6</b>6단계 파이프라인</a>
+      <a href="#s7"><b>7</b>즉시 실행 체크리스트</a>
+      <a href="#appx"><b>A</b>부록(코드 아트·음원)</a>
+    </nav>
+
+    <!-- TL;DR -->
+    <div class="card tldr" style="margin-top:10px">
+      <h3>한눈에 — 결론 먼저</h3>
+      <ol>
+        <li><b>이건 기존 HTML 시연물과 다른 제작 계층입니다.</b> 지금까지는 맥 어사이드가 만든 HTML을 폰으로 모니터 촬영했지만, 이 릴스는 <b>헤드리스 Chromium이 1080×1920 화면을 60fps로 프레임 단위 캡처</b>해 FFmpeg로 굽습니다. 화면이 항상 픽셀 정합하고, <b>예약 루틴(무인) 세션에서도</b> 렌더가 됩니다.</li>
+        <li><b>맥 어사이드에 절반 이상은 이미 있습니다.</b> Remotion 4.0.549, FFmpeg, <code>web-demo-capture</code>, <code>remotion-qa</code>, <code>ai-money-brief-video-playbook</code>, <code>00_orders/</code>→<code>02_ready_to_post/</code> 납품 파이프라인, 리드마그넷 SOP까지 보유. 추가 설치는 <b>Playwright Chromium · Vite/React 템플릿 · JetBrains Mono · 실사 배경 5장</b> 정도로 가볍습니다.</li>
+        <li><b>새 스킬 <code>ui-showcase-reel</code> 하나로 품질을 고정합니다.</b> <code>1080×1920 · 60fps · 5.60초(336프레임) · 3단 레이아웃 · 글래스 4종 · 가상 커서 4클릭 · 첫 프레임 = 끝 프레임</code>을 Hard rule로 박아 두면 편마다 같은 품질이 나옵니다.</li>
+        <li><b>무인 자동화의 경계는 분명합니다.</b> 기획 → 배경 매칭 → 4종 구현 → 캡처·QA → Drive 납품 → 리드마그넷 초안까지는 <b>예약 세션 무인 가능</b>. <b>GitHub Pages 배포·칼디엠 LIVE 세팅은 토마토</b>, <b>인스타 게시는 대화형 맥 채팅 또는 폰 업로드</b>로 분리합니다(예약 세션은 GUI·Edits 제어 불가).</li>
+        <li><b>1호 주제 추천은 <code>Glassy Navigation Tabs V1</code></b> — 레퍼런스와 1:1 비교가 가능해 파이프라인 검증에 가장 좋습니다. 리드마그넷 <code>free/ui-nav/</code>, 칼디엠 키워드 <code>코드</code>. 성공하면 <code>AI Dashboard Card V1</code> → <code>Interactive Toggle/Button V1</code> 순으로 <b>7요소 중 1개만 바꾸는 반복</b>으로 확장합니다.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ================= 1. 개요 & 목표 ================= -->
+  <section id="s1">
+    <div class="sec-head">
+      <div class="sec-num">01</div>
+      <div>
+        <h2>개요 &amp; 목표 — @code.xr형 쇼케이스 릴스의 떡상 메커니즘</h2>
+        <p>레퍼런스 1편을 해부해 “왜 5.5초에 댓글 1,750개가 달리는가”를 구조로 분해하고, @ai.money.brief에 맞게 번역합니다.</p>
+      </div>
+    </div>
+
+    <h3>1.1 레퍼런스 해부 — @code.xr 「Glassy Navigation Tabs V5」</h3>
+    <div class="mock-row">
+      <div class="phone" aria-hidden="true">
+        <div class="z-top"><div class="t0">CSS SHOWCASE · V5</div><div class="t1"></div><div class="t2"></div></div>
+        <div class="z-stage">
+          <div class="mini-grid">
+            <div class="mini m1"><em>V1 NEON</em><i></i><i class="on"></i><i></i></div>
+            <div class="mini m2"><em>V2 SPOT</em><i class="on"></i><i></i><i></i></div>
+            <div class="mini m3"><em>V3 NOTCH</em><i></i><i></i><i class="on"></i></div>
+            <div class="mini m4"><em>V4 SAND</em><i></i><i class="on"></i><i></i></div>
+          </div>
+        </div>
+        <div class="z-code">
+          <div class="dots"><b></b><b></b><b></b><span>Dashboard.jsx</span></div>
+          <div class="cl a"></div><div class="cl b"></div><div class="cl c"></div><div class="cl d"></div><div class="cl e"></div><div class="cl b"></div>
+        </div>
+      </div>
+      <div class="mock-legend">
+        <div class="lg"><div class="zid">A</div><div><h5>상단 제목 훅 — 검은 바</h5><p>“Glassy Navigation Tabs V5” 제목만. 설명·인트로 0초. 첫 프레임부터 본론.</p></div></div>
+        <div class="lg"><div class="zid">B</div><div><h5>중앙 실사 배경 + 글래스 UI 4종 동시 시연</h5><p>따뜻한 우드·TV 거실 실사 사진 위에 <b>네비게이션 바 4종</b>을 2×2로 동시 배치. 커서가 한 번 움직일 때마다 4개가 같이 반응.</p></div></div>
+        <div class="lg"><div class="zid">C</div><div><h5>하단 코드창 — Dashboard.jsx</h5><p>“진짜 구현 코드”가 돌아간다는 신뢰 장치. 설명은 코드가 대신하고, 전환은 캡션 <code>Comment "Code"</code> 한 줄.</p></div></div>
+      </div>
+    </div>
+    <p class="tiny">↑ 왼쪽은 레퍼런스 3단 구조를 CSS로 재현한 목업입니다(실제 영상 캡처 아님).</p>
+
+    <div class="grid2" style="margin-top:12px">
+      <div class="card">
+        <h4>레퍼런스 실측 (12-20 분석 기준)</h4>
+        <dl class="kv2">
+          <dt>길이</dt><dd><b>5.57초</b> — 초단편 루프</dd>
+          <dt>반응</dt><dd>좋아요 <b>1.2만</b> · 댓글 <b>1,750</b> · 공유 <b>7,957</b></dd>
+          <dt>화면</dt><dd>3단 구조(상단 제목 / 중앙 실사+4종 / 하단 <code>Dashboard.jsx</code>)</dd>
+          <dt>4종 모션</dt><dd>① 네온 웨이브 발광 ② 상단 스포트라이트 ③ 노치 분리 모핑 ④ 라이트 샌드 글래스</dd>
+          <dt>음성·자막</dt><dd>영상 내 설명 <b>0%</b> · 나레이션 0</dd>
+          <dt>전환</dt><dd>캡션 <code>Comment "Code"</code> → 댓글 → DM으로 소스코드</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <h4>떡상 메커니즘 5가지</h4>
+        <ol style="margin:4px 0 0">
+          <li><b>초단편 루프(5.5~6초):</b> 끝이 시작과 같아 끊김 없이 반복된다. 평균 시청 시간이 길이를 넘기면(=한 바퀴 이상) 알고리즘에 강한 신호.</li>
+          <li><b>4종 동시 시연:</b> 한 번의 커서 이동에 4개가 동시에 변한다. 볼 것이 항상 4개라 시선이 분산되고 <b>자연스러운 2~3회 반복 시청</b>을 만든다.</li>
+          <li><b>실사 배경 글래스 대비:</b> 단색이 아니라 명암 구조가 있는 실사 사진 위에서 <code>backdrop-filter: blur()</code>가 살아난다. “진짜 유리 같다”는 질감 자체가 훅.</li>
+          <li><b>하단 코드창:</b> “이게 실제 코드로 돌아간다”는 신뢰. 영상 안 설명을 0으로 줄이고 시청자가 스스로 해석하게 만든다.</li>
+          <li><b>댓글 → DM 소스코드 퍼널:</b> 캡션 키워드 한 단어로 댓글 1,750개를 회수하고, 자동 DM으로 소스코드를 배포한다. 우리 <b>칼디엠 + GitHub Pages</b> 구조와 100% 같은 형태.</li>
+        </ol>
+      </div>
+    </div>
+
+    <h3>1.2 왜 지금 @ai.money.brief에 통하는가</h3>
+    <ul>
+      <li><b>채널이 이미 “진짜 프로그램 화면”으로 터진 이력이 있습니다.</b> 폰으로 모니터를 찍은 <code>Agent Alliance v5</code>(30.92초)는 12-19 20:55 기준 <b>7.3만 뷰 · 팔로워 1,277명 · 칼디엠 DM 1,486건 · 링크 클릭 835명(56.2%)</b>를 냈습니다. “실제로 돌아가는 UI”에 대한 반응은 검증됐고, 이번 포맷은 그 UI를 <b>폰 촬영 없이 5.6초로 압축된 순수 화면</b>으로 보여줍니다.</li>
+      <li><b>후속작 실패의 원인과 정확히 반대편에 있습니다.</b> 12-19 18:41 드림팀 빌더 v5 편집본(29.98초)은 2시간 15분 만에 1,595뷰로 멈췄고, 지적된 요인은 ① 4인방 화면 2연타 ② 긴 호흡 ③ 캡션 끝 제작 메모 노출이었습니다. UI 쇼케이스는 <b>완전히 다른 포맷</b>이고 5.6초라 지루할 틈이 없습니다.</li>
+      <li><b>제작 단가가 낮고 무인 렌더가 됩니다.</b> 사람이 모니터를 찍고 키프레임을 잡을 필요 없이, HTML/React 4종 → 헤드리스 캡처 → MP4가 한 번의 커맨드로 끝납니다. 편당 <b>수 시간 → 1~2시간</b>(검수 제외)으로 줄고, 예약 루틴에서 돌릴 수 있습니다.</li>
+      <li><b>리드마그넷의 가치가 다른 포맷보다 큽니다.</b> “소스코드 전체”는 저장·재방문 가치가 확실한 리드마그넷이고, GitHub Pages로 코드 복사 버튼까지 주면 기존 <code>free/</code> 페이지(56.2% 링크 클릭률)와 같은 퍼널을 그대로 탑니다.</li>
+    </ul>
+
+    <h3>1.3 @ai.money.brief 적용 전략</h3>
+    <div class="tbl">
+      <table style="min-width:720px">
+        <thead><tr><th>구분</th><th>기존 HTML 시연물 (폰 촬영)</th><th>UI 쇼케이스 릴스 (이번 포맷)</th></tr></thead>
+        <tbody>
+          <tr><td>제작 방식</td><td>HTML 앱 화면을 폰 카메라로 60fps 촬영 → Edits 편집</td><td>HTML/React 화면을 <b>헤드리스 Chromium으로 336프레임 캡처</b> → FFmpeg 60fps 인코딩</td></tr>
+          <tr><td>길이·구성</td><td>18~32초 · 자동 시연 + 줌인·패닝·자막·내레이션</td><td><b>5.60초 · 무결점 루프</b> · 설명·음성 0%</td></tr>
+          <tr><td>화면</td><td>앱 1종 풀스크린, 컨트롤 바 숨김(<code>H</code>)</td><td><b>3단 고정 레이아웃</b>: 상단 제목 훅 / 중앙 실사+글래스 4종 / 하단 코드창</td></tr>
+          <tr><td>촬영·노출</td><td>삼각대·AE/AF 고정·모아레 방지·사람 손 필요</td><td><b>무인 렌더</b>. 픽셀 정합, 재현 100%</td></tr>
+          <tr><td>음원</td><td>Edits에서 곡·SFX 입힘</td><td>무음 마스터 → 인앱 오디오 추가(또는 오리지널 BGM·SFX 사전 믹싱) — §부록 B</td></tr>
+          <tr><td>전환</td><td>댓글 키워드 → 칼디엠 DM → <code>free/</code> 가이드</td><td>댓글 키워드(<code>코드</code> 등) → 칼디엠 DM → <b>소스코드 배포 페이지 <code>free/ui-{slug}/</code></b></td></tr>
+          <tr><td>강점</td><td>긴 서사·사람 손맛·실제 사용감</td><td>압도적 완성도·반복 시청·시리즈 양산성·저단가</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid3" style="margin-top:12px">
+      <div class="card">
+        <h4>포지션</h4>
+        <p class="small">“AI·머니 도구를 <b>직접 코드로 만드는</b> 채널”. AI 뉴스·에이전트 활용에 이어 개발·디자인 실용 가치를 더해 저장·공유를 노립니다. 1호 시리즈명: <b>UI SHOWCASE</b> (V1, V2…).</p>
+      </div>
+      <div class="card">
+        <h4>훅·캡션 규칙 (3대장 상속)</h4>
+        <p class="small">① 0~3초 훅 = 상단 제목에 <b>타겟+키워드</b>(예: “CSS만으로 / 글래스 탭 4종”) ② 캡션 첫 줄에 검색 키워드 ③ 썸네일은 첫 프레임 그대로 — 시선 정지. 대사는 <b>캡션에만</b>: “댓글에 <b>코드</b> 남기면 전체 소스 보내드려요”.</p>
+      </div>
+      <div class="card">
+        <h4>반복·측정</h4>
+        <p class="small">7요소(훅/구조/포맷/편집/주제/가치/CTA) 중 <b>1개만 바꿔</b> 2~3편. 주 2~3편, 매 편 2h·6h·12h·24h 인사이트 기록. 기준선: 평균 시청 시간 <b>&gt; 5.60초</b>(루프 발생), 댓글율, 칼디엠 DM→링크 클릭률 <b>50%+</b>.</p>
+      </div>
+    </div>
+    <div class="callout warn"><b>주의 — 좋아요가 유일한 약점:</b> 계정 실측에서 좋아요율이 약 0.5%로 낮았습니다. 좋아요 유도는 자동 대댓글 3종 중 <b>1종에만</b> 넣고, 업로드 직후 10분 내 고정댓글·스토리 공유로 보완합니다. 캡션 끝 <code>이모지: Noto 3D</code> 같은 제작 메모는 절대 노출하지 않습니다(12-19 지적).</div>
+  </section>
+
+  <!-- ================= 2. 자산 비교 ================= -->
+  <section id="s2">
+    <div class="sec-head">
+      <div class="sec-num">02</div>
+      <div>
+        <h2>현재 보유 자산 vs 추가 필요 목록</h2>
+        <p>맥 어사이드(맥미니 M6)가 이미 가진 것과, 확인만 하면 되는 것, 새로 깔아야 하는 것을 분리했습니다. 확인 필요 항목은 “있다고 가정”하지 말고 명령 한 줄로 먼저 찍습니다.</p>
+      </div>
+    </div>
+
+    <div class="stats" style="margin:6px 0 12px">
+      <div class="stat" style="--glow:rgba(52,211,153,.24)"><b>10</b><span>이미 보유 (검증됨)</span></div>
+      <div class="stat" style="--glow:rgba(148,163,184,.24)"><b>4</b><span>확인 필요 (명령 1줄)</span></div>
+      <div class="stat" style="--glow:rgba(251,191,36,.24)"><b>6</b><span>신규 설치</span></div>
+      <div class="stat" style="--glow:rgba(167,139,250,.24)"><b>4</b><span>신규 스킬·템플릿</span></div>
+    </div>
+
+    <div class="tbl">
+      <table style="min-width:760px">
+        <thead><tr><th style="width:34px">#</th><th>항목</th><th>현재 상태 · 근거</th><th style="width:34%">이번 작업</th></tr></thead>
+        <tbody>
+          <tr class="grp"><td colspan="4">A. 이미 보유 — 그대로 재사용 (10)</td></tr>
+          <tr><td class="num">1</td><td>기기·OS <span class="b b-ok">보유</span></td><td>Mac mini M6 · macOS 27.2.1 (26B131) — 12-19 어사이드 회신</td><td>그대로 사용. Apple Silicon 가속 확인</td></tr>
+          <tr><td class="num">2</td><td>에이전트 <span class="b b-ok">보유</span></td><td>Aside Mac 앱(<code>kwon59800@gmail.com</code>). 대화형 세션 = 전 기능, 예약 루틴 세션 = 터미널만</td><td>발주는 항상 <code>00_orders/</code> + 메일 3종으로</td></tr>
+          <tr><td class="num">3</td><td>납품 파이프라인 <span class="b b-ok">보유</span></td><td>Drive <code>00_orders/</code> → <code>02_ready_to_post/</code>, R1 → G1 → G2 메일 3종</td><td>새 스킬 산출물을 같은 폴더 규격으로 납품</td></tr>
+          <tr><td class="num">4</td><td>인코딩·렌더 <span class="b b-ok">보유</span></td><td>FFmpeg, Remotion 4.0.549 (HTML 시연물·릴스 납품에 계속 사용)</td><td>1차는 FFmpeg 직접 인코딩, Remotion은 대안 렌더러</td></tr>
+          <tr><td class="num">5</td><td>캡처·QA 스킬 <span class="b b-ok">보유</span></td><td><code>web-demo-capture</code>, <code>remotion-qa</code></td><td>프레임 캡처·합격선 판정에 재사용(내부 엔진만 확인)</td></tr>
+          <tr><td class="num">6</td><td>콘텐츠 규칙 스킬 <span class="b b-ok">보유</span></td><td><code>ai-money-brief-video-playbook</code> — 3대장·7요소 반복·세이프존</td><td>새 스킬이 이 규칙을 참조하게 연결</td></tr>
+          <tr><td class="num">7</td><td>리드마그넷 SOP <span class="b b-ok">보유</span></td><td>신규 편마다 웹페이지 + <code>lead_magnet_spec.md</code> 작성(12-14 맥 SOP)</td><td>“소스코드 배포 페이지” 템플릿으로 확장</td></tr>
+          <tr><td class="num">8</td><td>3D·이미지 보조 <span class="b b-ok">보유</span></td><td>Blender 4.5.9, Google AI Pro(Flow·Nano Banana 3), Gemini 3.8 Flash TTS <code>Leda</code>(무료)</td><td>이번 포맷은 배경 후보 생성에만 선택 사용(상업 음원·유료 남발 금지)</td></tr>
+          <tr><td class="num">9</td><td>앱 <span class="b b-ok">보유</span></td><td>Apple Creator Studio 3종(Keynote/Numbers/Pages), Meta Edits(게시용)</td><td>게시는 Edits 대화형 세션 또는 폰 업로드</td></tr>
+          <tr><td class="num">10</td><td>배포 <span class="b b-tom">토마토</span></td><td>맥은 <code>my-dashboard</code> 푸시 권한 없음(과거 <code>free/</code> 404) → GitHub Pages 배포는 토마토 담당</td><td>맥은 <code>lead_magnet/index.html</code> 초안·spec까지, 배포는 토마토</td></tr>
+
+          <tr class="grp"><td colspan="4">B. 확인 필요 — “있다고 가정” 금지 (4)</td></tr>
+          <tr><td class="num">11</td><td>Node.js <span class="b b-chk">확인</span></td><td>Remotion 4.0.549 구동용으로 존재 추정, 버전 미확인</td><td><code>node -v</code> — v20 이상 권장(Vite·Playwright 호환)</td></tr>
+          <tr><td class="num">12</td><td>Playwright · Chromium <span class="b b-chk">확인</span></td><td><code>web-demo-capture</code>의 내부 캡처 엔진이 Playwright인지, 브라우저 바이너리 위치 미확인</td><td><code>npx playwright --version</code> · <code>ls ~/Library/Caches/ms-playwright</code></td></tr>
+          <tr><td class="num">13</td><td>Python3 + Pillow/numpy <span class="b b-chk">확인</span></td><td>배경 대비 측정·contact sheet·부록 코드 아트 공용</td><td><code>python3 -c "import PIL, numpy; print('OK')"</code></td></tr>
+          <tr><td class="num">14</td><td>하드웨어 인코더 <span class="b b-chk">확인</span></td><td>Apple Silicon <code>h264_videotoolbox</code> 사용 가능 여부 미확인</td><td><code>ffmpeg -hide_banner -encoders | grep videotoolbox</code> — 없으면 libx264</td></tr>
+
+          <tr class="grp"><td colspan="4">C. 신규 설치 — 이번에 세팅 (6)</td></tr>
+          <tr><td class="num">15</td><td>Vite + React <span class="b b-new">신규</span></td><td>UI 4종과 하단 코드창(<code>Dashboard.jsx</code>)이 같은 소스에서 나오도록</td><td>템플릿 <code>ui-showcase-tpl/</code> 생성 (§3.4 명령)</td></tr>
+          <tr><td class="num">16</td><td>Playwright npm + Chromium <span class="b b-new">신규</span></td><td>헤드리스 336프레임 결정론적 캡처</td><td><code>npm i -D playwright</code> · <code>npx playwright install chromium</code> (이미 있으면 재사용)</td></tr>
+          <tr><td class="num">17</td><td>JetBrains Mono <span class="b b-new">신규</span></td><td>하단 코드창 모노스페이스(OFL 오픈 라이선스). 대안 IBM Plex Mono</td><td>폰트 파일을 <code>assets/fonts/</code>에 동봉 → 오프라인 렌더 대비</td></tr>
+          <tr><td class="num">18</td><td>실사 배경 에셋 풀 5장 <span class="b b-new">신규</span></td><td>글래스 블러가 살아나는 대비용 — §3.3 기준으로 수집</td><td><code>assets/backgrounds/</code> + <code>CREDITS.md</code>(출처·라이선스)</td></tr>
+          <tr><td class="num">19</td><td>효과음 팩(선택) <span class="b b-new">신규</span></td><td>클릭·전환·확정 3종. 오리지널/무료 라이선스만</td><td>오리지널 오디오 경로를 쓸 때만 <code>assets/sfx/</code></td></tr>
+          <tr><td class="num">20</td><td>부록: opencv-python · numba <span class="b b-new">신규</span></td><td>코드 아트(파티클·불꽃) 릴스 확장용 — §3.6·부록 A</td><td><code>python3 -m pip install --user opencv-python numba</code></td></tr>
+
+          <tr class="grp"><td colspan="4">D. 신규 스킬·템플릿 (4)</td></tr>
+          <tr><td class="num">21</td><td><code>ui-showcase-reel</code> <span class="b b-new">신규</span></td><td>이 보고서 §4의 SKILL.md 초안</td><td>맥 어사이드 스킬 폴더에 배치</td></tr>
+          <tr><td class="num">22</td><td><code>templates/ui-showcase-v1/</code> <span class="b b-new">신규</span></td><td><code>index.html</code> · <code>timeline.json</code> · <code>capture.mjs</code> · <code>encode.sh</code> · <code>qa.py</code> 5파일</td><td>1호 편이 바로 이 템플릿으로 시작</td></tr>
+          <tr><td class="num">23</td><td><code>lead-magnet-source</code> <span class="b b-new">신규</span></td><td>소스코드 배포 페이지 템플릿(복사 버튼·실행 3단계·팔로우 배너·<code>@ai.money.brief</code> 링크)</td><td>1호 편 <code>free/ui-nav/</code>용으로 생성</td></tr>
+          <tr><td class="num">24</td><td><code>code-art-reel</code>(부록) <span class="b b-new">2순위</span></td><td>파이썬 파티클·블룸 + 코드창 릴스 스킬 초안</td><td>UI 쇼케이스 1호 검증 뒤 이식</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tbl-note">※ 표는 좌우로 스크롤됩니다. “보유” 판정은 12-13~12-19 맥 어사이드 납품·회신에서 확인된 사실, “확인”은 명령 결과를 봐야 확정됩니다.</p>
+  </section>
+
+  <!-- ================= 3. 프로그램 명세 ================= -->
+  <section id="s3">
+    <div class="sec-head">
+      <div class="sec-num">03</div>
+      <div>
+        <h2>필요 프로그램·라이브러리 상세 명세</h2>
+        <p>UX/UI 쇼케이스용 스택(Node + Vite/React + Playwright + FFmpeg + 실사 배경)과 부록 코드 아트 스택(Python + numpy/Pillow/opencv/numba)을 역할·설치 명령·검증 기준까지 적습니다.</p>
+      </div>
+    </div>
+
+    <h3>3.1 UX/UI 쇼케이스 스택 한눈에</h3>
+    <div class="tbl">
+      <table style="min-width:780px">
+        <thead><tr><th>레이어</th><th>도구</th><th>버전·설치</th><th>역할</th><th>검증 기준</th></tr></thead>
+        <tbody>
+          <tr><td>런타임</td><td>Node.js <span class="b b-chk">확인</span></td><td>v20·v22 LTS 권장. <code>node -v</code></td><td>Vite·Playwright·캡처 스크립트 구동</td><td>버전 출력 · <code>npm -v</code> 정상</td></tr>
+          <tr><td>UI 빌드</td><td>Vite + React <span class="b b-new">신규</span></td><td><code>npm create vite@latest ui-showcase-tpl -- --template react</code></td><td>글래스 UI 4종 컴포넌트 + <code>window.__seek(t)</code> 타임라인 버스</td><td><code>npm run dev</code> · <code>?shoot=1</code> 프리뷰</td></tr>
+          <tr><td>캡처</td><td>Playwright + Chromium 헤드리스 <span class="b b-new">신규</span></td><td><code>npm i -D playwright</code> · <code>npx playwright install chromium</code></td><td>뷰포트 1080×1920·<code>deviceScaleFactor:1</code>로 336장 PNG 캡처</td><td>336파일 · 세로/가로 정확 · 콘솔 에러 0</td></tr>
+          <tr><td>인코딩</td><td>FFmpeg <span class="b b-ok">보유</span></td><td>기존 버전 사용. libx264 slow(또는 videotoolbox)</td><td>60fps MP4 · 무음 마스터 <code>-an</code> · faststart</td><td><code>ffprobe</code>: 1080×1920·60fps·5.60초·H.264 High</td></tr>
+          <tr><td>대안 렌더러</td><td>Remotion 4.0.549 <span class="b b-ok">보유</span></td><td>기존 설치</td><td>React 프레임(<code>useCurrentFrame</code>) 기반 렌더가 더 편할 때만</td><td>동일 합격선 12항목</td></tr>
+          <tr><td>배경 에셋</td><td>실사 사진 5장 + Pillow/numpy <span class="b b-new">신규</span></td><td>2160×3840 이상 · 무료 라이선스 또는 자체 제작</td><td><code>blur()</code> 글래스 대비 · 휘도 대비 자동 측정</td><td>중앙 무대 휘도 표준편차 ≥ 45/255</td></tr>
+          <tr><td>폰트</td><td>JetBrains Mono <span class="b b-new">신규</span></td><td>OFL · <code>brew install --cask font-jetbrains-mono</code> 또는 파일 동봉</td><td>하단 코드창. 한글 훅은 Pretendard</td><td><code>document.fonts.ready</code> 후 캡처 · 글리프 깨짐 0</td></tr>
+          <tr><td>QA</td><td><code>remotion-qa</code> + <code>qa.py</code> <span class="b b-ok">보유</span>/<span class="b b-new">신규</span></td><td>python3 + Pillow/numpy</td><td>합격선 12항목 자동 판정 · 6컷 contact sheet</td><td><code>qa_report.json</code> 전 항목 PASS</td></tr>
+          <tr><td>부록(코드 아트)</td><td>Python 3 + numpy·Pillow·opencv-python·numba <span class="b b-new">신규</span></td><td><code>pip install --user numpy pillow opencv-python numba</code></td><td>파티클·블룸·코드 에디터창 렌더(18초형)</td><td>1,080프레임 1분대 · 시드 고정 재현</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>3.2 캡처 방식 — 왜 “헤드리스 프레임 캡처”인가</h3>
+    <div class="grid2">
+      <div class="card">
+        <h4>경로 A (채택) — Playwright 결정론적 시크 + FFmpeg</h4>
+        <ul class="small" style="margin-top:4px">
+          <li>모든 애니메이션을 <code>timeline.json</code> 하나에서 읽어 <b><code>window.__seek(t)</code></b>로 임의 시각 상태를 즉시 만듭니다. CSS 애니메이션은 <code>animation-play-state: paused</code> + WAAPI <code>anim.currentTime = t*1000</code>으로 시크.</li>
+          <li>실시간 녹화가 아니라 <b>프레임 i = 0…335를 하나씩 스크린샷</b>하므로 드랍·프레임 타이밍 흔들림이 0입니다. 같은 입력이면 언제 돌려도 같은 MP4.</li>
+          <li>기존 HTML 시연물의 <code>?shoot=1</code> 규칙을 그대로 씁니다(컨트롤 바·커서 하이라이트 숨김, 자동 재생 정지).</li>
+          <li>헤드리스 Chromium의 <code>backdrop-filter</code>는 정지 사진 위에서 렌더되므로(배경이 프레임마다 변하지 않음) 결과도 안정적입니다. 첫 실행에서 유리 질감이 안 보이면 <code>channel:'chrome'</code> 또는 <code>--use-angle=metal</code>로 확인.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>경로 B (대안) — Remotion 4.0.549</h4>
+        <ul class="small" style="margin-top:4px">
+          <li>이미 보유한 Remotion으로 React 컴포넌트를 <code>useCurrentFrame()</code> 기반으로 렌더. <code>renderMedia({ codec:'h264', fps:60, crf:15 })</code>.</li>
+          <li>장점: 오디오 트랙·시퀀스 관리가 쉽고, 기존 <code>remotion-qa</code>와 바로 연결. 단점: CSS <code>backdrop-filter</code>·폰트 로딩 이슈를 먼저 잡아야 하고 Vite 템플릿과 코드가 이원화.</li>
+          <li><b>결정:</b> 1호는 경로 A. Remotion은 “오디오 동기화·복잡한 시퀀스”가 필요할 때만.</li>
+        </ul>
+      </div>
+    </div>
+
+<pre><code><span class="c">// capture.mjs — 336프레임 결정론적 캡처 (경로 A)</span>
+<span class="k">import</span> { chromium } <span class="k">from</span> <span class="s">'playwright'</span>;
+<span class="k">const</span> FPS = <span class="v">60</span>, DUR = <span class="v">5.6</span>, N = Math.round(FPS * DUR); <span class="c">// 336</span>
+<span class="k">const</span> browser = <span class="k">await</span> chromium.launch({ headless: <span class="v">true</span> });
+<span class="k">const</span> page = <span class="k">await</span> browser.newPage({ viewport: { width: <span class="v">1080</span>, height: <span class="v">1920</span> }, deviceScaleFactor: <span class="v">1</span> });
+<span class="k">await</span> page.goto(<span class="s">'http://localhost:5173/?shoot=1'</span>, { waitUntil: <span class="s">'networkidle'</span> });
+<span class="k">await</span> page.evaluate(() => document.fonts.ready);
+<span class="k">for</span> (<span class="k">let</span> i = <span class="v">0</span>; i &lt; N; i++) {
+  <span class="k">await</span> page.evaluate((t) => window.__seek(t), i / FPS);   <span class="c">// t = 0.000 … 5.583</span>
+  <span class="k">await</span> page.screenshot({ path: <span class="s">`frames/f${String(i).padStart(4,'0')}.png`</span>,
+    clip: { x: <span class="v">0</span>, y: <span class="v">0</span>, width: <span class="v">1080</span>, height: <span class="v">1920</span> } });
+}
+<span class="c">// 루프 검증: t=5.60 상태가 t=0 상태와 같은지 (state(5.6) === state(0))</span>
+<span class="k">await</span> browser.close();</code></pre>
+
+<pre><code><span class="c"># encode.sh — 60fps H.264 무음 마스터 + (선택) 오리지널 SFX/BGM 믹싱</span>
+ffmpeg -y -framerate 60 -i frames/f%04d.png \
+  -c:v libx264 -preset slow -crf 15 -pix_fmt yuv420p -profile:v high -level 4.2 -r 60 \
+  -an -movflags +faststart ui_nav_v1_1080x1920_60fps.mp4
+
+<span class="c"># 오리지널 오디오(무료 라이선스 BGM + 직접 만든 클릭·전환 SFX)를 넣을 때만. 상업 음원 금지</span>
+ffmpeg -y -i ui_nav_v1_1080x1920_60fps.mp4 -i original_sfx_5.60s.wav \
+  -c:v copy -c:a aac -b:a 192k -shortest ui_nav_v1_1080x1920_60fps_orig.mp4</code></pre>
+
+    <h3>3.3 실사 배경 에셋 풀 — 5장 규격</h3>
+    <p><code>backdrop-filter: blur()</code>는 배경의 명암 변화가 클수록 유리가 “떠 보입니다”. 단색·저대비 사진은 금지합니다.</p>
+    <div class="tbl">
+      <table style="min-width:760px">
+        <thead><tr><th>ID</th><th>장면</th><th>톤</th><th>중앙 밴드 휘도 std</th><th>1차 용도</th></tr></thead>
+        <tbody>
+          <tr><td>bg-01</td><td>따뜻한 우드 거실 + 켜진 TV</td><td>웜 브라운·앰버, 좌측 실내등</td><td class="num">≥ 45 / 255</td><td>Glassy Navigation Tabs V1 (레퍼런스 모사)</td></tr>
+          <tr><td>bg-02</td><td>데스크 셋업(모니터·키보드·우드)</td><td>다크 웜 + 모니터 광</td><td class="num">≥ 45 / 255</td><td>AI Dashboard Card</td></tr>
+          <tr><td>bg-03</td><td>카페 창가 + 보케</td><td>소프트 앰버·아이보리</td><td class="num">≥ 40 / 255</td><td>Toggle / Light Sand</td></tr>
+          <tr><td>bg-04</td><td>밤 도시 창가(네온 반사)</td><td>쿨 블루·퍼플</td><td class="num">≥ 50 / 255</td><td>Neon Wave 변형 강조</td></tr>
+          <tr><td>bg-05</td><td>서재·책장 + 간접등</td><td>딥 그린·우드</td><td class="num">≥ 40 / 255</td><td>Spotlight 변형</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <ul class="small">
+      <li><b>해상도:</b> 2160×3840 이상(1080×1920의 2배) — 배경을 105~120% 줌해도 뭉개지지 않게.</li>
+      <li><b>금지 요소:</b> 인물 얼굴·브랜드 로고·워터마크·중앙의 강한 텍스트. 중앙 무대(y 456~1,244)에 글래스 뒤로 지나가는 단순한 명암 구조(창·등·가구 윤곽)가 이상적.</li>
+      <li><b>라이선스:</b> Unsplash·Pexels 등 무료 라이선스 또는 자체 촬영/생성. 파일명 <code>bg-01_wood-tv.jpg</code>, 출처·라이선스·생성 여부를 <code>assets/backgrounds/CREDITS.md</code>에 기록(생성 이미지는 도구·프롬프트도 한 줄).</li>
+    </ul>
+<pre><code><span class="c"># 배경 대비 자동 측정 — 중앙 무대 밴드(y 456~1244) 휘도 표준편차</span>
+<span class="k">from</span> PIL <span class="k">import</span> Image; <span class="k">import</span> numpy <span class="k">as</span> np
+im = np.asarray(Image.open(p).convert(<span class="s">'L'</span>).resize((<span class="v">1080</span>, <span class="v">1920</span>)).crop((<span class="v">0</span>, <span class="v">456</span>, <span class="v">1080</span>, <span class="v">1244</span>)), dtype=float)
+print(round(im.std(), <span class="v">1</span>))   <span class="c"># ≥ 45 이면 채택</span></code></pre>
+
+    <h3>3.4 설치 명령 요약 (맥 터미널)</h3>
+<pre><code><span class="c"># 0) 사전 확인 — 결과를 어사이드 회신에 그대로 적는다</span>
+node -v &amp;&amp; npm -v
+npx --version &amp;&amp; npx playwright --version
+ffmpeg -version | head -1
+ffmpeg -hide_banner -encoders | grep -i videotoolbox
+python3 -c <span class="s">"import PIL, numpy; print('PIL/numpy OK')"</span>
+
+<span class="c"># 1) Vite + React 템플릿 + Playwright</span>
+npm create vite@latest ui-showcase-tpl -- --template react
+cd ui-showcase-tpl &amp;&amp; npm i &amp;&amp; npm i -D playwright
+npx playwright install chromium          <span class="c"># 이미 있으면 건너뜀</span>
+
+<span class="c"># 2) 코드창 폰트 (OFL) — 오프라인 렌더 대비 assets/fonts/에 파일도 동봉</span>
+brew install --cask font-jetbrains-mono
+
+<span class="c"># 3) (부록) 코드 아트용 파이썬 패키지</span>
+python3 -m pip install --user numpy pillow opencv-python numba</code></pre>
+
+    <h3>3.5 렌더 시간·용량 예상 (1호 편 기준)</h3>
+    <div class="tbl">
+      <table style="min-width:620px">
+        <thead><tr><th>항목</th><th>예상</th><th>비고</th></tr></thead>
+        <tbody>
+          <tr><td>PNG 336장</td><td class="num">0.5 ~ 0.9 GB</td><td>1080×1920 PNG 1.5~2.5 MB/장. take 끝나면 <code>frames/</code> 정리</td></tr>
+          <tr><td>캡처 시간</td><td class="num">40 ~ 90초</td><td>프레임당 약 120~250ms. GPU 가속·<code>networkidle</code> 대기 포함</td></tr>
+          <tr><td>인코딩(libx264 slow)</td><td class="num">10 ~ 25초</td><td>5.6초·336프레임. videotoolbox 사용 시 더 짧음</td></tr>
+          <tr><td>무음 마스터 MP4</td><td class="num">6 ~ 15 MB</td><td>crf 15 · faststart · 합격선 상한 25MB</td></tr>
+          <tr><td>발주 → 납품(자동) </td><td class="num">약 6 ~ 8시간</td><td>구현 3~4h + R1/G1 검수 1h + 캡처·QA 1.5~2h (토마토 검수 왕복 포함)</td></tr>
+          <tr><td>부록 코드 아트 18초</td><td class="num">약 1분대</td><td>1,080프레임 · numba JIT · 12-20 불꽃놀이 실측 기준</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>3.6 부록/병행 — 코드 아트 릴스 스택</h3>
+    <p>입자·불꽃·수학 아트처럼 “UI가 아니라 코드가 그리는 그림”은 파이썬이 더 빠르고 유연합니다. 같은 3단 레이아웃(상단 제목 / 캔버스 / 하단 macOS 에디터창)을 공유합니다.</p>
+    <div class="tbl">
+      <table style="min-width:640px">
+        <thead><tr><th>도구</th><th>역할</th><th>설치</th></tr></thead>
+        <tbody>
+          <tr><td>Python 3.12+</td><td>엔진 런타임</td><td>기존 <code>python3 -V</code> 확인</td></tr>
+          <tr><td><code>numpy</code></td><td>입자 배열·물리 연산 벡터화</td><td><code>pip install --user numpy</code></td></tr>
+          <tr><td><code>Pillow</code></td><td>텍스트·창 프레임·contact sheet</td><td><code>pip install --user pillow</code></td></tr>
+          <tr><td><code>opencv-python</code></td><td>블룸(빛 번짐)·가우시안·색 합성·FFmpeg 파이프 입력</td><td><code>pip install --user opencv-python</code></td></tr>
+          <tr><td><code>numba</code></td><td>입자 루프 JIT — 1080p 60fps 18초를 1분대로</td><td><code>pip install --user numba</code></td></tr>
+          <tr><td>FFmpeg</td><td>rawvideo 파이프 인코딩 · BGM/SFX 믹싱</td><td>보유</td></tr>
+          <tr><td>JetBrains Mono / IBM Plex Mono</td><td>하단 에디터창 모노스페이스</td><td>보유/신규(위 설치 재사용)</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout"><b>선택 기준:</b> 글래스·탭·카드·토글처럼 <b>“만질 수 있는 UI”</b>는 <code>ui-showcase-reel</code>(HTML/React). 불꽃·파티클·프랙털처럼 <b>“코드가 그리는 그림”</b>은 <code>code-art-reel</code>(Python). 둘 다 하단 코드창·리드마그넷 소스 배포·칼디엠 키워드 구조를 공유합니다.</div>
+  </section>
+
+  <!-- ================= 4. 신규 스킬 설계서 ================= -->
+  <section id="s4">
+    <div class="sec-head">
+      <div class="sec-num">04</div>
+      <div>
+        <h2>신규 스킬 설계서 — <code>ui-showcase-reel</code> SKILL.md 초안</h2>
+        <p>맥 어사이드에 심는 새 스킬의 메타·레이아웃 좌표·글래스 CSS 규격·가상 커서 타이밍·1차 주제 3선·납품물·QA 합격선까지 초안 수준으로 고정합니다.</p>
+      </div>
+    </div>
+
+    <h3>4.1 스킬 메타 &amp; 동작 규칙</h3>
+<pre><code>---
+name: ui-showcase-reel
+description: @code.xr형 UX/UI 쇼케이스 릴스(1080×1920·60fps·5.60초 루프)를
+  HTML/CSS/React 글래스 UI 4종 동시 시연 + Playwright 헤드리스 프레임 캡처 + FFmpeg 인코딩으로
+  제작하고, 칼디엠용 리드마그넷 소스코드 페이지 사양(lead_magnet_spec.md, index.html)까지
+  납품하는 스킬. "UI 쇼케이스", "글래스 UI", "코드 릴스", "5초 루프" 요청에 사용.
+---</code></pre>
+    <div class="grid2">
+      <div class="card">
+        <h4>When to use / Not</h4>
+        <ul class="small">
+          <li><b>사용:</b> 글래스 내비게이션·카드·토글·버튼·커맨드팔레트 같은 작동형 UI 4종 비교 쇼케이스. 5~6초 루프. 하단 코드 스니펫 신뢰 장치.</li>
+          <li><b>사용 안 함:</b> 서사·설명이 필요한 주제(→ 기존 18~32초 HTML 시연물/릴스), 입자·불꽃 코드 아트(→ <code>code-art-reel</code>), 폰 촬영이 필요한 실사 프로그램(→ 기존 시리즈).</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>Hard rules (어기면 반려)</h4>
+        <ul class="small">
+          <li><b>길이 5.60초·336프레임·60fps·1080×1920</b> 고정. 프레임 수 ±0.</li>
+          <li><b>첫 프레임 = 끝 프레임</b>: <code>state(5.60) === state(0)</code>. 모든 주기 애니메이션은 주기가 5.60의 약수(2.8·1.4·0.7·0.35초).</li>
+          <li><b>0.6초 이상 정지 없음</b> — 4종 UI·커서·코드 하이라이트 중 하나는 항상 움직임.</li>
+          <li><b>영상 내 설명·음성 0%</b>. 음원은 무음 마스터(상업 음원 직접 믹싱 금지).</li>
+          <li><b>임의 게시·예약 0건.</b> 납품은 <code>02_ready_to_post/</code>까지만.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card" style="margin-top:10px">
+      <h4>Run book (편당 1회)</h4>
+      <ol class="small" style="margin-bottom:0">
+        <li>주문서 확인 → <code>timeline.json</code> 작성(제목·4변형·배경 ID·코드 줄·커서 4클릭 시각).</li>
+        <li>배경 선택: <code>assets/backgrounds/</code>에서 1장 → 휘도 std ≥ 45 확인 → <code>bg_meta.json</code> 기록.</li>
+        <li><code>templates/ui-showcase-v1/</code> 복사 → <code>src/</code>에 변형 4종 구현. 모든 모션은 <code>window.__seek(t)</code> 하나로 제어.</li>
+        <li><code>npm run dev</code> 후 <code>?shoot=1</code>에서 6컷(t=0, 1.5, 2.5, 3.5, 4.5, 5.6) 프리뷰 캡처 → <b>R1</b> 납품(정지컷 + 미리보기).</li>
+        <li>G1 OK 후 <code>node capture.mjs</code> → <code>bash encode.sh</code> → <code>python3 qa.py</code>.</li>
+        <li><code>contact_sheet_6.png</code>·<code>qa_report.json</code>·<code>lead_magnet/</code>·<code>source.zip</code> 묶어 <b>G2</b> 납품 + MD5 목록.</li>
+      </ol>
+    </div>
+
+    <h3>4.2 3단 고정 레이아웃 규격 — 1080×1920 · 60fps</h3>
+    <div class="tbl">
+      <table style="min-width:780px">
+        <thead><tr><th>존</th><th>y 범위</th><th>높이</th><th>내용</th><th>규격(숫자 계약)</th></tr></thead>
+        <tbody>
+          <tr><td>A · 헤더 훅</td><td class="num">0 – 300</td><td class="num">300</td><td>상단 검은 바 + 제목 훅</td><td>배경 <code>#050608</code> → <code>#0A0C12</code> 그라디언트. eyebrow <b>26px</b>·자간 <code>.14em</code>·<code>#7DE3F4</code>, 주제목 <b>84px/1.05</b> ExtraBold 흰색(1줄 권장, 최대 2줄), 텍스트 블록 <b>y 200–294</b>. 우상단 <code>V1</code> 칩 26px. 설명 문장 금지.</td></tr>
+          <tr><td>B · 스테이지</td><td class="num">300 – 1400</td><td class="num">1100</td><td>실사 배경 + 글래스 UI 4종 2×2</td><td>사진 full-bleed <code>object-fit:cover</code>, 상·하 <b>120px</b> 스크림. 카드 <b>492×380</b> · 가로 간격 <b>24</b> · 세로 간격 <b>28</b> · 좌우 여백 <b>36</b> · 그리드 <b>y 456–1244</b>. 카드 안: 변형 라벨 28px 칩(좌상단) + 글래스 바(440×96, 중앙) + 상태 캡션 1줄.</td></tr>
+          <tr><td>C · 코드창</td><td class="num">1400 – 1920</td><td class="num">520</td><td>하단 코드 스니펫 창</td><td>창 배경 <code>#06080D</code>, 크롬 바 <b>64px</b>(신호등 14px 3개 <code>#FF5F57/#FEBC2E/#28C840</code>, 파일명 <code>TabBar.jsx</code> 모노 26px), 코드 본문 JetBrains Mono <b>27px/1.48</b>, 줄번호 열 <b>64px</b>, <b>10±1줄</b>, 활성 줄 하이라이트 1개. 핵심 줄은 <b>y ≤ 1580</b>.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout warn"><b>세이프존(릴스 UI 겹침 대비):</b> 핵심 정보는 <b>y 200–1,580 · x 36–1,044</b> 안에 수납. 우측 하단 액션 버튼 영역(대략 <b>x ≥ 950, y 1,000–1,600</b>)에는 텍스트를 두지 않습니다. <b>y 1,580–1,920</b>은 코드창 하단 페이드(장식)로만 사용합니다. 0–200px은 상단 오버레이 대비 여백.</div>
+
+    <h3>4.3 글래스 · SVG 노치 모핑 · 스포트라이트 CSS 규격</h3>
+    <div class="gd" aria-label="글래스 UI 4종 정적 데모">
+      <div class="gd-grid">
+        <div class="gd-cell"><div class="gd-cap">V1 · NEON WAVE GLOW</div><div class="bar v1"><span>Home</span><span class="on">Work</span><span>Studio</span><span>Me</span></div></div>
+        <div class="gd-cell"><div class="gd-cap">V2 · TOP SPOTLIGHT</div><div class="bar v2"><span>Home</span><span>Work</span><span class="on">Studio</span><span>Me</span></div></div>
+        <div class="gd-cell"><div class="gd-cap">V3 · NOTCH MORPH</div><div class="bar v3"><span>Home</span><span class="on">Work</span><span>Studio</span><span>Me</span></div></div>
+        <div class="gd-cell"><div class="gd-cap">V4 · LIGHT SAND GLASS</div><div class="bar v4"><span>Home</span><span>Work</span><span class="on">Studio</span><span>Me</span></div></div>
+      </div>
+    </div>
+    <p class="gd-note" style="margin-top:4px">↑ 이 페이지에서 실제 <code>backdrop-filter</code>로 렌더한 4종 정적 데모입니다(영상에서는 같은 바가 커서에 맞춰 전환·발광).</p>
+
+    <div class="tbl">
+      <table style="min-width:820px">
+        <thead><tr><th>ID</th><th>이름</th><th>핵심 효과</th><th>토큰(숫자)</th><th>전환</th></tr></thead>
+        <tbody>
+          <tr><td>V1</td><td>네온 웨이브 발광</td><td>활성 탭 뒤로 물결 그라디언트가 흐르고 외곽 글로우·하단 2px 발광</td><td>accent <code>#7DF9FF→#B388FF</code>, 글로우 blur 22px, 웨이브 160px 폭, 하단 <code>inset 0 -2px 0</code></td><td class="num">420ms ease-out</td></tr>
+          <tr><td>V2</td><td>상단 스포트라이트</td><td>활성 탭 위에서 타원형 빛줄기가 내려오고 상단 하이라이트가 강해짐</td><td>빔 <code>rgba(255,255,255,.55)</code> 140×80px 타원, blur 28px, <code>inset 0 2px 0</code></td><td class="num">480ms cubic-bezier(.22,1,.36,1)</td></tr>
+          <tr><td>V3</td><td>노치 분리 모핑</td><td>활성 알약 인디케이터가 좌·우 두 조각으로 분리됐다 재결합(SVG path 모핑)</td><td>알약 168×72 · rx 36, 노치 간격 20px, 유리 fill <code>rgba(255,255,255,.14)</code>, blur 26px</td><td class="num">460ms cubic-bezier(.65,0,.35,1)</td></tr>
+          <tr><td>V4</td><td>라이트 샌드 글래스</td><td>밝은 크림 반투명 + 고굴절 흰 테두리, 활성 탭은 순백 캡슐</td><td>fill <code>rgba(248,242,232,.62)</code>, blur 30px saturate(150%), 텍스트 <code>#241E18</code></td><td class="num">380ms ease</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+<pre><code><span class="c">/* 공통 글래스 베이스 — 4종 모두 이 위에 색·빛만 얹는다 */</span>
+.glass{
+  position: relative;
+  background: linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.06));
+  -webkit-backdrop-filter: blur(24px) saturate(180%) brightness(1.06);
+  backdrop-filter: blur(24px) saturate(180%) brightness(1.06);
+  border: 1px solid rgba(255,255,255,.26);
+  border-radius: 44px;
+  box-shadow: 0 24px 60px rgba(0,0,0,.38),
+              inset 0 1px 0 rgba(255,255,255,.42),
+              inset 0 -1px 0 rgba(255,255,255,.08);
+}
+.glass::before{ <span class="c">/* 상단 유리 하이라이트 */</span>
+  content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background: radial-gradient(120% 70% at 50% 0%, rgba(255,255,255,.32), transparent 55%);
+}
+.glass *{ will-change: transform, opacity; }  <span class="c">/* blur 반경은 애니메이션하지 않는다 */</span></code></pre>
+
+<pre><code><span class="c">/* V3 노치 분리 모핑 — 1차는 CSS clip-path, 2차에서 SVG path 보간으로 승격 */</span>
+.notch{ position:absolute; left:50%; top:50%; width:168px; height:72px; transform:translate(-50%,-50%); }
+.notch i{
+  position:absolute; inset:0; border-radius:36px; border:1px solid rgba(255,255,255,.34);
+  background:rgba(255,255,255,.14);
+  -webkit-backdrop-filter:blur(26px) saturate(180%); backdrop-filter:blur(26px) saturate(180%);
+  transition: clip-path 460ms cubic-bezier(.65,0,.35,1), transform 460ms cubic-bezier(.65,0,.35,1);
+}
+.notch[data-on="left"]  i{ clip-path:inset(0 52% 0 0 round 36px 12px 12px 36px); transform:translateX(-14px); }
+.notch[data-on="right"] i{ clip-path:inset(0 0 0 52% round 12px 36px 36px 12px); transform:translateX(14px); }
+.notch[data-on="full"]  i{ clip-path:inset(0 0 0 0 round 36px); transform:none; }</code></pre>
+    <ul class="small">
+      <li><b>성능 규칙:</b> 프레임마다 <code>backdrop-filter</code>의 blur 반경을 바꾸지 않습니다(비싸고 깜빡임). <code>transform·opacity·clip-path</code>만 애니메이션. 동시에 살아 있는 블러 레이어 ≤ 12개(카드 4 + 바 4 + 인디케이터 등).</li>
+      <li><b>SVG path 모핑(2차):</b> <code>&lt;svg viewBox="0 0 168 72"&gt;</code> 안에 전체 알약 → 좌 조각 → 우 조각 → 전체 알약의 4키 <code>d</code>를 두고 <code>__seek(t)</code>에서 cubic-bezier로 보간합니다. CSS만으로 90% 재현되므로 1호는 CSS로 갑니다.</li>
+      <li><b>가독성:</b> 유리 위 텍스트는 항상 자체 <code>text-shadow: 0 1px 10px rgba(0,0,0,.35)</code>, 밝은 배경(V4)은 어두운 잉크 <code>#241E18</code>. 카드 가장자리 여백 ≥ 24px.</li>
+    </ul>
+
+    <h3>4.4 가상 커서 “손맛” 이징 &amp; 5.60초 무결점 루프 타이밍</h3>
+    <div class="grid2">
+      <div class="card">
+        <h4>커서 사양</h4>
+        <dl class="kv2">
+          <dt>크기</dt><dd>42×52px 흰 화살표 · 테두리 <code>rgba(0,0,0,.35)</code> 2px · 그림자 <code>0 6px 10px rgba(0,0,0,.45)</code></dd>
+          <dt>이동</dt><dd>520ms · <code>cubic-bezier(.22,1,.36,1)</code> · 살짝 휘는 2차 베지어(수직 오프셋 24px)</dd>
+          <dt>호버</dt><dd>도착 후 <b>160ms 망설임</b> · 대상 scale 1.0→1.035(120ms)</dd>
+          <dt>프레스</dt><dd><b>70ms</b> scale 0.94 + translateY 1px, 놓으면 180ms 스프링 오버슈트 1.02</dd>
+          <dt>리플</dt><dd>클릭 순간 링 0→56px · opacity .5→0 · 260ms</dd>
+          <dt>결정론</dt><dd>난수 사용 금지. 흔들림이 필요하면 고정 시드 PRNG</dd>
+        </dl>
+      </div>
+      <div class="card">
+        <h4>타임라인 (T = 5.60s · 336프레임)</h4>
+        <div class="tbl" style="margin:0;background:rgba(6,10,19,.5)">
+          <table style="min-width:300px;font-size:12px">
+            <thead><tr><th>t (초)</th><th>동작</th></tr></thead>
+            <tbody>
+              <tr><td class="num">0.00 – 0.60</td><td>홈 위치 대기 · <b>Tab 1 활성</b> · 아이들 반짝임</td></tr>
+              <tr><td class="num">0.60 – 1.60</td><td>Tab 2로 이동 → <b>1.46 클릭</b> → 4종 동시 전환</td></tr>
+              <tr><td class="num">1.60 – 2.60</td><td>Tab 3로 이동 → <b>2.46 클릭</b></td></tr>
+              <tr><td class="num">2.60 – 3.60</td><td>Tab 4로 이동 → <b>3.46 클릭</b></td></tr>
+              <tr><td class="num">3.60 – 4.60</td><td>Tab 1로 복귀 → <b>4.46 클릭</b>(초기 활성 상태 복원)</td></tr>
+              <tr><td class="num">4.60 – 5.60</td><td>홈으로 복귀(5.30 도착) → 5.30–5.60 정지 홀드 = t=0 상태</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+    <div class="callout ok"><b>루프 합격식:</b> <code>state(5.60) === state(0)</code>. 코드창 하이라이트도 4클릭에 맞춰 4줄이 순환하고, 4.60초에 첫 줄로 복귀. 아이들 글로우·반짝임 주기는 <b>2.8 / 1.4 / 0.7 / 0.35초</b> 중에서만 골라 5.60초 경계에서 위상이 정확히 0으로 돌아오게 합니다. 검증은 <code>t=0</code>과 <code>t=5.60</code> 스크린샷 SSIM ≥ 0.999.</div>
+
+<pre><code><span class="c">// timeline.json — 모든 모션의 단일 진실 공급원 (예시)</span>
+{
+  <span class="s">"duration"</span>: <span class="v">5.6</span>, <span class="s">"fps"</span>: <span class="v">60</span>, <span class="s">"frames"</span>: <span class="v">336</span>,
+  <span class="s">"title"</span>: { <span class="s">"eyebrow"</span>: <span class="s">"CSS SHOWCASE · V1"</span>, <span class="s">"main"</span>: <span class="s">"Glassy Nav Tabs 4종"</span> },
+  <span class="s">"background"</span>: <span class="s">"bg-01_wood-tv.jpg"</span>,
+  <span class="s">"tabs"</span>: [<span class="s">"Home"</span>, <span class="s">"Work"</span>, <span class="s">"Studio"</span>, <span class="s">"Me"</span>],
+  <span class="s">"variants"</span>: [<span class="s">"neon-wave"</span>, <span class="s">"spotlight"</span>, <span class="s">"notch-morph"</span>, <span class="s">"light-sand"</span>],
+  <span class="s">"clicks"</span>: [ { <span class="s">"t"</span>: <span class="v">1.46</span>, <span class="s">"tab"</span>: <span class="v">1</span> }, { <span class="s">"t"</span>: <span class="v">2.46</span>, <span class="s">"tab"</span>: <span class="v">2</span> },
+              { <span class="s">"t"</span>: <span class="v">3.46</span>, <span class="s">"tab"</span>: <span class="v">3</span> }, { <span class="s">"t"</span>: <span class="v">4.46</span>, <span class="s">"tab"</span>: <span class="v">0</span> } ],
+  <span class="s">"codeFile"</span>: <span class="s">"TabBar.jsx"</span>, <span class="s">"codeLines"</span>: <span class="v">10</span>, <span class="s">"keyword"</span>: <span class="s">"코드"</span>, <span class="s">"slug"</span>: <span class="s">"ui-nav"</span>
+}</code></pre>
+
+    <h3>4.5 1차 제작 후보 주제 3선</h3>
+    <div class="tbl">
+      <table style="min-width:900px">
+        <thead><tr><th>순번</th><th>제목 · 상단 훅 카피</th><th>4종 변형</th><th>배경</th><th>코드창(소스)</th><th>키워드 · 리드마그넷</th><th>난이도</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>1순위 · V1</b><br><span class="b b-ok">추천</span></td>
+            <td><b>Glassy Navigation Tabs V1</b><br><span class="small">eyebrow: CSS SHOWCASE · V1<br>훅: “CSS만으로 / 글래스 탭 4종”</span></td>
+            <td>V1 네온 웨이브 · V2 스포트라이트 · V3 노치 모핑 · V4 라이트 샌드</td>
+            <td><code>bg-01</code> 우드 거실+TV</td>
+            <td><code>TabBar.jsx</code> (탭 전환·활성 인디케이터)</td>
+            <td>키워드 <code>코드</code> → <code>free/ui-nav/</code></td>
+            <td><span class="mid">중</span><br><span class="small">레퍼런스 1:1 검증. SVG 모핑만 2차 보강</span></td>
+          </tr>
+          <tr>
+            <td><b>2순위 · V2</b></td>
+            <td><b>AI Dashboard Card V1</b><br><span class="small">eyebrow: AI UI · V2<br>훅: “AI 대시보드 카드 / 20줄이면 이렇게”</span></td>
+            <td>글래스 메트릭 카드 · 네온 링 게이지 · 3D 틸트 호버 · 프로스트 차트</td>
+            <td><code>bg-02</code> 데스크 셋업</td>
+            <td><code>MetricCard.jsx</code> (숫자 카운트업·게이지)</td>
+            <td>키워드 <code>카드</code> → <code>free/ui-card/</code></td>
+            <td><span class="mid">중상</span><br><span class="small">SVG 게이지·차트 모션</span></td>
+          </tr>
+          <tr>
+            <td><b>3순위 · V3</b></td>
+            <td><b>Interactive Toggle / Button V1</b><br><span class="small">eyebrow: MICRO INTERACTION · V3<br>훅: “토글 하나에 / 이 정도를 넣는다”</span></td>
+            <td>글래스 스위치 · 탄성 필 버튼 · 마그네틱 호버 버튼 · 리플 프레스</td>
+            <td><code>bg-03</code> 카페 창가</td>
+            <td><code>Toggle.jsx</code> (스프링·리플·호버)</td>
+            <td>키워드 <code>토글</code> → <code>free/ui-toggle/</code></td>
+            <td><span class="yes">하~중</span><br><span class="small">1호 검증 뒤 3편째</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout"><b>권장:</b> 1호는 <b>Glassy Navigation Tabs V1</b>. 레퍼런스와 3단 구조·4종 변형 이름까지 1:1 비교가 가능해서 파이프라인(캡처·루프·QA·리드마그넷)이 제대로 도는지 가장 확실하게 검증합니다. 2호부터 7요소 중 1개(주제 또는 변형)만 바꿔 반복합니다.</div>
+
+    <h3>4.6 납품물 폴더 규격 &amp; QA 합격선</h3>
+<pre><code><span class="d">02_ready_to_post/20261221_ui_showcase_v1/</span>
+├─ <span class="f">ui_nav_v1_1080x1920_60fps.mp4</span>       <span class="cm"># 무음 마스터(-an) · H.264 High · 5.60초</span>
+├─ <span class="f">ui_nav_v1_1080x1920_60fps_orig.mp4</span>  <span class="cm"># (선택) 오리지널 BGM+SFX 믹싱본</span>
+├─ <span class="f">cover.png</span>                            <span class="cm"># 첫 프레임 썸네일 (1080×1920)</span>
+├─ <span class="f">contact_sheet_6.png</span>                 <span class="cm"># t=0 / 0.6 / 1.5 / 2.5 / 3.5 / 4.5 / 5.6 6컷</span>
+├─ <span class="f">qa_report.json</span>                      <span class="cm"># 합격선 12항목 결과</span>
+├─ <span class="f">lead_magnet_spec.md</span>                 <span class="cm"># 페이지 카피·섹션·슬러그·키워드·캡션 초안</span>
+├─ <span class="d">lead_magnet/</span><span class="f">index.html</span>              <span class="cm"># 소스코드 배포 페이지 초안 (토마토가 배포)</span>
+├─ <span class="f">source_ui_showcase_v1.zip</span>          <span class="cm"># React 소스·timeline.json·capture.mjs 포함</span>
+└─ <span class="f">README_handoff.md</span>                   <span class="cm"># 생성 명령·MD5 목록·타임라인 요약</span></code></pre>
+
+    <div class="tbl">
+      <table style="min-width:640px">
+        <thead><tr><th style="width:34px">#</th><th>QA 항목</th><th>합격선</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td>해상도·fps·프레임</td><td>1080×1920 · 60fps · <b>336프레임(5.60초)</b> — ±0</td></tr>
+          <tr><td class="num">2</td><td>코덱·컨테이너</td><td>H.264 High@4.2 · yuv420p · <code>+faststart</code> · crf ≤ 16 · <code>-an</code></td></tr>
+          <tr><td class="num">3</td><td>파일 크기</td><td>≤ 25MB</td></tr>
+          <tr><td class="num">4</td><td>루프 이음새</td><td>t=0 vs t=5.60 스크린샷 <b>SSIM ≥ 0.999</b>(pixel diff ≤ 0.1%)</td></tr>
+          <tr><td class="num">5</td><td>정지 구간</td><td>0.6초 이상 정지 없음 — 4종 UI·커서·코드 하이라이트 중 하나는 항상 변화</td></tr>
+          <tr><td class="num">6</td><td>가상 커서</td><td>42×52px · 프레임 밖 이탈 0 · 클릭 <b>4회</b> 카운트 일치(1.46/2.46/3.46/4.46)</td></tr>
+          <tr><td class="num">7</td><td>텍스트</td><td>잘림 0 · 카드 여백 ≥ 24px · 코드 <b>10±1줄</b> · 글리프 깨짐 0</td></tr>
+          <tr><td class="num">8</td><td>세이프존</td><td>핵심 정보 y 200–1,580 내 수납 · 위반 0</td></tr>
+          <tr><td class="num">9</td><td>배경 대비</td><td>중앙 무대 밴드 휘도 std ≥ 45/255 · 출처·라이선스 기록</td></tr>
+          <tr><td class="num">10</td><td>콘솔·리소스</td><td>콘솔 에러 0 · 404 0 · <code>document.fonts.ready</code> 후 캡처</td></tr>
+          <tr><td class="num">11</td><td>비전 스토리보드</td><td>6컷 contact sheet에서 4종 구분·겹침 0·글래스 윤곽 유지</td></tr>
+          <tr><td class="num">12</td><td>산출물·MD5</td><td>9개 파일 존재 · <code>source.zip</code>·<code>lead_magnet/index.html</code> MD5 일치</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="tbl-note">※ 12항목은 <code>qa.py</code>가 자동 판정, 11번(비전)은 어사이드가 contact sheet를 직접 열어 확인하고 결과를 <code>qa_report.json</code>에 적습니다.</p>
+  </section>
+
+  <!-- ================= 5. 기능 & 세션 권한 ================= -->
+  <section id="s5">
+    <div class="sec-head">
+      <div class="sec-num">05</div>
+      <div>
+        <h2>필요 기능 &amp; 세션 권한 설계</h2>
+        <p>“맥이 혼자 어디까지 하고, 누가 어디서 손을 대는가.” 12-15·12-18·12-19 실측으로 확인된 예약 루틴 세션의 벽을 기준으로 역할을 나눕니다.</p>
+      </div>
+    </div>
+
+    <div class="tbl">
+      <table style="min-width:780px">
+        <thead><tr><th style="width:34px">#</th><th>기능</th><th>구현 수단</th><th>필요 권한</th><th>예약 루틴(무인)</th><th>담당</th></tr></thead>
+        <tbody>
+          <tr><td class="num">1</td><td>프레임 단위 캡처</td><td>Playwright Chromium 헤드리스 + <code>__seek(t)</code> → PNG 336장</td><td>터미널·Node</td><td class="yes">가능</td><td><span class="b b-mac">맥 어사이드</span></td></tr>
+          <tr><td class="num">2</td><td>60fps 인코딩</td><td>FFmpeg libx264(또는 videotoolbox) · 무음 마스터 · faststart</td><td>터미널</td><td class="yes">가능</td><td><span class="b b-mac">맥 어사이드</span></td></tr>
+          <tr><td class="num">3</td><td>비전 스토리보드 자가 검수</td><td>6컷 contact sheet 생성 → 이미지 열어 4종·겹침·루프 확인 → <code>qa_report.json</code></td><td>파일·이미지 읽기</td><td class="yes">가능</td><td><span class="b b-mac">맥 어사이드</span></td></tr>
+          <tr><td class="num">4</td><td>리드마그넷 HTML 자동 생성</td><td><code>lead-magnet-source</code> 템플릿 → <code>lead_magnet/index.html</code>·<code>lead_magnet_spec.md</code> → Drive 업로드</td><td>파일 생성·Drive</td><td class="yes">가능</td><td><span class="b b-mac">맥 어사이드</span></td></tr>
+          <tr><td class="num">5</td><td>GitHub Pages 배포</td><td><code>my-dashboard/free/ui-{slug}/</code> 커밋·푸시 → HTTP 200·복사 버튼·리소스 0건 확인</td><td>GitHub 푸시</td><td>—</td><td><span class="b b-tom">토마토</span></td></tr>
+          <tr><td class="num">6</td><td>칼디엠 키워드 연동</td><td>LIVE 자동화: 키워드 댓글 → 중첩 대댓글 + 팔로우 게이트 DM → 링크. 실발송 1건 테스트</td><td>KalDM 콘솔</td><td>—</td><td><span class="b b-tom">토마토</span></td></tr>
+          <tr><td class="num">7</td><td>인스타 게시</td><td>Edits 타임라인에 mp4+캡션 업로드(또는 폰 업로드). 웹 작성창 금지(720×720 크롭)</td><td>GUI</td><td class="no">불가</td><td><span class="b b-user">대화형 맥 한 줄 / 폰</span></td></tr>
+          <tr><td class="num">8</td><td>음원</td><td>① 무음 마스터 + Edits 인앱 오디오 ② 오리지널 BGM·SFX FFmpeg 사전 믹싱</td><td>인앱(GUI) 또는 터미널</td><td class="mid">②만 가능</td><td><span class="b b-mac">맥</span> / <span class="b b-user">혁산님 선택</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid2" style="margin-top:12px">
+      <div class="card" style="border-color:rgba(52,211,153,.24)">
+        <h4 style="color:#6EE7B7">예약 루틴 세션에서 무인으로 가능 (①②③④)</h4>
+        <ul class="small" style="margin-bottom:0">
+          <li>사전 확인 명령 → 템플릿 복사 → 코드 생성·수정 → <code>?shoot=1</code> 프리뷰 컷 → <code>capture.mjs</code> → <code>encode.sh</code> → <code>qa.py</code> → Drive <code>02_ready_to_post/</code> 업로드 → 메일 보고.</li>
+          <li>전부 터미널·파일·Drive 작업이라 GUI 제어가 필요 없습니다. Remotion·FFmpeg·Playwright 헤드리스가 같은 이유로 예약 세션에서 돌아간 전례가 있습니다.</li>
+          <li>단, <b>Chromium 실행·네트워크·Drive 토큰</b>이 세션에서 막히지 않는지 1호 발주 전에 <code>npx playwright --version</code>·테스트 1프레임으로 확인.</li>
+        </ul>
+      </div>
+      <div class="card" style="border-color:rgba(251,113,133,.24)">
+        <h4 style="color:#FDA4AF">예약 세션에서 불가 — 사람 손 자리 (⑤⑥⑦⑧①)</h4>
+        <ul class="small" style="margin-bottom:0">
+          <li><b>Edits 앱 GUI 제어:</b> 12-15·12-19 실측 — 예약 루틴 세션에는 <code>computer</code> 도구가 노출되지 않고 <code>osascript</code>도 <code>can't open default scripting component</code>로 실패. 게시는 <b>대화형 맥 채팅창에 한 줄</b>(예: “UI 쇼케이스 V1 지금 게시”) 또는 <b>폰 직접 업로드</b>.</li>
+          <li><b>파일 접근:</b> 12-18 저녁 사용자가 제한을 풀어 mp4를 Edits 타임라인에 올린 전례가 있으나, 예약 자동화로 기대하지 않습니다.</li>
+          <li><b>GitHub Pages·칼디엠·음원 선택·게시 승인</b>은 토마토/혁산님 영역. 맥은 초안까지만 내고 <code>lead_magnet_spec.md</code>에 배포 요청을 적습니다.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout"><b>운영 원칙:</b> 맥 어사이드에게 “게시”를 시키는 발주서에는 <b>“업로드·예약 절대 금지”</b>를 못 박고, 게시 지시는 <b>별도 문장</b>으로만 보냅니다(12-14 오게시 사고 교훈). GitHub Pages도 맥이 직접 <code>free/</code>에 푸시하면 404가 났던 전례가 있어 <b>배포는 토마토</b>가 한 번에 합니다.</div>
+  </section>
+
+  <!-- ================= 6. 6단계 파이프라인 ================= -->
+  <section id="s6">
+    <div class="sec-head">
+      <div class="sec-num">06</div>
+      <div>
+        <h2>6단계 제작·배포·전환 파이프라인</h2>
+        <p>기획/주제 → 실사 배경 매칭 → HTML/React 4종 구현 → 60fps 캡처 &amp; QA → GitHub Pages 리드마그넷 배포 &amp; 칼디엠 키워드 연동 → 인스타 게시 &amp; 성과 측정.</p>
+      </div>
+    </div>
+
+    <div class="pipe" aria-label="파이프라인 요약">
+      <div class="pchip"><b>1</b>기획·주제</div><div class="arr">→</div>
+      <div class="pchip"><b>2</b>실사 배경 매칭</div><div class="arr">→</div>
+      <div class="pchip"><b>3</b>4종 구현</div><div class="arr">→</div>
+      <div class="pchip"><b>4</b>캡처·QA</div><div class="arr">→</div>
+      <div class="pchip"><b>5</b>배포·칼디엠</div><div class="arr">→</div>
+      <div class="pchip"><b>6</b>게시·측정</div>
+    </div>
+
+    <div class="flow">
+      <div class="step">
+        <div class="n">1</div>
+        <div class="step-h"><h4>기획 / 주제 — 레퍼런스 발굴과 숫자 계약서</h4><span class="b b-muse">뮤즈</span><span class="b b-tom">토마토</span></div>
+        <dl class="step-kv">
+          <dt>입력</dt><dd>@code.xr·<code>#uidesign</code>·<code>#css</code> 최근 떡상 릴스(뮤즈 트렌드 리포트), 7요소 반복표(원본 / 이번에 바꾸는 1요소 / 유지 6요소), 후보 3선(§4.5).</dd>
+          <dt>산출물</dt><dd>Drive <code>00_orders/20261221_ui_showcase_v1/order.md</code> — 숫자 계약서(§7 템플릿) + 레퍼런스 캡처 3장 + 메일 3종.</dd>
+          <dt>게이트</dt><dd><b>G0</b> — 주제·4변형 이름·키워드(<code>코드</code>)·리드마그넷 슬러그(<code>ui-nav</code>)·배경 ID 확정.</dd>
+          <dt>시간</dt><dd>발주 시점 T+0 (사람 작업 1~2시간)</dd>
+        </dl>
+      </div>
+
+      <div class="step">
+        <div class="n">2</div>
+        <div class="step-h"><h4>실사 배경 매칭 — 글래스가 살아나는 1장 고르기</h4><span class="b b-mac">맥 어사이드</span></div>
+        <dl class="step-kv">
+          <dt>입력</dt><dd><code>assets/backgrounds/</code> 5장 풀 + 휘도 측정 스크립트(§3.3). 새 장면이 필요하면 무료 라이선스 소스에서 보강.</dd>
+          <dt>산출물</dt><dd>선택 배경 1장 + <code>bg_meta.json</code>(휘도 std·출처·라이선스) + <code>CREDITS.md</code> 갱신.</dd>
+          <dt>게이트</dt><dd>중앙 무대 밴드(y 456–1244) 휘도 std <b>≥ 45</b> · 얼굴·로고·워터마크 <b>0</b>.</dd>
+          <dt>시간</dt><dd>약 0.5시간 (무인 가능)</dd>
+        </dl>
+      </div>
+
+      <div class="step">
+        <div class="n">3</div>
+        <div class="step-h"><h4>HTML/React 4종 구현 — 타임라인 하나로 4종을 움직인다</h4><span class="b b-mac">맥 어사이드</span></div>
+        <dl class="step-kv">
+          <dt>입력</dt><dd><code>templates/ui-showcase-v1/</code>(§4.6) → <code>timeline.json</code> 작성 → 4변형 컴포넌트 + <code>window.__seek(t)</code> + <code>?shoot=1</code>.</dd>
+          <dt>산출물</dt><dd>React 소스 · t=0/0.6/1.5/2.5/3.5/4.5 프리뷰 6컷 PNG · <code>lead_magnet_spec.md</code> 초안(페이지 카피·섹션·키워드) · <b>R1</b> 납품 메일.</dd>
+          <dt>게이트</dt><dd><b>G1</b>(토마토 정지컷 검수) — 3단 배치·글래스 4종 구분·세이프존·커서 위치·코드창 가독성·유리 질감. 수정 1회전 허용.</dd>
+          <dt>시간</dt><dd>약 3~4시간 (무인 가능)</dd>
+        </dl>
+      </div>
+
+      <div class="step">
+        <div class="n">4</div>
+        <div class="step-h"><h4>60fps 캡처 &amp; QA — 336프레임 → MP4 → 합격선 12항목</h4><span class="b b-mac">맥 어사이드</span></div>
+        <dl class="step-kv">
+          <dt>입력</dt><dd>G1 OK 소스. <code>node capture.mjs</code> → <code>bash encode.sh</code> → <code>python3 qa.py</code>.</dd>
+          <dt>산출물</dt><dd><code>ui_nav_v1_1080x1920_60fps.mp4</code>(무음 마스터) · <code>cover.png</code> · <code>contact_sheet_6.png</code> · <code>qa_report.json</code> · <code>source_zip</code> · <b>G2</b> 최종 마감 메일 + MD5 목록.</dd>
+          <dt>게이트</dt><dd><b>G2</b> — §4.6 합격선 <b>12/12 PASS</b>(루프 SSIM ≥ 0.999, 정지 ≤ 0.6초, 세이프존 위반 0 등).</dd>
+          <dt>시간</dt><dd>약 1.5~2시간 (무인 가능 · 캡처 1분 + 인코딩 20초)</dd>
+        </dl>
+      </div>
+
+      <div class="step">
+        <div class="n">5</div>
+        <div class="step-h"><h4>GitHub Pages 리드마그넷 배포 &amp; 칼디엠 키워드 연동</h4><span class="b b-tom">토마토</span><span class="b b-mac">맥(초안)</span></div>
+        <dl class="step-kv">
+          <dt>입력</dt><dd>맥의 <code>lead_magnet/index.html</code> + <code>lead_magnet_spec.md</code> + <code>source.zip</code>.</dd>
+          <dt>산출물</dt><dd>① <code>https://kwon59800-png.github.io/my-dashboard/free/ui-nav/</code> 배포(HTTP 200·복사 버튼·리소스 200·모바일 확인) ② 칼디엠 LIVE 규칙: 키워드 <code>코드</code> → 중첩 대댓글 + 팔로우 게이트 DM → 페이지 링크 ③ 테스트 DM 1건.</dd>
+          <dt>게이트</dt><dd>페이지 200 · 복사 버튼·토스트 동작 · <code>@ai.money.brief</code> 링크 200 · KalDM 실발송 1건. 캐시 <code>max-age=600</code>이라 확인은 <code>?v=HHMM</code>.</dd>
+          <dt>시간</dt><dd>약 1시간</dd>
+        </dl>
+      </div>
+
+      <div class="step">
+        <div class="n">6</div>
+        <div class="step-h"><h4>인스타 게시 &amp; 성과 측정 — 무음 마스터 + 인앱/오리지널 오디오</h4><span class="b b-user">혁산님 / 대화형 맥</span><span class="b b-tom">토마토 측정</span></div>
+        <dl class="step-kv">
+          <dt>입력</dt><dd>G2 최종본 · 캡션 초안(첫 줄 키워드, “댓글에 <b>코드</b>”) · 고정댓글 문구 · 업로드 체크(1080×1920, Edits·앱만).</dd>
+          <dt>산출물</dt><dd>게시물 + 2h / 6h / 12h / 24h 인사이트 표(조회·도달·평균 시청 시간·댓글·저장·공유·팔로우·좋아요 + 칼디엠 DM·링크 클릭).</dd>
+          <dt>게이트</dt><dd>평균 시청 시간 <b>&gt; 5.60초</b>면 루프 발생으로 판정 · 댓글→DM 전환율 · 링크 클릭률(기준선 <b>56.2%</b>).</dd>
+          <dt>시간</dt><dd>게시 후 24시간 관찰 → 7요소 중 1개만 바꿔 2호 발주</dd>
+        </dl>
+      </div>
+    </div>
+
+    <h3>6.1 단계별 담당 한눈에 (RACI 요약)</h3>
+    <div class="tbl">
+      <table style="min-width:640px">
+        <thead><tr><th>단계</th><th>주 담당</th><th>협업</th><th>무인(예약 세션)</th></tr></thead>
+        <tbody>
+          <tr><td>1 기획·주제</td><td><span class="b b-tom">토마토</span></td><td><span class="b b-muse">뮤즈</span> <span class="b b-user">혁산님</span></td><td class="mid">사람 판단</td></tr>
+          <tr><td>2 배경 매칭</td><td><span class="b b-mac">맥 어사이드</span></td><td><span class="b b-tom">토마토</span></td><td class="yes">가능</td></tr>
+          <tr><td>3 4종 구현</td><td><span class="b b-mac">맥 어사이드</span></td><td><span class="b b-tom">토마토(G1)</span></td><td class="yes">가능</td></tr>
+          <tr><td>4 캡처·QA</td><td><span class="b b-mac">맥 어사이드</span></td><td><span class="b b-tom">토마토(G2)</span></td><td class="yes">가능</td></tr>
+          <tr><td>5 배포·칼디엠</td><td><span class="b b-tom">토마토</span></td><td><span class="b b-mac">맥(초안)</span></td><td>—</td></tr>
+          <tr><td>6 게시·측정</td><td><span class="b b-user">혁산님 · 대화형 맥</span></td><td><span class="b b-tom">토마토</span></td><td class="no">게시 불가</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>6.2 칼디엠 연동 규격 (5단계에서 토마토가 세팅)</h3>
+    <div class="grid2">
+      <div class="card">
+        <h4>리드마그넷 페이지 구성 (<code>free/ui-nav/</code>)</h4>
+        <ul class="small" style="margin-bottom:0">
+          <li>상단: “Glassy Nav Tabs 4종 — 소스코드” + <code>@ai.money.brief</code> 팔로우 배너(떠 있는 상단 배너).</li>
+          <li>본문: 4종 미리보기(정지컷/짧은 웹 데모) → <b>전체 코드 복사 버튼</b>(복사 + 토스트) → 실행 3단계(<code>npm i</code> → <code>npm run dev</code> → <code>?shoot=1</code>).</li>
+          <li>하단: <code>TabBar.jsx</code> 핵심 블록 3개(복사 버튼) · 원본 레퍼런스 크레딧 · 다음 편 예고 · 프로필 링크.</li>
+          <li>기술: 기존 프롬왓식 <code>free/</code> 페이지와 같은 GitHub Pages 정적 HTML 1장(자체 CSS, 외부 의존 최소). 모바일 360px부터 확인.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h4>칼디엠 LIVE 규칙</h4>
+        <ul class="small" style="margin-bottom:0">
+          <li>트리거: <b>키워드 <code>코드</code></b> 댓글(운영 중인 “모든 댓글 + 제외 키워드” 방식을 그대로 쓸지, 키워드만 받을지는 토마토가 게시 전 결정).</li>
+          <li>대댓글: 각 댓글 <b>바로 밑에 중첩</b> — “DM 확인해 주세요.” (공개 댓글에 팔로우 유도 금지)</li>
+          <li>DM: <b>팔로우한 사람에게만</b> 링크 전달. 대댓글 3종 중 1종에만 좋아요 문구. 링크는 <code>…/free/ui-nav/</code>.</li>
+          <li>확인: LIVE 실발송 1건 + 링크 클릭 추적(칼디엠 대시보드).</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout ok"><b>성과 해석:</b> 5.60초 영상의 평균 시청 시간이 5.60초를 넘으면 한 바퀴 이상 본 것이므로 루프 성공. 기존 실측 기준(Agent Alliance v5 → 링크 클릭률 56.2%)과 비교해 “UI 쇼케이스” 시리즈의 전환율을 따로 기록합니다.</div>
+  </section>
+
+  <!-- ================= 7. 체크리스트 ================= -->
+  <section id="s7">
+    <div class="sec-head">
+      <div class="sec-num">07</div>
+      <div>
+        <h2>즉시 실행 체크리스트 — 맥 어사이드 <code>00_orders/</code> 이식 발주</h2>
+        <p>위에서부터 순서대로 하면 1호 편 발주 준비가 끝납니다. 체크한 항목은 이 브라우저에 저장됩니다.</p>
+      </div>
+    </div>
+
+    <div class="chk-head">
+      <div class="chk-count">진행률 <b id="chkDone">0</b> / <span id="chkTotal">0</span></div>
+      <button type="button" id="chkReset" style="font:inherit;font-size:11.5px;color:var(--muted);background:transparent;border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer">체크 초기화</button>
+    </div>
+
+    <div class="chk-group">
+      <div class="gh">C0 · 사전 점검 — 결과를 회신에 그대로 적기 <span class="who b b-mac">맥 어사이드</span></div>
+      <label class="chk-item"><input type="checkbox" data-k="c0-1"><span><code>node -v &amp;&amp; npm -v</code> — v20 이상 권장<em>결과 한 줄 기록</em></span></label>
+      <label class="chk-item"><input type="checkbox" data-k="c0-2"><span><code>npx playwright --version</code> · <code>ls ~/Library/Caches/ms-playwright</code> — Chromium 재사용 가능한지<em>없으면 C1에서 설치</em></span></label>
+      <label class="chk-item"><input type="checkbox" data-k="c0-3"><span><code>ffmpeg -version</code> · <code>ffmpeg -encoders | grep -i videotoolbox</code> — 인코더 확인</span></label>
+      <label class="chk-item"><input type="checkbox" data-k="c0-4"><span><code>python3 -c "import PIL, numpy; print('OK')"</code> — 배경 측정·contact sheet용<em>없으면 <code>pip install --user pillow numpy</code></em></span></label>
+    </div>
+
+    <div class="chk-group">
+      <div class="gh">C1 · 설치 — 프로그램·폰트·배경 5장 <span class="who b b-mac">맥 어사이드</span></div>
+      <label class="chk-item"><input type="checkbox" data-k="c1-1"><span><code>npm create vite@latest ui-showcase-tpl -- --template react</code> → <code>npm i</code> · <code>npm i -D playwright</code></span></label>
+      <label class="chk-item"><input type="checkbox" data-k="c1-2"><span><code>npx playwright install chromium</code> — 1080×1920 뷰포트 1프레임 테스트 캡처 성공</span></label>
+      <label class="chk-item"><input type="checkbox" data-k="c1-3"><span>JetBrains Mono 설치 + <code>assets/fonts/</code>에 폰트 파일 동봉(OFL 라이선스 표기)</span></label>
+      <label class="chk-item"><input type="checkbox" data-k="c1-4"><span><code>assets/backgrounds/</code> 5장 수집(bg-01~05) · 휘도 std 측정 · <code>CREDITS.md</code> 작성<em>기준: 2160×3840+, 얼굴·로고·워터마크 0, std ≥ 45</em></span></label>
+    </div>
+
+    <div class="chk-group">
+      <div class="gh">C2 · 스킬·템플릿 배치 <span class="who b b-mac">맥 어사이드</span></div>
+      <label class="chk-item"><input type="checkbox" data-k="c2-1"><span><code>ui-showcase-reel/SKILL.md</code> 배치 — §4 초안 반영, <code>ai-money-brief-video-playbook</code>·<code>remotion-qa</code> 참조 연결</span></label>
+      <label class="chk-item"><input type="checkbox" data-k="c2-2"><span><code>templates/ui-showcase-v1/</code> 5파일 세팅 — <code>index.html</code>·<code>timeline.json</code>·<code>capture.mjs</code>·<code>encode.sh</code>·<code>qa.py</code></span></label>
+      <label class="chk-item"><input type="checkbox" data-k="c2-3"><span><code>lead-magnet-source</code> 템플릿 작성 — 복사 버튼·실행 3단계·팔로우 배너·<code>@ai.money.brief</code> 링크</span></label>
+    </div>
+
+    <div class="chk-group">
+      <div class="gh">C3 · 1호 편 발주 — Glassy Navigation Tabs V1 <span class="who b b-tom">토마토</span></div>
+      <label class="chk-item"><input type="checkbox" data-k="c3-1"><span>Drive <code>00_orders/20261221_ui_showcase_v1/order.md</code> — 아래 템플릿으로 숫자 계약서 작성</span></label>
+      <label class="chk-item"><input type="checkbox" data-k="c3-2"><span>레퍼런스 캡처 3장 + 타임라인 요약 첨부 · 메일 3종(R1·G1·G2) 발송</span></label>
+      <label class="chk-item"><input type="checkbox" data-k="c3-3"><span>발주서에 <b>“업로드·예약 절대 금지”</b> 명시 — 게시는 별도 문장으로만</span></label>
+    </div>
+
+    <div class="chk-group">
+      <div class="gh">C4 · 검수·배포 — G1 → G2 → 리드마그넷 <span class="who b b-tom">토마토</span></div>
+      <label class="chk-item"><input type="checkbox" data-k="c4-1"><span>R1 프리뷰 6컷 검수(G1) → 수정 1회전 → G2 최종본 접수 · QA 12/12 확인</span></label>
+      <label class="chk-item"><input type="checkbox" data-k="c4-2"><span><code>kwon59800-png/my-dashboard/free/ui-nav/</code> 배포 — HTTP 200 · 복사 버튼·토스트 · 리소스 200 · 모바일 확인</span></label>
+      <label class="chk-item"><input type="checkbox" data-k="c4-3"><span>라이브 확인은 <code>?v=HHMM</code> 캐시 우회 · 스크린샷 2장(모바일·데스크톱) 저장</span></label>
+    </div>
+
+    <div class="chk-group">
+      <div class="gh">C5 · 칼디엠 LIVE 세팅 <span class="who b b-tom">토마토</span></div>
+      <label class="chk-item"><input type="checkbox" data-k="c5-1"><span>KalDM LIVE 규칙 — 키워드 <code>코드</code> → 중첩 대댓글 + 팔로우 게이트 DM → <code>…/free/ui-nav/</code></span></label>
+      <label class="chk-item"><input type="checkbox" data-k="c5-2"><span>실발송 1건 테스트 · 대댓글 3종 중 좋아요 문구는 1종만</span></label>
+    </div>
+
+    <div class="chk-group">
+      <div class="gh">C6 · 인스타 게시 — 대화형 맥 한 줄 또는 폰 업로드 <span class="who b b-user">혁산님</span><span class="who b b-tom" style="margin-left:4px">토마토 지시</span></div>
+      <label class="chk-item"><input type="checkbox" data-k="c6-1"><span>무음 mp4 업로드(Edits·앱만, 웹 금지) → 인앱 오디오 추가 또는 오리지널 믹싱본 사용</span></label>
+      <label class="chk-item"><input type="checkbox" data-k="c6-2"><span>캡션 첫 줄 키워드 · “댓글에 <b>코드</b>” CTA · 해시태그 5개 이하 · 제작 메모 노출 0</span></label>
+      <label class="chk-item"><input type="checkbox" data-k="c6-3"><span>업로드 직후 10분 내 고정댓글 · 스토리 공유</span></label>
+    </div>
+
+    <div class="chk-group">
+      <div class="gh">C7 · 측정·반복 <span class="who b b-tom">토마토</span></div>
+      <label class="chk-item"><input type="checkbox" data-k="c7-1"><span>2h / 6h / 12h / 24h 인사이트 기록 — 평균 시청 시간 &gt; 5.60초인지(루프) · 댓글 · DM · 링크 클릭률</span></label>
+      <label class="chk-item"><input type="checkbox" data-k="c7-2"><span>7요소 중 <b>1개만</b> 바꿔 2호(AI Dashboard Card V1) 발주 — 잘 되면 복제, 안 되면 변주</span></label>
+    </div>
+
+    <h3>7.1 <code>00_orders/</code> 발주서 템플릿 (복사용)</h3>
+<pre><code>[UI 쇼케이스 V1 발주] Glassy Navigation Tabs · 5.60초 루프
+- 목적: @code.xr형 UX/UI 쇼케이스 릴스 1호 검증. 게시·예약 절대 금지(게시는 별도 지시).
+- 규격: 1080×1920 · 60fps · 5.60초(336프레임) · 무음 마스터(-an) · H.264 High@4.2 · crf 15 · faststart
+- 3단: A 헤더 훅 y 0–300 / B 실사+글래스 4종 y 300–1400 (카드 492×380, 간격 24/28) / C 코드창 y 1400–1920
+- 4종: V1 네온 웨이브 · V2 상단 스포트라이트 · V3 노치 분리 모핑(SVG) · V4 라이트 샌드 글래스
+- 커서: 42×52, 클릭 t = 1.46 / 2.46 / 3.46 / 4.46 → Tab 2·3·4·1 순. state(5.60) === state(0)
+- 배경: bg-01(우드 거실+TV), 중앙 밴드(y 456–1244) 휘도 std ≥ 45, 출처·라이선스 CREDITS.md
+- 코드창: TabBar.jsx · JetBrains Mono 27px/1.48 · 10줄 · 핵심 줄 y ≤ 1580 · 활성 줄 4클릭 순환
+- 폰트·에셋: assets/fonts/JetBrains+Mono, assets/backgrounds/bg-01_wood-tv.jpg 사전 동봉
+- 납품: 02_ready_to_post/20261221_ui_showcase_v1/ (mp4·cover·contact_sheet_6·qa_report·lead_magnet_spec·lead_magnet/index.html·source.zip·README)
+- 단계: R1(프리뷰 6컷 + 구현 계획) → G1 OK → G2 최종본 + MD5. 합격선: §4.6 12항목 12/12
+- 리드마그넷: 슬러그 free/ui-nav/ · 댓글 키워드 "코드" · 캡션·페이지 카피 초안을 lead_magnet_spec.md에 작성
+- 금지: 유료 크레딧 사용, 상업 음원 믹싱, 임의 업로드·예약, 기존 시리즈 폴더(`4agents-demo/` 등) 수정</code></pre>
+
+    <h3>7.2 렌더 시간 순서(제안) — 오늘~내일</h3>
+    <div class="tbl">
+      <table style="min-width:560px">
+        <thead><tr><th>시점</th><th>할 일</th><th>담당</th></tr></thead>
+        <tbody>
+          <tr><td class="nowrap">T+0 (오늘)</td><td>C0 확인 명령 결과 회신 → C1·C2 설치·스킬 배치</td><td><span class="b b-mac">맥 어사이드</span></td></tr>
+          <tr><td class="nowrap">T+0 ~ 1h</td><td>C3 발주서 작성·발송 · 배경 풀 1차 확보</td><td><span class="b b-tom">토마토</span></td></tr>
+          <tr><td class="nowrap">R1 (T+4h 내)</td><td>프리뷰 6컷 + 구현 계획 납품 → G1 검수</td><td><span class="b b-mac">맥</span> → <span class="b b-tom">토마토</span></td></tr>
+          <tr><td class="nowrap">G2 (R1+2~3h)</td><td>336프레임 캡처·인코딩·QA 12/12 → 최종본·리드마그넷 초안</td><td><span class="b b-mac">맥 어사이드</span></td></tr>
+          <tr><td class="nowrap">G2+1h</td><td><code>free/ui-nav/</code> 배포 200 · 칼디엠 <code>코드</code> LIVE · 테스트 DM</td><td><span class="b b-tom">토마토</span></td></tr>
+          <tr><td class="nowrap">게시</td><td>대화형 맥 한 줄 또는 폰 업로드 → 24h 측정 → 2호 변주</td><td><span class="b b-user">혁산님</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- ================= 부록 ================= -->
+  <section id="appx">
+    <div class="sec-head">
+      <div class="sec-num">A</div>
+      <div>
+        <h2>부록 — 코드 아트 릴스 확장 · 인스타 음원 정책 · 참고 링크</h2>
+        <p>이번 UI 쇼케이스와 병행 가능한 코드 아트(파티클) 스택, 인스타 음원·게시 규칙, 기존 배포본 링크를 정리했습니다.</p>
+      </div>
+    </div>
+
+    <h3>A.1 코드 아트 릴스(<code>code-art-reel</code>) 확장 설계</h3>
+    <div class="grid2">
+      <div class="card">
+        <h4>언제 쓰나</h4>
+        <p class="small">불꽃·파티클·블룸·프랙털처럼 “코드가 그리는 그림”이 주인공일 때. UI 쇼케이스와 같은 3단 템플릿(상단 제목 / 캔버스 / 하단 macOS 에디터 창)을 공유하되 길이는 <b>18초 선형</b>(루프 아님)이 기본.</p>
+        <h4>스택</h4>
+        <p class="small">Python 3.12+ · <code>numpy</code> · <code>Pillow</code> · <code>opencv-python</code> · <code>numba</code> · FFmpeg · <code>JetBrains Mono</code>/<code>IBM Plex Mono</code>.</p>
+      </div>
+      <div class="card">
+        <h4>렌더 파이프</h4>
+        <ul class="small" style="margin-bottom:0">
+          <li><b>numba JIT</b>로 입자 물리 루프(1080×1920×1,080프레임=18초@60fps)를 1분대에 계산(12-20 불꽃놀이 실측).</li>
+          <li><b>opencv</b>로 블룸(밝은 픽셀 가우시안 번짐)·색 합성. <code>cv2.imencode</code> 또는 rawvideo 파이프로 FFmpeg에 직접 전달.</li>
+          <li>FFmpeg: <code>ffmpeg -f rawvideo -pix_fmt rgb24 -s 1080x1920 -r 60 -i - -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p -movflags +faststart out.mp4</code></li>
+          <li>시드 고정(<code>seed=날짜+제목</code>) · 6컷 스토리보드 · 타이핑 커서 좌표 실측 · 하단 에디터 창은 Pillow로 <code>JetBrains Mono</code> 렌더.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout"><b>SKILL.md 초안 요지:</b> name <code>code-art-reel</code> · description “Python(numpy/opencv/numba)로 파티클·블룸 코드 아트를 1080×1920·60fps·18초로 렌더하고 하단 에디터 창·리드마그넷 소스 배포까지 납품”. Hard rules: 시드 고정, 1초 이상 정지 금지, 상업 음원 직접 믹싱 금지, 무음 마스터, 임의 게시 0건.</div>
+
+    <h3>A.2 인스타 음원·게시 정책 (반드시 지킬 것)</h3>
+    <div class="tbl">
+      <table style="min-width:720px">
+        <thead><tr><th>항목</th><th>규칙</th><th>이유·근거</th></tr></thead>
+        <tbody>
+          <tr><td>상업 음원</td><td><b class="no">MP4에 직접 믹싱 금지</b> (예: Sylvie Vartan <i>La Maritza</i> 등)</td><td>저작권 음원을 파일에 넣으면 업로드 직후 음소거·노출 제한 가능</td></tr>
+          <tr><td>방법 ① (권장)</td><td><b>무음 마스터(-an) 업로드 → Edits/인스타 앱에서 ‘오디오 추가’</b></td><td>공식 음원 라이선스 처리 · 같은 음원 추천 피드에 묶임. 비즈니스 계정은 상업 곡이 검색에서 안 뜰 수 있음 → 안 뜨면 ②</td></tr>
+          <tr><td>방법 ②</td><td><b>오리지널 오디오</b>: 무료 라이선스 BGM + 직접 만든 클릭·전환·확정 SFX를 FFmpeg으로 5.60초(또는 11.20초) 루프 정확히 맞춰 믹싱</td><td>‘오리지널 오디오’로 올라가 저작권 리스크 0 · 루프 영상과 음악 루프도 일치</td></tr>
+          <tr><td>음원 고정 시점</td><td>릴스는 <b>업로드 시점에 오디오가 고정</b> — 나중에 못 바꿈</td><td>피드·캐러셀만 수정에서 음원 교체 가능</td></tr>
+          <tr><td>업로드 경로</td><td><b>Edits 앱</b> 또는 인스타 앱만 · <b>웹 작성창 금지</b></td><td>웹은 릴스를 720×720으로 크롭</td></tr>
+          <tr><td>캡션</td><td>첫 줄에 검색 키워드 · “댓글에 <b>코드</b>” CTA · 해시태그 5개 이하 · 제작 메모 노출 0</td><td>3대장 규칙 · 12-19 v5 캡션 메모 노출 지적</td></tr>
+          <tr><td>업로드 직후</td><td>10분 내 고정댓글 · 스토리 공유 · 좋아요 유도는 자동 대댓글 3종 중 1종만</td><td>좋아요율 약점(0.5%) 보완</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3>A.3 참고 링크 · 기존 배포본</h3>
+    <div class="card">
+      <dl class="kv2">
+        <dt>이 보고서</dt><dd><code>https://kwon59800-png.github.io/my-dashboard/ui-showcase-plan/</code></dd>
+        <dt>기존 HTML 시연물</dt><dd><code>…/my-dashboard/4agents-demo/</code> · <code>…/agent-timeattack/</code> · <code>…/agent-team-builder/</code>(v3) · <code>…/agent-team-builder-v4/</code> · <code>…/agent-team-builder-v5/</code></dd>
+        <dt>리드마그넷(기존)</dt><dd><code>…/my-dashboard/free/agent/</code> · <code>…/free/dreamteam/</code> · <code>…/free/muse-korea/</code> · <code>…/free/ai-combo/</code></dd>
+        <dt>신규 리드마그넷(예정)</dt><dd><code>…/my-dashboard/free/ui-nav/</code> → <code>free/ui-card/</code> → <code>free/ui-toggle/</code></dd>
+        <dt>내부 참고</dt><dd>에이전트 오케스트레이션 TOPIC · @ai.money.brief TOPIC(<code>docs/agent-html-series.md</code>) · 칼디엠 리드마그넷 TOPIC</dd>
+      </dl>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+  <footer>
+    <b>UI 쇼케이스 릴스 제작 파이프라인 보고서</b> · 작성 토마토 · 2026-12-20 15:55 KST 기준<br>
+    근거: 12-13~12-19 맥 어사이드 납품·회신 기록, 12-20 @code.xr 레퍼런스 분석, @ai.money.brief·칼디엠 운영 실측. 맥 어사이드 미확인 항목(§2-B)은 설치 전 명령으로 확인해야 합니다.<br>
+    라이브: <a href="https://kwon59800-png.github.io/my-dashboard/ui-showcase-plan/">kwon59800-png.github.io/my-dashboard/ui-showcase-plan/</a><br>
+    <a class="backtop" href="#top">↑ 맨 위로</a>
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  // scroll progress
+  var bar = document.getElementById('progress');
+  function onScroll(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    var p = max > 0 ? (h.scrollTop || document.body.scrollTop) / max : 0;
+    bar.style.width = (p * 100).toFixed(2) + '%';
+  }
+  document.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  // scroll spy for top nav
+  var links = Array.prototype.slice.call(document.querySelectorAll('#topnav a'));
+  var secs = links.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting) {
+          var idx = secs.indexOf(e.target);
+          if (idx >= 0) links.forEach(function(a, i){ a.classList.toggle('active', i === idx); });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px', threshold: 0 });
+    secs.forEach(function(s){ if (s) io.observe(s); });
+  }
+
+  // checklist persistence
+  var KEY = 'ui-showcase-plan-check-v1';
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.chk-item input[type=checkbox]'));
+  var doneEl = document.getElementById('chkDone');
+  var totalEl = document.getElementById('chkTotal');
+  var saved = {};
+  try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  function refresh(){
+    var n = boxes.filter(function(b){ return b.checked; }).length;
+    doneEl.textContent = String(n);
+    totalEl.textContent = String(boxes.length);
+  }
+  boxes.forEach(function(b){
+    b.checked = !!saved[b.getAttribute('data-k')];
+    b.addEventListener('change', function(){
+      saved[b.getAttribute('data-k')] = b.checked;
+      try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+      refresh();
+    });
+  });
+  var reset = document.getElementById('chkReset');
+  if (reset) reset.addEventListener('click', function(){
+    boxes.forEach(function(b){ b.checked = false; });
+    saved = {};
+    try { localStorage.removeItem(KEY); } catch (e) {}
+    refresh();
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
