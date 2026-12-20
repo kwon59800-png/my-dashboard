@@ -383,7 +383,7 @@
     .tc-blue .tc-role { background: var(--blue-bg); color: #1d4ed8; }
     .tc-mint .tc-role { background: var(--emerald-bg); color: #047857; }
 
-    .tc-meta { font-size: 11px; font-weight: 600; color: var(--ink-muted); margin-top: 1px; }
+    .tc-meta { font-size: 11px; font-weight: 600; color: var(--ink-muted); margin-top: 1px; word-break: keep-all; }
 
     .tc-step {
       font-size: 21px;
@@ -884,7 +884,7 @@
                 <span class="tc-name">컬러 별 불꽃</span>
                 <span class="tc-role">24발</span>
               </div>
-              <div class="tc-meta">붉은 · 파랑 · 보라 · 민트 + 크림빛 십자 반짝임</div>
+              <div class="tc-meta">붉은·파랑·보라·민트 + 크림빛 십자 반짝임</div>
             </div>
             <span class="tc-step" aria-hidden="true">02</span>
           </div>
@@ -899,7 +899,7 @@
                 <span class="tc-name">황금빛 버드나무</span>
                 <span class="tc-role">9초부터 낙하</span>
               </div>
-              <div class="tc-meta">170가닥 · 흰빛 → 금빛 → 잿불로 물들며 낙하</div>
+              <div class="tc-meta">170가닥 · 흰빛 → 금빛 → 잿불</div>
             </div>
             <span class="tc-step" aria-hidden="true">03</span>
           </div>
@@ -911,10 +911,10 @@
             <div class="scene-emoji">🌉</div>
             <div class="tc-title-wrap">
               <div class="tc-title-line">
-                <span class="tc-name">현수교 · 도시 야경 · 수면 반사</span>
+                <span class="tc-name">현수교와 수면 반사</span>
                 <span class="tc-role">배경</span>
               </div>
-              <div class="tc-meta">케이블 · 빨간 항공장애등 · 강물 잔물결까지 코드로</div>
+              <div class="tc-meta">도시 야경 · 빨간 항공장애등 · 잔물결</div>
             </div>
             <span class="tc-step" aria-hidden="true">04</span>
           </div>
@@ -1021,9 +1021,21 @@ python fireworks.py</div>
             </div>
             <button class="copy-pill-btn" type="button" data-copy="fwCmd" data-done="실행 명령어가 복사되었습니다!">복사</button>
           </div>
-          <div class="notify-pill">
-            <span class="notify-ico">⌨️</span>
-            <span>창에서 <strong>ESC</strong>(또는 Q)를 누르면 종료, <strong>SPACE</strong>는 일시정지! 영상 파일로 저장하고 싶으면 <code>python fireworks.py --save fireworks.gif</code> (MP4는 <code>pip install opencv-python</code> 후 <code>--save fireworks.mp4</code>)</span>
+          <div class="folder-row" style="margin-top:10px">
+            <div class="folder-pill">
+              <span class="folder-ico">⌨️</span>
+              <div class="folder-txt">
+                <code>ESC / Q · SPACE</code>
+                <span>창 종료 · 일시정지</span>
+              </div>
+            </div>
+            <div class="folder-pill ready">
+              <span class="folder-ico">🎞️</span>
+              <div class="folder-txt">
+                <code>python fireworks.py --save fireworks.gif</code>
+                <span>영상 파일로 저장 (MP4는 pip install opencv-python 후 --save fireworks.mp4)</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1049,7 +1061,7 @@ python fireworks.py</div>
         <div class="code-head">
           <div class="code-dots" aria-hidden="true"><span></span><span></span><span></span></div>
           <span class="code-name">fireworks.py</span>
-          <span class="code-meta">790줄 · numpy + pillow</span>
+          <span class="code-meta">790줄</span>
           <button class="copy-pill-btn" type="button" data-copy="fwCode" data-done="fireworks.py 전체 코드가 복사되었습니다!">전체 복사</button>
         </div>
         <pre class="code-body" id="codeBody"><code id="fwCode">#!/usr/bin/env python3
@@ -1844,7 +1856,7 @@ if __name__ == &quot;__main__&quot;:
     main()
 </code></pre>
         <div class="code-foot">
-          <span>Python 3 · 윈도우 / 맥 OK · 18초 쇼 무한 반복</span>
+          <span>Python 3 · 18초 쇼 무한 반복</span>
           <button class="code-toggle" type="button" id="codeToggle">코드 전체 펼치기 ▾</button>
         </div>
       </div>
