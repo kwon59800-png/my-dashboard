@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>GPT-6.3 Astra 한 장 정리 · 요금제별 사용 범위·3배 조건·지속 모드 | @ai.money.brief</title>
+  <meta name="description" content="GPT-6.3 Astra가 바뀐 것 3가지와 요금제별 사용 범위, 사용량 3배 조건, 지속(Persistent) 모드 켜는 법을 한 장으로 정리했어요.">
+  <meta property="og:title" content="GPT-6.3 Astra 한 장 정리 — 바뀐 것 3가지 · 숫자 · 지금 쓸 수 있는 곳">
+  <meta property="og:description" content="사용량 3배는 어디까지? 지속 모드는 어떻게 켜나? 요금제별 사용 범위를 한 장으로.">
+  <meta name="theme-color" content="#fbf8f2">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #fbf8f2;
+      --ink: #1d2438;
+      --ink-sub: #525d76;
+      --ink-muted: #8490a8;
+      --node-bg: rgba(255, 255, 255, 0.80);
+      --node-border: rgba(255, 255, 255, 0.85);
+      --node-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 1px 2px rgba(29, 36, 56, 0.05), 0 18px 40px -18px rgba(29, 36, 56, 0.20);
+      --inner-bg: rgba(255, 255, 255, 0.88);
+      --inner-shadow: 0 2px 10px -2px rgba(29, 36, 56, 0.06), 0 0 0 1px rgba(29, 36, 56, 0.05);
+      --blue: #1b57c8;
+      --blue-bg: #eaf1fb;
+      --blue-border: #c7ddf6;
+      --gold: #d98a0b;
+      --gold-bg: #fff6e3;
+      --rose: #e11d48;
+      --rose-bg: #fff1f3;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --violet: #7c3aed;
+      --violet-bg: #f4f1ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; background-color: var(--bg-base); }
+    body {
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(55% 38% at 0% 0%, #f8cfe1, transparent 70%),
+        radial-gradient(55% 40% at 100% 15%, #cfe0f8, transparent 70%),
+        radial-gradient(60% 40% at 20% 55%, #fbe6d2, transparent 70%),
+        radial-gradient(55% 40% at 95% 80%, #d9f2e6, transparent 70%),
+        radial-gradient(rgba(29, 36, 56, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+      background-attachment: fixed;
+      padding: 14px 14px 56px;
+    }
+    .canvas { max-width: 430px; margin: 0 auto; position: relative; }
+
+    /* Floating top bar */
+    .top-pill-bar {
+      position: sticky; top: 8px; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: rgba(255,255,255,0.78);
+      -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.9);
+      border-radius: 999px;
+      padding: 7px 8px 7px 10px;
+      box-shadow: 0 8px 24px -10px rgba(29,36,56,0.25), inset 0 1px 0 rgba(255,255,255,0.9);
+      margin-bottom: 14px;
+    }
+    .brand-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .brand-avatar {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: linear-gradient(135deg, #1d2438, #3b4a6b);
+      color: #ffe7bd; font-size: 11px; font-weight: 800;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .brand-handle { font-size: 12px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; white-space: nowrap; }
+    .brand-desc { font-size: 9.5px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .follow-pill-btn {
+      flex-shrink: 0;
+      display: inline-flex; align-items: center;
+      background: #1d2438; color: #ffe7bd;
+      font-size: 11.5px; font-weight: 800; text-decoration: none;
+      padding: 8px 13px; border-radius: 999px;
+      box-shadow: 0 6px 14px -6px rgba(29,36,56,0.5);
+      transition: transform 0.15s;
+    }
+    .follow-pill-btn:active { transform: scale(0.95); }
+
+    /* Nodes */
+    .node {
+      background: var(--node-bg);
+      border: 1px solid var(--node-border);
+      border-radius: 26px;
+      padding: 22px 18px;
+      box-shadow: var(--node-shadow);
+      -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+      margin-bottom: 12px;
+      position: relative;
+    }
+    .reveal-node { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+    .reveal-node.is-visible { opacity: 1; transform: none; }
+
+    /* Hero */
+    .hero-node { padding: 26px 18px 22px; text-align: left; }
+    .hero-badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 800; letter-spacing: 0.01em;
+      color: var(--blue); background: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      padding: 6px 11px; border-radius: 999px;
+    }
+    .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); animation: pulse 2s infinite; }
+    @keyframes pulse { 50% { opacity: .35; } }
+    .hero-title { font-size: 30px; font-weight: 900; letter-spacing: -0.035em; line-height: 1.22; margin-bottom: 10px; word-break: keep-all; }
+    .title-accent { color: var(--blue); }
+    .hero-desc { font-size: 13.5px; color: var(--ink-sub); margin-bottom: 16px; word-break: keep-all; }
+    .hero-desc strong { color: var(--ink); font-weight: 800; }
+    .hero-cta {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: linear-gradient(135deg, #1b57c8, #2f7bff);
+      color: #fff; font-size: 14.5px; font-weight: 800; text-decoration: none;
+      padding: 14px; border-radius: 16px;
+      box-shadow: 0 12px 22px -12px rgba(27,87,200,0.75);
+      transition: transform 0.15s;
+    }
+    .hero-cta:active { transform: scale(0.98); }
+    .hero-cta-note { text-align: center; font-size: 11px; color: var(--ink-muted); margin-top: 8px; }
+
+    /* Connector */
+    .connector { display: flex; flex-direction: column; align-items: center; padding: 2px 0 10px; }
+    .conn-dot { width: 7px; height: 7px; border-radius: 50%; background: #c9d4e8; }
+    .conn-dot.blue { background: var(--blue); }
+    .conn-line { width: 2px; height: 18px; background: linear-gradient(#c9d4e8, #c9d4e8); margin: 3px 0; }
+
+    /* Node head */
+    .node-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+    .node-badge {
+      width: 36px; height: 36px; border-radius: 12px;
+      display: grid; place-items: center; font-size: 18px; flex-shrink: 0;
+      background: var(--blue-bg); border: 1px solid var(--blue-border);
+    }
+    .node-badge.badge-gold { background: var(--gold-bg); border-color: #f2d7a2; }
+    .node-badge.badge-emerald { background: var(--emerald-bg); border-color: #b7ead3; }
+    .node-badge.badge-violet { background: var(--violet-bg); border-color: #d8ccfb; }
+    .node-badge.badge-rose { background: var(--rose-bg); border-color: #fbd0da; }
+    .node-title { font-size: 18px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.3; word-break: keep-all; }
+    .node-sub { font-size: 11.5px; color: var(--ink-muted); margin-top: 2px; word-break: keep-all; }
+
+    /* Change list */
+    .chg-list { display: grid; gap: 9px; }
+    .chg-card {
+      display: flex; gap: 11px; align-items: flex-start;
+      background: var(--inner-bg); border-radius: 16px;
+      padding: 13px 13px;
+      box-shadow: var(--inner-shadow);
+    }
+    .chg-num {
+      width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+      background: var(--blue-bg); color: var(--blue);
+      font-size: 12.5px; font-weight: 900; display: grid; place-items: center;
+      margin-top: 1px;
+    }
+    .chg-title { font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; word-break: keep-all; }
+    .chg-desc { font-size: 12px; color: var(--ink-sub); margin-top: 3px; line-height: 1.5; word-break: keep-all; }
+
+    /* Stat tiles */
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .stat-tile {
+      background: rgba(255,255,255,0.9); border-radius: 16px; padding: 12px 10px;
+      box-shadow: var(--inner-shadow); text-align: left;
+    }
+    .stat-tile.gold { background: var(--gold-bg); }
+    .stat-big { font-size: 24px; font-weight: 900; letter-spacing: -0.03em; color: var(--blue); line-height: 1.1; }
+    .stat-tile.gold .stat-big { color: #b56a00; }
+    .stat-label { font-size: 10.5px; color: var(--ink-sub); margin-top: 5px; line-height: 1.4; word-break: keep-all; }
+    .note-box {
+      background: var(--inner-bg); border-radius: 14px; padding: 12px 13px;
+      box-shadow: var(--inner-shadow); font-size: 12px; color: var(--ink-sub); line-height: 1.55;
+      word-break: keep-all;
+    }
+    .note-box b { color: var(--ink); }
+    .note-box + .note-box { margin-top: 8px; }
+    .note-box.warn { background: #fff8ef; box-shadow: 0 0 0 1px #f5dbae; }
+
+    /* Table */
+    .plan-table { width: 100%; border-collapse: collapse; }
+    .plan-table th { text-align: left; font-size: 10.5px; font-weight: 800; color: var(--ink-muted); letter-spacing: 0.04em; padding: 0 4px 8px; }
+    .plan-table td { padding: 10px 4px; border-top: 1px solid rgba(29,36,56,0.07); font-size: 12.5px; vertical-align: top; line-height: 1.45; word-break: keep-all; }
+    .plan-table td.plan-name { font-weight: 800; white-space: nowrap; padding-right: 10px; }
+    .plan-table tr.dim td { color: var(--ink-muted); }
+    .plan-table td.dim { color: var(--ink-muted); }
+
+    /* Mode box */
+    .mode-box {
+      background: var(--blue-bg); border: 1px solid var(--blue-border);
+      border-radius: 16px; padding: 14px 14px;
+      display: flex; gap: 10px; align-items: flex-start;
+    }
+    .mode-emoji { font-size: 20px; line-height: 1; margin-top: 1px; }
+    .mode-title { font-size: 12.5px; font-weight: 800; color: var(--blue); margin-bottom: 3px; }
+    .mode-desc { font-size: 13px; color: #24407a; line-height: 1.5; word-break: keep-all; font-weight: 600; }
+    .mode-desc small { display: block; font-weight: 500; font-size: 11.5px; color: #4c6490; margin-top: 4px; }
+
+    /* Copy box */
+    .copy-box { background: var(--inner-bg); border-radius: 16px; box-shadow: var(--inner-shadow); padding: 12px 13px; }
+    .copy-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .copy-tag { font-size: 10.5px; font-weight: 800; color: var(--ink-muted); letter-spacing: 0.02em; }
+    .copy-pill-btn {
+      border: 0; background: #1d2438; color: #ffe7bd;
+      font-family: inherit; font-size: 11.5px; font-weight: 800;
+      padding: 6px 11px; border-radius: 999px; cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+      white-space: nowrap;
+    }
+    .copy-pill-btn:active { transform: scale(0.95); }
+    .copy-pill-btn.copied { background: #10b981; color: #fff; }
+    .copy-text { font-size: 12px; color: var(--ink-sub); white-space: pre-line; line-height: 1.6; word-break: keep-all; }
+
+    /* Onepager image */
+    .onepager-card { border-radius: 18px; overflow: hidden; box-shadow: 0 14px 30px -16px rgba(29,36,56,0.4), 0 0 0 1px rgba(29,36,56,0.06); }
+    .onepager-card img { display: block; width: 100%; height: auto; }
+    .save-row { display: flex; gap: 8px; margin-top: 12px; }
+    .save-link {
+      flex: 1; text-align: center; text-decoration: none;
+      font-size: 13px; font-weight: 800; padding: 12px; border-radius: 14px;
+      background: #1d2438; color: #ffe7bd;
+    }
+    .save-link.ghost { background: #fff; color: var(--ink); box-shadow: var(--inner-shadow); }
+
+    /* Source list */
+    .src-list { list-style: none; display: grid; gap: 6px; font-size: 11.5px; color: var(--ink-sub); line-height: 1.5; word-break: break-word; }
+    .src-list li { padding-left: 14px; position: relative; }
+    .src-list li::before { content: "·"; position: absolute; left: 4px; color: var(--ink-muted); }
+
+    /* Follow node */
+    .follow-node { text-align: center; padding: 26px 18px 24px; }
+    .follow-emoji { font-size: 30px; margin-bottom: 8px; animation: float 3s ease-in-out infinite; }
+    @keyframes float { 50% { transform: translateY(-5px); } }
+    .follow-title { font-size: 19px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.32; word-break: keep-all; margin-bottom: 8px; }
+    .follow-desc { font-size: 12px; color: var(--ink-sub); margin-bottom: 12px; word-break: keep-all; line-height: 1.55; }
+    .follow-cta {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #1d2438; color: #ffe7bd; text-decoration: none;
+      font-size: 13.5px; font-weight: 800; padding: 12px 20px; border-radius: 999px;
+      box-shadow: 0 10px 20px -10px rgba(29,36,56,0.6);
+    }
+
+    /* Footer */
+    .footer { text-align: center; font-size: 10.5px; color: var(--ink-muted); padding: 12px 8px 0; line-height: 1.6; word-break: keep-all; }
+
+    /* Toast */
+    .toast {
+      position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px);
+      background: #1d2438; color: #fff; font-size: 12.5px; font-weight: 700;
+      padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none;
+      transition: opacity .25s, transform .25s; z-index: 60;
+      box-shadow: 0 12px 24px -10px rgba(0,0,0,0.5);
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-node { opacity: 1; transform: none; transition: none; }
+      .badge-dot, .follow-emoji { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+
+    <!-- Floating top bar -->
+    <div class="top-pill-bar">
+      <div class="brand-left">
+        <div class="brand-avatar">AI</div>
+        <div class="brand-meta">
+          <div class="brand-handle">@ai.money.brief</div>
+          <div class="brand-desc">매일 아침 1분 AI 뉴스 · 무료 자료실</div>
+        </div>
+      </div>
+      <a class="follow-pill-btn" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener">팔로우하기</a>
+    </div>
+
+    <!-- ① Hero -->
+    <section class="node hero-node reveal-node is-visible" id="top">
+      <div class="hero-badge-row">
+        <span class="hero-badge"><span class="badge-dot"></span>GPT-6.3 ASTRA · 2026.12.11</span>
+      </div>
+      <h1 class="hero-title">GPT-6.3 Astra,<br>바뀐 것만 <span class="title-accent">한 장</span>에</h1>
+      <p class="hero-desc">2026년 12월 11일 OpenAI가 공개한 <strong>GPT-6.3 Astra</strong>. 요금제별 사용 범위, 사용량 3배 조건, 지속(Persistent) 모드 켜는 법을 한 장으로 정리했어요.</p>
+      <a class="hero-cta" href="#changes">
+        <span aria-hidden="true">↓</span>
+        <span>한 장 정리 보기</span>
+      </a>
+      <p class="hero-cta-note">수치는 모두 OpenAI 발표 기준 · 투자·구매 권유 아님</p>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot blue"></div>
+    </div>
+
+    <!-- ② 한눈에 보는 3가지 변화 -->
+    <section class="node reveal-node" id="changes">
+      <div class="node-head">
+        <div class="node-badge">✨</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">한눈에 보는 3가지 변화</h2>
+          <p class="node-sub">GPT-6.2와 비교했을 때 달라진 점</p>
+        </div>
+      </div>
+      <div class="chg-list">
+        <div class="chg-card">
+          <div class="chg-num">1</div>
+          <div>
+            <div class="chg-title">소리와 움직임을 직접 인식</div>
+            <div class="chg-desc">자막·프레임 추출 없이 음성 톤·배경음·동작까지. 6.2에 없던 입력이에요.</div>
+          </div>
+        </div>
+        <div class="chg-card">
+          <div class="chg-num">2</div>
+          <div>
+            <div class="chg-title">지속(Persistent) 모드</div>
+            <div class="chg-desc">Codex·API에서 한 요청에 몇 시간, 길게는 하루 넘게. API는 최대 24시간, 베타예요.</div>
+          </div>
+        </div>
+        <div class="chg-card">
+          <div class="chg-num">3</div>
+          <div>
+            <div class="chg-title">같은 값에 사용량 3배, API 25% 빠르게</div>
+            <div class="chg-desc">Plus·Pro·Business를 같은 요금제·표준 속도로 비교한 값. 가격은 6.2와 똑같아요.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ③ 숫자로 보면 -->
+    <section class="node reveal-node" id="numbers">
+      <div class="node-head">
+        <div class="node-badge badge-gold">📊</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">숫자로 보면</h2>
+          <p class="node-sub">모두 OpenAI 발표 기준</p>
+        </div>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-tile">
+          <div class="stat-big">3배</div>
+          <div class="stat-label">Plus·Pro·Business 사용량<br>같은 요금제·표준 속도 기준</div>
+        </div>
+        <div class="stat-tile">
+          <div class="stat-big">+25%</div>
+          <div class="stat-label">API 응답 속도<br>가격은 그대로</div>
+        </div>
+        <div class="stat-tile gold">
+          <div class="stat-big">67.3%</div>
+          <div class="stat-label">Terminal-Bench 4.1<br>작업당 $4.40</div>
+        </div>
+      </div>
+      <div class="note-box"><b>AA 지능지수 64.0(2위) · Vals 코드마이그레이션 89.6% · 작업 비용은 Fable 5.2의 약 1/10</b></div>
+      <div class="note-box warn">단, AA 지능지수·FrontierCode는 Claude Fable 5.2가 더 높아요(64.8 · 48.8). 전 항목 1위는 아니에요.</div>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot blue"></div>
+    </div>
+
+    <!-- ④ 요금제별 사용 범위 -->
+    <section class="node reveal-node" id="plans">
+      <div class="node-head">
+        <div class="node-badge badge-emerald">🗂️</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">무료·유료, 어디서 쓸 수 있나</h2>
+          <p class="node-sub">요금제별 사용 범위 한눈에 보기</p>
+        </div>
+      </div>
+      <table class="plan-table">
+        <thead>
+          <tr><th>요금제</th><th>사용 범위</th></tr>
+        </thead>
+        <tbody>
+          <tr class="dim">
+            <td class="plan-name">Free · Go</td>
+            <td class="dim">대상 목록에 없음 — 무료 요금제에서는 쓸 수 없어요</td>
+          </tr>
+          <tr>
+            <td class="plan-name">Plus</td>
+            <td>Work·Codex에서 사용. 새 Work 채팅 기본은 Light</td>
+          </tr>
+          <tr>
+            <td class="plan-name">Pro</td>
+            <td>기본 Medium, Extra High~Ultra까지 선택 가능</td>
+          </tr>
+          <tr>
+            <td class="plan-name">Business</td>
+            <td>Standard는 Light~Medium, Premium은 Extra High</td>
+          </tr>
+          <tr class="dim">
+            <td class="plan-name">Enterprise · Edu</td>
+            <td class="dim">워크스페이스 설정에 따라 달라요 · 3배 비교 대상 아님</td>
+          </tr>
+          <tr class="dim">
+            <td class="plan-name">API</td>
+            <td class="dim">gpt-6.3-astra · 3배 비교 대상 아님</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- ⑤ 지속 모드 켜는 법 -->
+    <section class="node reveal-node" id="persistent">
+      <div class="node-head">
+        <div class="node-badge badge-violet">∞</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">지속 모드 켜는 법</h2>
+          <p class="node-sub">Codex 앱과 API에서 켜는 방법</p>
+        </div>
+      </div>
+      <div class="mode-box">
+        <div class="mode-emoji" aria-hidden="true">🔁</div>
+        <div>
+          <div class="mode-title">Persistent mode</div>
+          <div class="mode-desc">
+            Codex 앱에서 모델을 GPT-6.3 Astra로 고른 뒤 추론 슬라이더 옆 ∞ 버튼
+            <small>API는 persistent reasoning(베타) · 요청당 최대 24시간</small>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ⑥ 3배 조건 체크 -->
+    <section class="node reveal-node" id="check">
+      <div class="node-head">
+        <div class="node-badge badge-rose">✅</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">3배 조건, 여기서 헷갈려요</h2>
+          <p class="node-sub">적용되는 곳과 안 되는 곳</p>
+        </div>
+      </div>
+      <div class="note-box"><b>적용</b> · Plus·Pro·Business, 같은 요금제에서 표준 속도로 쓸 때</div>
+      <div class="note-box"><b>제외</b> · Enterprise·Edu·API는 3배 비교 대상이 아니에요</div>
+      <div class="note-box warn">발표문에 종료일도, “영구”라는 말도 없어요. 발표가 아니라 적용 화면에서 직접 확인하세요.</div>
+    </section>
+
+    <!-- ⑦ 한 장 이미지 -->
+    <section class="node reveal-node" id="save">
+      <div class="node-head">
+        <div class="node-badge badge-gold">🖼️</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">한 장 이미지로 저장</h2>
+          <p class="node-sub">저장해 두고 필요할 때 꺼내 보세요</p>
+        </div>
+      </div>
+      <div class="onepager-card">
+        <img src="onepager.png" alt="GPT-6.3 Astra 한 장 정리 — 바뀐 것 3가지, 숫자, 요금제별 사용 범위, 지속 모드 켜는 법" width="1080" height="1350" loading="lazy">
+      </div>
+      <div class="save-row">
+        <a class="save-link" href="onepager.png" download="GPT-6.3_Astra_한장정리.png">이미지로 저장하기</a>
+        <a class="save-link ghost" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener">@ai.money.brief 보기</a>
+      </div>
+    </section>
+
+    <!-- ⑧ 복붙용 요약 -->
+    <section class="node reveal-node" id="copy">
+      <div class="node-head">
+        <div class="node-badge">📋</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">복붙용 요약</h2>
+          <p class="node-sub">팀 공유·메모용으로 그대로 복사하세요</p>
+        </div>
+      </div>
+      <div class="copy-box">
+        <div class="copy-head">
+          <span class="copy-tag">GPT-6.3 Astra 요약 텍스트</span>
+          <button class="copy-pill-btn" type="button" data-copy="astraSummary" data-done="요약이 복사되었습니다!">복사</button>
+        </div>
+        <div class="copy-text" id="astraSummary">GPT-6.3 Astra (2026.12.11 OpenAI 공개) 한 장 정리
+
+1) 소리·움직임 직접 인식 — 자막/프레임 추출 없이 음성 톤·배경음·동작까지
+2) 지속(Persistent) 모드 — Codex·API에서 한 요청에 몇 시간~하루 넘게 (API 최대 24시간, 베타)
+3) 같은 값에 사용량 3배(Plus·Pro·Business, 같은 요금제·표준 속도 기준), API 응답 25% 빠르게, 가격은 그대로
+
+숫자: Terminal-Bench 4.1 67.3% · 작업당 $4.40 · AA 지능지수 64.0(2위) · Vals 코드마이그레이션 89.6%
+주의: AA 지능지수·FrontierCode는 Claude Fable 5.2가 더 높음(64.8·48.8). 전 항목 1위 아님.
+3배 제외: Enterprise·Edu·API. 종료일·영구 문구 없음.
+
+요금제별: Free·Go 없음 / Plus Work·Codex(Light 기본) / Pro Medium 기본·Extra High~Ultra / Business Standard Light~Medium·Premium Extra High / Enterprise·Edu 워크스페이스 설정 / API gpt-6.3-astra
+
+지속 모드 켜는 법: Codex 앱에서 모델을 GPT-6.3 Astra로 고른 뒤 추론 슬라이더 옆 ∞ 버튼 · API는 persistent reasoning(베타)
+
+수치는 모두 OpenAI 발표 기준 · 투자·구매 권유 아님</div>
+      </div>
+    </section>
+
+    <!-- ⑨ 출처 -->
+    <section class="node reveal-node" id="source">
+      <div class="node-head">
+        <div class="node-badge">🔗</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">출처</h2>
+          <p class="node-sub">2026.12.11 발표 기준</p>
+        </div>
+      </div>
+      <ul class="src-list">
+        <li>OpenAI “Introducing GPT-6.3 Astra” (openai.com) · OpenAI Help Center</li>
+        <li>OpenAI x Mazda (12/9) · OpenAI Codex docs</li>
+        <li>CNBC (12/11)</li>
+      </ul>
+    </section>
+
+    <!-- ⑩ Follow -->
+    <section class="node follow-node reveal-node" id="follow">
+      <div class="follow-emoji" aria-hidden="true">💌</div>
+      <h2 class="follow-title">다음 편 AI 뉴스도<br>받아보세요</h2>
+      <p class="follow-desc">@ai.money.brief · 매일 아침 1분,<br>직장인을 위한 AI 뉴스와 바로 쓰는 세팅법을 올려요.</p>
+      <a class="follow-cta" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener">@ai.money.brief 팔로우하기</a>
+    </section>
+
+    <p class="footer">수치는 모두 OpenAI 발표 기준이에요 · 투자·구매 권유가 아닙니다<br>이 페이지는 @ai.money.brief 댓글 ‘아스트라’ 신청자에게 보내는 자료예요</p>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">✓ 복사되었습니다!</div>
+
+  <script>
+    var toastTimer = null;
+    function showToast(msg) {
+      var toast = document.getElementById('toast');
+      toast.textContent = msg || '✓ 복사되었습니다!';
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+    }
+
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function copyFrom(targetId, btn, doneMsg) {
+      var el = document.getElementById(targetId);
+      if (!el) return;
+      var text = el.textContent.replace(/\r/g, '').trim();
+      var ok = function () {
+        if (btn) {
+          var old = btn.getAttribute('data-label') || btn.textContent;
+          btn.setAttribute('data-label', old);
+          btn.textContent = '복사됨 ✓';
+          btn.classList.add('copied');
+          setTimeout(function () {
+            btn.textContent = old;
+            btn.classList.remove('copied');
+          }, 1800);
+        }
+        showToast('✓ ' + (doneMsg || '복사되었습니다!'));
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(ok).catch(function () { fallbackCopy(text); ok(); });
+      } else {
+        fallbackCopy(text);
+        ok();
+      }
+    }
+
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        copyFrom(btn.getAttribute('data-copy'), btn, btn.getAttribute('data-done'));
+      });
+    });
+
+    (function () {
+      var nodes = document.querySelectorAll('.reveal-node');
+      if (!('IntersectionObserver' in window)) {
+        nodes.forEach(function (n) { n.classList.add('is-visible'); });
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      nodes.forEach(function (n) { observer.observe(n); });
+    })();
+  </script>
+</body>
+</html>

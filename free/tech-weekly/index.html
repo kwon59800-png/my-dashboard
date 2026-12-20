@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>이번 주 글로벌 테크 주가 핵심 8가지 (11.9~11.13) | @ai.money.brief</title>
+  <meta name="description" content="11월 9일~13일 한 주 동안 글로벌 테크 주식을 움직인 뉴스 8가지. 영상 속 내용을 한 페이지로 다시 정리했어요. 매일 아침 1분 AI·빅테크 브리핑은 @ai.money.brief에서.">
+  <meta property="og:title" content="이번 주 글로벌 테크 주가 핵심 8가지 📊 (11.9~11.13)">
+  <meta property="og:description" content="엔비디아 13% 하락부터 다음 주 엔비디아 실적 체크포인트까지 — 한 주 핵심만 8개로.">
+  <meta name="theme-color" content="#fbf8f2">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #fbf8f2;
+      --ink: #1d2438;
+      --ink-sub: #525d76;
+      --ink-muted: #8490a8;
+      --node-bg: rgba(255, 255, 255, 0.80);
+      --node-border: rgba(255, 255, 255, 0.85);
+      --node-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 1px 2px rgba(29, 36, 56, 0.05), 0 18px 40px -18px rgba(29, 36, 56, 0.20);
+      --inner-bg: rgba(255, 255, 255, 0.88);
+      --inner-shadow: 0 2px 10px -2px rgba(29, 36, 56, 0.06), 0 0 0 1px rgba(29, 36, 56, 0.05);
+      --blue: #1b57c8;
+      --blue-bg: #eaf1fb;
+      --blue-border: #c7ddf6;
+      --gold: #d98a0b;
+      --gold-bg: #fff6e3;
+      --rose: #e11d48;
+      --rose-bg: #fff1f3;
+      --emerald: #059669;
+      --emerald-bg: #ecfdf5;
+      --violet: #7c3aed;
+      --violet-bg: #f4f1ff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; background-color: var(--bg-base); }
+    body {
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(55% 38% at 0% 0%, #f8cfe1, transparent 70%),
+        radial-gradient(55% 40% at 100% 15%, #cfe0f8, transparent 70%),
+        radial-gradient(60% 40% at 20% 55%, #fbe6d2, transparent 70%),
+        radial-gradient(55% 40% at 95% 80%, #d9f2e6, transparent 70%),
+        radial-gradient(rgba(29, 36, 56, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+      background-attachment: fixed;
+      padding: 14px 14px 56px;
+    }
+    .canvas { max-width: 430px; margin: 0 auto; position: relative; }
+
+    .top-pill-bar {
+      position: sticky; top: 8px; z-index: 40;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      background: rgba(255,255,255,0.78);
+      -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+      border: 1px solid rgba(255,255,255,0.9);
+      border-radius: 999px;
+      padding: 7px 8px 7px 10px;
+      box-shadow: 0 8px 24px -10px rgba(29,36,56,0.25), inset 0 1px 0 rgba(255,255,255,0.9);
+      margin-bottom: 14px;
+    }
+    .brand-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .brand-avatar {
+      width: 30px; height: 30px; border-radius: 50%;
+      background: linear-gradient(135deg, #1d2438, #3b4a6b);
+      color: #ffe7bd; font-size: 11px; font-weight: 800;
+      display: grid; place-items: center; flex-shrink: 0;
+    }
+    .brand-handle { font-size: 12px; font-weight: 800; letter-spacing: -0.01em; line-height: 1.2; white-space: nowrap; }
+    .brand-desc { font-size: 9.5px; color: var(--ink-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .follow-pill-btn {
+      flex-shrink: 0;
+      display: inline-flex; align-items: center;
+      background: #1d2438; color: #ffe7bd;
+      font-size: 11.5px; font-weight: 800; text-decoration: none;
+      padding: 8px 13px; border-radius: 999px;
+      box-shadow: 0 6px 14px -6px rgba(29,36,56,0.5);
+      transition: transform 0.15s;
+    }
+    .follow-pill-btn:active { transform: scale(0.95); }
+
+    .node {
+      background: var(--node-bg);
+      border: 1px solid var(--node-border);
+      border-radius: 26px;
+      padding: 22px 18px;
+      box-shadow: var(--node-shadow);
+      -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+      margin-bottom: 12px;
+      position: relative;
+    }
+    .reveal-node { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+    .reveal-node.is-visible { opacity: 1; transform: none; }
+
+    .hero-node { padding: 24px 18px 20px; }
+    .hero-badge-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .hero-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; font-weight: 800;
+      color: var(--blue); background: var(--blue-bg);
+      border: 1px solid var(--blue-border);
+      padding: 6px 11px; border-radius: 999px;
+    }
+    .badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--blue); animation: pulse 2s infinite; }
+    @keyframes pulse { 50% { opacity: .35; } }
+    .hero-title { font-size: 28px; font-weight: 900; letter-spacing: -0.035em; line-height: 1.24; margin-bottom: 10px; word-break: keep-all; }
+    .title-accent { color: var(--blue); }
+    .hero-desc { font-size: 13px; color: var(--ink-sub); margin-bottom: 14px; word-break: keep-all; }
+    .hero-desc strong { color: var(--ink); font-weight: 800; }
+    .hero-cta {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      background: linear-gradient(135deg, #1b57c8, #2f7bff);
+      color: #fff; font-size: 14.5px; font-weight: 800; text-decoration: none;
+      padding: 14px; border-radius: 16px;
+      box-shadow: 0 12px 22px -12px rgba(27,87,200,0.75);
+      transition: transform 0.15s;
+    }
+    .hero-cta:active { transform: scale(0.98); }
+
+    .connector { display: flex; flex-direction: column; align-items: center; padding: 2px 0 10px; }
+    .conn-dot { width: 7px; height: 7px; border-radius: 50%; background: #c9d4e8; }
+    .conn-dot.blue { background: var(--blue); }
+    .conn-line { width: 2px; height: 18px; background: #c9d4e8; margin: 3px 0; }
+
+    .node-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+    .node-badge {
+      width: 36px; height: 36px; border-radius: 12px;
+      display: grid; place-items: center; font-size: 18px; flex-shrink: 0;
+      background: var(--blue-bg); border: 1px solid var(--blue-border);
+    }
+    .node-badge.badge-gold { background: var(--gold-bg); border-color: #f2d7a2; }
+    .node-badge.badge-emerald { background: var(--emerald-bg); border-color: #b7ead3; }
+    .node-title { font-size: 18px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.3; word-break: keep-all; }
+    .node-sub { font-size: 11.5px; color: var(--ink-muted); margin-top: 2px; word-break: keep-all; }
+
+    /* news card list */
+    .news-list { display: grid; gap: 9px; }
+    .news-card {
+      background: var(--inner-bg); border-radius: 16px; padding: 13px;
+      box-shadow: var(--inner-shadow);
+      display: flex; gap: 11px; align-items: flex-start;
+    }
+    .news-num {
+      width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
+      background: var(--blue-bg); color: var(--blue);
+      font-size: 12.5px; font-weight: 900; display: grid; place-items: center;
+      margin-top: 1px;
+    }
+    .news-title { font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; word-break: keep-all; }
+    .news-desc { font-size: 12px; color: var(--ink-sub); margin-top: 3px; line-height: 1.5; word-break: keep-all; }
+    .news-card.up { background: #f3fbf6; box-shadow: 0 0 0 1px #bfe8d2; }
+    .news-card.up .news-num { background: var(--emerald-bg); color: var(--emerald); }
+    .news-card.down { background: #fff5f6; box-shadow: 0 0 0 1px #f7cdd6; }
+    .news-card.down .news-num { background: var(--rose-bg); color: var(--rose); }
+    .news-card.next { background: var(--gold-bg); box-shadow: 0 0 0 1px #f2d7a2; }
+    .news-card.next .news-num { background: #fff; color: #b56a00; }
+
+    .note-box {
+      background: var(--inner-bg); border-radius: 14px; padding: 12px 13px;
+      box-shadow: var(--inner-shadow); font-size: 12px; color: var(--ink-sub); line-height: 1.55;
+      word-break: keep-all;
+    }
+    .note-box b { color: var(--ink); }
+    .note-box + .note-box { margin-top: 8px; }
+    .note-box.warn { background: #fff8ef; box-shadow: 0 0 0 1px #f5dbae; }
+
+    .copy-box { background: var(--inner-bg); border-radius: 16px; box-shadow: var(--inner-shadow); padding: 12px 13px; }
+    .copy-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .copy-tag { font-size: 10.5px; font-weight: 800; color: var(--ink-muted); letter-spacing: 0.02em; }
+    .copy-pill-btn {
+      border: 0; background: #1d2438; color: #ffe7bd;
+      font-family: inherit; font-size: 11.5px; font-weight: 800;
+      padding: 6px 11px; border-radius: 999px; cursor: pointer;
+      transition: transform 0.15s, background 0.2s;
+      white-space: nowrap;
+    }
+    .copy-pill-btn:active { transform: scale(0.95); }
+    .copy-pill-btn.copied { background: #10b981; color: #fff; }
+    .copy-text { font-size: 12px; color: var(--ink-sub); white-space: pre-line; line-height: 1.6; word-break: keep-all; }
+
+    .src-list { list-style: none; display: grid; gap: 6px; font-size: 11.5px; color: var(--ink-sub); line-height: 1.5; word-break: keep-all; }
+    .src-list li { padding-left: 14px; position: relative; }
+    .src-list li::before { content: "·"; position: absolute; left: 4px; color: var(--ink-muted); }
+
+    .follow-node { text-align: center; padding: 26px 18px 24px; }
+    .follow-emoji { font-size: 30px; margin-bottom: 8px; animation: float 3s ease-in-out infinite; }
+    @keyframes float { 50% { transform: translateY(-5px); } }
+    .follow-title { font-size: 19px; font-weight: 900; letter-spacing: -0.03em; line-height: 1.32; word-break: keep-all; margin-bottom: 8px; }
+    .follow-desc { font-size: 12px; color: var(--ink-sub); margin-bottom: 12px; word-break: keep-all; line-height: 1.55; }
+    .follow-cta {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #1d2438; color: #ffe7bd; text-decoration: none;
+      font-size: 13.5px; font-weight: 800; padding: 12px 20px; border-radius: 999px;
+      box-shadow: 0 10px 20px -10px rgba(29,36,56,0.6);
+    }
+
+    .footer { text-align: center; font-size: 10.5px; color: var(--ink-muted); padding: 12px 8px 0; line-height: 1.6; word-break: keep-all; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 20px);
+      background: #1d2438; color: #fff; font-size: 12.5px; font-weight: 700;
+      padding: 10px 16px; border-radius: 999px; opacity: 0; pointer-events: none;
+      transition: opacity .25s, transform .25s; z-index: 60;
+      box-shadow: 0 12px 24px -10px rgba(0,0,0,0.5);
+    }
+    .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-node { opacity: 1; transform: none; transition: none; }
+      .badge-dot, .follow-emoji { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+
+    <div class="top-pill-bar">
+      <div class="brand-left">
+        <div class="brand-avatar">AI</div>
+        <div class="brand-meta">
+          <div class="brand-handle">@ai.money.brief</div>
+          <div class="brand-desc">매일 아침 1분 AI 뉴스 · 무료 자료실</div>
+        </div>
+      </div>
+      <a class="follow-pill-btn" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener">팔로우하기</a>
+    </div>
+
+    <!-- Hero -->
+    <section class="node hero-node reveal-node is-visible" id="top">
+      <div class="hero-badge-row">
+        <span class="hero-badge"><span class="badge-dot"></span>주간 브리핑 · 11.9 ~ 11.13</span>
+      </div>
+      <h1 class="hero-title">이번 주 글로벌 테크 주가,<br><span class="title-accent">핵심 8가지</span>로 정리했어요</h1>
+      <p class="hero-desc">11월 9일~13일 한 주 동안 글로벌 테크 주식을 움직인 뉴스 8가지. 영상에 담은 내용을 한 페이지에 다시 정리했어요.</p>
+      <a class="hero-cta" href="#eight">
+        <span aria-hidden="true">↓</span>
+        <span>8가지 핵심 보기</span>
+      </a>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot blue"></div>
+    </div>
+
+    <!-- 8 headlines -->
+    <section class="node reveal-node" id="eight">
+      <div class="node-head">
+        <div class="node-badge badge-gold">📊</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">이번 주 핵심 8가지</h2>
+          <p class="node-sub">11.9(월) ~ 11.13(금) · 미국 시간 기준</p>
+        </div>
+      </div>
+      <div class="news-list">
+        <div class="news-card down">
+          <div class="news-num">1</div>
+          <div>
+            <div class="news-title">엔비디아 — 젠슨 황 CEO 퇴진, 임시 CEO 콜레트 크레스</div>
+            <div class="news-desc">주가 이번 주 13% 하락, 시총 약 6,570억 달러 증발</div>
+          </div>
+        </div>
+        <div class="news-card up">
+          <div class="news-num">2</div>
+          <div>
+            <div class="news-title">애플 — 장중 360.80달러 사상 최고가, 시총 5.2조 달러 돌파</div>
+            <div class="news-desc">AI 매도 속 ‘안전한 대형주’로 쏠림</div>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-num">3</div>
+          <div>
+            <div class="news-title">마이크로소프트 — Outlook·Teams·Copilot 12시간 넘는 장애</div>
+            <div class="news-desc">70여 개국 · 장 전 2.1% 하락, 마감 0.1% 하락</div>
+          </div>
+        </div>
+        <div class="news-card up">
+          <div class="news-num">4</div>
+          <div>
+            <div class="news-title">세레브라스 — 깜짝 흑자(조정 EPS 0.12달러)·연간 매출 전망 상향</div>
+            <div class="news-desc">마이크로소프트가 고객 · 개장 직후 23% 급등</div>
+          </div>
+        </div>
+        <div class="news-card down">
+          <div class="news-num">5</div>
+          <div>
+            <div class="news-title">AI 반도체 동반 급락</div>
+            <div class="news-desc">AMD·델·코어위브·네비우스 약 10% 하락, 브로드컴 5% 하락</div>
+          </div>
+        </div>
+        <div class="news-card down">
+          <div class="news-num">6</div>
+          <div>
+            <div class="news-title">시스코 — 실적·전망 모두 예상 상회했지만 금요일 6% 하락</div>
+            <div class="news-desc">차익 실현 매물</div>
+          </div>
+        </div>
+        <div class="news-card">
+          <div class="news-num">7</div>
+          <div>
+            <div class="news-title">삼성전자 — 데이터센터 냉각 업체 모딘 인수 협의 보도</div>
+            <div class="news-desc">확정 아님 · 모딘 25% 넘게 급등</div>
+          </div>
+        </div>
+        <div class="news-card next">
+          <div class="news-num">8</div>
+          <div>
+            <div class="news-title">다음 주 체크포인트 — 11/17(화) 장 마감 후 엔비디아 실적 발표</div>
+            <div class="news-desc">저장해 두고 실적 전에 한 번 더 확인</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- daily briefing -->
+    <section class="node reveal-node" id="daily">
+      <div class="node-head">
+        <div class="node-badge badge-emerald">⏰</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">매일 아침 1분 브리핑 받는 법</h2>
+          <p class="node-sub">@ai.money.brief에서 매일 올라와요</p>
+        </div>
+      </div>
+      <div class="note-box"><b>1. 팔로우</b> · @ai.money.brief 팔로우하면 매일 아침 1분, 돈이 되는 AI·빅테크 핵심 브리핑이 피드에 떠요.</div>
+      <div class="note-box"><b>2. 저장</b> · 장 열리기 전에 어제 브리핑을 저장해 두고 한 번 더 보세요.</div>
+      <div class="note-box warn">이 페이지는 정보 제공용이에요 · 투자 권유가 아니에요 · 최종 판단은 본인 몫</div>
+    </section>
+
+    <!-- copy summary -->
+    <section class="node reveal-node" id="copy">
+      <div class="node-head">
+        <div class="node-badge">📋</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">복붙용 요약</h2>
+          <p class="node-sub">메모·공유용으로 그대로 복사하세요</p>
+        </div>
+      </div>
+      <div class="copy-box">
+        <div class="copy-head">
+          <span class="copy-tag">글로벌 테크 주가 주간 핵심 (11.9~11.13)</span>
+          <button class="copy-pill-btn" type="button" data-copy="weeklySummary" data-done="요약이 복사되었습니다!">복사</button>
+        </div>
+        <div class="copy-text" id="weeklySummary">이번 주 글로벌 테크 주가 핵심 8가지 (11.9~11.13)
+
+1. 엔비디아 — 젠슨 황 CEO 퇴진, 임시 CEO 콜레트 크레스 · 주간 13% 하락, 시총 약 6,570억 달러 증발
+2. 애플 — 장중 360.80달러 사상 최고가, 시총 5.2조 달러 돌파 · AI 매도 속 ‘안전한 대형주’로 쏠림
+3. 마이크로소프트 — Outlook·Teams·Copilot 12시간 넘는 장애(70여 개국) · 장 전 2.1% 하락, 마감 0.1% 하락
+4. 세레브라스 — 깜짝 흑자(조정 EPS 0.12달러)·연간 매출 전망 상향 · 개장 직후 23% 급등
+5. AI 반도체 동반 급락 — AMD·델·코어위브·네비우스 약 10% 하락, 브로드컴 5% 하락
+6. 시스코 — 실적·전망 모두 예상 상회, 금요일 6% 하락(차익 실현)
+7. 삼성전자 — 데이터센터 냉각 업체 모딘 인수 협의 보도(확정 아님) · 모딘 25% 넘게 급등
+8. 다음 주 체크포인트 — 11/17(화) 장 마감 후 엔비디아 실적 발표
+
+영상: 각 사 공식 YouTube 자료 화면(사건 현장 아님)
+수치: Bloomberg, CNBC, Reuters, MarketWatch, Schwab
+정보 제공용 · 투자 권유 아님 · 최종 판단은 본인 몫</div>
+      </div>
+    </section>
+
+    <!-- sources -->
+    <section class="node reveal-node" id="source">
+      <div class="node-head">
+        <div class="node-badge">🔗</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">출처</h2>
+          <p class="node-sub">영상에 표기한 그대로예요</p>
+        </div>
+      </div>
+      <ul class="src-list">
+        <li>영상: 각 사 공식 YouTube 자료 화면(사건 현장 아님)</li>
+        <li>수치: Bloomberg · CNBC · Reuters · MarketWatch · Schwab</li>
+      </ul>
+    </section>
+
+    <section class="node follow-node reveal-node" id="follow">
+      <div class="follow-emoji" aria-hidden="true">💌</div>
+      <h2 class="follow-title">매일 아침 1분<br>AI·빅테크 브리핑 받아보세요</h2>
+      <p class="follow-desc">@ai.money.brief · 돈이 되는 AI·빅테크 핵심만<br>매일 아침 1분으로 정리해 올려요.</p>
+      <a class="follow-cta" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener">@ai.money.brief 팔로우하기</a>
+    </section>
+
+    <p class="footer">정보 제공용 · 투자 권유가 아님 · 최종 판단은 본인 몫<br>이 페이지는 @ai.money.brief 댓글 신청자에게 보내는 자료예요</p>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">✓ 복사되었습니다!</div>
+
+  <script>
+    var toastTimer = null;
+    function showToast(msg) {
+      var toast = document.getElementById('toast');
+      toast.textContent = msg || '✓ 복사되었습니다!';
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+    }
+
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function copyFrom(targetId, btn, doneMsg) {
+      var el = document.getElementById(targetId);
+      if (!el) return;
+      var text = el.textContent.replace(/\r/g, '').trim();
+      var ok = function () {
+        if (btn) {
+          var old = btn.getAttribute('data-label') || btn.textContent;
+          btn.setAttribute('data-label', old);
+          btn.textContent = '복사됨 ✓';
+          btn.classList.add('copied');
+          setTimeout(function () {
+            btn.textContent = old;
+            btn.classList.remove('copied');
+          }, 1800);
+        }
+        showToast('✓ ' + (doneMsg || '복사되었습니다!'));
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(ok).catch(function () { fallbackCopy(text); ok(); });
+      } else {
+        fallbackCopy(text);
+        ok();
+      }
+    }
+
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        copyFrom(btn.getAttribute('data-copy'), btn, btn.getAttribute('data-done'));
+      });
+    });
+
+    (function () {
+      var nodes = document.querySelectorAll('.reveal-node');
+      if (!('IntersectionObserver' in window)) {
+        nodes.forEach(function (n) { n.classList.add('is-visible'); });
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      nodes.forEach(function (n) { observer.observe(n); });
+    })();
+  </script>
+</body>
+</html>
