@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DICE-ACOUSTIC STUDIO v3.0</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css">
+<style>
+  :root {
+    --bg: #07090e;
+    --panel: rgba(15, 19, 29, 0.88);
+    --panel2: #141926;
+    --line: rgba(140, 165, 210, 0.16);
+    --txt: #eef2fa;
+    --dim: #7f8ca8;
+    --cyan: #38d6ff;
+    --amber: #ffb020;
+    --green: #20e39e;
+    --mag: #ff47c8;
+    --mono: ui-monospace, "SF Mono", Menlo, Monaco, monospace;
+    --sans: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; padding: 0; min-height: 100%;
+    background: radial-gradient(circle at 50% 0%, #111829 0%, var(--bg) 70%);
+    color: var(--txt); font-family: var(--sans);
+    overflow-x: hidden;
+  }
+  .app {
+    max-width: 1120px; margin: 0 auto;
+    padding: 12px 12px calc(20px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    overflow: hidden;
+  }
+  /* Header */
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 14px; gap: 10px; flex-wrap: wrap;
+  }
+  .brand { display: flex; align-items: center; gap: 10px; }
+  .dots { display: flex; gap: 6px; }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+  .title { font-family: var(--mono); font-weight: 800; font-size: 13px; letter-spacing: 0.04em; }
+  .badge {
+    font-family: var(--mono); font-size: 11px; font-weight: 800;
+    padding: 4px 10px; border-radius: 999px; border: 1px solid;
+    display: inline-flex; align-items: center; gap: 6px;
+  }
+  .badge.cyan { color: var(--cyan); border-color: rgba(56,214,255,0.4); background: rgba(56,214,255,0.1); }
+  .badge.amber { color: var(--amber); border-color: rgba(255,176,32,0.45); background: rgba(255,176,32,0.12); }
+  .badge.green { color: var(--green); border-color: rgba(32,227,158,0.45); background: rgba(32,227,158,0.12); }
+  .meta-row {
+    display: flex; align-items: center; gap: 12px;
+    font-family: var(--mono); font-size: 11px; color: var(--dim);
+  }
+  .meta-row b { color: var(--txt); }
+
+  /* Controls */
+  .controls {
+    display: flex; align-items: center; gap: 8px; padding: 10px 14px; flex-wrap: wrap;
+  }
+  button.btn {
+    appearance: none; border: 1px solid var(--line); background: var(--panel2);
+    color: var(--txt); font-family: var(--sans); font-weight: 700; font-size: 12px;
+    padding: 7px 12px; border-radius: 9px; cursor: pointer; transition: 0.15s;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  button.btn:hover { border-color: rgba(56,214,255,0.5); }
+  button.btn.primary {
+    background: linear-gradient(135deg, #1b7fff, #00c2ff);
+    border-color: transparent; color: #04101d; font-weight: 800;
+  }
+  button.btn.active { border-color: var(--amber); color: var(--amber); background: rgba(255,176,32,0.12); }
+  .scrubber-wrap { flex: 1; min-width: 180px; display: flex; align-items: center; gap: 10px; }
+  input[type=range] {
+    width: 100%; accent-color: var(--cyan); cursor: pointer; height: 6px;
+  }
+  .timecode {
+    font-family: var(--mono); font-size: 12px; font-weight: 800; color: var(--green);
+    min-width: 68px; text-align: right;
+  }
+
+  /* Main workspace */
+  .workspace {
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 820px) {
+    .workspace { grid-template-columns: 1fr; }
+  }
+  .panel-head {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 12px; border-bottom: 1px solid var(--line);
+    font-family: var(--mono); font-size: 11px; font-weight: 800;
+    background: rgba(20, 25, 38, 0.9);
+  }
+  .panel-head .left { display: flex; align-items: center; gap: 7px; }
+  .panel-head .bar { width: 3px; height: 12px; border-radius: 2px; background: var(--cyan); }
+  .panel-head .sub { color: var(--dim); font-weight: 700; }
+
+  /* Left CAM + Bayes */
+  .left-col { display: flex; flex-direction: column; gap: 10px; }
+  .cam-box { position: relative; aspect-ratio: 9 / 12; background: #05070b; overflow: hidden; }
+  .cam-box video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .cam-hud {
+    position: absolute; inset: 0; pointer-events: none; padding: 10px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .cam-top { display: flex; justify-content: space-between; align-items: center; }
+  .cam-pill {
+    font-family: var(--mono); font-size: 11px; font-weight: 800;
+    background: rgba(6, 10, 18, 0.78); padding: 4px 8px; border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.12);
+  }
+  .reticle {
+    position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%);
+    width: 66%; height: 66%; border: 1px dashed rgba(56,214,255,0.28); border-radius: 10px;
+  }
+
+  .bayes-box { padding: 10px 12px; display: flex; flex-direction: column; gap: 6px; }
+  .bayes-title {
+    display: flex; justify-content: space-between;
+    font-family: var(--mono); font-size: 11px; font-weight: 800; color: var(--dim);
+    margin-bottom: 2px;
+  }
+  .brow { display: grid; grid-template-columns: 18px 1fr 40px; align-items: center; gap: 8px; }
+  .brow .num { font-family: var(--mono); font-size: 12px; font-weight: 900; }
+  .btrack {
+    height: 10px; background: #090c13; border-radius: 999px; overflow: hidden;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .bfill {
+    height: 100%; border-radius: 999px;
+    background: linear-gradient(90deg, #1b7fff, var(--cyan));
+    transition: width 0.06s linear;
+  }
+  .brow.win .num, .brow.win .pct { color: var(--green); }
+  .brow.win .bfill { background: linear-gradient(90deg, #10b981, var(--green)); }
+  .brow .pct { font-family: var(--mono); font-size: 11px; font-weight: 800; text-align: right; }
+
+  .metrics-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 4px;
+  }
+  .mcell {
+    background: #090c13; border: 1px solid var(--line); border-radius: 9px;
+    padding: 7px 8px; text-align: center;
+  }
+  .mcell .mlab { font-family: var(--mono); font-size: 10px; color: var(--dim); font-weight: 700; }
+  .mcell .mval { font-family: var(--mono); font-size: 16px; font-weight: 900; margin-top: 2px; }
+
+  /* Right 3D Viewport */
+  .vp-wrap { position: relative; min-height: 460px; display: flex; flex-direction: column; }
+  .vp-canvas-box { position: relative; flex: 1; min-height: 420px; background: #06080f; cursor: grab; touch-action: none; }
+  .vp-canvas-box:active { cursor: grabbing; }
+  .vp-canvas-box canvas { width: 100% !important; height: 100% !important; display: block; }
+  .vp-overlay {
+    position: absolute; inset: 0; pointer-events: none; padding: 12px;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .vp-top-hud {
+    display: flex; justify-content: space-between;
+    font-family: var(--mono); font-size: 10px; color: rgba(190,210,240,0.72); font-weight: 700;
+  }
+  .hook-banner {
+    margin: 8px auto 0; text-align: center;
+    background: rgba(8, 12, 22, 0.72);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 14px; padding: 10px 18px;
+    backdrop-filter: blur(10px);
+    transition: opacity 0.3s ease;
+  }
+  .hook-banner h1 { margin: 0; font-size: 20px; font-weight: 900; letter-spacing: -0.02em; }
+  .hook-banner span { color: var(--amber); }
+  .vp-bottom-bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    background: rgba(7, 10, 18, 0.84); border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px; padding: 8px 12px; font-family: var(--mono);
+  }
+  .vp-bottom-bar .cnum { font-size: 13px; font-weight: 900; color: var(--amber); }
+  .vp-bottom-bar .cnrm { font-size: 11px; color: var(--dim); }
+  .result-pill {
+    margin: 0 auto 8px; padding: 8px 20px; border-radius: 12px;
+    background: rgba(6, 40, 30, 0.92); border: 2px solid var(--green);
+    color: var(--green); font-family: var(--mono); font-size: 18px; font-weight: 900;
+    text-align: center; display: none;
+  }
+
+  /* DAW Timeline */
+  .daw-card canvas { width: 100%; height: 220px; display: block; }
+  .daw-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 8px 14px; border-top: 1px solid var(--line);
+    font-family: var(--mono); font-size: 12px;
+  }
+  .hit-counter b { font-size: 20px; color: var(--amber); margin: 0 4px; }
+</style>
+</head>
+<body>
+<div class="app">
+  <!-- Top Bar -->
+  <div class="card topbar">
+    <div class="brand">
+      <div class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></div>
+      <div class="title">DICE-ACOUSTIC STUDIO <span style="color:var(--cyan)">v3.0</span></div>
+      <span id="stateBadge" class="badge cyan">● LIVE ANALYZE</span>
+    </div>
+    <div class="meta-row">
+      <span>48.0kHz · 24-bit</span>
+      <span>60 FPS</span>
+      <span>PEAK <b id="topPeak">00/32</b></span>
+    </div>
+  </div>
+
+  <!-- Interactive Controls -->
+  <div class="card controls">
+    <button id="btnPlay" class="btn primary">▶ 재생</button>
+    <button id="btnSlow" class="btn">0.30x 슬로우 구간</button>
+    <button id="btnReveal" class="btn">오픈 결과</button>
+    <div class="scrubber-wrap">
+      <input id="scrub" type="range" min="0" max="15.2" step="0.01" value="1.1">
+      <div id="timecode" class="timecode">00:01.10</div>
+    </div>
+  </div>
+
+  <!-- Main Workspace -->
+  <div class="workspace">
+    <!-- Left Column -->
+    <div class="left-col">
+      <div class="card">
+        <div class="panel-head">
+          <div class="left"><span class="bar"></span>CAM_01 · RAW FOOTAGE</div>
+          <div id="camRate" class="sub">1.0x</div>
+        </div>
+        <div class="cam-box">
+          <video id="vid" src="./src/dice_real_full.mp4" muted playsinline preload="auto"></video>
+          <div class="reticle"></div>
+          <div class="cam-hud">
+            <div class="cam-top">
+              <span id="srcTime" class="cam-pill">SRC 01.400s</span>
+              <span class="cam-pill" style="color:#ff5a6e">REC ●</span>
+            </div>
+            <div style="font-family:var(--mono);font-size:10px;color:rgba(255,255,255,0.65);text-align:right">
+              REAL AUDIO SYNC
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card bayes-box">
+        <div class="bayes-title">
+          <span>BAYES PROBABILITY · 1~6</span>
+          <span id="lockTag" style="color:var(--green);display:none">LOCK ON</span>
+        </div>
+        <div id="bayesRows"></div>
+        <div class="metrics-grid">
+          <div class="mcell"><div class="mlab">F⊥ EST</div><div id="mF" class="mval" style="color:var(--amber)">--</div></div>
+          <div class="mcell"><div class="mlab">ω EST</div><div id="mW" class="mval" style="color:var(--cyan)">--</div></div>
+          <div class="mcell"><div class="mlab">FREQ</div><div id="mK" class="mval" style="color:var(--mag)">--</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right 3D Viewport -->
+    <div class="card vp-wrap">
+      <div class="panel-head">
+        <div class="left"><span class="bar" style="background:var(--amber)"></span>VIEWPORT_3D · ACOUSTIC PHYSICS</div>
+        <div id="orbitDeg" class="sub">ORBIT 037° · 드래그 회전</div>
+      </div>
+      <div id="vpBox" class="vp-canvas-box">
+        <div class="vp-overlay">
+          <div>
+            <div class="vp-top-hud">
+              <span>PERSP · PBR CERAMIC/ACRYLIC</span>
+              <span>32-PEAK WAVEFRONT SIM</span>
+            </div>
+            <div id="hookBanner" class="hook-banner">
+              <h1>소리만으로 컵 속 숫자를 <span>맞출 수 있을까?</span></h1>
+            </div>
+          </div>
+          <div>
+            <div id="resultPill" class="result-pill">MATCHED: 4 · 100%</div>
+            <div class="vp-bottom-bar">
+              <span id="contactNum" class="cnum">STANDBY</span>
+              <span id="contactNorm" class="cnrm">n̂ (0.0, 1.0, 0.0)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom DAW -->
+  <div class="card daw-card">
+    <div class="panel-head">
+      <div class="left"><span class="bar" style="background:var(--green)"></span>TIMELINE · SPECTROGRAM / PCM / SIM_CONTACT</div>
+      <div id="dawWin" class="sub">2.40s WINDOW</div>
+    </div>
+    <canvas id="dawCv" width="1080" height="220"></canvas>
+    <div class="daw-foot">
+      <div class="hit-counter">HIT <b id="hitCnt">#00</b> / 32 PCM PEAK DETECT</div>
+      <div id="syncTag" style="color:var(--green);font-weight:800">SYNC Δ 0 FRAME</div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import * as THREE from './lib/three.module.js';
+
+const DATA = await (await fetch('./data.json')).json();
+const DOM = await (await fetch('./domfreq.json')).json();
+const ENV = DATA.env, ENVDT = DATA.dt;
+
+const specImg = new Image();
+specImg.src = './src/spec.png';
+const SPEC_T0 = 0, SPEC_DT = 0.005;
+
+// Timeline
+const SEGS = [
+  { o0: 0,    o1: 1.8,  s0: 0.3, rate: 1.0,     name: 'hook' },
+  { o0: 1.8,  o1: 4.6,  s0: 3.8, rate: 1.0,     name: 'shake' },
+  { o0: 4.6,  o1: 10.6, s0: 4.1, rate: 0.3,     name: 'slow' },
+  { o0: 10.6, o1: 12.2, s0: 6.6, rate: 1.3/1.6, name: 'lock' },
+  { o0: 12.2, o1: 15.2, s0: 7.9, rate: 2.6/3.0, name: 'reveal' },
+];
+for (const g of SEGS) g.s1 = g.s0 + (g.o1 - g.o0) * g.rate;
+const TOTAL = 15.2;
+function segAt(t) { for (const g of SEGS) if (t >= g.o0 && t < g.o1) return g; return SEGS[SEGS.length - 1]; }
+function srcAt(t) { const g = segAt(Math.min(t, TOTAL - 1e-4)); return g.s0 + (Math.min(t, g.o1) - g.o0) * g.rate; }
+const sm = x => { x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); };
+const ease = sm;
+
+// Hits
+const HITS = DATA.hits.filter(h => h.t >= 3.8 && h.t <= 6.8).map((h, i) => ({ ...h, n: i + 1 }));
+const NH = HITS.length;
+const emax = Math.max(...HITS.map(h => h.e));
+for (const h of HITS) {
+  h.en = Math.min(1, 0.35 + 0.65 * h.e / emax);
+  h.outs = [];
+  for (const g of SEGS) if (h.t >= g.s0 && h.t < g.s1) h.outs.push(g.o0 + (h.t - g.s0) / g.rate);
+  h.cts = h.outs.map(o => Math.round(o * 60) / 60);
+  const dm = DOM.find(d => d && Math.abs(d.t - h.t) < 1e-6);
+  h.fk = dm ? dm.peak : null;
+  h.F = 3.0 + 21.0 * h.en;
+}
+function sinceHit(h, t) {
+  let best = Infinity;
+  for (const ct of h.cts) { const d = t - ct; if (d >= -1e-9 && d < best) best = Math.max(0, d); }
+  return best;
+}
+function lastHit(t) {
+  let b = null, bd = Infinity;
+  for (const h of HITS) { const d = sinceHit(h, t); if (d < bd) { bd = d; b = h; } }
+  return { h: b, d: bd };
+}
+
+// Sim Keyframes
+function rng(seed) {
+  return function () {
+    seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+const R = rng(20261221);
+const CR = 0.68, CH = 1.05, DH = 0.215;
+const RMAX = CR - DH * 1.32, YMAX = CH - DH;
+const FLOOR = -YMAX;
+const keys = []; let prevType = -1, qPrev = new THREE.Quaternion();
+HITS.forEach(h => {
+  let type; do { const r = R(); type = r < 0.55 ? 0 : (r < 0.8 ? 1 : 2); } while (type === prevType && R() < 0.7);
+  prevType = type; let p = new THREE.Vector3(), nrm = new THREE.Vector3();
+  const th = R() * Math.PI * 2;
+  if (type === 0) { p.set(Math.cos(th) * RMAX, (R() * 2 - 1) * YMAX * 0.85, Math.sin(th) * RMAX); nrm.set(-Math.cos(th), 0, -Math.sin(th)); }
+  else if (type === 1) { const rr = Math.sqrt(R()) * RMAX * 0.78; p.set(Math.cos(th) * rr, -YMAX, Math.sin(th) * rr); nrm.set(0, 1, 0); }
+  else { const rr = Math.sqrt(R()) * RMAX * 0.78; p.set(Math.cos(th) * rr, YMAX, Math.sin(th) * rr); nrm.set(0, -1, 0); }
+  const axis = new THREE.Vector3(R() - .5, R() - .5, R() - .5).normalize();
+  const ang = 0.7 + 2.6 * h.en;
+  const qd = new THREE.Quaternion().setFromAxisAngle(axis, ang);
+  const q = qPrev.clone().multiply(qd);
+  keys.push({ t: h.t, p, nrm, type, h, axis, ang, q0: qPrev.clone(), q });
+  qPrev = q;
+});
+const P_REST = new THREE.Vector3(0.03, FLOOR, 0.08);
+const Q_FINAL = new THREE.Quaternion().setFromEuler(new THREE.Euler(-0.28, 0.32, 0.0));
+function simAt(s) {
+  const out = { p: new THREE.Vector3(), q: new THREE.Quaternion() };
+  if (s < keys[0].t) {
+    const k = keys[0], rise = ease((s - (k.t - 0.22)) / 0.22);
+    out.p.copy(P_REST).lerp(k.p, rise);
+    out.q.copy(Q_FINAL).slerp(k.q0.clone().multiply(new THREE.Quaternion().setFromAxisAngle(k.axis, k.ang * rise)), rise);
+    return out;
+  }
+  const last = keys[keys.length - 1];
+  if (s >= last.t) {
+    const u = ease((s - last.t) / 0.55);
+    out.p.copy(last.p).lerp(P_REST, u); out.p.y += Math.sin(u * Math.PI) * 0.22 * (1 - u);
+    out.q.copy(last.q).slerp(Q_FINAL, u); return out;
+  }
+  let k = 0; while (k < keys.length - 1 && s >= keys[k + 1].t) k++;
+  const a = keys[k], b = keys[k + 1], T = b.t - a.t, u = (s - a.t) / T;
+  out.p.copy(a.p).lerp(b.p, u);
+  out.p.y += Math.min(0.55, 0.04 + T * 1.9) * 4 * u * (1 - u);
+  const rr = Math.hypot(out.p.x, out.p.z); if (rr > RMAX) { out.p.x *= RMAX / rr; out.p.z *= RMAX / rr; }
+  out.p.y = Math.max(-YMAX, Math.min(YMAX, out.p.y));
+  const qa = b.q0.clone().multiply(new THREE.Quaternion().setFromAxisAngle(b.axis, b.ang * u));
+  out.q.copy(qa);
+  return out;
+}
+
+// ---------- Upgraded Three.js 3D Scene ----------
+const vpBox = document.getElementById('vpBox');
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: false });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.15;
+vpBox.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#060911');
+scene.fog = new THREE.FogExp2('#060911', 0.075);
+
+const cam = new THREE.PerspectiveCamera(30, 1, 0.1, 40);
+function resizeVP() {
+  const w = vpBox.clientWidth, h = vpBox.clientHeight;
+  renderer.setSize(w, h, false);
+  cam.aspect = w / h;
+  cam.updateProjectionMatrix();
+}
+resizeVP();
+window.addEventListener('resize', resizeVP);
+
+// Studio Lighting (no harsh yellow bar!)
+scene.add(new THREE.AmbientLight('#8fb4ff', 0.45));
+const keyLight = new THREE.DirectionalLight('#ffffff', 2.2);
+keyLight.position.set(3.2, 5.2, 3.8);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.set(1024, 1024);
+scene.add(keyLight);
+
+const rimCyan = new THREE.SpotLight('#38d6ff', 3.5, 14, Math.PI / 4, 0.6);
+rimCyan.position.set(-3.4, 3.2, -2.6);
+scene.add(rimCyan);
+
+const rimAmber = new THREE.PointLight('#ffb020', 1.4, 9);
+rimAmber.position.set(2.8, 0.8, -2.5);
+scene.add(rimAmber);
+
+// Acoustic Floor
+const floorGeo = new THREE.CircleGeometry(4.5, 64);
+const floorMat = new THREE.MeshStandardMaterial({ color: '#0a0f1c', roughness: 0.72, metalness: 0.25 });
+const floorMesh = new THREE.Mesh(floorGeo, floorMat);
+floorMesh.rotation.x = -Math.PI / 2;
+floorMesh.position.y = -CH;
+floorMesh.receiveShadow = true;
+scene.add(floorMesh);
+
+// Concentric Acoustic Rings
+for (const r of [0.85, 1.35, 1.95, 2.7]) {
+  const rg = new THREE.RingGeometry(r - 0.008, r + 0.008, 64);
+  const rm = new THREE.MeshBasicMaterial({ color: '#2b5b8c', transparent: true, opacity: 0.35, side: THREE.DoubleSide });
+  const m = new THREE.Mesh(rg, rm);
+  m.rotation.x = -Math.PI / 2;
+  m.position.y = -CH + 0.003;
+  scene.add(m);
+}
+
+// Upgraded Tapered Smoked-Acrylic / Ceramic Acoustic Cup (LatheGeometry)
+const cupGroup = new THREE.Group();
+scene.add(cupGroup);
+const pts = [
+  new THREE.Vector2(0.01, -CH),
+  new THREE.Vector2(0.62, -CH),
+  new THREE.Vector2(0.65, -CH + 0.06),
+  new THREE.Vector2(0.75, CH - 0.06),
+  new THREE.Vector2(0.78, CH),
+  new THREE.Vector2(0.73, CH + 0.02),
+  new THREE.Vector2(0.69, CH - 0.04),
+];
+const cupGeo = new THREE.LatheGeometry(pts, 64);
+const cupMat = new THREE.MeshPhysicalMaterial({
+  color: '#1f3554',
+  roughness: 0.14,
+  metalness: 0.05,
+  transmission: 0.72,
+  transparent: true,
+  opacity: 0.44,
+  ior: 1.48,
+  clearcoat: 1.0,
+  clearcoatRoughness: 0.08,
+  side: THREE.DoubleSide,
+  depthWrite: false,
+});
+const cupMesh = new THREE.Mesh(cupGeo, cupMat);
+cupGroup.add(cupMesh);
+
+// Crisp Rim Rings (Top & Base)
+const topRim = new THREE.Mesh(
+  new THREE.TorusGeometry(0.755, 0.02, 16, 64),
+  new THREE.MeshStandardMaterial({ color: '#7dd3fc', emissive: '#1e6091', emissiveIntensity: 0.4, roughness: 0.2, metalness: 0.7 })
+);
+topRim.rotation.x = Math.PI / 2;
+topRim.position.y = CH;
+cupGroup.add(topRim);
+
+const botRim = new THREE.Mesh(
+  new THREE.TorusGeometry(0.635, 0.014, 16, 64),
+  new THREE.MeshStandardMaterial({ color: '#38d6ff', emissive: '#155e75', emissiveIntensity: 0.35, roughness: 0.3 })
+);
+botRim.rotation.x = Math.PI / 2;
+botRim.position.y = -CH + 0.01;
+cupGroup.add(botRim);
+
+// Crisp Studio Dice with Recessed 3D Pips
+const diceGroup = new THREE.Group();
+scene.add(diceGroup);
+const dieGeo = new THREE.BoxGeometry(DH * 2, DH * 2, DH * 2);
+const dieMat = new THREE.MeshStandardMaterial({ color: '#f8fafc', roughness: 0.22, metalness: 0.08 });
+const dieMesh = new THREE.Mesh(dieGeo, dieMat);
+dieMesh.castShadow = true;
+diceGroup.add(dieMesh);
+
+// Recessed pips for faces 1..6 (+Y=4, -Y=3, +Z=1, -Z=6, +X=2, -X=5)
+const pipMat = new THREE.MeshStandardMaterial({ color: '#0f172a', roughness: 0.4 });
+const pipGeo = new THREE.CylinderGeometry(0.036, 0.036, 0.014, 16);
+const facePips = [
+  { n: [0, 1, 0], u: [1, 0, 0], v: [0, 0, 1], pts: [[-.1,.1],[.1,.1],[-.1,-.1],[.1,-.1]] }, // 4 on top
+  { n: [0,-1, 0], u: [1, 0, 0], v: [0, 0, 1], pts: [[-.1,.1],[0,0],[.1,-.1]] }, // 3
+  { n: [0, 0, 1], u: [1, 0, 0], v: [0, 1, 0], pts: [[0,0]] }, // 1
+  { n: [0, 0,-1], u: [1, 0, 0], v: [0, 1, 0], pts: [[-.1,.1],[.1,.1],[-.1,0],[.1,0],[-.1,-.1],[.1,-.1]] }, // 6
+  { n: [1, 0, 0], u: [0, 0, 1], v: [0, 1, 0], pts: [[-.1,.1],[.1,-.1]] }, // 2
+  { n: [-1,0, 0], u: [0, 0, 1], v: [0, 1, 0], pts: [[-.1,.1],[.1,.1],[0,0],[-.1,-.1],[.1,-.1]] }, // 5
+];
+for (const fp of facePips) {
+  const n = new THREE.Vector3(...fp.n), u = new THREE.Vector3(...fp.u), v = new THREE.Vector3(...fp.v);
+  for (const [pu, pv] of fp.pts) {
+    const pm = new THREE.Mesh(pipGeo, pipMat);
+    pm.position.copy(n).multiplyScalar(DH + 0.002).addScaledVector(u, pu).addScaledVector(v, pv);
+    pm.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), n);
+    diceGroup.add(pm);
+  }
+}
+
+// 3D Impact Trajectory Trail
+const trailPts = keys.map(k => k.p.clone());
+const trailGeo = new THREE.BufferGeometry().setFromPoints(trailPts);
+const trailMat = new THREE.LineBasicMaterial({ color: '#38d6ff', transparent: true, opacity: 0.42 });
+const trailLine = new THREE.Line(trailGeo, trailMat);
+scene.add(trailLine);
+
+// Shockwave Rings + Force Vectors per Hit
+const fx = keys.map(k => {
+  const g = new THREE.Group();
+  const ring = new THREE.Mesh(
+    new THREE.RingGeometry(0.06, 0.11, 32),
+    new THREE.MeshBasicMaterial({ color: '#ffb020', transparent: true, opacity: 0, side: THREE.DoubleSide })
+  );
+  ring.position.copy(k.p);
+  ring.quaternion.setFromUnitVectors(new THREE.Vector3(0, 0, 1), k.nrm);
+  g.add(ring);
+
+  const arrow = new THREE.ArrowHelper(k.nrm, k.p, 0.45 * k.h.en + 0.15, 0xffb020, 0.12, 0.06);
+  arrow.visible = false;
+  g.add(arrow);
+  scene.add(g);
+  return { ring, arrow, k };
+});
+
+// Interactive Orbit
+let userAz = 0.65, userEl = 0.42, drag = false, px = 0, py = 0;
+vpBox.addEventListener('pointerdown', e => { drag = true; px = e.clientX; py = e.clientY; });
+window.addEventListener('pointerup', () => drag = false);
+window.addEventListener('pointermove', e => {
+  if (!drag) return;
+  userAz -= (e.clientX - px) * 0.007;
+  userEl = Math.max(0.08, Math.min(1.15, userEl + (e.clientY - py) * 0.005));
+  px = e.clientX; py = e.clientY;
+});
+
+// UI Refs
+const vid = document.getElementById('vid');
+const scrub = document.getElementById('scrub');
+const btnPlay = document.getElementById('btnPlay');
+const btnSlow = document.getElementById('btnSlow');
+const btnReveal = document.getElementById('btnReveal');
+const bayesRows = document.getElementById('bayesRows');
+for (let i = 1; i <= 6; i++) {
+  bayesRows.innerHTML += `<div class="brow" id="br${i}"><span class="num">${i}</span><div class="btrack"><div class="bfill" id="bf${i}" style="width:16%"></div></div><span class="pct" id="bp${i}">17%</span></div>`;
+}
+
+const FINAL = [12, 14, 11, 31, 15, 17];
+function gaugeVals(t) {
+  const lh = lastHit(t), base = [];
+  for (let i = 0; i < 6; i++) {
+    let v = 16.7 + 8 * Math.sin(t * (2.1 + i * 0.7) + i * 1.9) + 4 * Math.sin(t * (5.3 + i) + i);
+    if (lh.h && (lh.h.n * 5 + i * 3) % 6 === i) v += 14 * Math.exp(-lh.d * 9) * lh.h.en;
+    if (t < 1.8) v = 16.7 + 3 * Math.sin(t * 2 + i);
+    base.push(Math.max(4, v));
+  }
+  const s = base.reduce((a, b) => a + b, 0);
+  const k = sm((t - 9.4) / 1.3);
+  return base.map((x, i) => (x / s * 100) * (1 - k) + FINAL[i] * k);
+}
+
+// DAW Canvas
+const dawCv = document.getElementById('dawCv');
+const dctx = dawCv.getContext('2d');
+function envRange(a, b) {
+  let mn = 0, mx = 0;
+  const i0 = Math.max(0, Math.floor(a / ENVDT)), i1 = Math.min(ENV.length - 1, Math.ceil(b / ENVDT));
+  for (let i = i0; i <= i1; i++) { if (ENV[i][0] < mn) mn = ENV[i][0]; if (ENV[i][1] > mx) mx = ENV[i][1]; }
+  return [mn, mx];
+}
+function drawDAW(t) {
+  const W = dawCv.width, H = dawCv.height;
+  dctx.clearRect(0, 0, W, H);
+  dctx.fillStyle = '#080b12'; dctx.fillRect(0, 0, W, H);
+  const s = srcAt(t);
+  const z = sm((t - 4.45) / 0.35) * (1 - sm((t - 10.45) / 0.35));
+  const Wd = 2.4 / (1 + 2 * z), s0 = s - Wd / 2;
+  const TX0 = 78, TWD = W - TX0 - 12;
+  const tx = ts => TX0 + ((ts - s0) / Wd) * TWD;
+  document.getElementById('dawWin').textContent = (Wd < 1.2 ? 'ZOOM x3 · ' : '') + Wd.toFixed(2) + 's WINDOW';
+
+  // Spectrogram
+  const SPY = 8, SPH = 84;
+  dctx.fillStyle = '#05070c'; dctx.fillRect(TX0, SPY, TWD, SPH);
+  if (specImg.complete && specImg.width > 0) {
+    const sa = (s0 - SPEC_T0) / SPEC_DT, sb = (s0 + Wd - SPEC_T0) / SPEC_DT;
+    const cx0 = Math.max(0, sa), cx1 = Math.min(specImg.width, sb);
+    if (cx1 > cx0) {
+      const dxa = TX0 + ((cx0 - sa) / (sb - sa)) * TWD, dxb = TX0 + ((cx1 - sa) / (sb - sa)) * TWD;
+      dctx.globalAlpha = 0.45;
+      dctx.drawImage(specImg, cx0, 0, cx1 - cx0, specImg.height, dxa, SPY, dxb - dxa, SPH);
+      const pc = Math.min(cx1, (s - SPEC_T0) / SPEC_DT);
+      if (pc > cx0) {
+        const dpx = TX0 + ((pc - sa) / (sb - sa)) * TWD;
+        dctx.globalAlpha = 1;
+        dctx.drawImage(specImg, cx0, 0, pc - cx0, specImg.height, dxa, SPY, dpx - dxa, SPH);
+      }
+      dctx.globalAlpha = 1;
+    }
+  }
+  // PCM
+  const WVY = 100, WVH = 68, mid = WVY + WVH / 2, amp = WVH * 0.45;
+  dctx.fillStyle = '#0c101a'; dctx.fillRect(TX0, WVY, TWD, WVH);
+  const slow = segAt(t).name === 'slow', col = slow ? '#ffb020' : '#38d6ff';
+  for (let x = 0; x < TWD; x += 2) {
+    const a = s0 + (x / TWD) * Wd, b = s0 + ((x + 2) / TWD) * Wd;
+    if (b < 0 || a > DATA.dur) continue;
+    const [mn, mx] = envRange(a, b);
+    dctx.fillStyle = (a + b) / 2 <= s ? col : 'rgba(56,214,255,0.28)';
+    const mxg = Math.min(1, mx * 4.5), mng = Math.max(-1, mn * 4.5);
+    dctx.fillRect(TX0 + x, mid - mxg * amp, 2, Math.max(2, (mxg - mng) * amp));
+  }
+  // SIM_CONTACT
+  const SMY = 176, SMH = 36;
+  dctx.fillStyle = '#0c101a'; dctx.fillRect(TX0, SMY, TWD, SMH);
+  for (const h of HITS) {
+    const x = tx(h.t); if (x < TX0 || x > TX0 + TWD) continue;
+    const d = sinceHit(h, t), lit = d < 0.25 && Math.abs(h.t - s) < Wd;
+    dctx.fillStyle = lit ? '#20e39e' : 'rgba(32,227,158,0.45)';
+    const hg = (0.3 + 0.65 * h.en) * (SMH - 6);
+    dctx.fillRect(x - (lit ? 3 : 1.5), SMY + SMH - 3 - hg, lit ? 6 : 3, hg);
+  }
+  // Labels & Playhead
+  dctx.font = '800 12px monospace';
+  dctx.fillStyle = '#ff47c8'; dctx.fillText('SPEC', 14, SPY + 22);
+  dctx.fillStyle = col; dctx.fillText('PCM', 14, WVY + 22);
+  dctx.fillStyle = '#20e39e'; dctx.fillText('SIM', 14, SMY + 22);
+
+  const px0 = tx(s);
+  dctx.strokeStyle = '#ffffff'; dctx.lineWidth = 2;
+  dctx.beginPath(); dctx.moveTo(px0, SPY); dctx.lineTo(px0, SMY + SMH); dctx.stroke();
+}
+
+// Playback Loop
+let curT = 1.1, playing = true, lastTs = performance.now();
+btnPlay.onclick = () => { playing = !playing; btnPlay.textContent = playing ? '⏸ 일시정지' : '▶ 재생'; };
+btnSlow.onclick = () => { curT = 4.6; playing = true; btnPlay.textContent = '⏸ 일시정지'; };
+btnReveal.onclick = () => { curT = 12.2; playing = true; btnPlay.textContent = '⏸ 일시정지'; };
+scrub.oninput = () => { curT = parseFloat(scrub.value); playing = false; btnPlay.textContent = '▶ 재생'; };
+
+function tick(now) {
+  const dt = Math.min(0.05, (now - lastTs) / 1000);
+  lastTs = now;
+  if (playing) {
+    curT += dt;
+    if (curT >= TOTAL) curT = 0;
+    scrub.value = curT.toFixed(2);
+  }
+
+  const seg = segAt(curT), s = srcAt(curT);
+  if (Math.abs((vid.currentTime || 0) - s) > 0.08 && vid.readyState >= 2) {
+    vid.currentTime = s;
+  }
+
+  // Update 3D Dice & Cup
+  const sim = simAt(s);
+  diceGroup.position.copy(sim.p);
+  diceGroup.quaternion.copy(sim.q);
+  const openU = sm((curT - 12.2) / 1.4);
+  cupGroup.position.y = openU * 1.9;
+  cupGroup.rotation.z = openU * -0.18;
+
+  // Shockwaves
+  for (const f of fx) {
+    const d = sinceHit(f.k.h, curT);
+    if (d >= 0 && d < 0.35 && curT >= 1.8 && curT < 10.6) {
+      const u = d / 0.35;
+      f.ring.scale.setScalar(1 + u * 2.8);
+      f.ring.material.opacity = 1 - u;
+      f.arrow.visible = u < 0.65;
+    } else {
+      f.ring.material.opacity = 0;
+      f.arrow.visible = false;
+    }
+  }
+
+  // Camera Orbit
+  const autoAz = seg.name === 'slow' ? (curT - 4.6) * 0.28 : 0;
+  const az = userAz + autoAz;
+  const rad = seg.name === 'slow' ? 5.1 : 5.7;
+  cam.position.set(Math.sin(az) * Math.cos(userEl) * rad, Math.sin(userEl) * rad, Math.cos(az) * Math.cos(userEl) * rad);
+  cam.lookAt(0, -0.08, 0);
+  renderer.render(scene, cam);
+
+  // HUD
+  document.getElementById('timecode').textContent = `00:${curT.toFixed(2).padStart(5, '0')}`;
+  document.getElementById('srcTime').textContent = `SRC ${s.toFixed(3)}s`;
+  document.getElementById('camRate').textContent = seg.rate < 0.5 ? '0.30x SLOW' : '1.0x';
+  document.getElementById('orbitDeg').textContent = `ORBIT ${((((az * 180 / Math.PI) % 360) + 360) % 360).toFixed(0).padStart(3, '0')}° · 드래그 회전`;
+
+  const badge = document.getElementById('stateBadge');
+  if (curT >= 10.9) { badge.className = 'badge green'; badge.textContent = '● LOCKED: 4'; }
+  else if (seg.name === 'slow') { badge.className = 'badge amber'; badge.textContent = '● 0.30x SLOW-MO'; }
+  else { badge.className = 'badge cyan'; badge.textContent = '● LIVE ANALYZE'; }
+
+  document.getElementById('hookBanner').style.opacity = curT < 2.2 ? '1' : '0';
+  document.getElementById('resultPill').style.display = curT >= 12.2 ? 'block' : 'none';
+  document.getElementById('lockTag').style.display = curT >= 10.9 ? 'inline' : 'none';
+
+  const v = gaugeVals(curT);
+  for (let i = 0; i < 6; i++) {
+    const row = document.getElementById(`br${i + 1}`);
+    document.getElementById(`bf${i + 1}`).style.width = `${Math.min(100, v[i] * 2.5)}%`;
+    document.getElementById(`bp${i + 1}`).textContent = `${v[i].toFixed(0)}%`;
+    row.className = (i === 3 && curT >= 10.9) ? 'brow win' : 'brow';
+  }
+
+  const lh = lastHit(curT);
+  const cnt = curT >= 10.6 ? NH : ((lh.h && curT >= 1.8) ? lh.h.n : 0);
+  document.getElementById('hitCnt').textContent = `#${String(cnt).padStart(2, '0')}`;
+  document.getElementById('topPeak').textContent = `${String(cnt).padStart(2, '0')}/32`;
+
+  if (lh.h && curT >= 1.8 && curT < 10.6) {
+    document.getElementById('mF').textContent = lh.h.F.toFixed(1) + 'N';
+    document.getElementById('mK').textContent = lh.h.fk ? lh.h.fk.toFixed(2) + 'k' : '--';
+    document.getElementById('mW').textContent = (12 + 18 * lh.h.en).toFixed(1);
+    document.getElementById('contactNum').textContent = `CONTACT #${String(lh.h.n).padStart(2, '0')}`;
+    document.getElementById('contactNorm').textContent = `n̂ (${keys[lh.h.n - 1].nrm.toArray().map(x => x.toFixed(1)).join(', ')})`;
+  } else {
+    document.getElementById('mF').textContent = '--';
+    document.getElementById('mK').textContent = '--';
+    document.getElementById('mW').textContent = '--';
+    document.getElementById('contactNum').textContent = curT >= 10.6 ? 'ALL 32 PEAKS LOCKED' : 'STANDBY';
+  }
+
+  drawDAW(curT);
+  requestAnimationFrame(tick);
+}
+btnPlay.textContent = '⏸ 일시정지';
+requestAnimationFrame(tick);
+</script>
+</body>
+</html>
