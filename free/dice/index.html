@@ -1,0 +1,1419 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>소리만 듣고 컵 속 숫자 맞히는 AI · 주사위 오디오 시뮬레이터 &amp; 프롬프트 3종 | @ai.money.brief</title>
+  <meta name="description" content="주사위가 컵에 부딪히는 소리만으로 윗면을 추론하는 3트랙 원리(REAL AUDIO · DETECTED HITS · 3D SIM)를 정리했습니다. 3D 주사위 오디오 시뮬레이터 무료 체험 링크와 복붙용 오디오·영상 추론 프롬프트 3종까지 그대로 가져가세요.">
+  <meta property="og:title" content="소리만 듣고 컵 속 숫자 맞히는 AI — 3D 주사위 오디오 시뮬레이터 &amp; 프롬프트 3종">
+  <meta property="og:description" content="3트랙 대시보드 원리 3단계 · 3D 주사위 오디오 시뮬레이터 무료 체험 · 복붙용 추론 프롬프트 3종">
+  <meta name="theme-color" content="#fbf8f2">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #fbf8f2;
+      --ink: #1d2438;
+      --ink-sub: #525d76;
+      --ink-muted: #8490a8;
+      --node-bg: rgba(255, 255, 255, 0.80);
+      --node-border: rgba(255, 255, 255, 0.85);
+      --node-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 1px 2px rgba(29, 36, 56, 0.05), 0 18px 40px -18px rgba(29, 36, 56, 0.20);
+      --inner-bg: rgba(255, 255, 255, 0.88);
+      --inner-shadow: 0 2px 10px -2px rgba(29, 36, 56, 0.06), 0 0 0 1px rgba(29, 36, 56, 0.05);
+
+      --dots: #10a37f;
+      --dots-bg: #eaf8f3;
+      --muse: #0081fb;
+      --muse-bg: #edf5ff;
+      --duet: #d97757;
+      --duet-bg: #fdf2ee;
+      --pickle: #f43f5e;
+      --pickle-bg: #fff1f3;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+    }
+
+    body {
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(55% 38% at 0% 0%, #f8cfe1, transparent 70%),
+        radial-gradient(55% 40% at 100% 15%, #cfe0f8, transparent 70%),
+        radial-gradient(60% 40% at 20% 55%, #fbe6d2, transparent 70%),
+        radial-gradient(55% 40% at 95% 80%, #d9f2e6, transparent 70%),
+        radial-gradient(rgba(29, 36, 56, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+      background-attachment: fixed;
+      padding: 14px 14px 56px;
+    }
+
+    .canvas {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* Floating Top Pill Bar */
+    .top-pill-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px 8px 14px;
+      margin-bottom: 18px;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 999px;
+      box-shadow: 0 10px 28px -12px rgba(29, 36, 56, 0.18), 0 1px 2px rgba(29, 36, 56, 0.05);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(220, 39, 67, 0.25);
+    }
+
+    .brand-meta { min-width: 0; }
+
+    .brand-handle {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-desc {
+      font-size: 11px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .follow-pill-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 55%, #fcb045 100%);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 6px 16px -4px rgba(253, 29, 29, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .follow-pill-btn:active { transform: scale(0.95); }
+
+    /* Node Card (PromptWhat Style) */
+    .node {
+      background: var(--node-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--node-border);
+      border-radius: 26px;
+      box-shadow: var(--node-shadow);
+      padding: 20px 18px;
+      position: relative;
+    }
+
+    /* Dashed Node Connector */
+    .connector {
+      height: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .conn-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2.5px solid #ec4899;
+      z-index: 2;
+      box-shadow: 0 2px 5px rgba(236, 72, 153, 0.25);
+      animation: connPulse 2.4s ease-in-out infinite;
+    }
+
+    .conn-dot.blue { border-color: #3b82f6; box-shadow: 0 2px 5px rgba(59, 130, 246, 0.25); }
+    .conn-dot.amber { border-color: #f59e0b; box-shadow: 0 2px 5px rgba(245, 158, 11, 0.25); }
+    .conn-dot.emerald { border-color: #10b981; box-shadow: 0 2px 5px rgba(16, 185, 129, 0.25); }
+    .conn-dot.violet { border-color: #8b5cf6; box-shadow: 0 2px 5px rgba(139, 92, 246, 0.25); }
+
+    .conn-line {
+      width: 0;
+      height: 14px;
+      border-left: 2px dashed rgba(132, 144, 168, 0.45);
+    }
+
+    /* Node Header */
+    .node-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .node-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px -4px rgba(29, 36, 56, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .badge-pink { background: linear-gradient(135deg, #f472b6, #db2777); }
+    .badge-blue { background: linear-gradient(135deg, #60a5fa, #2563eb); }
+    .badge-amber { background: linear-gradient(135deg, #fbbf24, #d97706); }
+    .badge-emerald { background: linear-gradient(135deg, #34d399, #059669); }
+    .badge-violet { background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+
+    .node-title-wrap { flex: 1; min-width: 0; }
+
+    .node-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      line-height: 1.25;
+      word-break: keep-all;
+    }
+
+    .node-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      word-break: keep-all;
+    }
+
+    /* Hero */
+    .hero-node { overflow: hidden; padding-top: 22px; }
+
+    .hero-badge-row { margin-bottom: 14px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px 6px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(16, 163, 127, 0.10), rgba(59, 130, 246, 0.10));
+      border: 1px solid rgba(16, 163, 127, 0.24);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #0d6b5c;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #34d399, #10a37f);
+      box-shadow: 0 0 0 3px rgba(16, 163, 127, 0.16);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      font-size: clamp(22px, 6.1vw, 27px);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.32;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .title-accent {
+      background: linear-gradient(transparent 58%, #ffe3a3 58%, #ffd166 92%);
+      padding: 0 2px;
+      border-radius: 4px;
+    }
+
+    .hero-desc {
+      font-size: 13.5px;
+      color: var(--ink-sub);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .hero-desc strong { color: var(--ink); font-weight: 800; }
+
+    /* One-line input demo */
+    .one-line-card {
+      background: var(--inner-bg);
+      border-radius: 20px;
+      padding: 13px 14px;
+      box-shadow: var(--inner-shadow);
+      margin-bottom: 16px;
+    }
+
+    .one-line-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #b45309;
+      background: #fff7e6;
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 7px;
+    }
+
+    .one-line-text {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .mini-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .mini-chip {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .mini-chip.dots { background: var(--dots-bg); color: #0b7a60; border-color: rgba(16, 163, 127, 0.2); }
+    .mini-chip.duet { background: var(--duet-bg); color: #b4532f; border-color: rgba(217, 119, 87, 0.22); }
+    .mini-chip.muse { background: var(--muse-bg); color: #0360bd; border-color: rgba(0, 129, 251, 0.2); }
+    .mini-chip.pickle { background: var(--pickle-bg); color: #c81e43; border-color: rgba(244, 63, 94, 0.2); }
+
+    .mini-arrow {
+      font-size: 10px;
+      color: var(--ink-muted);
+      font-weight: 800;
+    }
+
+    /* Hero CTA (Deep green primary) */
+    .hero-cta {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 15px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #12a37f 0%, #0d6b5c 55%, #0a4f44 100%);
+      color: #fff;
+      font-size: clamp(13.5px, 4.1vw, 15px);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+      text-align: center;
+      text-decoration: none;
+      word-break: keep-all;
+      box-shadow: 0 14px 26px -10px rgba(13, 107, 92, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.15s ease;
+    }
+
+    .hero-cta:active { transform: scale(0.97); }
+
+    .hero-cta::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: translateX(-120%) skewX(-18deg);
+      animation: shimmerSweep 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .cta-play {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    .hero-cta-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 9px;
+      font-weight: 600;
+    }
+
+    /* Team cards */
+    #roles, #steps, #template, #follow { scroll-margin-top: 78px; }
+
+    .team-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .team-card {
+      position: relative;
+      border-radius: 22px;
+      padding: 13px 14px 13px 17px;
+      box-shadow: var(--inner-shadow);
+    }
+
+    .team-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 16px;
+      bottom: 16px;
+      width: 4px;
+      border-radius: 0 4px 4px 0;
+      background: var(--accent, #94a3b8);
+    }
+
+    .tc-dots { background: linear-gradient(135deg, #ffffff 0%, #effaf5 100%); --accent: var(--dots); }
+    .tc-duet { background: linear-gradient(135deg, #ffffff 0%, #fdf3ee 100%); --accent: var(--duet); }
+    .tc-muse { background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%); --accent: var(--muse); }
+    .tc-pickle { background: linear-gradient(135deg, #ffffff 0%, #fff2f5 100%); --accent: var(--pickle); }
+
+    .tc-head {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .official-icon-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px -2px rgba(29, 36, 56, 0.10);
+      overflow: hidden;
+      padding: 6px;
+      flex-shrink: 0;
+    }
+
+    .official-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .official-icon-wrap.pickle-wrap { padding: 0; }
+
+    .official-icon-wrap.pickle-wrap img {
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .tc-title-wrap { flex: 1; min-width: 0; }
+
+    .tc-title-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tc-name {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .tc-role {
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .tc-dots .tc-role { background: var(--dots-bg); color: #0b7a60; }
+    .tc-duet .tc-role { background: var(--duet-bg); color: #b4532f; }
+    .tc-muse .tc-role { background: var(--muse-bg); color: #0360bd; }
+    .tc-pickle .tc-role { background: var(--pickle-bg); color: #c81e43; }
+
+    .tc-meta {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+
+    .tc-step {
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: rgba(29, 36, 56, 0.14);
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tc-desc {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed rgba(29, 36, 56, 0.12);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    /* Combo strip */
+    .combo-card {
+      margin-top: 12px;
+      background: var(--inner-bg);
+      border-radius: 22px;
+      padding: 13px 12px;
+      box-shadow: var(--inner-shadow);
+    }
+
+    .combo-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-sub);
+      margin-bottom: 9px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .combo-note {
+      margin-top: 9px;
+      font-size: 11.5px;
+      color: var(--ink-sub);
+      text-align: center;
+      word-break: keep-all;
+    }
+
+    /* Curved workflow pill */
+    .workflow-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 10px 8px;
+      border-radius: 20px;
+      background: rgba(29, 36, 56, 0.035);
+    }
+
+    .wf-node {
+      flex: 1;
+      text-align: center;
+      background: #fff;
+      border-radius: 14px;
+      padding: 7px 2px;
+      box-shadow: 0 2px 6px rgba(29, 36, 56, 0.05);
+      min-width: 0;
+    }
+
+    .wf-emo { font-size: 15px; display: block; margin-bottom: 2px; line-height: 1.2; }
+    .wf-txt { font-size: 10px; font-weight: 800; color: var(--ink-sub); line-height: 1.25; display: block; word-break: keep-all; }
+    .wf-arrow { color: var(--ink-muted); font-size: 11px; font-weight: 800; flex-shrink: 0; }
+
+    .wf-node.done-node {
+      background: #ecfdf5;
+      box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.25);
+    }
+
+    .wf-node.done-node .wf-txt { color: #047857; }
+
+    /* Setup guide steps */
+    .setup-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-card {
+      background: var(--inner-bg);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: var(--inner-shadow);
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #34d399, #0d9488);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px -4px rgba(13, 148, 136, 0.45);
+      white-space: nowrap;
+    }
+
+    .step-num.rose {
+      background: linear-gradient(135deg, #fb7185, #e11d48);
+      box-shadow: 0 4px 10px -4px rgba(225, 29, 72, 0.4);
+    }
+
+    .step-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+
+    .step-desc {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    .role-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 16px;
+      background: #fbf8f2;
+      border: 1px solid rgba(29, 36, 56, 0.06);
+      min-width: 0;
+    }
+
+    .role-pill.role-dots { background: var(--dots-bg); border-color: rgba(16, 163, 127, 0.18); }
+    .role-pill.role-muse { background: var(--muse-bg); border-color: rgba(0, 129, 251, 0.18); }
+    .role-pill.role-duet { background: var(--duet-bg); border-color: rgba(217, 119, 87, 0.2); }
+    .role-pill.role-pickle { background: var(--pickle-bg); border-color: rgba(244, 63, 94, 0.2); }
+
+    .m-pill-ico {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 3px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .m-pill-ico img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .m-pill-ico.pickle-mini { padding: 0; overflow: hidden; }
+    .m-pill-ico.pickle-mini img { object-fit: cover; }
+
+    .role-txt {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+      min-width: 0;
+    }
+
+    .role-txt strong {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .role-txt span {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .notify-pill {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(29, 36, 56, 0.035);
+      font-size: 11.5px;
+      color: var(--ink-sub);
+      word-break: keep-all;
+      margin-top: 10px;
+    }
+
+    .notify-pill strong { color: var(--ink); }
+    .notify-ico { flex-shrink: 0; }
+
+    .notify-pill.warn {
+      background: #fff7e6;
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      color: #8a5a0b;
+    }
+
+    .notify-pill.warn strong { color: #7a4a00; }
+
+    .folder-row {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .folder-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: #fbf8f2;
+      border: 1px solid rgba(29, 36, 56, 0.06);
+    }
+
+    .folder-pill.ready {
+      background: #f0fdf4;
+      border-color: rgba(16, 185, 129, 0.2);
+    }
+
+    .folder-ico { font-size: 17px; flex-shrink: 0; }
+
+    .folder-txt {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .folder-txt code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      background: #fff;
+      padding: 2px 8px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(29, 36, 56, 0.06);
+      overflow-wrap: anywhere;
+    }
+
+    .folder-txt span {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-sub);
+    }
+
+    .gate-pill {
+      margin-bottom: 0;
+      align-items: stretch;
+    }
+
+    .gate-pill .wf-node {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Template */
+    .edit-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+
+    .edit-chip {
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: #fff1f3;
+      border: 1px solid rgba(244, 63, 94, 0.2);
+      color: #be123c;
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .edit-hint {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      margin-left: 2px;
+    }
+
+    .prompt-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 12px 11px 14px;
+      border-radius: 18px;
+      background: #1d2438;
+      color: #f8fafc;
+    }
+
+    .prompt-text {
+      font-size: 12px;
+      line-height: 1.45;
+      color: #e2e8f0;
+    }
+
+    .prompt-tag {
+      display: block;
+      font-size: 10px;
+      font-weight: 800;
+      color: #93c5fd;
+      margin-bottom: 2px;
+    }
+
+    .copy-pill-btn {
+      flex-shrink: 0;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 8px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .copy-pill-btn:active { transform: scale(0.95); }
+
+    .copy-pill-btn.copied { background: #10b981; }
+
+    .prompt-pill.template-pill {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 10px;
+      padding: 14px;
+      border-radius: 20px;
+    }
+
+    .template-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .template-head .prompt-tag { margin-bottom: 0; }
+
+    .template-text {
+      white-space: pre-line;
+      font-size: 11.5px;
+      line-height: 1.65;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .template-tip {
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: var(--ink-sub);
+      word-break: keep-all;
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+    }
+
+    /* Follow banner */
+    .follow-node {
+      text-align: center;
+      padding: 26px 18px 22px;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 246, 250, 0.86) 55%, rgba(239, 250, 245, 0.86) 100%);
+    }
+
+    .follow-emoji {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 12px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #fff1f3, #ffe4e6);
+      border: 1px solid rgba(244, 63, 94, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 27px;
+      box-shadow: 0 10px 20px -10px rgba(244, 63, 94, 0.35);
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    .follow-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.32;
+      color: var(--ink);
+      word-break: keep-all;
+      margin-bottom: 8px;
+    }
+
+    .follow-desc {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .dm-keyword-pill {
+      display: inline-block;
+      padding: 9px 15px;
+      border-radius: 16px;
+      background: rgba(29, 36, 56, 0.045);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--ink-sub);
+      margin-bottom: 14px;
+      word-break: keep-all;
+      max-width: 100%;
+    }
+
+    .dm-keyword-pill strong { color: var(--ink); font-weight: 800; }
+
+    .bottom-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 55%, #fcb045 100%);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 10px 22px -6px rgba(253, 29, 29, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .bottom-cta-btn:active { transform: scale(0.97); }
+
+    .secondary-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: 9px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(29, 36, 56, 0.1);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 2px 8px -2px rgba(29, 36, 56, 0.08);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .secondary-link-btn:active { transform: scale(0.97); }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 20px;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #1d2438;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Motion */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-18deg); }
+      100% { transform: translateX(220%) skewX(-18deg); }
+    }
+
+    @keyframes connPulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.35); opacity: 1; }
+    }
+
+    .reveal-node {
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-node.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-node { opacity: 1; transform: none; transition: none; }
+      .hero-cta::after, .conn-dot, .follow-emoji { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* Dice page additions */
+    #principle, #prompts { scroll-margin-top: 78px; }
+    .dice-legend {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+    .dice-legend-item {
+      border-radius: 14px;
+      padding: 8px 6px;
+      text-align: center;
+      background: rgba(29, 36, 56, 0.035);
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--ink-sub);
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+    .dice-legend-item b { display: block; font-size: 11px; color: var(--ink); margin-bottom: 1px; }
+    .dice-legend-item.sign-real { background: #e6f7f4; }
+    .dice-legend-item.sign-hit { background: #f4f1ff; }
+    .dice-legend-item.sign-sim { background: #fff6e3; }
+    .prompt-stack { display: flex; flex-direction: column; gap: 12px; }
+    .prompt-pill.template-pill .prompt-tag { line-height: 1.4; }
+    .prompt-pill.template-pill .copy-pill-btn { padding: 8px 14px; }
+    .hero-cta .cta-play { font-size: 11px; }
+    .prob-pill { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-top: 4px; }
+    .prob-cell {
+      border-radius: 12px;
+      padding: 7px 2px 6px;
+      text-align: center;
+      background: #fbf8f2;
+      border: 1px solid rgba(29, 36, 56, 0.06);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink-sub);
+      line-height: 1.25;
+    }
+    .prob-cell b { display: block; font-size: 10px; color: var(--ink-muted); font-weight: 800; }
+    .prob-cell.win { background: #ecfdf5; border-color: rgba(16, 185, 129, 0.32); color: #047857; box-shadow: 0 6px 14px -8px rgba(16, 185, 129, 0.5); }
+    .prob-cell.win b { color: #059669; }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+
+    <!-- Floating Top Pill Bar -->
+    <div class="top-pill-bar">
+      <div class="brand-left">
+        <div class="brand-avatar">AI</div>
+        <div class="brand-meta">
+          <div class="brand-handle">@ai.money.brief</div>
+          <div class="brand-desc">매일 아침 1분 AI 뉴스 · 무료 자료실</div>
+        </div>
+      </div>
+      <a class="follow-pill-btn" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener">팔로우하기</a>
+    </div>
+
+    <!-- ① Hero -->
+    <section class="node hero-node reveal-node is-visible" id="top">
+      <div class="hero-badge-row">
+        <span class="hero-badge"><span class="badge-dot"></span>@ai.money.brief · 주사위 컵 AI 실험실</span>
+      </div>
+      <h1 class="hero-title">소리만 듣고<br>컵 속 주사위 숫자를<br>맞히는 <span class="title-accent">AI 원리 &amp; 체험</span></h1>
+      <p class="hero-desc">영상에서 본 3트랙 대시보드(REAL AUDIO · DETECTED HITS · 3D SIM)를 <strong>직접 돌려보고</strong>, 같은 방식을 내 녹음·영상에 적용하는 <strong>복붙 프롬프트 3종</strong>까지 가져가세요.</p>
+
+      <div class="one-line-card">
+        <span class="one-line-tag">🎧 한 줄 요약</span>
+        <p class="one-line-text">“주사위가 컵 벽을 칠 때 나는 ‘딸깍’ 소리를 파형으로 바꾸면, AI가 <strong>접촉 박자를 세고 3D 물리 시뮬레이션 128번</strong>을 돌려 윗면을 확률로 추론합니다.”</p>
+        <div class="mini-flow" aria-label="주사위 윗면 추론 4단계">
+          <span class="mini-chip dots">① 컵 흔들림 녹음</span>
+          <span class="mini-arrow">→</span>
+          <span class="mini-chip duet">② 접촉 87박자 분리</span>
+          <span class="mini-arrow">→</span>
+          <span class="mini-chip muse">③ 3D SIM 128회</span>
+          <span class="mini-arrow">→</span>
+          <span class="mini-chip pickle">④ 윗면 확정</span>
+        </div>
+      </div>
+
+      <a class="hero-cta" href="https://kwon59800-png.github.io/my-dashboard/dice-sim/" target="_blank" rel="noopener">
+        <span class="cta-play" aria-hidden="true">▶</span>
+        <span>🎲 3D 주사위 오디오 시뮬레이터 직접 체험하기</span>
+      </a>
+      <p class="hero-cta-note">클릭 한 번이면 브라우저에서 12초 자동 루프로 바로 재생돼요 · 설치 필요 없음</p>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot blue"></div>
+    </div>
+
+    <!-- ② AI 원리 3단계 -->
+    <section class="node reveal-node" id="principle">
+      <div class="node-head">
+        <div class="node-badge badge-blue">🧠</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">소리만으로 주사위를 맞히는 AI 원리 3단계</h2>
+          <p class="node-sub">영상 속 DICE SHAKE TEST 대시보드를 그대로 풀어봤어요</p>
+        </div>
+      </div>
+
+      <div class="dice-legend" aria-label="대시보드 3트랙 범례">
+        <div class="dice-legend-item sign-real"><b>REAL AUDIO</b>실제 녹음 파형</div>
+        <div class="dice-legend-item sign-hit"><b>DETECTED HITS</b>접촉 87박자</div>
+        <div class="dice-legend-item sign-sim"><b>3D SIM</b>물리 시뮬레이션</div>
+      </div>
+
+      <div class="setup-stack" style="margin-top: 14px;">
+        <!-- STEP 1 -->
+        <div class="step-card">
+          <div class="step-top">
+            <span class="step-num">STEP 1</span>
+            <div class="step-title">소리를 파형으로 받아 적기 — REAL AUDIO</div>
+          </div>
+          <p class="step-desc">주사위가 유리컵 벽과 바닥에 부딪히는 소리를 녹음합니다. 영상 속 3.5초 흔들기 구간에는 <strong>87개의 접촉음</strong>이 들어 있었고, 파형만 봐도 ‘딸깍’ 박자가 또렷하게 보입니다.</p>
+          <div class="workflow-pill">
+            <div class="wf-node"><span class="wf-emo">🎙️</span><span class="wf-txt">녹음<br>48 kHz</span></div>
+            <span class="wf-arrow">→</span>
+            <div class="wf-node"><span class="wf-emo">〰️</span><span class="wf-txt">파형<br>시각화</span></div>
+            <span class="wf-arrow">→</span>
+            <div class="wf-node"><span class="wf-emo">👆</span><span class="wf-txt">접촉<br>87 hits</span></div>
+            <span class="wf-arrow">→</span>
+            <div class="wf-node done-node"><span class="wf-emo">✅</span><span class="wf-txt">REAL<br>AUDIO</span></div>
+          </div>
+          <div class="notify-pill warn">
+            <span class="notify-ico">⚠️</span>
+            <span><strong>배경 음악·말소리가 섞이면 접촉 박자가 흐려져요.</strong> 조용한 방에서 컵과 주사위 소리만 담는 게 첫 번째 핵심입니다.</span>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step-card">
+          <div class="step-top">
+            <span class="step-num">STEP 2</span>
+            <div class="step-title">접촉 박자를 세고 시뮬레이션과 맞추기 — DETECTED HITS</div>
+          </div>
+          <p class="step-desc">파형에서 ‘딸깍’ 이벤트의 시각을 뽑아내면 <strong>DETECTED HITS</strong> 트랙이 됩니다. 같은 순간 3D 공간에서 주사위가 컵 벽에 부딪히는 <strong>SIM CONTACTS</strong>와 겹쳐 보며 타이밍이 맞는지 확인합니다.</p>
+          <div class="notify-pill">
+            <span class="notify-ico">🔍</span>
+            <span>영상에서는 <strong>87 hits</strong>가 두 트랙에서 거의 같은 위치에 찍혔어요. 두 파형이 겹치는 구간이 ‘주사위가 실제로 어디서 어떻게 튀었는지’를 알려주는 단서입니다.</span>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step-card">
+          <div class="step-top">
+            <span class="step-num">STEP 3</span>
+            <div class="step-title">3D 물리 시뮬레이션 128회로 윗면 확정 — 3D SIM</div>
+          </div>
+          <p class="step-desc">컵이 멈춘 뒤 2초 정적 동안 같은 조건으로 <strong>128번</strong> 굴려 보고, 각 면이 윗면이 될 확률을 계산합니다. 가장 높게 나온 면을 예측으로 확정한 뒤 컵을 들어 실제 눈과 비교합니다.</p>
+          <div class="prob-pill" aria-label="3D 시뮬레이션 면별 확률">
+            <div class="prob-cell"><b>1</b>13%</div>
+            <div class="prob-cell"><b>2</b>17%</div>
+            <div class="prob-cell"><b>3</b>14%</div>
+            <div class="prob-cell win"><b>4 🎯</b>41%</div>
+            <div class="prob-cell"><b>5</b>18%</div>
+            <div class="prob-cell"><b>6</b>17%</div>
+          </div>
+          <div class="notify-pill">
+            <span class="notify-ico">💡</span>
+            <span><strong>운빨 1/6(16.7%)이 아니라, 소리 단서로 확률을 41%까지 끌어올린 것.</strong> 영상의 결과는 <strong>‘예측 4 = 실제 4’</strong> 100% 일치였습니다.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot blue"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot amber"></div>
+    </div>
+
+    <!-- ③ 복붙용 프롬프트 3종 -->
+    <section class="node reveal-node" id="prompts">
+      <div class="node-head">
+        <div class="node-badge badge-amber">🎙️</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">복붙용 실전 오디오·영상 추론 프롬프트 3종</h2>
+          <p class="node-sub">그대로 복사해서 ChatGPT · Claude · Gemini에 붙여넣으면 됩니다</p>
+        </div>
+      </div>
+
+      <div class="edit-row">
+        <span class="edit-chip">① 오디오 이벤트 분석</span>
+        <span class="edit-chip">② 영상·오디오 교차 추론</span>
+        <span class="edit-chip">③ 3D 물리 시뮬레이션</span>
+        <span class="edit-hint">녹음 파일만 바꿔서 그대로!</span>
+      </div>
+
+      <div class="prompt-stack">
+        <!-- Prompt 1 -->
+        <div class="prompt-pill template-pill">
+          <div class="template-head">
+            <span class="prompt-tag">① 오디오 이벤트 분석 프롬프트 · 녹음 파일 1개</span>
+            <button class="copy-pill-btn" type="button" onclick="copyPrompt(this,'prompt1')">복사</button>
+          </div>
+          <div class="prompt-text template-text" id="prompt1">[오디오 이벤트 분석 프롬프트]
+역할: 너는 오디오 신호 분석가야. 내가 첨부한 녹음(컵에 주사위가 부딪히는 소리)에서 접촉 이벤트를 세고 리듬을 분석해 줘.
+
+■ 반드시 지킬 것
+- 들리거나 파형에서 확인되지 않은 이벤트는 추측하지 말고 '불명'으로 표시
+- 수치는 근거(구간·시각)와 함께 제시
+
+■ 분석 절차
+1) 전체 길이·샘플레이트·배경 소음 수준 확인
+2) 10 ms 단위 에너지(RMS)로 '딸깍/탁' 접촉 이벤트를 분리
+3) 이벤트 표: 시각(초) · 세기(대/중/소) · 비고 / 총 개수
+4) 이벤트 간격의 리듬 패턴(가속·감속·균일) 설명
+5) 마지막 정적 구간의 잔향·배경음 확인
+
+■ 출력
+- 접촉 이벤트 표 + 총 개수
+- 리듬 요약 3줄
+- 불확실한 구간 목록</div>
+        </div>
+
+        <!-- Prompt 2 -->
+        <div class="prompt-pill template-pill">
+          <div class="template-head">
+            <span class="prompt-tag">② 영상·오디오 교차 추론 프롬프트 · 음성 + 프레임 이미지</span>
+            <button class="copy-pill-btn" type="button" onclick="copyPrompt(this,'prompt2')">복사</button>
+          </div>
+          <div class="prompt-text template-text" id="prompt2">[오디오·영상 교차 추론 프롬프트]
+역할: 너는 영상 포렌식 분석가야. 같은 사건을 담은 오디오와 프레임 이미지(타임스탬프 포함)를 함께 받아 소리와 화면을 교차 검증해 줘.
+
+■ 반드시 지킬 것
+- 보이거나 들리지 않은 정보로 단정하지 말 것
+- 시각은 영상 기준 타임스탬프(초)로 통일
+
+■ 분석 절차
+1) 프레임별 타임스탬프로 컵 위치·컵 리프트(REVEAL) 시점 기록
+2) 오디오 접촉 이벤트 시각과 영상 움직임(흔들림→정지→리프트)을 표로 정렬
+3) 시각·청각 타임라인이 ±0.2초 안에서 일치하는지 체크 → 불일치 구간 표시
+4) 최종 윗면 후보와 신뢰도(상·중·하), 근거 2가지 제시
+
+■ 출력
+- 타임라인 표(시각 · 영상 이벤트 · 오디오 이벤트 · 일치 여부)
+- 최종 후보와 신뢰도
+- 추가로 확인할 컷 1~2개</div>
+        </div>
+
+        <!-- Prompt 3 -->
+        <div class="prompt-pill template-pill">
+          <div class="template-head">
+            <span class="prompt-tag">③ 3D 물리 시뮬레이션 예측 프롬프트 · 접촉 표 + 물리 조건</span>
+            <button class="copy-pill-btn" type="button" onclick="copyPrompt(this,'prompt3')">복사</button>
+          </div>
+          <div class="prompt-text template-text" id="prompt3">[3D 물리 시뮬레이션 예측 프롬프트]
+역할: 너는 물리 기반 추론 엔진이야. 관찰 단서로 컵 속 주사위 윗면 후보를 좁히고, 확률로 예측해 줘.
+
+■ 입력
+- 접촉 이벤트 시각표(① 결과), 컵·주사위 재질, 주사위 눈의 초기 배치(알면)
+
+■ 절차
+1) 초기 조건을 조금씩 바꿔 3D 물리 시뮬레이션을 128회 실행
+2) 각 면(1~6)이 윗면이 될 확률을 표로 계산(합 100%)
+3) 1순위와 2순위를 수치로 비교하고, 왜 그 면이 유력한지 설명
+4) '예측 N = 실제 M' 형식으로 기록하고, 틀렸을 때 원인 1가지
+
+■ 출력
+- 면별 확률 표 / 최종 예측 / 신뢰도 / 한 줄 요약
+
+■ 주의
+- 시뮬레이션은 확률일 뿐이므로 100% 단정하지 말 것</div>
+        </div>
+      </div>
+
+      <p class="template-tip"><span>📌</span><span>파일을 직접 올리기 어려우면, 먼저 파형 이미지나 타임스탬프 메모를 함께 주면 정확도가 올라가요. 프롬프트 ③은 ①·②의 결과를 입력으로 이어서 쓰는 순서가 가장 정확합니다.</span></p>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot amber"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot violet"></div>
+    </div>
+
+    <!-- ④ Follow banner -->
+    <section class="node follow-node reveal-node" id="follow">
+      <div class="follow-emoji" aria-hidden="true">🎲</div>
+      <h2 class="follow-title">다음 AI 실험 편도<br>받아보세요</h2>
+      <p class="follow-desc">@ai.money.brief · 매일 아침 1분, 직장인을 위한 AI 뉴스와<br>바로 쓰는 자동화 세팅법을 올려요.</p>
+      <div class="dm-keyword-pill"><span>💬 영상에 댓글로 <strong>'주사위'</strong> 남기면 시뮬레이터 링크 + 프롬프트를 DM으로 보내드려요</span></div>
+      <a class="bottom-cta-btn" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener">
+        📸 @ai.money.brief 팔로우하기 →
+      </a>
+      <a class="secondary-link-btn" href="https://kwon59800-png.github.io/my-dashboard/dice-sim/" target="_blank" rel="noopener">
+        🎲 3D 주사위 오디오 시뮬레이터 다시 켜기 →
+      </a>
+      <a class="secondary-link-btn" href="../agent/">
+        AI 4대장 상세 비교표 보기 →
+      </a>
+    </section>
+
+    <div class="footer-note">
+      ※ 시뮬레이터는 브라우저에서 12초 자동 루프로 재생되고, 주사위 눈은 컨트롤 패널·키보드 1~6으로 바꿀 수 있어요. · © 2026 AI 머니브리프 (@ai.money.brief)
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">✓ 프롬프트가 복사되었습니다!</div>
+
+  <script>
+    function copyPrompt(btn, id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const text = el.textContent.replace(/\r/g, '').trim();
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          showCopied(btn);
+        }).catch(function () {
+          fallbackCopy(text, btn);
+        });
+      } else {
+        fallbackCopy(text, btn);
+      }
+    }
+
+    function fallbackCopy(text, btn) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showCopied(btn);
+    }
+
+    function showCopied(btn) {
+      btn.textContent = '복사됨 ✓';
+      btn.classList.add('copied');
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      setTimeout(function () {
+        btn.textContent = '복사';
+        btn.classList.remove('copied');
+      }, 1800);
+      setTimeout(function () { toast.classList.remove('show'); }, 2000);
+    }
+
+    // Scroll reveal
+    (function () {
+      const nodes = document.querySelectorAll('.reveal-node');
+      if (!('IntersectionObserver' in window)) {
+        nodes.forEach(function (n) { n.classList.add('is-visible'); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      nodes.forEach(function (n) { observer.observe(n); });
+    })();
+  </script>
+</body>
+</html>
