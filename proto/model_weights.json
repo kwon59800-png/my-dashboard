@@ -1,13 +1,13 @@
 {
-  "version": "v1.16",
-  "updated_at": "2026-12-18T20:12:47+09:00",
+  "version": "v1.19",
+  "updated_at": "2026-12-21T14:36:34+09:00",
   "nba": {
     "pace_weight": 0.5,
     "ortg_drtg_weight": 0.5,
     "home_court_pts": 2.4,
     "b2b_penalty_pts": -2.5,
     "three_in_four_penalty_pts": -1.5,
-    "total_bias_correction_pts": -13.5,
+    "total_bias_correction_pts": -18.0,
     "std_total": 18.5,
     "std_spread": 11.5
   },
@@ -98,6 +98,21 @@
       "version": "v1.16",
       "date": "2026-12-18",
       "note": "티어 3종 조정(승부식 110건 점검: 실전 27 + 관찰 83). ① Tier S+/S 분리: S+ +3.0% 이상(고비중), S 진입 컷 +3.0%→+1.0% 이상(기존 0.0~+3.0% 구간 8건 실측 62.5%·ROI +13.9%·CLV+ 100%), tier_s_gold_ev +5.0% 유지. ② Tier A 컷 -2.0%→-3.5% 이상(NBA·주전 결장/CLV+ 확실 조건, 소액·2폴더 짝꿍용), -5.0% 미만 절대 패스(실측 62건 ROI -22.9%), 역배 트랙(2.00~2.49배 -10.0% / 2.50배+ -14.0%) 유지. ③ 종목별 차등 필터: 축구 승무패(1X2)·국내 농구(KBL·WKBL)·배구(KOVO)는 EV 0.0% 이상(또는 해외 대비 라인 괴리 2.5점+ & 라인업 확정)일 때만 Tier A 이상 인정(축구 37.8%/-24.4%, 국농·배구 30.0%/-40%대)."
+    },
+    {
+      "version": "v1.17",
+      "date": "2026-12-19",
+      "note": "자동 보정(n=25, 평균오차 -4.60점) → total_bias_correction_pts -13.50->-15.00"
+    },
+    {
+      "version": "v1.18",
+      "date": "2026-12-20",
+      "note": "자동 보정(n=26, 평균오차 -4.90점) → total_bias_correction_pts -15.00->-16.50"
+    },
+    {
+      "version": "v1.19",
+      "date": "2026-12-21",
+      "note": "자동 보정(n=28, 평균오차 -4.70점) → total_bias_correction_pts -16.50->-18.00"
     }
   ]
 }
