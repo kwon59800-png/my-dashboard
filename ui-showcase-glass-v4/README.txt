@@ -1,4 +1,5 @@
-ui-showcase-glass-v4 (Glassy Navigation Tabs V4) - 인터랙티브 HTML
+ui-showcase-glass-v4.1 (Glassy Navigation Tabs V4) - 인터랙티브 HTML
+v4.1 변경: Bar 4(하단 샴페인 프로스트 탭바)만 스프링 팝업(리프트·스케일 바운스·하이라이트 알약·실키 도트)으로 교체. 나머지는 v4 그대로.
 
 실행: 이 폴더에서 `python3 -m http.server 8000` 후 http://127.0.0.1:8000/index.html 을 연다.
       (file:// 로 열면 브라우저가 이미지·폰트 로딩을 막을 수 있어 로컬 서버를 권장)

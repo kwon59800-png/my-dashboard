@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>ui-showcase-glass-v4 · Glassy Navigation Tabs V4</title>
+<title>ui-showcase-glass-v4.1 · Glassy Navigation Tabs V4</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <style>
 @font-face{font-family:"PretendardX";src:url(assets/fonts/Pretendard-Medium.otf);font-weight:500}
@@ -51,21 +51,34 @@ function icon(name,cx,cy,size,color,lw,fill,alpha=1){
 }
 
 /* ---------- 모션 타임라인 (13클릭, Bar1→Bar4) ---------- */
-const ICON_Y={1:552,2:798,3:1048,4:1389};
+const ICON_Y={1:552,2:798,3:1048,4:1444}; // Bar4 는 커서가 라벨을 가리지 않게 라벨 아래(1458)로 이동
 const EV=[ // t, bar, 탭 index
  [0.90,1,1],[1.85,1,3],[2.80,1,4],
  [4.00,2,1],[4.95,2,3],[5.90,2,4],
  [7.10,3,1],[8.05,3,3],[9.00,3,4],
  [10.20,4,1],[11.15,4,3],[12.10,4,4],[13.05,4,0]
-].map(e=>({t:e[0],bar:e[1],idx:e[2],x:TX(e[2]),y:ICON_Y[e[1]]}));
+].map(e=>({t:e[0],bar:e[1],idx:e[2],x:TX(e[2])+(e[1]===4?12:0),y:ICON_Y[e[1]]}));
 const INIT={1:0,2:0,3:0,4:0};
 let EVS=EV;
 function spr(dt){ if(dt<=0)return 0; const w=2*Math.PI*3.4,z=.5,wd=w*Math.sqrt(1-z*z);
   return 1-Math.exp(-z*w*dt)*(Math.cos(wd*dt)+(z*w/wd)*Math.sin(wd*dt)); }
+// v4.1 Bar4 전용 스프링: 점 슬라이드는 실키(ζ.62, 3.3Hz), 활성 탭 팝업은 쫀득(ζ.38, 3.6Hz)
+function sprG(dt,f,z){ if(dt<=0)return 0; const w=2*Math.PI*f,wd=w*Math.sqrt(1-z*z);
+  return 1-Math.exp(-z*w*dt)*(Math.cos(wd*dt)+(z*w/wd)*Math.sin(wd*dt)); }
+const SP4_DOT=dt=>sprG(dt,3.3,.62), SP4_POP=dt=>sprG(dt,3.6,.38);
+const POP_LIFT=9.2, POP_SCALE=.06, POP_BUMP=.05, POP_BUMP_T=.22;
+function act4(i,t){ // 탭 i 의 활성도 a(0→1, 오버슈트 포함)
+  let from=Math.max(0,1-Math.abs(i-INIT[4])),tgt=from,t0=-9;
+  for(const e of EVS){ if(e.bar!==4)continue; if(t<e.t)break;
+    from=from+(tgt-from)*SP4_POP(e.t-t0); tgt=(e.idx===i)?1:0; t0=e.t; }
+  return from+(tgt-from)*SP4_POP(t-t0);
+}
+function bump4(i,t){ let b=0; for(const e of EVS){ if(e.bar!==4||e.idx!==i||t<e.t)continue; const u=(t-e.t)/POP_BUMP_T; b=(u<1)?Math.pow(Math.sin(Math.PI*u),2):0; } return b; }
 function barState(b,t){
+  const spf=(b===4)?SP4_DOT:spr;
   let p=INIT[b],from=INIT[b],lastT=-9,press=0;
   for(const e of EVS){ if(e.bar!==b)continue; if(t<e.t)break;
-    p=from+(e.idx-from)*spr(t-e.t); from=e.idx; lastT=e.t; }
+    p=from+(e.idx-from)*spf(t-e.t); from=e.idx; lastT=e.t; }
   for(const e of EVS){ if(e.bar!==b||t<e.t)continue; const dt=t-e.t; press=Math.max(press,Math.exp(-dt*9)*Math.min(1,dt*40)); }
   return {p,press,last:from};
 }
@@ -218,13 +231,30 @@ function drawBar4(t){
   const st=barState(4,t),cx=TX(0)+159*st.p,x0=116,x1=956,yt=1337,yb=1477;
   const path=barPath(x0,x1,yt,yb,null);
   glass(path,{x0,y0:yt,x1,y1:yb},{tint:'rgba(226,194,136,.40)',sheen:['rgba(255,244,214,.45)','rgba(250,228,180,.10)','rgba(255,236,190,.34)'],lensK:1.12,lensW:20,lensA:.7,rim:.95,rimW:3,inner:.28,shadow:'rgba(60,40,10,.35)'});
+  // 활성 탭 아래 따뜻한 하이라이트 알약 + 글로우(halo), 유리 안쪽으로 클립
+  ctx.save();ctx.clip(path);
   for(let i=0;i<5;i++){
-    const x=TX(i),d=Math.max(0,1-Math.abs(i-st.p)),dipk=(i===st.last)?(1-.14*st.press):1;
-    ctx.save();ctx.translate(x,1388);ctx.scale(dipk,dipk);ctx.translate(-x,-1388);
-    icon(I4[i],x,1388,44,'#3B2E20',d>.5?3.2:2.6,null,.62+.38*d);ctx.restore();
-    label(L4[i],x,1438,22,d>.5?'700':'500','#3B2E20',.7+.3*d);
+    const a=Math.max(0,Math.min(1.25,act4(i,t))); if(a<.02)continue; const al=Math.min(1,a),x=TX(i),k=.86+.14*Math.min(1.12,a);
+    const pw=102*k,ph=108*k,py=1408-ph/2;
+    ctx.save();ctx.shadowColor='rgba(255,196,110,'+(.6*al)+')';ctx.shadowBlur=30*S;
+    const g=ctx.createLinearGradient(0,py,0,py+ph);g.addColorStop(0,'rgba(255,246,222,'+(.62*al)+')');g.addColorStop(1,'rgba(255,214,140,'+(.34*al)+')');
+    ctx.fillStyle=g;ctx.beginPath();ctx.roundRect(x-pw/2,py,pw,ph,pw/2);ctx.fill();
+    ctx.shadowColor='transparent';ctx.strokeStyle='rgba(255,255,255,'+(.55*al)+')';ctx.lineWidth=1.6;ctx.stroke();ctx.restore();
   }
-  ctx.fillStyle='#17120C';ctx.beginPath();ctx.arc(cx,yb+19,6,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+  for(let i=0;i<5;i++){
+    const x=TX(i),a=act4(i,t),al=Math.max(0,Math.min(1,a)),bp=bump4(i,t);
+    const lift=-POP_LIFT*a, sc=1+POP_SCALE*a+POP_BUMP*bp;
+    const iy=1388+lift;
+    ctx.save();ctx.translate(x,iy);ctx.scale(sc,sc);ctx.translate(-x,-iy);
+    icon(I4[i],x,iy,44,'#3B2E20',2.6+.6*al,null,.62+.38*al);ctx.restore();
+    const ly=1438+lift*.35;
+    ctx.save();ctx.translate(x,ly);ctx.scale(1+.04*a+.03*bp,1+.04*a+.03*bp);ctx.translate(-x,-ly);
+    label(L4[i],x,ly,22,al>.5?'700':'500','#3B2E20',.7+.3*al);ctx.restore();
+  }
+  // 활성 도트: 하단 가장자리를 따라 실키 스프링으로 슬라이드(이동 중 살짝 늘어남)
+  const v=(barState(4,t+.004).p-barState(4,t-.004).p)/.008,rx=6+Math.min(8,1.5*Math.abs(v)),ry=6/Math.sqrt(rx/6);
+  ctx.fillStyle='#17120C';ctx.beginPath();ctx.ellipse(cx,yb+19,rx,ry,0,0,Math.PI*2);ctx.fill();
 }
 
 /* ---------- 헤더 / 푸터 ---------- */
@@ -274,7 +304,7 @@ function draw(t){
   drawBar1(t);drawBar2(t);drawBar3(t);drawBar4(t);
   drawHeader();drawFooter(t);
   // 클릭 리플 + 커서
-  for(const e of EVS){const dt=t-e.t;if(dt<0||dt>.6)continue;const u=dt/.6;
+  for(const e of EVS){if(q.has('norip'))break;const dt=t-e.t;if(dt<0||dt>.6)continue;const u=dt/.6;
     ctx.strokeStyle='rgba(255,255,255,'+(.55*(1-u))+')';ctx.lineWidth=3;ctx.beginPath();ctx.arc(e.x+10,e.y+14,10+56*(1-Math.pow(1-u,3)),0,Math.PI*2);ctx.stroke();}
   if(LIVE.free)return;
   const c=cursorAt(t);
