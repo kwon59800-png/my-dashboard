@@ -783,6 +783,54 @@
       border: 0;
     }
 
+    .demo-loading {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 24px;
+      text-align: center;
+      background: radial-gradient(120% 90% at 50% 30%, #1b2440 0%, #0a0f1c 60%, #05060a 100%);
+      color: #dbeafe;
+      transition: opacity 0.45s ease, visibility 0.45s ease;
+    }
+
+    .demo-loading.is-hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .demo-loading .dl-ring {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 3px solid rgba(125, 211, 252, 0.25);
+      border-top-color: #7df3ff;
+      animation: demoSpin 0.9s linear infinite;
+    }
+
+    .demo-loading p {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .demo-loading small {
+      font-size: 11px;
+      line-height: 1.5;
+      color: #8fa3c6;
+      word-break: keep-all;
+    }
+
+    @keyframes demoSpin {
+      to { transform: rotate(360deg); }
+    }
+
     .glass-legend {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -955,7 +1003,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       .reveal-node { opacity: 1; transform: none; transition: none; }
-      .hero-cta::after, .conn-dot, .follow-emoji { animation: none; }
+      .hero-cta::after, .conn-dot, .follow-emoji, .demo-loading .dl-ring { animation: none; }
       html { scroll-behavior: auto; }
     }
   </style>
@@ -1022,6 +1070,11 @@
 
       <div class="demo-stage">
         <div class="demo-frame">
+          <div class="demo-loading" id="demoLoading" role="status">
+            <div class="dl-ring" aria-hidden="true"></div>
+            <p>글래스 탭바 불러오는 중…</p>
+            <small>폰트 · 배경 이미지 준비 중<br>잠시만요, 금방 열려요</small>
+          </div>
           <iframe id="demoFrame" src="demo/index.html" title="4종 글래스 탭바 라이브 데모" loading="eager" allow="fullscreen"></iframe>
         </div>
 
@@ -2079,14 +2132,35 @@ window.__ready=Promise.all([document.fonts.load('800 60px WantedSans','버튼 4�
       });
     })();
 
-    // 라이브 데모 다시 재생 (iframe 리로드)
+    // 라이브 데모 로딩 오버레이 + 다시 재생 (iframe 리로드)
     (function () {
       var btn = document.getElementById('replayBtn');
       var frame = document.getElementById('demoFrame');
-      if (!btn || !frame) return;
-      btn.addEventListener('click', function () {
-        frame.src = 'demo/index.html?r=' + Date.now();
-      });
+      var loading = document.getElementById('demoLoading');
+      if (!frame || !loading) return;
+      function hideLoading() { loading.classList.add('is-hidden'); }
+      function watchReady() {
+        var tries = 0;
+        (function check() {
+          try {
+            var w = frame.contentWindow;
+            if (w && w.__ready && typeof w.__ready.then === 'function') {
+              w.__ready.then(hideLoading, hideLoading);
+              return;
+            }
+          } catch (e) { hideLoading(); return; }
+          if (++tries > 120) { hideLoading(); return; }
+          setTimeout(check, 150);
+        })();
+      }
+      frame.addEventListener('load', watchReady);
+      if (frame.contentDocument && frame.contentDocument.readyState === 'complete') watchReady();
+      if (btn) {
+        btn.addEventListener('click', function () {
+          loading.classList.remove('is-hidden');
+          frame.src = 'demo/index.html?r=' + Date.now();
+        });
+      }
     })();
 
     // Scroll reveal
