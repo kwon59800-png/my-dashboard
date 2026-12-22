@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>agent-finder-sorter v3 · AI가 파일 속을 읽고 정리하는 32초</title>
+<style>
+@font-face{font-family:Pretendard;font-weight:500;src:url(assets/fonts/Pretendard-Medium.otf)}
+@font-face{font-family:Pretendard;font-weight:600;src:url(assets/fonts/Pretendard-SemiBold.otf)}
+@font-face{font-family:Pretendard;font-weight:700;src:url(assets/fonts/Pretendard-Bold.otf)}
+@font-face{font-family:Pretendard;font-weight:800;src:url(assets/fonts/Pretendard-ExtraBold.otf)}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;src:url(assets/fonts/IBMPlexMono-Medium.ttf)}
+@font-face{font-family:"IBM Plex Mono";font-weight:700;src:url(assets/fonts/IBMPlexMono-Medium.ttf)}
+@font-face{font-family:"IBM Plex Mono";font-weight:800;src:url(assets/fonts/IBMPlexMono-Medium.ttf)}
+html,body{margin:0;height:100%;background:#0e1220;overflow:hidden;font-family:Pretendard,-apple-system,sans-serif}
+#wrap{position:absolute;transform-origin:0 0}
+#cv{display:block}
+#q{position:absolute;background:transparent;border:0;outline:0;color:transparent;caret-color:transparent;padding:0 0 0 64px;box-sizing:border-box;font-family:Pretendard;font-weight:700;pointer-events:none}
+#bar{position:fixed;left:0;right:0;bottom:0;height:74px;background:rgba(14,18,32,.96);display:flex;align-items:center;gap:8px;padding:0 14px;color:#dfe6ff;font-size:14px;z-index:5;flex-wrap:wrap}
+#bar button{background:#222a45;color:#dfe6ff;border:1px solid #3a4570;border-radius:9px;padding:7px 12px;font:600 13px Pretendard;cursor:pointer}
+#bar button.on{background:#2f5fd0;border-color:#5b8cff}
+#bar input[type=range]{flex:1;min-width:140px}
+#tt{font:500 13px "IBM Plex Mono";min-width:92px}
+body.shoot #bar,body.nobar #bar{display:none}
+.hint{position:fixed;left:50%;bottom:82px;transform:translateX(-50%);background:rgba(14,18,32,.88);color:#cfe0ff;font-size:13px;z-index:4;padding:7px 14px;border-radius:999px;opacity:0;transition:opacity .3s;pointer-events:none;white-space:nowrap}.hint.on{opacity:1}body.nobar .hint{bottom:12px}
+body.shoot .hint{display:none}
+</style></head>
+<body>
+<div id="wrap"><canvas id="cv"></canvas><input id="q" type="text" autocomplete="off" spellcheck="false" aria-label="검색"></div>
+<div id="bar">
+ <button id="pp">일시정지</button><button id="rs">처음부터</button><button id="lp">반복</button>
+ <input id="seek" type="range" min="0" max="32" step="0.01" value="0"><span id="tt">0.0 / 32s</span>
+ <button data-sc="0">1막 혼돈</button><button data-sc="1">2막 스캔</button><button data-sc="2">3막 이름</button><button data-sc="3">4막 분류</button><button data-sc="4">5막 검수</button><button data-sc="5">6막 검색</button>
+ <button data-ratio="9:16">9:16</button><button data-ratio="16:9">16:9</button>
+</div>
+<div class="hint" id="hint">마지막 막에서 검색창에 오사카 / 영수증 / 보고서 를 직접 입력해 보세요 · Space 재생 · 1~6 막 이동 · V 비율</div>
+<script src="js/core.js"></script><script src="js/sprites.js"></script><script src="js/plan.js"></script><script src="js/render.js"></script><script src="js/stage.js"></script><script src="js/ui.js"></script>
+</body></html>
