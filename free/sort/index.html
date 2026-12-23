@@ -1,0 +1,1792 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>다운로드 폴더, 아직도 손으로 정리하세요? · AI 4인방 정리 프롬프트 | @ai.money.brief</title>
+  <meta name="description" content="AI 4인방이 영수증·여행사진·문서·중복파일 260장을 3초 만에 갈라 주는 실전 프롬프트 & 세팅 가이드. 원클릭 복사로 닷츠·뮤즈·듀엣·피클에게 바로 붙여넣으세요.">
+  <meta property="og:title" content="다운로드 폴더, 아직도 손으로 정리하세요?">
+  <meta property="og:description" content="AI 4인방이 영수증·여행사진·문서·중복파일을 3초 만에 갈라 주는 실전 프롬프트 & 세팅 가이드">
+  <meta name="theme-color" content="#fbf8f2">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #fbf8f2;
+      --ink: #1d2438;
+      --ink-sub: #525d76;
+      --ink-muted: #8490a8;
+      --node-bg: rgba(255, 255, 255, 0.80);
+      --node-border: rgba(255, 255, 255, 0.85);
+      --node-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 1px 2px rgba(29, 36, 56, 0.05), 0 18px 40px -18px rgba(29, 36, 56, 0.20);
+      --inner-bg: rgba(255, 255, 255, 0.88);
+      --inner-shadow: 0 2px 10px -2px rgba(29, 36, 56, 0.06), 0 0 0 1px rgba(29, 36, 56, 0.05);
+
+      /* 영상 4인방 컬러 100% 동일 */
+      --dots: #1557B0;
+      --dots-bg: #eaf2fd;
+      --dots-soft: rgba(21, 87, 176, 0.20);
+      --muse: #C48421;
+      --muse-bg: #fdf5e4;
+      --muse-soft: rgba(196, 132, 33, 0.22);
+      --duet: #C74B14;
+      --duet-bg: #fceee6;
+      --duet-soft: rgba(199, 75, 20, 0.22);
+      --pickle: #1E8E3E;
+      --pickle-bg: #e9f7ed;
+      --pickle-soft: rgba(30, 142, 62, 0.22);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+    }
+
+    body {
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(55% 38% at 0% 0%, #d9ecff, transparent 70%),
+        radial-gradient(55% 40% at 100% 15%, #f6e7c8, transparent 70%),
+        radial-gradient(60% 40% at 20% 55%, #fbe6d2, transparent 70%),
+        radial-gradient(55% 40% at 95% 80%, #dbf3e2, transparent 70%),
+        radial-gradient(rgba(29, 36, 56, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+      background-attachment: fixed;
+      padding: 14px 14px 56px;
+    }
+
+    .canvas {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* Floating Top Pill Bar */
+    .top-pill-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px 8px 14px;
+      margin-bottom: 18px;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 999px;
+      box-shadow: 0 10px 28px -12px rgba(29, 36, 56, 0.18), 0 1px 2px rgba(29, 36, 56, 0.05);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(220, 39, 67, 0.25);
+    }
+
+    .brand-meta { min-width: 0; }
+
+    .brand-handle {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-desc {
+      font-size: 11px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .follow-pill-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 55%, #fcb045 100%);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 6px 16px -4px rgba(253, 29, 29, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .follow-pill-btn:active { transform: scale(0.95); }
+
+    /* Node Card (PromptWhat Style) */
+    .node {
+      background: var(--node-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--node-border);
+      border-radius: 26px;
+      box-shadow: var(--node-shadow);
+      padding: 20px 18px;
+      position: relative;
+    }
+
+    /* Dashed Node Connector */
+    .connector {
+      height: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .conn-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2.5px solid var(--dots);
+      z-index: 2;
+      box-shadow: 0 2px 5px rgba(21, 87, 176, 0.25);
+      animation: connPulse 2.4s ease-in-out infinite;
+    }
+
+    .conn-dot.amber { border-color: var(--muse); box-shadow: 0 2px 5px rgba(196, 132, 33, 0.25); }
+    .conn-dot.orange { border-color: var(--duet); box-shadow: 0 2px 5px rgba(199, 75, 20, 0.25); }
+    .conn-dot.green { border-color: var(--pickle); box-shadow: 0 2px 5px rgba(30, 142, 62, 0.25); }
+
+    .conn-line {
+      width: 0;
+      height: 14px;
+      border-left: 2px dashed rgba(132, 144, 168, 0.45);
+    }
+
+    /* Node Header */
+    .node-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .node-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px -4px rgba(29, 36, 56, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .badge-blue { background: linear-gradient(135deg, #60a5fa, #1557B0); }
+    .badge-amber { background: linear-gradient(135deg, #fbbf24, #C48421); }
+    .badge-orange { background: linear-gradient(135deg, #fb923c, #C74B14); }
+    .badge-emerald { background: linear-gradient(135deg, #34d399, #1E8E3E); }
+    .badge-violet { background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+    .badge-rose { background: linear-gradient(135deg, #fb7185, #e11d48); }
+
+    .node-title-wrap { flex: 1; min-width: 0; }
+
+    .node-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      line-height: 1.25;
+      word-break: keep-all;
+    }
+
+    .node-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      word-break: keep-all;
+    }
+
+    /* Hero */
+    .hero-node { overflow: hidden; padding-top: 22px; }
+
+    .hero-badge-row { margin-bottom: 14px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px 6px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(21, 87, 176, 0.10), rgba(30, 142, 62, 0.10));
+      border: 1px solid rgba(21, 87, 176, 0.22);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #10458e;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #34d399, #1557B0);
+      box-shadow: 0 0 0 3px rgba(21, 87, 176, 0.14);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      font-size: clamp(23px, 6.4vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .title-accent {
+      background: linear-gradient(transparent 58%, #ffe3a3 58%, #ffd166 92%);
+      padding: 0 2px;
+      border-radius: 4px;
+    }
+
+    .title-pink {
+      color: #e11d48;
+      background: linear-gradient(transparent 64%, rgba(253, 164, 175, 0.55) 64%);
+      padding: 0 2px;
+      border-radius: 4px;
+    }
+
+    .hero-desc {
+      font-size: 13.5px;
+      color: var(--ink-sub);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .hero-desc strong { color: var(--ink); font-weight: 800; }
+
+    /* 260장 정렬 요약 카드 */
+    .one-line-card {
+      background: var(--inner-bg);
+      border-radius: 20px;
+      padding: 13px 14px;
+      box-shadow: var(--inner-shadow);
+      margin-bottom: 14px;
+    }
+
+    .one-line-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #10458e;
+      background: var(--dots-bg);
+      border: 1px solid rgba(21, 87, 176, 0.2);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .sort-count-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .sort-count-big {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sort-count-big .done { color: var(--pickle); }
+
+    .sort-count-note {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      white-space: nowrap;
+    }
+
+    .mini-flow {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+    }
+
+    .mini-chip {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1px;
+      padding: 7px 4px;
+      border-radius: 14px;
+      font-size: 9.5px;
+      font-weight: 800;
+      border: 1px solid transparent;
+      text-align: center;
+      line-height: 1.25;
+      white-space: nowrap;
+    }
+
+    .mini-chip b {
+      font-size: 13px;
+      font-weight: 800;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mini-chip.dots { background: var(--dots-bg); color: var(--dots); border-color: var(--dots-soft); }
+    .mini-chip.muse { background: var(--muse-bg); color: var(--muse); border-color: var(--muse-soft); }
+    .mini-chip.duet { background: var(--duet-bg); color: var(--duet); border-color: var(--duet-soft); }
+    .mini-chip.pickle { background: var(--pickle-bg); color: var(--pickle); border-color: var(--pickle-soft); }
+
+    /* Hero jump pills */
+    .hero-jump-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 2px;
+    }
+
+    .hero-jump {
+      flex: 1;
+      text-align: center;
+      text-decoration: none;
+      padding: 11px 10px;
+      border-radius: 999px;
+      background: #eef4ff;
+      border: 1px solid rgba(21, 87, 176, 0.14);
+      color: #10458e;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      transition: transform 0.15s ease;
+    }
+
+    .hero-jump.green {
+      background: #ecf9f0;
+      border-color: rgba(30, 142, 62, 0.18);
+      color: #16682e;
+    }
+
+    .hero-jump:active { transform: scale(0.96); }
+
+    #roles, #prompts, #steps, #follow { scroll-margin-top: 78px; }
+
+    /* 4인방 역할 카드 */
+    .team-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .team-card {
+      position: relative;
+      border-radius: 22px;
+      padding: 13px 14px 13px 18px;
+      box-shadow: var(--inner-shadow);
+      overflow: hidden;
+    }
+
+    .team-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 14px;
+      bottom: 14px;
+      width: 4px;
+      border-radius: 0 4px 4px 0;
+      background: var(--accent, #94a3b8);
+    }
+
+    .team-card::after {
+      content: attr(data-step);
+      position: absolute;
+      right: 12px;
+      bottom: 2px;
+      font-size: 44px;
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: 1;
+      color: var(--accent, #94a3b8);
+      opacity: 0.09;
+      pointer-events: none;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tc-dots { background: linear-gradient(135deg, #ffffff 0%, #eaf2fd 100%); --accent: var(--dots); }
+    .tc-muse { background: linear-gradient(135deg, #ffffff 0%, #fdf5e4 100%); --accent: var(--muse); }
+    .tc-duet { background: linear-gradient(135deg, #ffffff 0%, #fceee6 100%); --accent: var(--duet); }
+    .tc-pickle { background: linear-gradient(135deg, #ffffff 0%, #e9f7ed 100%); --accent: var(--pickle); }
+
+    .tc-head {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .official-icon-wrap {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px -2px rgba(29, 36, 56, 0.10);
+      overflow: hidden;
+      padding: 6px;
+      flex-shrink: 0;
+    }
+
+    .official-icon-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .official-icon-wrap.pickle-wrap { padding: 0; }
+
+    .official-icon-wrap.pickle-wrap img {
+      object-fit: cover;
+      border-radius: 12px;
+    }
+
+    .tc-title-wrap { flex: 1; min-width: 0; }
+
+    .tc-title-line {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .tc-step-no {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.02em;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tc-name {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .tc-role {
+      padding: 2.5px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+
+    .tc-dots .tc-role { background: var(--dots-bg); color: var(--dots); }
+    .tc-muse .tc-role { background: var(--muse-bg); color: #8f600f; }
+    .tc-duet .tc-role { background: var(--duet-bg); color: var(--duet); }
+    .tc-pickle .tc-role { background: var(--pickle-bg); color: var(--pickle); }
+
+    .tc-meta {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 1px;
+    }
+
+    .tc-count {
+      flex-shrink: 0;
+      text-align: center;
+      padding: 5px 10px;
+      border-radius: 14px;
+      background: #fff;
+      box-shadow: 0 2px 6px rgba(29, 36, 56, 0.07), inset 0 0 0 1.5px var(--accent);
+      line-height: 1.1;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tc-count b {
+      display: block;
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+    }
+
+    .tc-count span {
+      font-size: 9px;
+      font-weight: 800;
+      color: var(--ink-muted);
+    }
+
+    .tc-desc {
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed rgba(29, 36, 56, 0.12);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      word-break: keep-all;
+      padding-right: 26px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tc-detail {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .tc-detail span {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.88);
+      border: 1px solid var(--accent-soft, rgba(29, 36, 56, 0.08));
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--ink-sub);
+      white-space: nowrap;
+    }
+
+    .tc-dots .tc-detail span { border-color: var(--dots-soft); }
+    .tc-muse .tc-detail span { border-color: var(--muse-soft); }
+    .tc-duet .tc-detail span { border-color: var(--duet-soft); }
+    .tc-pickle .tc-detail span { border-color: var(--pickle-soft); }
+
+    .combo-card {
+      margin-top: 12px;
+      background: var(--inner-bg);
+      border-radius: 22px;
+      padding: 13px 14px;
+      box-shadow: var(--inner-shadow);
+      text-align: center;
+    }
+
+    .combo-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink-sub);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .combo-formula {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      word-break: keep-all;
+      line-height: 1.5;
+    }
+
+    .combo-formula .c-dots { color: var(--dots); }
+    .combo-formula .c-muse { color: var(--muse); }
+    .combo-formula .c-duet { color: var(--duet); }
+    .combo-formula .c-pickle { color: var(--pickle); }
+    .combo-formula .c-done {
+      display: inline-block;
+      margin-left: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--pickle-bg);
+      color: var(--pickle);
+      border: 1px solid var(--pickle-soft);
+      font-size: 12px;
+      white-space: nowrap;
+    }
+
+    .combo-note {
+      margin-top: 8px;
+      font-size: 11.5px;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    /* 프롬프트 카드 4종 */
+    .prompt-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .prompt-card {
+      border-radius: 22px;
+      padding: 13px;
+      box-shadow: var(--inner-shadow);
+      background: var(--inner-bg);
+    }
+
+    .prompt-card.pc-dots { border-top: 3px solid var(--dots); }
+    .prompt-card.pc-muse { border-top: 3px solid var(--muse); }
+    .prompt-card.pc-duet { border-top: 3px solid var(--duet); }
+    .prompt-card.pc-pickle { border-top: 3px solid var(--pickle); }
+
+    .prompt-head {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .prompt-agent-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 5px 10px 5px 6px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .prompt-agent-pill .m-pill-ico {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      padding: 2.5px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .m-pill-ico img { width: 100%; height: 100%; object-fit: contain; display: block; }
+    .m-pill-ico.pickle-mini { padding: 0; overflow: hidden; }
+    .m-pill-ico.pickle-mini img { object-fit: cover; }
+
+    .pc-dots .prompt-agent-pill { background: var(--dots-bg); color: var(--dots); }
+    .pc-muse .prompt-agent-pill { background: var(--muse-bg); color: #8f600f; }
+    .pc-duet .prompt-agent-pill { background: var(--duet-bg); color: var(--duet); }
+    .pc-pickle .prompt-agent-pill { background: var(--pickle-bg); color: var(--pickle); }
+
+    .prompt-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+
+    .prompt-box {
+      background: #1d2438;
+      border-radius: 18px;
+      padding: 12px 13px 13px;
+      color: #e2e8f0;
+    }
+
+    .prompt-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .prompt-tag {
+      font-size: 10px;
+      font-weight: 800;
+      color: #93c5fd;
+      letter-spacing: -0.01em;
+    }
+
+    .pc-muse .prompt-tag { color: #fcd34d; }
+    .pc-duet .prompt-tag { color: #fdba74; }
+    .pc-pickle .prompt-tag { color: #86efac; }
+
+    .copy-pill-btn {
+      flex-shrink: 0;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .copy-pill-btn:active { transform: scale(0.95); }
+    .copy-pill-btn.copied { background: #10b981; }
+
+    .prompt-text {
+      white-space: pre-wrap;
+      font-size: 11.5px;
+      line-height: 1.68;
+      color: #e2e8f0;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      letter-spacing: -0.01em;
+    }
+
+    .prompt-tip {
+      margin-top: 9px;
+      font-size: 11.5px;
+      color: var(--ink-sub);
+      word-break: keep-all;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      line-height: 1.5;
+    }
+
+    .prompt-tip .tip-ico { flex-shrink: 0; }
+
+    /* 3단계 세팅 가이드 */
+    .setup-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-card {
+      background: var(--inner-bg);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: var(--inner-shadow);
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #60a5fa, #1557B0);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px -4px rgba(21, 87, 176, 0.45);
+      white-space: nowrap;
+    }
+
+    .step-num.amber { background: linear-gradient(135deg, #fbbf24, #C48421); box-shadow: 0 4px 10px -4px rgba(196, 132, 33, 0.45); }
+    .step-num.green { background: linear-gradient(135deg, #34d399, #1E8E3E); box-shadow: 0 4px 10px -4px rgba(30, 142, 62, 0.45); }
+
+    .step-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+
+    .step-desc {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .step-desc strong { color: var(--ink); font-weight: 800; }
+
+    .folder-row {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .folder-pill {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: #fbf8f2;
+      border: 1px solid rgba(29, 36, 56, 0.06);
+    }
+
+    .folder-pill.safe {
+      background: var(--pickle-bg);
+      border-color: var(--pickle-soft);
+    }
+
+    .folder-pill.trash {
+      background: #fff1f2;
+      border-color: rgba(225, 29, 72, 0.18);
+    }
+
+    .folder-ico { font-size: 17px; flex-shrink: 0; }
+
+    .folder-txt {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .folder-txt code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      background: #fff;
+      padding: 2px 8px;
+      border-radius: 8px;
+      box-shadow: 0 1px 3px rgba(29, 36, 56, 0.06);
+      overflow-wrap: anywhere;
+    }
+
+    .folder-pill.trash .folder-txt code { text-decoration: line-through; color: #9f1239; }
+
+    .folder-txt span {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-sub);
+    }
+
+    .role-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 7px;
+    }
+
+    .role-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 16px;
+      background: #fbf8f2;
+      border: 1px solid rgba(29, 36, 56, 0.06);
+      min-width: 0;
+    }
+
+    .role-pill.role-dots { background: var(--dots-bg); border-color: var(--dots-soft); }
+    .role-pill.role-muse { background: var(--muse-bg); border-color: var(--muse-soft); }
+    .role-pill.role-duet { background: var(--duet-bg); border-color: var(--duet-soft); }
+    .role-pill.role-pickle { background: var(--pickle-bg); border-color: var(--pickle-soft); }
+
+    .role-txt {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+      min-width: 0;
+    }
+
+    .role-txt strong {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .role-txt span {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .notify-pill {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(29, 36, 56, 0.035);
+      font-size: 11.5px;
+      color: var(--ink-sub);
+      word-break: keep-all;
+      margin-top: 10px;
+    }
+
+    .notify-pill strong { color: var(--ink); }
+    .notify-ico { flex-shrink: 0; }
+
+    .workflow-pill {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      padding: 10px 8px;
+      border-radius: 20px;
+      background: rgba(29, 36, 56, 0.035);
+    }
+
+    .wf-node {
+      flex: 1;
+      text-align: center;
+      background: #fff;
+      border-radius: 14px;
+      padding: 7px 2px;
+      box-shadow: 0 2px 6px rgba(29, 36, 56, 0.05);
+      min-width: 0;
+    }
+
+    .wf-emo { font-size: 15px; display: block; margin-bottom: 2px; line-height: 1.2; }
+    .wf-txt { font-size: 10px; font-weight: 800; color: var(--ink-sub); line-height: 1.25; display: block; word-break: keep-all; }
+    .wf-arrow { color: var(--ink-muted); font-size: 11px; font-weight: 800; flex-shrink: 0; }
+
+    .wf-node.done-node {
+      background: #ecfdf5;
+      box-shadow: inset 0 0 0 1px rgba(16, 185, 129, 0.25);
+    }
+
+    .wf-node.done-node .wf-txt { color: #047857; }
+
+    .routine-pill {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: #fbf8f2;
+      border: 1px solid rgba(29, 36, 56, 0.06);
+    }
+
+    .routine-pill + .routine-pill { margin-top: 6px; }
+
+    .routine-ico { font-size: 16px; flex-shrink: 0; }
+
+    .routine-txt {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .routine-txt strong { color: var(--ink); font-weight: 800; }
+
+    /* 안전 원칙 Callout */
+    .safety-node {
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 244, 246, 0.9) 100%);
+      border: 1px solid rgba(225, 29, 72, 0.16);
+    }
+
+    .safety-title {
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: #9f1239;
+      line-height: 1.3;
+      margin-bottom: 4px;
+      word-break: keep-all;
+    }
+
+    .safety-sub {
+      font-size: 12px;
+      color: #881337;
+      opacity: 0.78;
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .safety-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .safety-item {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: #fff;
+      box-shadow: 0 2px 8px -2px rgba(225, 29, 72, 0.10), inset 0 0 0 1px rgba(225, 29, 72, 0.10);
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    .safety-item .s-ico {
+      width: 26px;
+      height: 26px;
+      border-radius: 10px;
+      background: #fff1f2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      flex-shrink: 0;
+    }
+
+    .safety-item small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-sub);
+      line-height: 1.4;
+    }
+
+    /* Follow banner */
+    .follow-node {
+      text-align: center;
+      padding: 26px 18px 22px;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 246, 250, 0.86) 55%, rgba(239, 250, 245, 0.86) 100%);
+    }
+
+    .follow-emoji {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 12px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #fff1f3, #ffe4e6);
+      border: 1px solid rgba(244, 63, 94, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 27px;
+      box-shadow: 0 10px 20px -10px rgba(244, 63, 94, 0.35);
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    .follow-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.32;
+      color: var(--ink);
+      word-break: keep-all;
+      margin-bottom: 8px;
+    }
+
+    .follow-desc {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .dm-keyword-pill {
+      display: inline-block;
+      padding: 9px 15px;
+      border-radius: 16px;
+      background: rgba(29, 36, 56, 0.045);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--ink-sub);
+      margin-bottom: 14px;
+      word-break: keep-all;
+      max-width: 100%;
+    }
+
+    .dm-keyword-pill strong { color: var(--ink); font-weight: 800; }
+
+    .bottom-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 55%, #fcb045 100%);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 10px 22px -6px rgba(253, 29, 29, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .bottom-cta-btn:active { transform: scale(0.97); }
+
+    .secondary-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: 9px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(29, 36, 56, 0.1);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 2px 8px -2px rgba(29, 36, 56, 0.08);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .secondary-link-btn:active { transform: scale(0.97); }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 20px;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #1d2438;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media (max-width: 380px) {
+      .mini-chip { font-size: 9px; padding: 6px 2px; }
+      .mini-chip b { font-size: 12px; }
+      .tc-detail span { font-size: 10px; padding: 3px 7px; }
+      .prompt-text { font-size: 11px; }
+      .role-grid { grid-template-columns: 1fr; }
+    }
+
+    /* Motion */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes connPulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.35); opacity: 1; }
+    }
+
+    .reveal-node {
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-node.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-node { opacity: 1; transform: none; transition: none; }
+      .conn-dot, .follow-emoji { animation: none; }
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+
+    <!-- Floating Top Pill Bar -->
+    <div class="top-pill-bar">
+      <div class="brand-left">
+        <div class="brand-avatar">AI</div>
+        <div class="brand-meta">
+          <div class="brand-handle">@ai.money.brief</div>
+          <div class="brand-desc">매일 아침 1분 AI 뉴스 · 무료 자료실</div>
+        </div>
+      </div>
+      <a class="follow-pill-btn" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener">팔로우하기</a>
+    </div>
+
+    <!-- ① 히어로 -->
+    <section class="node hero-node reveal-node is-visible" id="top">
+      <div class="hero-badge-row">
+        <span class="hero-badge"><span class="badge-dot"></span>@ai.money.brief · 다운로드 폴더 정리 실전 가이드</span>
+      </div>
+      <h1 class="hero-title">다운로드 폴더,<br>아직도 <span class="title-pink">손으로</span> 정리하세요?</h1>
+      <p class="hero-desc">AI 4인방이 영수증·여행사진·문서·중복파일을 <strong>3초 만에 갈라 주는</strong> 실전 프롬프트 &amp; 세팅 가이드</p>
+
+      <div class="one-line-card">
+        <span class="one-line-tag">🗂️ 영상 속 260장 · 3초 정리 결과</span>
+        <div class="sort-count-row">
+          <div class="sort-count-big">260 / 260 정리 완료 <span class="done">✓</span></div>
+          <div class="sort-count-note">삭제 0건 · 격리 +4.2GB</div>
+        </div>
+        <div class="mini-flow" aria-label="4인방이 나눠 맡은 파일 수">
+          <span class="mini-chip dots">01 닷츠<b>70</b></span>
+          <span class="mini-chip muse">02 뮤즈<b>78</b></span>
+          <span class="mini-chip duet">03 듀엣<b>74</b></span>
+          <span class="mini-chip pickle">04 피클<b>38</b></span>
+        </div>
+      </div>
+
+      <div class="hero-jump-row">
+        <a class="hero-jump" href="#prompts">📋 프롬프트 복사하기</a>
+        <a class="hero-jump green" href="#steps">🛠️ 3단계 세팅법</a>
+      </div>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot amber"></div>
+    </div>
+
+    <!-- ② 4인방 역할 카드 -->
+    <section class="node reveal-node" id="roles">
+      <div class="node-head">
+        <div class="node-badge badge-blue">🗂️</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">AI 4인방, 누가 뭘 맡나요?</h2>
+          <p class="node-sub">영상과 똑같은 컬러 그대로 — 한 명에게 다 맡기지 말고 1인 1역!</p>
+        </div>
+      </div>
+
+      <div class="team-stack">
+        <!-- 01 닷츠 -->
+        <div class="team-card tc-dots" data-step="01">
+          <div class="tc-head">
+            <div class="official-icon-wrap"><img src="../agent/icons/openai.svg" alt="닷츠 아이콘" loading="lazy"></div>
+            <div class="tc-title-wrap">
+              <div class="tc-title-line">
+                <span class="tc-step-no">01</span>
+                <span class="tc-name">닷츠</span>
+                <span class="tc-role">영수증 · 세무 OCR</span>
+              </div>
+              <div class="tc-meta">영수증·세금계산서 PDF를 표로 정리</div>
+            </div>
+            <div class="tc-count"><b>70</b><span>장 예시</span></div>
+          </div>
+          <p class="tc-desc">영수증·세무 OCR 자동 분류</p>
+          <div class="tc-detail">
+            <span>📄 영수증 70장 → 세무표 1장</span>
+            <span>💰 합계 ₩4,199,000</span>
+          </div>
+        </div>
+
+        <!-- 02 뮤즈 -->
+        <div class="team-card tc-muse" data-step="02">
+          <div class="tc-head">
+            <div class="official-icon-wrap"><img src="../agent/icons/meta.svg" alt="뮤즈 아이콘" loading="lazy"></div>
+            <div class="tc-title-wrap">
+              <div class="tc-title-line">
+                <span class="tc-step-no">02</span>
+                <span class="tc-name">뮤즈</span>
+                <span class="tc-role">여행 · 사진 정리</span>
+              </div>
+              <div class="tc-meta">촬영 날짜·장소(GPS) 기준으로 분류</div>
+            </div>
+            <div class="tc-count"><b>78</b><span>장 예시</span></div>
+          </div>
+          <p class="tc-desc">여행·사진 날짜/장소별 이름 변경 &amp; 정리</p>
+          <div class="tc-detail">
+            <span>📅 12월 · 오사카</span>
+            <span>🖼️ 78장 → 날짜·장소 폴더별 리네임</span>
+          </div>
+        </div>
+
+        <!-- 03 듀엣 -->
+        <div class="team-card tc-duet" data-step="03">
+          <div class="tc-head">
+            <div class="official-icon-wrap"><img src="../agent/icons/claude.svg" alt="듀엣 아이콘" loading="lazy"></div>
+            <div class="tc-title-wrap">
+              <div class="tc-title-line">
+                <span class="tc-step-no">03</span>
+                <span class="tc-name">듀엣</span>
+                <span class="tc-role">업무 문서 요약</span>
+              </div>
+              <div class="tc-meta">문서 1장 요약 + 숫자 비교표</div>
+            </div>
+            <div class="tc-count"><b>74</b><span>장 예시</span></div>
+          </div>
+          <p class="tc-desc">업무 문서 핵심 요약·비교표</p>
+          <div class="tc-detail">
+            <span>📊 매출 12.0 → 13.1억 (+9%)</span>
+            <span>📉 비용 8.4 → 7.9억 (−6%)</span>
+            <span>📈 영업이익 3.6 → 5.2억 (+44%)</span>
+          </div>
+        </div>
+
+        <!-- 04 피클 -->
+        <div class="team-card tc-pickle" data-step="04">
+          <div class="tc-head">
+            <div class="official-icon-wrap pickle-wrap"><img src="../agent/icons/pickle.png" alt="피클 아이콘" loading="lazy"></div>
+            <div class="tc-title-wrap">
+              <div class="tc-title-line">
+                <span class="tc-step-no">04</span>
+                <span class="tc-name">피클</span>
+                <span class="tc-role">중복 · 흔들림 격리</span>
+              </div>
+              <div class="tc-meta">연사 3장 중 베스트 1장만 남김</div>
+            </div>
+            <div class="tc-count"><b>38</b><span>장 예시</span></div>
+          </div>
+          <p class="tc-desc">중복·흔들린 사진 삭제 없이 안전 격리</p>
+          <div class="tc-detail">
+            <span>🧹 1장만 남기면 끝</span>
+            <span>🛡️ 삭제 0건 격리 (+4.2GB)</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="combo-card">
+        <div class="combo-label">🔗 4명이 나눠 맡으면 이렇게 끝납니다</div>
+        <div class="combo-formula">
+          <span class="c-dots">70</span> + <span class="c-muse">78</span> + <span class="c-duet">74</span> + <span class="c-pickle">38</span> = 260 / 260
+          <span class="c-done">정리 완료 ✓</span>
+        </div>
+        <p class="combo-note">한 명이 260장을 다 보면 지치지만, 4명이 나눠 보면 각자 38~78장 — 3초면 끝나요.</p>
+      </div>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot amber"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot orange"></div>
+    </div>
+
+    <!-- ③ 원클릭 복사 실전 프롬프트 4종 -->
+    <section class="node reveal-node" id="prompts">
+      <div class="node-head">
+        <div class="node-badge badge-orange">📋</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">원클릭 복사 실전 프롬프트 4종</h2>
+          <p class="node-sub">내 폴더 이름만 바꿔서 각 에이전트에게 그대로 붙여넣으세요</p>
+        </div>
+      </div>
+
+      <div class="prompt-stack">
+        <!-- 01 닷츠 프롬프트 -->
+        <div class="prompt-card pc-dots">
+          <div class="prompt-head">
+            <span class="prompt-agent-pill">
+              <span class="m-pill-ico"><img src="../agent/icons/openai.svg" alt="닷츠" loading="lazy"></span>
+              01 닷츠
+            </span>
+            <span class="prompt-title">영수증·PDF 세무표 추출</span>
+          </div>
+          <div class="prompt-box">
+            <div class="prompt-box-head">
+              <span class="prompt-tag">영수증 70장 → 세무표 1장</span>
+              <button class="copy-pill-btn" type="button" onclick="copyPrompt(this, 'prompt-dots')">복사하기</button>
+            </div>
+            <div class="prompt-text" id="prompt-dots">[역할]
+너는 영수증·세금계산서를 세무표로 정리하는 OCR 담당이야.
+
+[할 일]
+'영수증_원본/' 폴더의 영수증·세금계산서 PDF·이미지를 한 장씩 읽고, 아래 열로 세무표(CSV)를 만들어 줘.
+
+[세무표 열]
+파일명 | 거래일자(YYYY-MM-DD) | 사용처 | 사업자번호 | 공급가액 | 부가세 | 합계 | 분류(식대·교통·숙박·접대·소모품) | 결제수단 | 비고
+
+[규칙]
+1. 한 장도 빠뜨리지 말고, 마지막 행에 총 건수와 총액을 합산해 적어 줘.
+2. 읽기 어려운 항목은 비워 두지 말고 '확인 필요'로 표시해.
+3. 주민등록번호·카드번호 전체는 기록하지 말고 카드 끝 4자리만 남겨.
+4. 원본 파일은 옮기지도, 이름을 바꾸지도, 지우지도 마.
+5. 결과는 '영수증_세무표_YYYYMMDD.csv'로 저장하고, 분류별 합계도 함께 보여 줘.
+6. 총액이 안 맞으면 임의로 고치지 말고 차액을 알려 줘.</div>
+          </div>
+          <p class="prompt-tip"><span class="tip-ico">💡</span><span>폴더 이름·열 이름은 내 업무에 맞게 바꿔도 돼요. 저장 전에 결과 표를 먼저 보게 하면 실수도 줄어요.</span></p>
+        </div>
+
+        <!-- 02 뮤즈 프롬프트 -->
+        <div class="prompt-card pc-muse">
+          <div class="prompt-head">
+            <span class="prompt-agent-pill">
+              <span class="m-pill-ico"><img src="../agent/icons/meta.svg" alt="뮤즈" loading="lazy"></span>
+              02 뮤즈
+            </span>
+            <span class="prompt-title">여행 사진 날짜·장소별 일괄 리네임</span>
+          </div>
+          <div class="prompt-box">
+            <div class="prompt-box-head">
+              <span class="prompt-tag">여행 사진 78장 → 날짜·장소별 폴더</span>
+              <button class="copy-pill-btn" type="button" onclick="copyPrompt(this, 'prompt-muse')">복사하기</button>
+            </div>
+            <div class="prompt-text" id="prompt-muse">[역할]
+너는 여행 사진을 정리하는 담당이야.
+
+[할 일]
+'여행_사진/' 폴더의 사진 메타데이터(촬영일시·GPS)를 읽고, 날짜·장소별 폴더로 나눠 이름을 한 번에 바꿔 줘.
+
+[이름 규칙]
+YYYY-MM-DD_HHMM_장소_일련번호.jpg
+예: 2026-12-03_1432_오사카성_001.jpg
+
+[폴더 규칙]
+여행정리/YYYY-MM_장소/
+예: 여행정리/2026-12_오사카/
+
+[규칙]
+1. GPS가 없는 사진은 '위치확인필요/' 폴더로 따로 모아 둬.
+2. 원본 폴더는 건드리지 말고 '복사'로만 옮겨 줘(원본 삭제 금지).
+3. 같은 날 같은 장소 사진은 촬영 시각 순서대로 001, 002… 번호를 붙여.
+4. 장소 이름이 애매하면 GPS 주소를 그대로 쓰고, 내가 고치기 쉽게 후보 2개를 적어 줘.
+5. 이름을 바꾼 내역(원본명 → 새 이름)을 표로 정리해서 보여 줘.
+6. 실행 전에 폴더 구조와 이동할 장수만 먼저 보고해 줘. 내가 '진행'이라고 답하면 옮겨.</div>
+          </div>
+          <p class="prompt-tip"><span class="tip-ico">💡</span><span>영상처럼 '12월 · 오사카' 폴더가 뚝딱 만들어져요. 예시로 '여행_사진'을 실제 폴더 이름으로 바꿔 주세요.</span></p>
+        </div>
+
+        <!-- 03 듀엣 프롬프트 -->
+        <div class="prompt-card pc-duet">
+          <div class="prompt-head">
+            <span class="prompt-agent-pill">
+              <span class="m-pill-ico"><img src="../agent/icons/claude.svg" alt="듀엣" loading="lazy"></span>
+              03 듀엣
+            </span>
+            <span class="prompt-title">업무 문서 1장 요약·비교표 생성</span>
+          </div>
+          <div class="prompt-box">
+            <div class="prompt-box-head">
+              <span class="prompt-tag">업무 문서 74장 → 1장 요약 + 비교표</span>
+              <button class="copy-pill-btn" type="button" onclick="copyPrompt(this, 'prompt-duet')">복사하기</button>
+            </div>
+            <div class="prompt-text" id="prompt-duet">[역할]
+너는 업무 문서를 요약하는 담당이야.
+
+[할 일]
+'문서_원본/' 폴더의 업무 문서(PDF·PPT·워드)를 한 장씩 읽고, ① 1장 요약 ② 비교표를 만들어 줘.
+
+[1장 요약 형식]
+- 한 줄 결론
+- 핵심 3줄
+- 결정이 필요한 것
+- 다음 할 일(담당·마감)
+
+[비교표 형식] (문서가 2개 이상일 때)
+항목 | A안 | B안 | 차이 | 출처 페이지
+예: 매출 12.0억 → 13.1억 (+9%) / 비용 8.4억 → 7.9억 (−6%) / 영업이익 3.6억 → 5.2억 (+44%)
+
+[규칙]
+1. 숫자는 원문 그대로 적고, 단위와 증감률을 함께 표시해.
+2. 문서에 없는 내용은 추측해서 채우지 말고 '원문에 없음'으로 표시해.
+3. 페이지 번호·근거 문장을 반드시 같이 적어.
+4. 대외비·개인정보(주민등록번호, 연락처)는 표에 적지 마.
+5. 원본 문서는 수정하지 마. 결과는 '문서_요약_YYYYMMDD.md'로 저장해.</div>
+          </div>
+          <p class="prompt-tip"><span class="tip-ico">💡</span><span>표 숫자와 출처 페이지를 같이 받으면 보고할 때 그대로 인용할 수 있어요.</span></p>
+        </div>
+
+        <!-- 04 피클 프롬프트 -->
+        <div class="prompt-card pc-pickle">
+          <div class="prompt-head">
+            <span class="prompt-agent-pill">
+              <span class="m-pill-ico pickle-mini"><img src="../agent/icons/pickle.png" alt="피클" loading="lazy"></span>
+              04 피클
+            </span>
+            <span class="prompt-title">중복·흐린 사진 안전 격리 (삭제 0건)</span>
+          </div>
+          <div class="prompt-box">
+            <div class="prompt-box-head">
+              <span class="prompt-tag">중복·흔들림 38장 → 삭제 0건 격리</span>
+              <button class="copy-pill-btn" type="button" onclick="copyPrompt(this, 'prompt-pickle')">복사하기</button>
+            </div>
+            <div class="prompt-text" id="prompt-pickle">[역할]
+너는 사진 정리 담당이야. 이번 임무는 '삭제 없이 안전 격리'야.
+
+[할 일]
+'사진_폴더/'의 모든 사진을 비교해서 중복·흔들린 사진·구도만 다른 연사 사진을 골라내고, 가장 잘 나온 1장만 원래 폴더에 남겨 줘.
+
+[규칙]
+1. 어떤 파일도 영구 삭제하지 마(삭제 0건). 해당 사진은 '정리_대기/중복_흔들림/' 폴더로 '이동'만 해.
+2. 같은 장면이 여러 장이면 선명도·눈 감음·흔들림을 비교해 베스트 1장을 골라 표로 보여 줘.
+   예: 연사 3장 중 1장만 남김
+3. 흔들림·흐림 판단 기준(점수)을 적어 두고, 애매하면 '정리_대기/검토필요/'로 보내.
+4. 이동 전에 '남길 것 n장 / 격리할 것 n장 / 예상 확보 용량 +n.nGB'만 먼저 보고해 줘.
+5. 내가 '진행'이라고 답하면 옮기고, 이동 내역(원본 위치 → 격리 위치)을 '이동내역_YYYYMMDD.csv'로 저장해.
+6. 원본 폴더 밖의 파일은 절대 건드리지 마.</div>
+          </div>
+          <p class="prompt-tip"><span class="tip-ico">💡</span><span>핵심은 '삭제 0건'. 지우지 않고 격리 폴더로만 옮기니, 마음에 안 들면 그대로 되돌리면 됩니다.</span></p>
+        </div>
+      </div>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot orange"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot green"></div>
+    </div>
+
+    <!-- ④ 3단계 빠른 세팅 가이드 -->
+    <section class="node reveal-node" id="steps">
+      <div class="node-head">
+        <div class="node-badge badge-emerald">🛠️</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">3단계 빠른 세팅 가이드</h2>
+          <p class="node-sub">오늘 5분이면 내 다운로드 폴더 정리 끝 — 순서대로만 하세요</p>
+        </div>
+      </div>
+
+      <div class="setup-stack">
+        <!-- STEP 1 -->
+        <div class="step-card">
+          <div class="step-top">
+            <span class="step-num">STEP 1</span>
+            <div class="step-title">폴더 백업 — 삭제 대신 <code style="font:inherit;">정리_대기/</code> 이동</div>
+          </div>
+          <p class="step-desc">정리 전 원본 폴더를 통째로 백업하거나, 같은 폴더 안에 <strong><code style="font:inherit;">정리_대기/</code></strong> 폴더를 만들고 모든 이동은 이 안으로만 하세요. <strong>삭제 버튼은 누르지 않습니다.</strong></p>
+          <div class="folder-row">
+            <div class="folder-pill safe">
+              <span class="folder-ico">📦</span>
+              <div class="folder-txt">
+                <code>정리_대기/</code>
+                <span>격리·검토용 폴더 · 마음에 안 들면 그대로 복원</span>
+              </div>
+            </div>
+            <div class="folder-pill trash">
+              <span class="folder-ico">🚫</span>
+              <div class="folder-txt">
+                <code>영구 삭제</code>
+                <span>정리 단계에서는 절대 금지</span>
+              </div>
+            </div>
+          </div>
+          <div class="notify-pill">
+            <span class="notify-ico">💾</span>
+            <span>가장 중요한 한 가지 — <strong>원본은 끝까지 남겨 두고</strong>, 옮긴 것만 <strong>정리_대기/</strong>에 모아요.</span>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step-card">
+          <div class="step-top">
+            <span class="step-num amber">STEP 2</span>
+            <div class="step-title">에이전트별 프롬프트 복붙</div>
+          </div>
+          <p class="step-desc">위 4종 프롬프트를 <strong>복사하기</strong>로 담아, 각 에이전트에게 한 명씩 붙여넣으세요. 폴더 이름만 내 PC에 맞게 바꾸면 끝!</p>
+          <div class="role-grid">
+            <div class="role-pill role-dots">
+              <div class="m-pill-ico"><img src="../agent/icons/openai.svg" alt="닷츠" loading="lazy"></div>
+              <div class="role-txt"><strong>닷츠</strong><span>영수증_원본/</span></div>
+            </div>
+            <div class="role-pill role-muse">
+              <div class="m-pill-ico"><img src="../agent/icons/meta.svg" alt="뮤즈" loading="lazy"></div>
+              <div class="role-txt"><strong>뮤즈</strong><span>여행_사진/</span></div>
+            </div>
+            <div class="role-pill role-duet">
+              <div class="m-pill-ico"><img src="../agent/icons/claude.svg" alt="듀엣" loading="lazy"></div>
+              <div class="role-txt"><strong>듀엣</strong><span>문서_원본/</span></div>
+            </div>
+            <div class="role-pill role-pickle">
+              <div class="m-pill-ico pickle-mini"><img src="../agent/icons/pickle.png" alt="피클" loading="lazy"></div>
+              <div class="role-txt"><strong>피클</strong><span>사진_폴더/</span></div>
+            </div>
+          </div>
+          <div class="notify-pill">
+            <span class="notify-ico">📋</span>
+            <span>한 번에 다 맡기지 말고 <strong>한 명씩</strong> — 결과를 확인한 뒤 다음 에이전트로 넘기면 실수가 확 줄어요.</span>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step-card">
+          <div class="step-top">
+            <span class="step-num green">STEP 3</span>
+            <div class="step-title">매주 자동 정리 루틴화</div>
+          </div>
+          <p class="step-desc">같은 프롬프트를 <strong>매주 같은 요일·시간에 실행</strong>하도록 예약해 두면, 다운로드 폴더가 쌓이기 전에 알아서 정리돼요.</p>
+          <div class="workflow-pill">
+            <div class="wf-node"><span class="wf-emo">📥</span><span class="wf-txt">다운로드<br>폴더 쌓임</span></div>
+            <span class="wf-arrow">→</span>
+            <div class="wf-node"><span class="wf-emo">⏰</span><span class="wf-txt">매주 금요일<br>18:00 실행</span></div>
+            <span class="wf-arrow">→</span>
+            <div class="wf-node"><span class="wf-emo">🗂️</span><span class="wf-txt">4인방<br>나눠 정리</span></div>
+            <span class="wf-arrow">→</span>
+            <div class="wf-node done-node"><span class="wf-emo">✅</span><span class="wf-txt">정리_대기<br>검수 완료</span></div>
+          </div>
+          <div class="routine-pill" style="margin-top:10px;">
+            <span class="routine-ico">🔁</span>
+            <div class="routine-txt"><strong>주 1회 5분</strong>만 검수하면 끝 — 격리 폴더만 훑어보고, 남길 것만 되돌리세요.</div>
+          </div>
+          <div class="routine-pill">
+            <span class="routine-ico">📁</span>
+            <div class="routine-txt">다음 주에는 <strong>새로 쌓인 파일만</strong> 같은 규칙으로 정리되도록 프롬프트에 "이미 정리된 폴더는 건너뛰어" 한 줄만 붙여 주세요.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot green"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot amber"></div>
+    </div>
+
+    <!-- ⑤ 안전 원칙 Callout -->
+    <section class="node safety-node reveal-node" id="safety">
+      <div class="node-head" style="margin-bottom:8px;">
+        <div class="node-badge badge-rose">🛡️</div>
+        <div class="node-title-wrap">
+          <h2 class="safety-title">안전 원칙 3가지</h2>
+          <p class="safety-sub">AI에게 폴더를 맡기기 전에 꼭 지켜 주세요</p>
+        </div>
+      </div>
+      <div class="safety-list">
+        <div class="safety-item">
+          <span class="s-ico">🚫</span>
+          <span>원본 영구 삭제 금지<small>모든 정리는 '이동·격리'로만 — 삭제는 내가 검수한 뒤 손으로</small></span>
+        </div>
+        <div class="safety-item">
+          <span class="s-ico">🔒</span>
+          <span>개인정보·주민번호 파일 제외<small>주민등록번호·신분증·카드번호 전체가 담긴 파일은 정리 대상에서 빼기</small></span>
+        </div>
+        <div class="safety-item">
+          <span class="s-ico">👀</span>
+          <span>이동·격리 폴더로 먼저 검수<small>정리_대기/ 폴더를 먼저 확인하고, 남길 것만 되돌리기</small></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot amber"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot"></div>
+    </div>
+
+    <!-- ⑥ 하단 CTA -->
+    <section class="node follow-node reveal-node" id="follow">
+      <div class="follow-emoji" aria-hidden="true">💌</div>
+      <h2 class="follow-title">@ai.money.brief 팔로우하고<br>다음 AI 자동화 자료도 받아보세요</h2>
+      <p class="follow-desc">@ai.money.brief · 매일 아침 1분, 직장인을 위한 AI 뉴스와<br>바로 쓰는 자동화 세팅법을 올려요.</p>
+      <div class="dm-keyword-pill"><span>💬 영상에 댓글로 <strong>'정리'</strong> 남기면 이 가이드를 DM으로 보내드려요</span></div>
+      <a class="bottom-cta-btn" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener">
+        📸 @ai.money.brief 팔로우하기 →
+      </a>
+      <a class="secondary-link-btn" href="../agent/">
+        AI 4대장 상세 비교표 보기 →
+      </a>
+    </section>
+
+    <div class="footer-note">
+      ※ 에이전트·요금은 각 서비스 정책에 따라 바뀔 수 있습니다. · © 2026 AI 머니브리프 (@ai.money.brief)
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">복사됐어요 ✓</div>
+
+  <script>
+    function copyPrompt(btn, id) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const text = el.textContent.replace(/\r/g, '').trim();
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () {
+          showCopied(btn);
+        }).catch(function () {
+          fallbackCopy(text, btn);
+        });
+      } else {
+        fallbackCopy(text, btn);
+      }
+    }
+
+    function fallbackCopy(text, btn) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+      showCopied(btn);
+    }
+
+    function showCopied(btn) {
+      const original = btn.dataset.label || btn.textContent;
+      btn.dataset.label = original;
+      btn.textContent = '복사됐어요 ✓';
+      btn.classList.add('copied');
+      const toast = document.getElementById('toast');
+      toast.classList.add('show');
+      clearTimeout(btn._t1);
+      clearTimeout(toast._t1);
+      btn._t1 = setTimeout(function () {
+        btn.textContent = original;
+        btn.classList.remove('copied');
+      }, 1800);
+      toast._t1 = setTimeout(function () { toast.classList.remove('show'); }, 2000);
+    }
+
+    // Scroll reveal
+    (function () {
+      const nodes = document.querySelectorAll('.reveal-node');
+      if (!('IntersectionObserver' in window)) {
+        nodes.forEach(function (n) { n.classList.add('is-visible'); });
+        return;
+      }
+      const observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      nodes.forEach(function (n) { observer.observe(n); });
+    })();
+  </script>
+</body>
+</html>
