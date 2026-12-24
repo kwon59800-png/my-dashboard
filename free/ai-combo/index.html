@@ -40,6 +40,37 @@ ol{margin:0;padding-left:20px}li{margin:6px 0}
 a.btn{display:block;text-align:center;background:#141414;color:#ffe7bd;text-decoration:none;font-weight:800;padding:15px;border-radius:16px;margin-top:6px}
 @media (prefers-reduced-motion:reduce){.logos img{animation:none}}
 </style>
+<style>
+/* Invite Cards (Pickle · Meta Muse) */
+.invite-sec h2{margin-bottom:4px;font-size:19.5px;line-height:1.3;word-break:keep-all}
+.invite-sub{margin:0 0 2px;font-size:13px;color:var(--mut);word-break:keep-all}
+.invite-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:14px}
+.invite-card{display:flex;flex-direction:column;gap:10px;min-width:0;padding:14px;border-radius:18px;background:#fff;border:1px solid #efe6d6;text-align:left}
+.invite-card.pickle{background:linear-gradient(180deg,#fff3f5 0%,#fff 60%);border-color:rgba(244,63,94,.22)}
+.invite-card.muse{background:linear-gradient(180deg,#eff6ff 0%,#fff 60%);border-color:rgba(0,129,251,.22)}
+.invite-top{display:flex;align-items:center;gap:9px}
+.invite-ico{width:34px;height:34px;border-radius:12px;background:#fff;border:1px solid #efe6d6;padding:5px;display:flex;align-items:center;justify-content:center;flex-shrink:0;overflow:hidden}
+.invite-ico.pickle-wrap{padding:0;border:none;box-shadow:0 4px 10px -2px rgba(60,40,10,.2)}
+.invite-ico img{width:100%;height:100%;object-fit:contain}
+.invite-ico.pickle-wrap img{object-fit:cover;border-radius:12px}
+.invite-name{font-size:14px;font-weight:800;letter-spacing:-.02em;color:var(--ink);line-height:1.25;min-width:0}
+.invite-name span{display:block;margin-top:2px;font-size:11px;font-weight:700;color:var(--mut)}
+.invite-one{font-size:12.5px;line-height:1.45;color:#55524c;word-break:keep-all}
+.invite-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:auto;padding:12px;border-radius:14px;color:#fff;font-size:13px;font-weight:800;letter-spacing:-.02em;text-decoration:none}
+.invite-btn.pickle{background:linear-gradient(135deg,#fb7185 0%,#f43f5e 55%,#e11d48 100%);box-shadow:0 8px 18px -8px rgba(225,29,72,.5)}
+.invite-btn.muse{background:linear-gradient(135deg,#60a5fa 0%,#0081fb 60%,#1d4ed8 100%);box-shadow:0 8px 18px -8px rgba(0,129,251,.45)}
+.invite-code-row{display:flex;align-items:center;gap:6px;padding:5px 6px 5px 11px;border-radius:99px;background:#141414;color:#ffe7bd}
+.invite-code-row .code-label{flex-shrink:0;font-size:10px;font-weight:700;color:#e8b665}
+.invite-code-row code{flex:1;min-width:0;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;font-weight:700;letter-spacing:.02em;color:#ffe7bd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.invite-copy-btn{flex-shrink:0;border:none;background:rgba(255,255,255,.16);color:#fff;font-family:inherit;font-size:11px;font-weight:800;padding:6px 11px;border-radius:99px;cursor:pointer}
+.invite-copy-btn.copied{background:#10b981}
+.invite-tip{font-size:11.5px;line-height:1.5;color:var(--mut);word-break:keep-all;overflow-wrap:anywhere}
+.invite-tip strong{color:var(--ink);font-weight:800}
+.invite-tip .hl-muse{display:inline;padding:1px 5px;border-radius:6px;background:rgba(0,129,251,.1);color:#1d4ed8;font-weight:800;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.invite-tip .step-arrow{color:var(--mut);font-weight:800}
+.invite-disclosure{margin:14px 0 0;padding-top:12px;border-top:1px dashed #e6d9c2;font-size:11.5px;line-height:1.55;color:var(--mut);word-break:keep-all}
+@media (max-width:480px){.invite-grid{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <canvas id="snow" aria-hidden="true"></canvas>
@@ -82,6 +113,77 @@ a.btn{display:block;text-align:center;background:#141414;color:#ffe7bd;text-deco
       <li><b>나머지는 무료 한도 돌려 쓰기</b> · 메인이 막히면 다른 서비스 무료로 이어 쓰고, 한도가 자주 모자라면 그때 바꿔요.</li>
     </ol>
   </section>
+
+  <section class="invite-sec" id="invite" aria-label="피클 · 메타 뮤즈 카드">
+    <h2><span aria-hidden="true">🎁</span>영상 속 AI 에이전트, 직접 써보고 싶다면?</h2>
+    <p class="invite-sub">비교만 하고 끝내지 말고, 가볍게 먼저 시작해 보세요</p>
+
+    <div class="invite-grid">
+      <!-- Pickle -->
+      <div class="invite-card pickle">
+        <div class="invite-top">
+          <div class="invite-ico pickle-wrap"><img src="../agent/icons/pickle.png" alt="Pickle" loading="lazy"></div>
+          <div class="invite-name">피클 (Pickle)<span>무료 시작하기</span></div>
+        </div>
+        <p class="invite-one">내 일정·메일·웹 업무를 대신 챙기는 AI 비서</p>
+        <a class="invite-btn pickle" href="https://pickle.com/i/7WNWB4FYHPS4" target="_blank" rel="noopener">피클 시작하기 →</a>
+        <div class="invite-code-row">
+          <span class="code-label">초대 코드</span>
+          <code>7WNWB4FYHPS4</code>
+          <button type="button" class="invite-copy-btn" aria-label="피클 초대 코드 복사" onclick="pkCopyCode(this, '7WNWB4FYHPS4')">복사</button>
+        </div>
+        <p class="invite-tip">앱 먼저 설치 말고 <strong>링크부터 열기 <span class="step-arrow">→</span> 같은 번호 문자 인증 완료</strong> 시 양쪽 모두 하루 사용량 전체 초기화 티켓 1장 지급 (선착순 마감)</p>
+      </div>
+
+      <!-- Meta Muse -->
+      <div class="invite-card muse">
+        <div class="invite-top">
+          <div class="invite-ico"><img src="../agent/icons/meta.svg" alt="Meta Muse" loading="lazy"></div>
+          <div class="invite-name">Meta Muse<span>무료 시작하기</span></div>
+        </div>
+        <p class="invite-one">트렌드 스캔·SNS 운영에 강한 메타 AI 에이전트</p>
+        <a class="invite-btn muse" href="https://muse.ai/join" target="_blank" rel="noopener">뮤즈 시작하기 →</a>
+        <div class="invite-code-row">
+          <span class="code-label">초대 코드</span>
+          <code>ZIWLXS</code>
+          <button type="button" class="invite-copy-btn" aria-label="뮤즈 초대 코드 복사" onclick="pkCopyCode(this, 'ZIWLXS')">복사</button>
+        </div>
+        <p class="invite-tip">가입 후 <strong>48시간 내</strong> <span class="hl-muse">설정 &gt; 일반 &gt; 사용량 &gt; 초대 코드 사용</span>에 <strong>ZIWLXS</strong> 입력 시 양쪽 각 10억 토큰 지급</p>
+      </div>
+    </div>
+
+    <p class="invite-disclosure">※ 대가성 안내: 위 링크·코드로 가입이 완료되면 작성자에게도 동일 혜택이 지급됩니다. 피클·뮤즈는 무료로 시작할 수 있으며 비밀번호나 결제를 요구하면 사기입니다.</p>
+  </section>
+
+  <script>
+    function pkCopyCode(btn, code) {
+      var done = function () {
+        if (btn.classList.contains('copied')) return;
+        var old = btn.textContent;
+        btn.textContent = '복사됨 ✓';
+        btn.classList.add('copied');
+        setTimeout(function () { btn.textContent = old; btn.classList.remove('copied'); }, 1600);
+      };
+      var fallback = function () {
+        var ta = document.createElement('textarea');
+        ta.value = code;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+        done();
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(code).then(done).catch(fallback);
+      } else {
+        fallback();
+      }
+    }
+  </script>
 
   <a class="btn" href="https://www.instagram.com/ai.money.brief/" rel="noopener">@ai.money.brief 팔로우하고 다음 브리핑 받기</a>
   <p class="note" style="text-align:center">AI 콘텐츠 안내: 릴스 영상·이미지는 직접 제작했고 내레이션은 합성 음성입니다. 로고는 각 서비스의 상표입니다.</p>
