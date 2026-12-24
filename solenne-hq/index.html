@@ -1,0 +1,675 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>THE HQ · KWON LABS — Interactive Floor Plan</title>
+<meta name="description" content="THE HQ · KWON LABS — 아이소메트릭 3D 플랜으로 둘러보는 AI 스튜디오 인터랙티브 프로토타입. 4개의 룸 핫스팟을 눌러 실내로 들어가 보세요.">
+<meta name="theme-color" content="#070D19">
+<meta property="og:title" content="THE HQ · KWON LABS — Interactive Floor Plan">
+<meta property="og:description" content="아이소메트릭 커트어웨이 플랜을 눌러 4개의 룸으로 들어가는 인터랙티브 건축 투어 프로토타입.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070D19'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23F4EFE6'%3EK%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+:root{
+  --navy:#070D19;
+  --ink:#F4EFE6;
+  --ink-dim:rgba(244,239,230,.64);
+  --ink-faint:rgba(244,239,230,.4);
+  --gold:#F2C98A;
+  --glass:rgba(8,13,23,.74);
+  --serif:"Cormorant Garamond","Noto Serif KR",Georgia,"Times New Roman",serif;
+  --sans:"Inter","Pretendard Variable",Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  --ease-out:cubic-bezier(.22,.61,.36,1);
+  --ease-zoom:cubic-bezier(.7,.02,.18,1);
+  --edge:clamp(18px,3.4vw,48px);
+}
+html{-webkit-text-size-adjust:100%;background:var(--navy)}
+html,body{height:100%}
+body{margin:0;background:var(--navy);color:var(--ink);font-family:var(--sans);overflow:hidden;overscroll-behavior:none;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+button{font:inherit;color:inherit}
+button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+::selection{background:rgba(242,201,138,.3)}
+
+/* ---------- ambient backdrop ---------- */
+.ambient{position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(58% 52% at 50% 47%,rgba(36,58,88,.5) 0%,rgba(20,34,54,.22) 45%,transparent 72%),
+    radial-gradient(36% 40% at 15% 90%,rgba(160,112,62,.10),transparent 70%),
+    radial-gradient(34% 38% at 88% 10%,rgba(74,98,138,.12),transparent 70%);}
+
+/* ---------- top bar ---------- */
+.topbar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px var(--edge);pointer-events:none}
+.topbar>*{pointer-events:auto}
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);min-width:0}
+.brand-mark{display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(244,239,230,.42);border-radius:2px;font-family:var(--serif);font-weight:500;font-size:17px;line-height:1;flex:none}
+.brand-name{font-family:var(--serif);font-weight:500;font-size:16px;letter-spacing:.34em;line-height:1;white-space:nowrap}
+.brand-sub{display:inline-flex;align-items:center;font-size:9.5px;font-weight:500;letter-spacing:.3em;color:var(--ink-dim);white-space:nowrap}
+.brand-sub::before{content:"";width:1px;height:11px;background:rgba(244,239,230,.28);margin-right:14px}
+.nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,34px);position:absolute;left:50%;transform:translateX(-50%)}
+.nav-link{appearance:none;border:0;background:none;padding:8px 2px;font-size:10.5px;font-weight:500;letter-spacing:.24em;color:rgba(244,239,230,.58);cursor:pointer;position:relative;transition:color .3s}
+.nav-link::after{content:"";position:absolute;left:0;right:.24em;bottom:2px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease-out)}
+.nav-link:hover,.nav-link.is-active{color:#fff}
+.nav-link.is-active::after{transform:scaleX(1)}
+.pill-live{appearance:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;background:#F5F0E7;color:#0A1322;font-size:10.5px;font-weight:600;letter-spacing:.2em;padding:12px 20px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .3s var(--ease-out),box-shadow .3s,background .3s;white-space:nowrap}
+.pill-live:hover{transform:translateY(-1px);background:#fff;box-shadow:0 14px 36px rgba(0,0,0,.45)}
+.pill-live:active{transform:translateY(0) scale(.98)}
+.live-dot{width:6px;height:6px;border-radius:50%;background:#2E9E6B;box-shadow:0 0 0 0 rgba(46,158,107,.6);animation:live 2.4s infinite}
+@keyframes live{0%{box-shadow:0 0 0 0 rgba(46,158,107,.55)}70%{box-shadow:0 0 0 7px rgba(46,158,107,0)}100%{box-shadow:0 0 0 0 rgba(46,158,107,0)}}
+
+/* ---------- floor plan view ---------- */
+.plan-view{position:fixed;inset:0;z-index:10;display:grid;place-items:center;overflow:hidden;opacity:0;transition:opacity .9s ease,visibility 0s linear 0s;--plan-zoom:1}
+body.ready .plan-view{opacity:1}
+body.view-room .plan-view{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .55s ease .08s,visibility 0s linear .66s}
+
+.plan-frame{position:relative;width:calc(min(1240px,96vw,calc((100dvh - 150px) * 16 / 9)) * var(--plan-zoom));aspect-ratio:16/9;transform-origin:var(--ox,50%) var(--oy,50%);transform:translate3d(0,0,0) scale(1);transition:transform 1.05s var(--ease-zoom);will-change:transform}
+body.view-room .plan-frame{transform:translate3d(var(--tx,0%),var(--ty,0%),0) scale(2.35)}
+
+.plan-tilt{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.plan-tilt picture,.plan-tilt img{display:block;width:100%;height:100%}
+.plan-tilt img{object-fit:contain;user-select:none;-webkit-user-drag:none;pointer-events:none}
+
+.hotspots{position:absolute;inset:0}
+.hotspot{position:absolute;left:var(--x);top:var(--y);width:48px;height:48px;margin:-24px 0 0 -24px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:50%;outline:none;transition:opacity .8s ease}
+body:not(.ready) .hotspot{opacity:0}
+.hotspot:nth-child(1){transition-delay:.55s}
+.hotspot:nth-child(2){transition-delay:.7s}
+.hotspot:nth-child(3){transition-delay:.85s}
+.hotspot:nth-child(4){transition-delay:1s}
+.pin{position:absolute;inset:3px;border-radius:50%;display:grid;place-items:center}
+.pin::before{content:"";position:absolute;inset:3px;border-radius:50%;border:1px solid rgba(255,240,220,.9);background:radial-gradient(circle at 50% 35%,rgba(255,222,170,.34),rgba(10,16,26,.62) 72%);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 0 1px rgba(255,215,160,.14),0 10px 26px rgba(0,0,0,.5),0 0 26px rgba(255,188,110,.42);transition:transform .4s var(--ease-out),box-shadow .4s,background .4s}
+.pin::after{content:"";position:absolute;inset:3px;border-radius:50%;border:1px solid rgba(255,214,160,.55);animation:ping 3.4s cubic-bezier(0,.1,.3,1) infinite;pointer-events:none}
+.hotspot:nth-child(2) .pin::after{animation-delay:.85s}
+.hotspot:nth-child(3) .pin::after{animation-delay:1.7s}
+.hotspot:nth-child(4) .pin::after{animation-delay:2.55s}
+@keyframes ping{0%{transform:scale(1);opacity:.85}70%{transform:scale(1.75);opacity:0}100%{transform:scale(1.75);opacity:0}}
+.pin b{position:relative;font-size:11px;font-weight:600;letter-spacing:.03em;color:#FFF7EA;text-shadow:0 1px 8px rgba(0,0,0,.55);font-variant-numeric:tabular-nums}
+.hotspot::after{content:"";position:absolute;left:50%;top:46px;width:18px;height:6px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(ellipse at center,rgba(0,0,0,.55),transparent 70%);pointer-events:none}
+.hotspot:hover .pin::before,.hotspot:focus-visible .pin::before{transform:scale(1.14);background:radial-gradient(circle at 50% 35%,rgba(255,216,152,.62),rgba(24,30,40,.66) 74%);box-shadow:0 0 0 1px rgba(255,224,176,.5),0 12px 30px rgba(0,0,0,.55),0 0 46px rgba(255,178,92,.75)}
+.hotspot:focus-visible .pin::before{outline:2px solid var(--gold);outline-offset:4px}
+
+.tip{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translate(-50%,8px);display:flex;flex-direction:column;gap:4px;align-items:flex-start;padding:10px 15px 11px;border-radius:12px;background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border:1px solid rgba(255,228,190,.2);box-shadow:0 20px 50px rgba(0,0,0,.55);opacity:0;pointer-events:none;white-space:nowrap;text-align:left;transition:opacity .28s ease,transform .4s var(--ease-out)}
+.tip::after{content:"";position:absolute;left:50%;top:100%;width:8px;height:8px;margin:-5px 0 0 -4px;transform:rotate(45deg);background:rgba(14,20,32,.94);border-right:1px solid rgba(255,228,190,.2);border-bottom:1px solid rgba(255,228,190,.2)}
+.tip b{font:600 10.5px/1 var(--sans);letter-spacing:.22em;color:#FFF5E4}
+.tip em{font-style:normal;font-size:12px;line-height:1.35;color:rgba(244,239,230,.78);letter-spacing:-.01em}
+.hotspot:hover .tip,.hotspot:focus-visible .tip{opacity:1;transform:translate(-50%,0)}
+.hotspot[data-tip="right"] .tip{left:-8px;transform:translate(0,8px)}
+.hotspot[data-tip="right"]:hover .tip,.hotspot[data-tip="right"]:focus-visible .tip{transform:translate(0,0)}
+.hotspot[data-tip="right"] .tip::after{left:26px}
+.hotspot[data-tip="left"] .tip{left:auto;right:-8px;transform:translate(0,8px)}
+.hotspot[data-tip="left"]:hover .tip,.hotspot[data-tip="left"]:focus-visible .tip{transform:translate(0,0)}
+.hotspot[data-tip="left"] .tip::after{left:auto;right:26px;margin:-5px -4px 0 0}
+
+.plan-caption{position:absolute;bottom:26px;font-size:9.5px;letter-spacing:.28em;color:var(--ink-faint);display:flex;gap:12px;align-items:center;pointer-events:none}
+.plan-caption-l{left:var(--edge)}
+.plan-caption-l span{color:var(--gold);letter-spacing:.3em}
+.plan-caption-r{right:var(--edge)}
+.plan-hint{position:absolute;bottom:56px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:14px;font-size:10px;letter-spacing:.3em;color:rgba(244,239,230,.55);pointer-events:none;white-space:nowrap;transition:opacity .5s ease}
+.hint-line{width:36px;height:1px;background:linear-gradient(90deg,transparent,rgba(244,239,230,.45))}
+.hint-line:last-child{background:linear-gradient(90deg,rgba(244,239,230,.45),transparent)}
+body.view-room .plan-hint{opacity:0}
+
+/* ---------- room interior view ---------- */
+.room-view{position:fixed;inset:0;z-index:20;overflow:hidden;background:#05090F;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s linear .5s}
+body.view-room .room-view{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .75s ease .1s,visibility 0s linear 0s}
+.room-slides{position:absolute;inset:0}
+.room-slide{position:absolute;inset:0;margin:0;opacity:0;transform:scale(1.06);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform 1.7s var(--ease-out);will-change:opacity,transform}
+.room-slide.active{opacity:1;transform:scale(1)}
+.room-slide picture,.room-slide img{display:block;width:100%;height:100%}
+.room-slide img{object-fit:cover;object-position:50% 56%;user-select:none;-webkit-user-drag:none}
+.room-slide[data-room="ceo"] img{object-position:46% 56%}
+.room-slide[data-room="render"] img{object-position:40% 56%}
+.room-slide[data-room="commerce"] img{object-position:58% 56%}
+.room-slide[data-room="war"] img{object-position:52% 54%}
+.room-shade{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(to bottom,rgba(4,8,15,.74) 0%,rgba(4,8,15,.32) 11%,rgba(4,8,15,0) 24%),
+  linear-gradient(to top,rgba(4,8,15,.9) 0%,rgba(4,8,15,.62) 15%,rgba(4,8,15,.18) 34%,rgba(4,8,15,0) 52%);}
+.room-ui{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:0 var(--edge) clamp(22px,4vh,40px);opacity:0;transform:translateY(16px);transition:opacity .5s ease .3s,transform .7s var(--ease-out) .3s}
+body.view-room .room-ui{opacity:1;transform:none}
+body:not(.view-room) .room-ui{transition-delay:0s;transition-duration:.3s}
+.room-info{display:flex;align-items:flex-end;gap:22px;min-width:0}
+.pill-back{appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:10px;background:rgba(8,13,23,.55);border:1px solid rgba(244,239,230,.22);color:#F4EFE6;font-size:9.5px;font-weight:500;letter-spacing:.24em;padding:11px 18px;border-radius:999px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background .3s,border-color .3s,transform .3s var(--ease-out);white-space:nowrap;flex:none}
+.pill-back:hover{background:rgba(244,239,230,.14);border-color:rgba(244,239,230,.5);transform:translateX(-2px)}
+.pill-back .arrow{font-size:12px;letter-spacing:0;transition:transform .3s var(--ease-out)}
+.pill-back:hover .arrow{transform:translateX(-3px)}
+.room-text{min-width:0;transition:opacity .22s ease,transform .28s ease}
+.room-text.swap{opacity:0;transform:translateY(6px)}
+.eyebrow{margin:0 0 8px;font-size:9.5px;font-weight:500;letter-spacing:.32em;color:rgba(244,239,230,.66);text-transform:uppercase}
+.room-title{margin:0;font-family:var(--serif);font-weight:500;font-size:clamp(2.1rem,4.4vw,3.9rem);line-height:.98;letter-spacing:-.012em;color:#FBF7EF;text-shadow:0 2px 30px rgba(0,0,0,.45);outline:none}
+.room-role{margin:10px 0 0;font-size:11px;font-weight:500;letter-spacing:.1em;color:var(--gold);text-shadow:0 1px 12px rgba(0,0,0,.6)}
+.room-desc{margin:6px 0 0;font-size:13px;line-height:1.5;color:rgba(244,239,230,.8);letter-spacing:-.01em;max-width:420px;text-shadow:0 1px 14px rgba(0,0,0,.6)}
+.switcher{display:flex;align-items:center;gap:4px;padding:5px;border-radius:999px;background:rgba(7,12,22,.5);border:1px solid rgba(244,239,230,.16);-webkit-backdrop-filter:blur(18px) saturate(1.2);backdrop-filter:blur(18px) saturate(1.2);box-shadow:0 16px 40px rgba(0,0,0,.4);flex:none}
+.switch{appearance:none;border:0;background:transparent;cursor:pointer;padding:11px 17px;border-radius:999px;font-size:10px;font-weight:500;letter-spacing:.18em;color:rgba(244,239,230,.78);transition:background .35s,color .35s;white-space:nowrap}
+.switch:hover{color:#fff;background:rgba(244,239,230,.1)}
+.switch[aria-selected="true"]{background:#F5F0E7;color:#0A1322;font-weight:600;box-shadow:0 4px 16px rgba(0,0,0,.35)}
+
+/* ---------- overlays ---------- */
+.scrim{position:fixed;inset:0;z-index:50;background:rgba(3,6,12,.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s}
+body.drawer-open .scrim,body.rooms-open .scrim{opacity:1;visibility:visible;transition:opacity .4s ease,visibility 0s linear 0s}
+
+.drawer{position:fixed;top:0;right:0;bottom:0;z-index:60;width:min(420px,100vw);display:flex;flex-direction:column;gap:14px;padding:26px 24px 20px;background:linear-gradient(180deg,rgba(13,21,36,.95),rgba(8,13,23,.97));border-left:1px solid rgba(244,239,230,.12);-webkit-backdrop-filter:blur(24px);backdrop-filter:blur(24px);box-shadow:-30px 0 80px rgba(0,0,0,.5);transform:translateX(102%);visibility:hidden;transition:transform .55s var(--ease-zoom),visibility 0s linear .55s}
+body.drawer-open .drawer{transform:none;visibility:visible;transition:transform .55s var(--ease-zoom),visibility 0s linear 0s}
+.drawer-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.drawer-title{margin:0;font-family:var(--serif);font-weight:500;font-size:2rem;line-height:1.05;letter-spacing:-.01em;color:#FBF7EF}
+.icon-btn{appearance:none;width:36px;height:36px;border-radius:50%;border:1px solid rgba(244,239,230,.2);background:rgba(244,239,230,.04);cursor:pointer;font-size:12px;color:var(--ink);display:grid;place-items:center;transition:background .3s,transform .3s;flex:none}
+.icon-btn:hover{background:rgba(244,239,230,.14);transform:rotate(90deg)}
+.demo-note{margin:0;display:flex;gap:10px;align-items:flex-start;font-size:11.5px;line-height:1.55;color:rgba(244,239,230,.66);padding:10px 12px;border:1px dashed rgba(244,239,230,.2);border-radius:10px;background:rgba(244,239,230,.03)}
+.demo-tag{flex:none;font-size:9px;font-weight:600;letter-spacing:.2em;color:#0A1322;background:var(--gold);padding:4px 7px;border-radius:4px;margin-top:1px}
+.status-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin:0 -6px;padding:2px 6px 6px;scrollbar-width:thin}
+.status-card{border:1px solid rgba(244,239,230,.12);border-radius:14px;padding:14px 15px;background:linear-gradient(180deg,rgba(244,239,230,.055),rgba(244,239,230,.015));transition:border-color .3s,background .3s}
+.status-card.is-current{border-color:rgba(242,201,138,.5);background:linear-gradient(180deg,rgba(242,201,138,.1),rgba(244,239,230,.02))}
+.status-card-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.status-num{font-size:10px;font-weight:600;letter-spacing:.18em;color:var(--gold)}
+.status-name{margin:0;font-family:var(--serif);font-size:1.3rem;font-weight:500;line-height:1.1;color:#FBF7EF}
+.status-role{margin-left:auto;font-size:10.5px;color:rgba(244,239,230,.6);white-space:nowrap}
+.status-state{display:flex;align-items:center;gap:8px;margin:10px 0;font-size:10px;letter-spacing:.2em;color:rgba(244,239,230,.82);font-weight:500;text-transform:uppercase}
+.state-dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(242,201,138,.8);flex:none}
+.status-rows{margin:0;display:grid;gap:6px}
+.status-row{display:flex;justify-content:space-between;gap:14px;font-size:12px;line-height:1.45}
+.status-row dt{color:rgba(244,239,230,.52);white-space:nowrap}
+.status-row dd{margin:0;text-align:right;color:rgba(244,239,230,.92)}
+.status-enter{margin-top:12px;appearance:none;border:1px solid rgba(244,239,230,.22);background:transparent;border-radius:999px;padding:8px 14px;font-size:9.5px;letter-spacing:.2em;cursor:pointer;color:#F4EFE6;transition:background .3s,border-color .3s}
+.status-enter:hover{background:rgba(244,239,230,.12);border-color:rgba(244,239,230,.5)}
+.drawer-foot{margin:0;font-size:9px;letter-spacing:.26em;color:rgba(244,239,230,.34);text-align:center}
+
+.rooms-menu{position:fixed;left:50%;top:50%;z-index:60;width:min(680px,calc(100vw - 32px));max-height:min(84dvh,720px);overflow-y:auto;display:flex;flex-direction:column;gap:16px;padding:24px;border-radius:22px;background:linear-gradient(180deg,rgba(14,22,38,.95),rgba(8,13,23,.97));border:1px solid rgba(244,239,230,.14);-webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);box-shadow:0 40px 120px rgba(0,0,0,.6);opacity:0;visibility:hidden;transform:translate(-50%,-46%) scale(.97);transition:opacity .35s ease,transform .5s var(--ease-out),visibility 0s linear .4s}
+body.rooms-open .rooms-menu{opacity:1;visibility:visible;transform:translate(-50%,-50%) scale(1);transition:opacity .35s ease,transform .5s var(--ease-out),visibility 0s linear 0s}
+.menu-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.room-cards{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.room-card{appearance:none;display:flex;align-items:center;gap:13px;text-align:left;padding:10px;border-radius:14px;border:1px solid rgba(244,239,230,.12);background:rgba(244,239,230,.04);cursor:pointer;transition:border-color .3s,background .3s,transform .35s var(--ease-out)}
+.room-card:hover{border-color:rgba(242,201,138,.5);background:rgba(242,201,138,.08);transform:translateY(-2px)}
+.room-card-thumb{width:88px;height:58px;border-radius:9px;background-size:cover;background-position:center;flex:none;box-shadow:0 6px 18px rgba(0,0,0,.4)}
+.room-card-body{min-width:0;display:flex;flex-direction:column;gap:4px}
+.room-card-num{font-size:9px;font-weight:600;letter-spacing:.2em;color:var(--gold)}
+.room-card-name{font-family:var(--serif);font-size:1.2rem;font-weight:500;line-height:1.05;color:#FBF7EF}
+.room-card-role{font-size:11px;color:rgba(244,239,230,.62);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* ---------- responsive ---------- */
+@media (max-width:1180px){.brand-sub{display:none}}
+@media (max-width:1024px) and (orientation:portrait){.plan-view{--plan-zoom:1.12}}
+@media (max-width:860px){
+  .topbar{padding:16px 18px}
+  .nav{display:none}
+  .brand-name{font-size:15px;letter-spacing:.3em}
+  .brand-mark{width:28px;height:28px;font-size:16px}
+  .pill-live{padding:10px 14px;font-size:10px;letter-spacing:.14em;gap:6px}
+  .plan-view{--plan-zoom:1.3}
+  .plan-caption{display:none}
+  .plan-hint{bottom:24px;font-size:9px;letter-spacing:.22em;gap:10px}
+  .hint-line{width:22px}
+  .room-ui{flex-direction:column;align-items:stretch;gap:16px;padding-bottom:max(18px,env(safe-area-inset-bottom))}
+  .room-info{flex-direction:column;align-items:flex-start;gap:14px}
+  .room-title{font-size:clamp(2.3rem,10.5vw,3.1rem)}
+  .room-desc{font-size:12.5px;max-width:none}
+  .switcher{width:100%;overflow-x:auto;justify-content:flex-start;border-radius:18px;padding:5px;scrollbar-width:none}
+  .switcher::-webkit-scrollbar{display:none}
+  .switch{padding:11px 14px;font-size:9.5px;letter-spacing:.14em}
+  .drawer{top:auto;left:0;right:0;width:100%;max-height:86dvh;border-left:0;border-top:1px solid rgba(244,239,230,.14);border-radius:22px 22px 0 0;transform:translateY(104%);padding:22px 18px max(18px,env(safe-area-inset-bottom))}
+  body.drawer-open .drawer{transform:none}
+  .room-cards{grid-template-columns:1fr}
+  .rooms-menu{width:calc(100vw - 20px);padding:18px;border-radius:20px}
+}
+@media (max-width:380px){.plan-view{--plan-zoom:1.36}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
+  .plan-tilt{transform:none !important}
+}
+</style>
+</head>
+<body>
+<div class="ambient" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="brand" href="#/" aria-label="THE HQ — 플랜으로 돌아가기">
+    <span class="brand-mark" aria-hidden="true">K</span>
+    <span class="brand-name">THE HQ</span>
+    <span class="brand-sub">DAEJEON · AI STUDIO</span>
+  </a>
+  <nav class="nav" aria-label="둘러보기">
+    <button type="button" class="nav-link" data-nav="plan">FLOOR PLAN</button>
+    <button type="button" class="nav-link" data-nav="rooms">ROOMS</button>
+    <button type="button" class="nav-link" data-nav="status">STATUS</button>
+  </nav>
+  <button type="button" class="pill-live" data-nav="status" aria-label="룸 상태 오버뷰 열기 (데모 데이터)"><span class="live-dot" aria-hidden="true"></span>LIVE OVERVIEW</button>
+</header>
+
+<main>
+  <section class="plan-view" id="planView" aria-label="아이소메트릭 플랜">
+    <div class="plan-frame" id="planFrame">
+      <div class="plan-tilt" id="planTilt">
+        <picture>
+          <source srcset="assets/floorplan.webp" type="image/webp">
+          <img src="assets/floorplan.jpg" alt="THE HQ 아이소메트릭 커트어웨이 플랜 — 왼쪽부터 CEO Suite, Render Studio, Commerce Lab, War Room" width="1344" height="756" fetchpriority="high" draggable="false">
+        </picture>
+        <div class="hotspots" id="hotspots"></div>
+      </div>
+    </div>
+    <div class="plan-caption plan-caption-l"><span>WING 01</span>AI HEADQUARTERS · FLOOR 01</div>
+    <div class="plan-caption plan-caption-r">INTERACTIVE DEMO · SAMPLE DATA</div>
+    <div class="plan-hint" aria-hidden="true"><i class="hint-line"></i>SELECT A ROOM TO STEP INSIDE<i class="hint-line"></i></div>
+  </section>
+
+  <section class="room-view" id="roomView" aria-hidden="true" aria-label="룸 내부">
+    <div class="room-slides" id="roomSlides"></div>
+    <div class="room-shade" aria-hidden="true"></div>
+    <div class="room-ui">
+      <div class="room-info">
+        <button type="button" class="pill-back" id="backBtn"><span class="arrow" aria-hidden="true">←</span>BACK TO FLOOR PLAN</button>
+        <div class="room-text">
+          <p class="eyebrow" id="roomEyebrow">WING 01 · AI HEADQUARTERS</p>
+          <h1 class="room-title" id="roomTitle" tabindex="-1">CEO Suite</h1>
+          <p class="room-role" id="roomRole"></p>
+          <p class="room-desc" id="roomDesc"></p>
+        </div>
+      </div>
+      <div class="switcher" id="switcher" role="tablist" aria-label="룸 전환"></div>
+    </div>
+  </section>
+</main>
+
+<div class="scrim" id="scrim" aria-hidden="true"></div>
+
+<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
+  <div class="drawer-head">
+    <div>
+      <p class="eyebrow">ROOM STATUS</p>
+      <h2 class="drawer-title" id="drawerTitle">Inside The HQ</h2>
+    </div>
+    <button type="button" class="icon-btn" id="drawerClose" aria-label="닫기">✕</button>
+  </div>
+  <p class="demo-note"><span class="demo-tag">DEMO</span>화면 구성용 샘플 상태입니다 — 실제 시스템과 실시간으로 연동되지 않습니다.</p>
+  <div class="status-list" id="statusList"></div>
+  <p class="drawer-foot">THE HQ · KWON LABS — INTERACTIVE PROTOTYPE</p>
+</aside>
+
+<div class="rooms-menu" id="roomsMenu" role="dialog" aria-modal="true" aria-labelledby="roomsTitle" aria-hidden="true">
+  <div class="menu-head">
+    <div>
+      <p class="eyebrow">DIRECTORY</p>
+      <h2 class="drawer-title" id="roomsTitle">Four Rooms</h2>
+    </div>
+    <button type="button" class="icon-btn" id="roomsClose" aria-label="닫기">✕</button>
+  </div>
+  <div class="room-cards" id="roomCards"></div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+
+  /* ---------- data ---------- */
+  const ROOMS = [
+    { id:'ceo', num:'01', name:'CEO Suite', role:'토마토 총괄 · 기획/검수',
+      desc:'기획과 검수가 시작되는 총괄실. 트래버틴 월과 오크 데스크, 듀얼 스크린이 놓인 자리입니다.',
+      x:24.5, y:55, tip:'right',
+      status:{ state:'In session', lines:[['담당','토마토 — 총괄 피클'],['포커스','기획 · 검수 · 의사결정'],['샘플 지표','검수 큐 2 · 승인 대기 1']] } },
+    { id:'render', num:'02', name:'Render Studio', role:'맥미니 M6 · 릴스/3D',
+      desc:'릴스와 3D를 렌더링하는 스튜디오. 알루미늄 워크스테이션과 컬러 그레이딩 모니터, 따뜻한 키 라이트.',
+      x:43, y:46, tip:'top',
+      status:{ state:'Rendering', lines:[['담당','맥미니 M6 — 렌더 어사이드'],['포커스','릴스 · 3D · 모션'],['샘플 지표','렌더 큐 4 · 최근 완료 12컷']] } },
+    { id:'commerce', num:'03', name:'Commerce Lab', role:'윈도우 PC · 레진박사/코줍',
+      desc:'상품을 다루는 커머스 랩. 트래버틴 플린스와 오크 워크벤치, 조명이 켜진 유리 진열장이 자리합니다.',
+      x:60.8, y:44.5, tip:'top',
+      status:{ state:'Fulfilling', lines:[['담당','윈도우 PC — 레진박사 · 코줍'],['포커스','주문 발주 · 상품 소싱'],['샘플 지표','오늘 주문 11 · 발주 대기 3']] } },
+    { id:'war', num:'04', name:'War Room', role:'전략실 · 인스타/프로토',
+      desc:'전략을 짜는 회의실. 스컬프처럴 오크 테이블과 도시 야경이 내려다보이는 통유리 창.',
+      x:75, y:42, tip:'left',
+      status:{ state:'Strategizing', lines:[['담당','전략실 — 인스타 · 프로토'],['포커스','콘텐츠 캘린더 · 데이터 분석'],['샘플 지표','예약 게시 3 · 회차 브리핑 1']] } }
+  ];
+
+  /* ---------- refs ---------- */
+  const body = document.body;
+  const planFrame = $('#planFrame');
+  const planTilt = $('#planTilt');
+  const planView = $('#planView');
+  const hotspotsEl = $('#hotspots');
+  const roomSlidesEl = $('#roomSlides');
+  const switcherEl = $('#switcher');
+  const roomTextEl = $('.room-text');
+  const roomTitleEl = $('#roomTitle');
+  const roomRoleEl = $('#roomRole');
+  const roomDescEl = $('#roomDesc');
+  const drawerEl = $('#drawer');
+  const roomsMenuEl = $('#roomsMenu');
+  const statusListEl = $('#statusList');
+  const roomCardsEl = $('#roomCards');
+
+  const state = { mode:'plan', room:null };
+  const baseTitle = 'THE HQ · KWON LABS — Interactive Floor Plan';
+  let slidesBuilt = false;
+  let slideTimer = 0;
+  let swapTimer = 0;
+  let lastFocus = null;
+
+  /* ---------- build hotspot pins on the floor plan ---------- */
+  ROOMS.forEach(r => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'hotspot';
+    b.dataset.room = r.id;
+    b.dataset.tip = r.tip;
+    b.style.setProperty('--x', r.x + '%');
+    b.style.setProperty('--y', r.y + '%');
+    b.setAttribute('aria-label', r.num + ' ' + r.name + ' — ' + r.role + '. 룸으로 들어가기');
+    b.innerHTML = '<span class="pin" aria-hidden="true"><b>' + r.num + '</b></span>' +
+                  '<span class="tip" aria-hidden="true"><b>' + r.num + ' · ' + r.name.toUpperCase() + '</b><em>' + r.role + '</em></span>';
+    b.addEventListener('click', () => navigate('#/room/' + r.id));
+    hotspotsEl.appendChild(b);
+  });
+
+  /* ---------- build room switcher pills ---------- */
+  ROOMS.forEach(r => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'switch';
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-selected', 'false');
+    b.dataset.room = r.id;
+    b.textContent = r.name.toUpperCase();
+    b.addEventListener('click', () => { if (state.room !== r.id) navigate('#/room/' + r.id); });
+    switcherEl.appendChild(b);
+  });
+
+  /* ---------- build room slides lazily (after first paint) ---------- */
+  function buildSlides(){
+    if (slidesBuilt) return;
+    slidesBuilt = true;
+    ROOMS.forEach(r => {
+      const fig = document.createElement('figure');
+      fig.className = 'room-slide';
+      fig.dataset.room = r.id;
+      fig.setAttribute('aria-hidden', 'true');
+      fig.innerHTML = '<picture><source srcset="assets/room-' + r.id + '.webp" type="image/webp">' +
+                      '<img src="assets/room-' + r.id + '.jpg" alt="' + r.name + ' 실내 렌더" width="1344" height="756" decoding="async" draggable="false"></picture>';
+      roomSlidesEl.appendChild(fig);
+    });
+    if (state.room) markSlide(state.room);
+  }
+
+  /* ---------- build status cards (sample demo state) ---------- */
+  ROOMS.forEach(r => {
+    const card = document.createElement('article');
+    card.className = 'status-card';
+    card.dataset.room = r.id;
+    card.innerHTML =
+      '<div class="status-card-head"><span class="status-num">' + r.num + '</span><h3 class="status-name">' + r.name + '</h3>' +
+      '<span class="status-role">' + r.role + '</span></div>' +
+      '<p class="status-state"><span class="state-dot" aria-hidden="true"></span>' + r.status.state + '</p>' +
+      '<dl class="status-rows">' + r.status.lines.map(([k, v]) => '<div class="status-row"><dt>' + k + '</dt><dd>' + v + '</dd></div>').join('') + '</dl>' +
+      '<button type="button" class="status-enter" data-enter="' + r.id + '">ENTER ROOM →</button>';
+    statusListEl.appendChild(card);
+  });
+  statusListEl.addEventListener('click', e => {
+    const b = e.target.closest('[data-enter]');
+    if (!b) return;
+    closeDrawer(false);
+    navigate('#/room/' + b.dataset.enter);
+  });
+
+  /* ---------- build rooms directory modal ---------- */
+  ROOMS.forEach(r => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'room-card';
+    b.dataset.enter = r.id;
+    b.innerHTML =
+      '<span class="room-card-thumb" style="background-image:url(\'assets/room-' + r.id + '.jpg\')" aria-hidden="true"></span>' +
+      '<span class="room-card-body"><span class="room-card-num">' + r.num + ' / 04</span>' +
+      '<span class="room-card-name">' + r.name + '</span><span class="room-card-role">' + r.role + '</span></span>';
+    b.addEventListener('click', () => { closeRooms(false); navigate('#/room/' + r.id); });
+    roomCardsEl.appendChild(b);
+  });
+
+  /* ---------- helpers ---------- */
+  function roomById(id){ return ROOMS.find(r => r.id === id) || null; }
+
+  function markSlide(id){
+    $$('.room-slide', roomSlidesEl).forEach(s => {
+      const on = s.dataset.room === id;
+      s.classList.toggle('active', on);
+      s.setAttribute('aria-hidden', on ? 'false' : 'true');
+    });
+  }
+
+  function applyRoomText(room){
+    roomTitleEl.textContent = room.name;
+    roomRoleEl.textContent = room.role;
+    roomDescEl.textContent = room.desc;
+    $('#roomEyebrow').textContent = 'WING 01 · AI HEADQUARTERS';
+  }
+
+  function setRoomText(room, instant){
+    if (instant){ applyRoomText(room); return; }
+    roomTextEl.classList.add('swap');
+    clearTimeout(swapTimer);
+    swapTimer = setTimeout(() => { applyRoomText(room); roomTextEl.classList.remove('swap'); }, 170);
+  }
+
+  function updateSwitcher(id){
+    $$('.switch', switcherEl).forEach(b => {
+      const on = b.dataset.room === id;
+      b.setAttribute('aria-selected', on ? 'true' : 'false');
+      b.tabIndex = on ? 0 : -1;
+    });
+    $$('.status-card', statusListEl).forEach(c => c.classList.toggle('is-current', c.dataset.room === id));
+  }
+
+  function updateNav(){
+    const menuOpen = body.classList.contains('rooms-open');
+    const drawerOpen = body.classList.contains('drawer-open');
+    $$('.nav-link').forEach(l => {
+      const nav = l.dataset.nav;
+      const active = (nav === 'plan' && state.mode === 'plan' && !menuOpen && !drawerOpen) ||
+                     (nav === 'rooms' && menuOpen) ||
+                     (nav === 'status' && drawerOpen);
+      l.classList.toggle('is-active', active);
+      l.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+  }
+
+  /* ---------- view transitions ---------- */
+  function showRoom(id){
+    const room = roomById(id);
+    if (!room){ showPlan(); return; }
+    closeOverlays(false);
+    const fromPlan = state.mode === 'plan';
+    buildSlides();
+
+    if (fromPlan){
+      // cinematic zoom toward the clicked room's center
+      const fx = room.x / 100, fy = room.y / 100;
+      planFrame.style.setProperty('--ox', room.x + '%');
+      planFrame.style.setProperty('--oy', room.y + '%');
+      planFrame.style.setProperty('--tx', ((0.5 - fx) * 100).toFixed(2) + '%');
+      planFrame.style.setProperty('--ty', ((0.5 - fy) * 100).toFixed(2) + '%');
+      resetTilt();
+      $('#roomView').setAttribute('aria-hidden', 'false');
+      updateNav();
+      // force style flush so the zoom transition runs from the plan state
+      void planFrame.offsetWidth;
+      body.classList.add('view-room');
+    }
+
+    clearTimeout(slideTimer);
+    state.mode = 'room';
+    state.room = id;
+    markSlide(id);
+    setRoomText(room, fromPlan);
+    updateSwitcher(id);
+    document.title = room.name + ' — THE HQ · KWON LABS';
+    $('#roomView').setAttribute('aria-hidden', 'false');
+    updateNav();
+  }
+
+  function showPlan(){
+    if (state.mode === 'plan'){ closeOverlays(false); updateNav(); return; }
+    body.classList.remove('view-room');
+    $('#roomView').setAttribute('aria-hidden', 'true');
+    const prev = state.room;
+    state.mode = 'plan';
+    state.room = null;
+    updateSwitcher(null);
+    document.title = baseTitle;
+    clearTimeout(slideTimer);
+    slideTimer = setTimeout(() => {
+      $$('.room-slide.active', roomSlidesEl).forEach(s => {
+        s.classList.remove('active');
+        s.setAttribute('aria-hidden', 'true');
+      });
+      // reset zoom origin once back at identity transform
+      planFrame.style.setProperty('--ox', '50%');
+      planFrame.style.setProperty('--oy', '50%');
+      planFrame.style.setProperty('--tx', '0%');
+      planFrame.style.setProperty('--ty', '0%');
+    }, 950);
+    updateNav();
+    if (prev){
+      const pin = $('.hotspot[data-room="' + prev + '"]');
+      if (pin && matchMedia('(hover: hover) and (pointer: fine)').matches) pin.focus({ preventScroll: true });
+    }
+  }
+
+  /* ---------- hash routing ---------- */
+  function navigate(hash){
+    if (location.hash === hash){ syncFromHash(); return; }
+    location.hash = hash;
+  }
+  function syncFromHash(){
+    const m = location.hash.match(/^#\/room\/([a-z]+)$/);
+    if (m && roomById(m[1])) showRoom(m[1]);
+    else showPlan();
+  }
+  window.addEventListener('hashchange', syncFromHash);
+
+  /* ---------- overlays ---------- */
+  function openDrawer(){
+    closeRooms(false);
+    lastFocus = document.activeElement;
+    body.classList.add('drawer-open');
+    drawerEl.setAttribute('aria-hidden', 'false');
+    updateNav();
+    $('#drawerClose').focus({ preventScroll: true });
+  }
+  function closeDrawer(restore = true){
+    if (!body.classList.contains('drawer-open')) return;
+    body.classList.remove('drawer-open');
+    drawerEl.setAttribute('aria-hidden', 'true');
+    updateNav();
+    if (restore && lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  function openRooms(){
+    closeDrawer(false);
+    lastFocus = document.activeElement;
+    body.classList.add('rooms-open');
+    roomsMenuEl.setAttribute('aria-hidden', 'false');
+    updateNav();
+    $('#roomsClose').focus({ preventScroll: true });
+  }
+  function closeRooms(restore = true){
+    if (!body.classList.contains('rooms-open')) return;
+    body.classList.remove('rooms-open');
+    roomsMenuEl.setAttribute('aria-hidden', 'true');
+    updateNav();
+    if (restore && lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  }
+  function closeOverlays(restore = true){
+    closeDrawer(restore);
+    closeRooms(restore);
+  }
+
+  $$('[data-nav]').forEach(el => el.addEventListener('click', () => {
+    const nav = el.dataset.nav;
+    if (nav === 'plan'){ navigate('#/'); }
+    else if (nav === 'rooms'){ body.classList.contains('rooms-open') ? closeRooms() : openRooms(); }
+    else if (nav === 'status'){ body.classList.contains('drawer-open') ? closeDrawer() : openDrawer(); }
+  }));
+  $('#drawerClose').addEventListener('click', () => closeDrawer());
+  $('#roomsClose').addEventListener('click', () => closeRooms());
+  $('#scrim').addEventListener('click', () => closeOverlays());
+  $('#backBtn').addEventListener('click', () => navigate('#/'));
+
+  /* ---------- keyboard ---------- */
+  window.addEventListener('keydown', e => {
+    if (e.key === 'Escape'){
+      if (body.classList.contains('drawer-open')){ closeDrawer(); return; }
+      if (body.classList.contains('rooms-open')){ closeRooms(); return; }
+      if (state.mode === 'room'){ navigate('#/'); return; }
+      if (document.activeElement && document.activeElement.classList.contains('hotspot')) document.activeElement.blur();
+      return;
+    }
+    if (e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+      if (body.classList.contains('drawer-open') || body.classList.contains('rooms-open')) return;
+      const dir = e.key === 'ArrowRight' ? 1 : -1;
+      if (state.mode === 'room'){
+        e.preventDefault();
+        const i = ROOMS.findIndex(r => r.id === state.room);
+        const next = ROOMS[(i + dir + ROOMS.length) % ROOMS.length];
+        navigate('#/room/' + next.id);
+      } else if (state.mode === 'plan'){
+        const hs = $$('.hotspot');
+        const cur = hs.indexOf(document.activeElement);
+        if (cur >= 0 || e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+          e.preventDefault();
+          const ni = cur < 0 ? (dir > 0 ? 0 : hs.length - 1) : (cur + dir + hs.length) % hs.length;
+          hs[ni].focus();
+        }
+      }
+    }
+  });
+
+  /* ---------- subtle parallax tilt (fine pointers only) ---------- */
+  const fine = matchMedia('(hover: hover) and (pointer: fine)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let tilt = { tx:0, ty:0, cx:0, cy:0, raf:0 };
+  function applyTilt(){
+    tilt.cx += (tilt.tx - tilt.cx) * 0.11;
+    tilt.cy += (tilt.ty - tilt.cy) * 0.11;
+    if (state.mode === 'plan' && !reduced.matches){
+      planTilt.style.transform =
+        'perspective(1400px) rotateX(' + (-tilt.cy * 2.4).toFixed(2) + 'deg) rotateY(' + (tilt.cx * 3.0).toFixed(2) + 'deg)' +
+        ' translate3d(' + (-tilt.cx * 10).toFixed(2) + 'px,' + (-tilt.cy * 6).toFixed(2) + 'px,0)';
+    }
+    if (Math.abs(tilt.tx - tilt.cx) > 0.002 || Math.abs(tilt.ty - tilt.cy) > 0.002){
+      tilt.raf = requestAnimationFrame(applyTilt);
+    } else {
+      tilt.raf = 0;
+      if (tilt.tx === 0 && tilt.ty === 0) planTilt.style.transform = '';
+    }
+  }
+  function resetTilt(){
+    tilt.tx = tilt.ty = tilt.cx = tilt.cy = 0;
+    if (tilt.raf){ cancelAnimationFrame(tilt.raf); tilt.raf = 0; }
+    planTilt.style.transform = '';
+  }
+  planView.addEventListener('pointermove', e => {
+    if (!fine.matches || state.mode !== 'plan' || reduced.matches) return;
+    const r = planView.getBoundingClientRect();
+    tilt.tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+    tilt.ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+    if (!tilt.raf) tilt.raf = requestAnimationFrame(applyTilt);
+  });
+  planView.addEventListener('pointerleave', () => {
+    tilt.tx = 0; tilt.ty = 0;
+    if (!tilt.raf) tilt.raf = requestAnimationFrame(applyTilt);
+  });
+
+  /* ---------- preload the 4 interiors after first paint ---------- */
+  const idle = window.requestIdleCallback || (fn => setTimeout(fn, 220));
+  window.addEventListener('load', () => {
+    idle(() => buildSlides(), { timeout: 1500 });
+  });
+
+  /* ---------- boot ---------- */
+  syncFromHash();
+  updateNav();
+  requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add('ready')));
+})();
+</script>
+</body>
+</html>
