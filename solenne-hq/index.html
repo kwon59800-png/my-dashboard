@@ -69,9 +69,69 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @keyframes live{0%{box-shadow:0 0 0 0 rgba(46,158,107,.55)}70%{box-shadow:0 0 0 7px rgba(46,158,107,0)}100%{box-shadow:0 0 0 0 rgba(46,158,107,0)}}
 
 /* ---------- floor plan view ---------- */
-.plan-view{position:fixed;inset:0;z-index:10;display:grid;place-items:center;justify-content:center;align-content:center;overflow:hidden;opacity:0;transition:opacity .9s ease,visibility 0s linear 0s;--plan-zoom:1}
-body.ready .plan-view{opacity:1}
+.plan-view{position:fixed;inset:0;z-index:10;display:grid;place-items:center;justify-content:center;align-content:center;overflow:hidden;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .7s ease,visibility 0s linear .7s;--plan-zoom:1}
+body.ready.view-plan:not(.view-room) .plan-view{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .9s ease,visibility 0s linear 0s}
 body.view-room .plan-view{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .7s ease .16s,visibility 0s linear .92s}
+
+/* ---------- tower exterior view (opening) ---------- */
+.tower-view{position:fixed;inset:0;z-index:10;overflow:hidden;background:#050B16;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .7s ease,visibility 0s linear .7s}
+body.ready.view-tower .tower-view{opacity:1;visibility:visible;pointer-events:auto;transition:opacity 1s ease,visibility 0s linear 0s}
+body.flying .tower-view{opacity:0 !important;visibility:hidden !important;transition:none !important}
+body.touchdown.view-tower .tower-view{opacity:1 !important;visibility:visible !important;transition:none !important}
+.tower-stage{position:absolute;left:50%;top:50%;width:max(100vw,calc(100dvh * 16 / 9));aspect-ratio:16/9;transform:translate(-50%,-50%);will-change:transform}
+.tower-stage img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none;pointer-events:none}
+.tower-light{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(15% 22% at 49.9% 45.5%,rgba(255,206,140,.16),rgba(255,206,140,0) 72%);animation:towerGlow 7s ease-in-out infinite alternate}
+@keyframes towerGlow{from{opacity:.3}to{opacity:1}}
+.tower-shade{position:absolute;inset:0;pointer-events:none;background:
+  linear-gradient(to bottom,rgba(4,8,15,.7) 0%,rgba(4,8,15,.18) 11%,rgba(4,8,15,0) 24%),
+  linear-gradient(to top,rgba(4,8,15,.84) 0%,rgba(4,8,15,.4) 13%,rgba(4,8,15,.05) 30%,rgba(4,8,15,0) 46%)}
+
+/* floor hover bands + glass callout card */
+.tower-floors{position:absolute;inset:0;z-index:2}
+.floor-band{appearance:none;position:absolute;left:41.4%;width:17.2%;top:var(--t);height:var(--h);padding:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.floor-band::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(242,201,138,0),rgba(255,222,168,.2) 16%,rgba(255,222,168,.24) 50%,rgba(255,222,168,.2) 84%,rgba(242,201,138,0));border-top:1px solid rgba(255,226,180,.5);border-bottom:1px solid rgba(255,226,180,.5);box-shadow:0 0 26px rgba(255,196,120,.28);opacity:0;transition:opacity .35s ease}
+.floor-band:hover::before,.floor-band.is-active::before,.floor-band:focus-visible::before{opacity:1}
+.floor-band:focus-visible{outline:1px solid rgba(242,201,138,.7);outline-offset:2px}
+.floor-callout{position:absolute;left:52.6%;top:var(--y,45.6%);width:33%;height:0;z-index:3;pointer-events:none;opacity:0;transition:top .5s var(--ease-out),opacity .8s ease .55s}
+body.ready .floor-callout{opacity:1}
+.callout-dot{position:absolute;left:0;top:0;width:9px;height:9px;border-radius:50%;transform:translate(-50%,-50%);background:#F8DCAE;box-shadow:0 0 0 4px rgba(242,201,138,.18),0 0 20px rgba(242,201,138,.9)}
+.callout-line{position:absolute;left:5px;top:0;width:calc(30% - 5px);height:1px;background:linear-gradient(90deg,rgba(242,201,138,.88),rgba(242,201,138,.3))}
+.callout-card{appearance:none;position:absolute;left:30%;top:0;transform:translateY(-50%);pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:clamp(10px,1.2vw,18px);padding:clamp(10px,1vw,15px) clamp(14px,1.4vw,22px);border-radius:2px;background:rgba(6,10,18,.82);border:1px solid rgba(244,239,230,.16);color:var(--ink);text-align:left;box-shadow:0 26px 60px rgba(0,0,0,.55);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);transition:border-color .3s,background .3s;white-space:nowrap}
+.callout-card:hover,.callout-card:focus-visible{border-color:rgba(242,201,138,.55);background:rgba(9,14,24,.9)}
+.callout-card:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.callout-num{font-family:var(--serif);font-weight:500;font-size:clamp(34px,3.5vw,58px);line-height:.88;letter-spacing:-.02em;color:#FBF7EF;font-variant-numeric:tabular-nums}
+.callout-body{display:flex;flex-direction:column;align-items:flex-start;gap:clamp(3px,.35vw,5px)}
+.callout-floor{font-size:9px;font-weight:600;letter-spacing:.3em;color:rgba(244,239,230,.55)}
+.callout-title{font-family:var(--serif);font-weight:500;font-size:clamp(17px,1.65vw,26px);line-height:1;letter-spacing:-.01em;color:#FBF7EF}
+.callout-meta{font-size:clamp(9.5px,.82vw,11.5px);letter-spacing:.04em;color:rgba(244,239,230,.66)}
+.callout-badge{align-self:stretch;margin-top:clamp(2px,.35vw,5px);display:inline-flex;justify-content:center;padding:5px 10px;border:1px solid rgba(242,201,138,.55);border-radius:2px;font-size:9px;font-weight:600;letter-spacing:.22em;color:var(--gold);background:rgba(242,201,138,.06)}
+.callout-card.is-soon .callout-badge{border-color:rgba(244,239,230,.25);color:rgba(244,239,230,.55);background:transparent}
+.callout-card.is-soon .callout-num{color:rgba(244,239,230,.68)}
+
+/* mobile pin (≤860px) */
+.tower-pin{display:none;position:absolute;left:50%;top:45.6%;z-index:3;transform:translate(-50%,-50%);align-items:center;gap:9px;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent;border-radius:999px}
+.tower-pin-dot{position:relative;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;animation:pinBob 4.4s ease-in-out infinite alternate}
+.tower-pin-dot::before{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,240,220,.92);background:radial-gradient(circle at 50% 35%,rgba(255,222,170,.42),rgba(10,16,26,.55) 72%);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 0 0 1px rgba(255,215,160,.16),0 10px 26px rgba(0,0,0,.5),0 0 30px rgba(255,188,110,.55)}
+.tower-pin-dot::after{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(255,214,160,.6);animation:ping 3.2s cubic-bezier(0,.1,.3,1) infinite}
+.tower-pin-dot b{position:relative;font-size:9.5px;font-weight:600;letter-spacing:.04em;color:#FFF7EA;text-shadow:0 1px 8px rgba(0,0,0,.55)}
+.tower-pin-label{display:flex;flex-direction:column;gap:3px;align-items:flex-start;padding:8px 13px 9px;border-radius:11px;background:var(--glass);-webkit-backdrop-filter:blur(16px) saturate(1.2);backdrop-filter:blur(16px) saturate(1.2);border:1px solid rgba(255,228,190,.22);box-shadow:0 18px 44px rgba(0,0,0,.5);text-align:left}
+.tower-pin-label b{font:600 10px/1 var(--sans);letter-spacing:.24em;color:#FFF5E4}
+.tower-pin-label em{font-style:normal;font-size:11px;line-height:1.2;letter-spacing:.12em;color:var(--gold)}
+
+.tower-hint{position:absolute;left:var(--edge);bottom:clamp(24px,4.4vh,42px);z-index:3;display:flex;align-items:center;gap:10px;font-size:9.5px;letter-spacing:.3em;color:rgba(244,239,230,.55);pointer-events:none}
+.tower-hint .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(242,201,138,.9);animation:live 2.8s infinite}
+.tower-mcopy{display:none}
+.tower-actions{position:absolute;right:var(--edge);bottom:clamp(24px,4.4vh,42px);z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
+.tower-caption{font-size:9.5px;letter-spacing:.28em;color:var(--ink-faint);pointer-events:none}
+.floor-cta{appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:12px;background:#F2C98A;border:1px solid #F2C98A;color:#0A1322;font-size:11px;font-weight:600;letter-spacing:.24em;padding:15px 24px;border-radius:999px;box-shadow:0 14px 40px rgba(242,201,138,.28),0 10px 30px rgba(0,0,0,.35);transition:transform .3s var(--ease-out),background .3s,box-shadow .3s;white-space:nowrap}
+.floor-cta i{font-style:normal;font-size:14px;letter-spacing:0;transition:transform .3s var(--ease-out)}
+.floor-cta:hover{background:#FBD79E;transform:translateY(-1px);box-shadow:0 18px 46px rgba(242,201,138,.36),0 12px 34px rgba(0,0,0,.4)}
+.floor-cta:hover i{transform:translateX(4px)}
+.floor-cta:active{transform:translateY(0) scale(.98)}
+.pill-exterior{position:absolute;left:var(--edge);bottom:56px;z-index:3;appearance:none;cursor:pointer;display:inline-flex;align-items:center;gap:9px;background:rgba(8,13,23,.55);border:1px solid rgba(242,201,138,.42);color:#F7ECDA;font-size:9.5px;font-weight:500;letter-spacing:.24em;padding:11px 18px;border-radius:999px;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:background .3s,border-color .3s,transform .3s var(--ease-out);white-space:nowrap}
+.pill-exterior:hover{background:rgba(242,201,138,.14);border-color:rgba(242,201,138,.8);transform:translateX(-2px)}
+.pill-exterior .arrow{font-size:12px;letter-spacing:0;transition:transform .3s var(--ease-out)}
+.pill-exterior:hover .arrow{transform:translateX(-3px)}
 
 .plan-frame{position:relative;width:calc(min(1240px,96vw,calc((100dvh - 150px) * 16 / 9)) * var(--plan-zoom));aspect-ratio:16/9;transform-origin:var(--ox,50%) var(--oy,50%);transform:translate3d(0,0,0) scale(1);transition:transform 1.05s var(--ease-zoom);will-change:transform}
 body.view-room .plan-frame{transform:translate3d(var(--tx,0%),var(--ty,0%),0) scale(2.35)}
@@ -189,7 +249,7 @@ body.view-room .room-slide.active picture{animation:roomDrift 30s ease-in-out 1s
 .fly-video.is-active{opacity:1}
 body.flying .plan-view{opacity:0 !important;visibility:hidden !important;transition:none !important}
 body.flying .plan-hint{opacity:0 !important}
-body.touchdown .plan-view{opacity:1 !important;visibility:visible !important;transition:none !important}
+body.touchdown.view-plan .plan-view{opacity:1 !important;visibility:visible !important;transition:none !important}
 body.flying.view-room .room-view{transition:opacity .5s ease,visibility 0s}
 
 /* ---------- overlays ---------- */
@@ -241,6 +301,15 @@ body.rooms-open .rooms-menu{opacity:1;visibility:visible;transform:translate(-50
 @media (max-width:1024px) and (orientation:portrait){.plan-view{--plan-zoom:1.12}}
 @media (max-width:860px){
   .topbar{padding:16px 18px}
+  .tower-floors,.floor-callout,.tower-hint{display:none}
+  .tower-pin{display:flex}
+  .tower-mcopy{display:flex;flex-direction:column;gap:8px;position:absolute;left:18px;right:18px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:3;pointer-events:none}
+  .tower-mcopy span{font-size:9px;font-weight:500;letter-spacing:.3em;color:rgba(244,239,230,.68)}
+  .tower-mcopy strong{font-family:var(--serif);font-weight:500;font-size:clamp(2.1rem,9.4vw,3rem);line-height:.98;letter-spacing:-.012em;color:#FBF7EF;text-shadow:0 2px 30px rgba(0,0,0,.5)}
+  .tower-actions{left:18px;right:18px;bottom:max(20px,env(safe-area-inset-bottom));align-items:stretch}
+  .tower-caption{display:none}
+  .floor-cta{justify-content:center;padding:14px 20px}
+  .pill-exterior{left:18px;bottom:calc(58px + env(safe-area-inset-bottom));padding:10px 15px;font-size:9px;letter-spacing:.18em}
   .nav{display:none}
   .brand-name{font-size:15px;letter-spacing:.3em}
   .brand-mark{width:28px;height:28px;font-size:16px}
@@ -265,6 +334,8 @@ body.rooms-open .rooms-menu{opacity:1;visibility:visible;transform:translate(-50
 @media (max-width:380px){.plan-view{--plan-zoom:1.36}}
 @media (max-width:480px){
   .topbar{gap:8px}
+  .tower-pin-label{padding:7px 10px 8px}
+  .tower-pin-label em{font-size:10px}
   .brand-name{font-size:14px;letter-spacing:.2em}
   .top-actions{gap:5px}
   .pill-tour,.pill-live{padding:8px 10px;font-size:8.5px;letter-spacing:.06em}
@@ -272,7 +343,7 @@ body.rooms-open .rooms-menu{opacity:1;visibility:visible;transform:translate(-50
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
   .plan-tilt{transform:none !important}
-  .plan-drift,.plan-light,.pin,.sonar,.room-light,.room-slide picture{animation:none !important}
+  .plan-drift,.plan-light,.pin,.sonar,.room-light,.room-slide picture,.tower-light,.tower-pin-dot{animation:none !important}
 }
 </style>
 </head>
@@ -280,7 +351,7 @@ body.rooms-open .rooms-menu{opacity:1;visibility:visible;transform:translate(-50
 <div class="ambient" aria-hidden="true"></div>
 
 <header class="topbar">
-  <a class="brand" href="#/" aria-label="THE HQ — 플랜으로 돌아가기">
+  <a class="brand" href="#/tower" aria-label="THE HQ — 타워 외관으로 돌아가기">
     <span class="brand-mark" aria-hidden="true">K</span>
     <span class="brand-name">THE HQ</span>
     <span class="brand-sub">DAEJEON · AI STUDIO</span>
@@ -297,6 +368,38 @@ body.rooms-open .rooms-menu{opacity:1;visibility:visible;transform:translate(-50
 </header>
 
 <main>
+  <section class="tower-view" id="towerView" aria-label="THE HQ 타워 외관 — 14F AI STUDIO">
+    <div class="tower-stage" id="towerStage">
+      <img src="assets/tower-exterior.webp" alt="THE HQ · KWON LABS 타워 외관 — 블루아워에 불 켜진 정면 고층 타워, 14층 AI 스튜디오가 강조된 야경" width="1344" height="756" fetchpriority="high" draggable="false">
+      <i class="tower-light" aria-hidden="true"></i>
+      <div class="tower-floors" id="towerFloors" aria-label="층 선택"></div>
+      <div class="floor-callout" id="floorCallout">
+        <span class="callout-dot" aria-hidden="true"></span>
+        <span class="callout-line" aria-hidden="true"></span>
+        <button type="button" class="callout-card" id="calloutCard" aria-label="ENTER 14F — Kwon Labs HQ, 4 Rooms · AI Studio · Live Ops">
+          <span class="callout-num" id="calloutNum">14</span>
+          <span class="callout-body">
+            <span class="callout-floor">FLOOR</span>
+            <span class="callout-title" id="calloutTitle">Kwon Labs HQ</span>
+            <span class="callout-meta" id="calloutMeta">4 Rooms · AI Studio · Live Ops</span>
+            <span class="callout-badge" id="calloutBadge">ENTER 14F</span>
+          </span>
+        </button>
+      </div>
+    </div>
+    <div class="tower-shade" aria-hidden="true"></div>
+    <button type="button" class="tower-pin" id="towerPin" aria-label="14F · AI STUDIO — 14층으로 들어가기">
+      <span class="tower-pin-dot" aria-hidden="true"><b>14</b></span>
+      <span class="tower-pin-label" aria-hidden="true"><b>14F</b><em>AI STUDIO</em></span>
+    </button>
+    <div class="tower-mcopy"><span>THE HQ · 14F · DAEJEON</span><strong>Kwon Labs HQ</strong></div>
+    <div class="tower-hint" aria-hidden="true"><i class="dot"></i>HOVER A FLOOR TO EXPLORE</div>
+    <div class="tower-actions">
+      <span class="tower-caption">TOWER EXTERIOR · INTERACTIVE DEMO</span>
+      <button type="button" class="floor-cta" id="enterFloorBtn"><span>ENTER 14F</span><i aria-hidden="true">→</i></button>
+    </div>
+  </section>
+
   <section class="plan-view" id="planView" aria-label="아이소메트릭 플랜">
     <div class="plan-drift" id="planDrift">
     <div class="plan-frame" id="planFrame">
@@ -310,7 +413,8 @@ body.rooms-open .rooms-menu{opacity:1;visibility:visible;transform:translate(-50
       </div>
     </div>
     </div>
-    <div class="plan-caption plan-caption-l"><span>WING 01</span>AI HEADQUARTERS · FLOOR 01</div>
+    <button type="button" class="pill-exterior" id="exteriorBtn"><span class="arrow" aria-hidden="true">←</span>BUILDING EXTERIOR</button>
+    <div class="plan-caption plan-caption-l"><span>FLOOR 14</span>AI STUDIO · KWON LABS HQ</div>
     <div class="plan-caption plan-caption-r">INTERACTIVE DEMO · SAMPLE DATA</div>
     <div class="plan-hint" aria-hidden="true"><i class="hint-line"></i>SELECT A ROOM TO STEP INSIDE<i class="hint-line"></i></div>
   </section>
@@ -323,7 +427,7 @@ body.rooms-open .rooms-menu{opacity:1;visibility:visible;transform:translate(-50
       <div class="room-info">
         <button type="button" class="pill-back" id="backBtn"><span class="arrow" aria-hidden="true">←</span>BACK TO FLOOR PLAN</button>
         <div class="room-text">
-          <p class="eyebrow" id="roomEyebrow">WING 01 · AI HEADQUARTERS</p>
+          <p class="eyebrow" id="roomEyebrow">FLOOR 14 · AI STUDIO</p>
           <h1 class="room-title" id="roomTitle" tabindex="-1">CEO Suite</h1>
           <p class="room-role" id="roomRole"></p>
           <p class="room-desc" id="roomDesc"></p>
@@ -410,8 +514,15 @@ body.rooms-open .rooms-menu{opacity:1;visibility:visible;transform:translate(-50
   const tourBtn = $('#tourBtn');
   const tourLabel = $('.tour-label', tourBtn);
   const tourIcon = $('.tour-ic', tourBtn);
+  const towerFloorsEl = $('#towerFloors');
+  const floorCallout = $('#floorCallout');
+  const calloutCard = $('#calloutCard');
+  const calloutNum = $('#calloutNum');
+  const calloutTitle = $('#calloutTitle');
+  const calloutMeta = $('#calloutMeta');
+  const calloutBadge = $('#calloutBadge');
 
-  const state = { mode:'plan', room:null };
+  const state = { mode:'boot', room:null };
   const baseTitle = 'THE HQ · KWON LABS — Interactive Floor Plan';
   let slidesBuilt = false;
   let slideTimer = 0;
@@ -433,6 +544,46 @@ body.rooms-open .rooms-menu{opacity:1;visibility:visible;transform:translate(-50
     b.addEventListener('click', () => navigate('#/room/' + r.id));
     hotspotsEl.appendChild(b);
   });
+
+  /* ---------- opening: tower floor hover bands + callout ---------- */
+  const FLOORS = [
+    { num:'12', title:'Archive', meta:'Records · Archive · Vault', y:51.5, h:2.6, soon:true },
+    { num:'14', title:'Kwon Labs HQ', meta:'4 Rooms · AI Studio · Live Ops', y:45.6, h:2.6, soon:false },
+    { num:'16', title:'Sky Lounge', meta:'Garden · Lounge · Night View', y:40.7, h:2.6, soon:true }
+  ];
+  let activeFloor = 1;
+  FLOORS.forEach((f, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'floor-band';
+    b.dataset.idx = i;
+    b.style.setProperty('--t', (f.y - f.h / 2).toFixed(2) + '%');
+    b.style.setProperty('--h', f.h + '%');
+    b.setAttribute('aria-label', f.num + 'F · ' + f.title + (f.soon ? ' — COMING SOON' : ' — 14층으로 들어가기'));
+    b.addEventListener('mouseenter', () => selectFloor(i));
+    b.addEventListener('focus', () => selectFloor(i));
+    b.addEventListener('click', () => { selectFloor(i); if (!f.soon) enterFloor(); });
+    towerFloorsEl.appendChild(b);
+  });
+  function selectFloor(i){
+    const f = FLOORS[i];
+    if (!f) return;
+    activeFloor = i;
+    floorCallout.style.setProperty('--y', f.y + '%');
+    calloutNum.textContent = f.num;
+    calloutTitle.textContent = f.title;
+    calloutMeta.textContent = f.meta;
+    calloutBadge.textContent = f.soon ? 'COMING SOON' : 'ENTER ' + f.num + 'F';
+    calloutCard.classList.toggle('is-soon', !!f.soon);
+    calloutCard.setAttribute('aria-label', f.soon ? f.num + 'F ' + f.title + ' — COMING SOON' : 'ENTER ' + f.num + 'F — ' + f.title + ', ' + f.meta);
+    $$('.floor-band', towerFloorsEl).forEach((b, bi) => b.classList.toggle('is-active', bi === i));
+  }
+  function enterFloor(){ if (state.mode !== 'tower') return; navigate('#/floorplan'); }
+  selectFloor(1);
+  calloutCard.addEventListener('click', () => { if (!FLOORS[activeFloor].soon) enterFloor(); });
+  $('#enterFloorBtn').addEventListener('click', enterFloor);
+  $('#towerPin').addEventListener('click', enterFloor);
+  $('#towerStage').addEventListener('mouseleave', () => { if (state.mode === 'tower' && activeFloor !== 1) selectFloor(1); });
 
   /* ---------- build room switcher pills ---------- */
   ROOMS.forEach(r => {
@@ -548,7 +699,33 @@ body.rooms-open .rooms-menu{opacity:1;visibility:visible;transform:translate(-50
   const supportsVideo = (() => { try { return !!document.createElement('video').canPlayType('video/mp4'); } catch(e){ return false; } })();
   function canFly(){ return supportsVideo && !reduced.matches; }
 
-  const fly = { fwd:{}, rev:{}, builtFwd:false, builtRev:false, active:false, dir:null, leaving:null, token:0, geom:{ w:1, h:1 }, raf:0, safety:0 };
+  const fly = { fwd:{}, rev:{}, tower:{}, builtFwd:false, builtRev:false, towerBuilt:false, active:false, dir:null, leaving:null, token:0, geom:{ w:1, h:1 }, raf:0, safety:0 };
+
+  function ensureTower(){
+    if (fly.towerBuilt) return;
+    fly.towerBuilt = true;
+    [['fwd', 'assets/tower-to-floor.mp4', 'assets/tower-to-floor-poster.webp'],
+     ['rev', 'assets/floor-to-tower.mp4', 'assets/floorplan.webp']].forEach(([dir, src, poster]) => {
+      const v = document.createElement('video');
+      v.className = 'fly-video';
+      v.dataset.tower = dir;
+      v.muted = true; v.defaultMuted = true; v.playsInline = true;
+      v.setAttribute('muted',''); v.setAttribute('playsinline',''); v.setAttribute('webkit-playsinline','');
+      v.preload = 'auto';
+      v.poster = poster;
+      v.src = src;
+      v.tabIndex = -1;
+      v.setAttribute('aria-hidden','true');
+      flyStage.appendChild(v);
+      fly.tower[dir] = v;
+    });
+  }
+  function pauseFlyVideos(){
+    [...Object.values(fly.fwd), ...Object.values(fly.rev), ...Object.values(fly.tower)].forEach(v => {
+      try { v.pause(); } catch(e){}
+      v.classList.remove('is-active');
+    });
+  }
 
   function ensureFly(dir){
     if (dir === 'fwd' ? fly.builtFwd : fly.builtRev) return;
@@ -592,8 +769,7 @@ body.rooms-open .rooms-menu{opacity:1;visibility:visible;transform:translate(-50
     fly.active = false;
     clearTimeout(fly.safety);
     cancelAnimationFrame(fly.raf);
-    Object.values(fly.fwd).forEach(v => { try { v.pause(); } catch(e){} v.classList.remove('is-active'); });
-    Object.values(fly.rev).forEach(v => { try { v.pause(); } catch(e){} v.classList.remove('is-active'); });
+    pauseFlyVideos();
     flyLayer.classList.remove('is-on');
     flyLayer.style.opacity = '';
     flyLayer.style.transition = '';
@@ -609,8 +785,7 @@ body.rooms-open .rooms-menu{opacity:1;visibility:visible;transform:translate(-50
     flyLayer.style.transition = '';
     flyStage.style.transition = 'none';
     flyStage.style.transform = 'none';
-    Object.values(fly.fwd).forEach(v => { try { v.pause(); } catch(e){} v.classList.remove('is-active'); });
-    Object.values(fly.rev).forEach(v => { try { v.pause(); } catch(e){} v.classList.remove('is-active'); });
+    pauseFlyVideos();
     body.classList.remove('flying', 'touchdown');
   }
 
@@ -698,6 +873,122 @@ body.rooms-open .rooms-menu{opacity:1;visibility:visible;transform:translate(-50
     setTimeout(() => { if (token === fly.token && !fly.active) resetFly(token); }, 360);
   }
 
+  /* ---------- opening sequence: tower exterior ↔ 14F floorplan ---------- */
+  function towerCover(){
+    const vw = window.innerWidth, vh = window.innerHeight;
+    let w, h;
+    if (vw / vh > 16 / 9){ w = vw; h = w * 9 / 16; } else { h = vh; w = h * 16 / 9; }
+    return { w, h, left: (vw - w) / 2, top: (vh - h) / 2 };
+  }
+  function setStageRect(r){
+    flyStage.style.transition = 'none';
+    flyStage.style.transform = 'none';
+    flyStage.style.left = r.left + 'px';
+    flyStage.style.top = r.top + 'px';
+    flyStage.style.width = r.w + 'px';
+    flyStage.style.height = r.h + 'px';
+    fly.geom = { w: r.w, h: r.h };
+  }
+  function endTowerFlight(token){
+    if (token !== fly.token || !fly.active) return;
+    clearTimeout(fly.safety);
+    cancelAnimationFrame(fly.raf);
+    fly.active = false;
+    body.classList.add('touchdown');
+    flyLayer.style.transition = 'opacity .3s ease';
+    flyLayer.style.opacity = '0';
+    setTimeout(() => { if (token === fly.token && !fly.active) resetFly(token); }, 330);
+  }
+  function flyTowerIn(){
+    const token = ++fly.token;
+    ensureTower();
+    fly.active = true; fly.dir = 'tower-in'; fly.leaving = null;
+    const g = towerCover();
+    setStageRect(g);
+    body.classList.add('flying');
+    const v = fly.tower.fwd;
+    Object.values(fly.tower).forEach(x => x.classList.toggle('is-active', x === v));
+    flyLayer.classList.add('is-on');
+    flyLayer.style.opacity = '';
+    try { v.pause(); v.currentTime = 0; } catch(e){}
+    let morphed = false, landed = false;
+    const land = () => {
+      if (landed || token !== fly.token) return;
+      landed = true;
+      state.mode = 'plan'; state.room = null;
+      updateSwitcher(null);
+      document.title = baseTitle;
+      body.classList.remove('view-tower', 'view-room');
+      body.classList.add('view-plan');
+      roomViewEl.setAttribute('aria-hidden','true');
+      updateNav();
+    };
+    const morph = () => {
+      if (morphed || token !== fly.token) return;
+      morphed = true;
+      const pr = planFrame.getBoundingClientRect();
+      if (!pr.width) return;
+      const s = pr.width / g.w;
+      const dx = (pr.left + pr.width / 2) - (g.left + g.w / 2);
+      const dy = (pr.top + pr.height / 2) - (g.top + g.h / 2);
+      flyStage.style.transition = 'transform .92s cubic-bezier(.33,.06,.2,1)';
+      flyStage.style.transform = 'translate(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px) scale(' + s.toFixed(5) + ')';
+    };
+    const finish = () => { land(); endTowerFlight(token); };
+    const tick = () => {
+      if (token !== fly.token) return;
+      if (v.currentTime >= 3.12) { morph(); if (v.currentTime >= 3.5) land(); }
+      if (v.ended){ finish(); return; }
+      fly.raf = requestAnimationFrame(tick);
+    };
+    fly.raf = requestAnimationFrame(tick);
+    v.addEventListener('ended', finish, { once:true });
+    clearTimeout(fly.safety);
+    fly.safety = setTimeout(finish, 6500);
+    const p = v.play();
+    if (p && p.catch) p.catch(finish);
+  }
+  function flyTowerOut(){
+    const token = ++fly.token;
+    ensureTower();
+    fly.active = true; fly.dir = 'tower-out'; fly.leaving = null;
+    const pr = planFrame.getBoundingClientRect();
+    const g = towerCover();
+    const r0 = { left: pr.left, top: pr.top, w: pr.width || g.w, h: pr.height || g.h };
+    setStageRect(r0);
+    body.classList.add('flying');
+    const v = fly.tower.rev;
+    Object.values(fly.tower).forEach(x => x.classList.toggle('is-active', x === v));
+    flyLayer.classList.add('is-on');
+    flyLayer.style.opacity = '';
+    // reversed xfade spans the first ~0.7s: widen the floorplan frame out to the full tower cover
+    const s = g.w / r0.w;
+    const dx = (g.left + g.w / 2) - (r0.left + r0.w / 2);
+    const dy = (g.top + g.h / 2) - (r0.top + r0.h / 2);
+    void flyStage.offsetWidth;
+    flyStage.style.transition = 'transform .72s cubic-bezier(.33,.06,.2,1)';
+    flyStage.style.transform = 'translate(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px) scale(' + s.toFixed(5) + ')';
+    try { v.pause(); v.currentTime = 0; } catch(e){}
+    let landed = false;
+    const land = () => {
+      if (landed || token !== fly.token) return;
+      landed = true;
+      state.mode = 'tower'; state.room = null;
+      updateSwitcher(null);
+      document.title = baseTitle;
+      body.classList.remove('view-plan', 'view-room');
+      body.classList.add('view-tower');
+      roomViewEl.setAttribute('aria-hidden','true');
+      updateNav();
+    };
+    const finish = () => { land(); endTowerFlight(token); };
+    v.addEventListener('ended', finish, { once:true });
+    clearTimeout(fly.safety);
+    fly.safety = setTimeout(finish, 6000);
+    const p = v.play();
+    if (p && p.catch) p.catch(finish);
+  }
+
   /* ---------- view transitions ---------- */
   function showRoom(id, opts){
     const room = roomById(id);
@@ -721,6 +1012,12 @@ body.rooms-open .rooms-menu{opacity:1;visibility:visible;transform:translate(-50
         body.classList.add('view-room');
         roomViewEl.setAttribute('aria-hidden', 'false');
       }
+    } else {
+      // direct entry: deep link, or opened from the tower / rooms directory
+      body.classList.remove('view-tower');
+      body.classList.add('view-plan');
+      body.classList.add('view-room');
+      roomViewEl.setAttribute('aria-hidden', 'false');
     }
 
     clearTimeout(slideTimer);
@@ -737,6 +1034,7 @@ body.rooms-open .rooms-menu{opacity:1;visibility:visible;transform:translate(-50
   function showPlan(opts){
     if (state.mode === 'plan'){ closeOverlays(false); updateNav(); return; }
     const prev = state.room;
+    const prevMode = state.mode;
     const wasFlyingIn = fly.active && fly.dir === 'fwd';
     clearTimeout(slideTimer);
     state.mode = 'plan';
@@ -748,10 +1046,17 @@ body.rooms-open .rooms-menu{opacity:1;visibility:visible;transform:translate(-50
       stopFlight();
       body.classList.remove('view-room');
       roomViewEl.setAttribute('aria-hidden', 'true');
-    } else if (!(opts && opts.noFly) && canFly() && prev){
+    } else if (prevMode === 'room' && prev && !(opts && opts.noFly) && canFly()){
       flyOut(prev);
-    } else {
+    } else if (prevMode === 'tower' && !(opts && opts.noFly) && canFly()){
       body.classList.remove('view-room');
+      roomViewEl.setAttribute('aria-hidden', 'true');
+      body.classList.remove('view-tower');
+      body.classList.add('view-plan');
+      flyTowerIn();
+    } else {
+      body.classList.remove('view-room', 'view-tower');
+      body.classList.add('view-plan');
     }
     roomViewEl.setAttribute('aria-hidden', 'true');
     slideTimer = setTimeout(() => {
@@ -772,6 +1077,38 @@ body.rooms-open .rooms-menu{opacity:1;visibility:visible;transform:translate(-50
     }
   }
 
+  function showTower(opts){
+    if (state.mode === 'tower'){ closeOverlays(false); updateNav(); return; }
+    const prevMode = state.mode;
+    const wasFlying = fly.active;
+    clearTimeout(slideTimer);
+    state.mode = 'tower';
+    state.room = null;
+    updateSwitcher(null);
+    document.title = baseTitle;
+    if (wasFlying) stopFlight();
+    roomViewEl.setAttribute('aria-hidden', 'true');
+    if (prevMode === 'plan' && !(opts && opts.noFly) && canFly()){
+      body.classList.remove('view-room', 'view-plan');
+      body.classList.add('view-tower');
+      flyTowerOut();
+    } else {
+      body.classList.remove('view-room', 'view-plan');
+      body.classList.add('view-tower');
+    }
+    slideTimer = setTimeout(() => {
+      $$('.room-slide.active', roomSlidesEl).forEach(s => {
+        s.classList.remove('active');
+        s.setAttribute('aria-hidden', 'true');
+      });
+      planFrame.style.setProperty('--ox', '50%');
+      planFrame.style.setProperty('--oy', '50%');
+      planFrame.style.setProperty('--tx', '0%');
+      planFrame.style.setProperty('--ty', '0%');
+    }, 950);
+    updateNav();
+  }
+
   /* ---------- hash routing ---------- */
   function navigate(hash){
     if (location.hash === hash){ syncFromHash(); return; }
@@ -779,8 +1116,9 @@ body.rooms-open .rooms-menu{opacity:1;visibility:visible;transform:translate(-50
   }
   function syncFromHash(opts){
     const m = location.hash.match(/^#\/room\/([a-z]+)$/);
-    if (m && roomById(m[1])) showRoom(m[1], opts);
-    else showPlan(opts);
+    if (m && roomById(m[1])){ showRoom(m[1], opts); return; }
+    if (location.hash === '#/floorplan'){ showPlan(opts); return; }
+    showTower(opts);
   }
   window.addEventListener('hashchange', () => syncFromHash());
 
@@ -822,21 +1160,22 @@ body.rooms-open .rooms-menu{opacity:1;visibility:visible;transform:translate(-50
 
   $$('[data-nav]').forEach(el => el.addEventListener('click', () => {
     const nav = el.dataset.nav;
-    if (nav === 'plan'){ navigate('#/'); }
+    if (nav === 'plan'){ navigate('#/floorplan'); }
     else if (nav === 'rooms'){ body.classList.contains('rooms-open') ? closeRooms() : openRooms(); }
     else if (nav === 'status'){ body.classList.contains('drawer-open') ? closeDrawer() : openDrawer(); }
   }));
   $('#drawerClose').addEventListener('click', () => closeDrawer());
   $('#roomsClose').addEventListener('click', () => closeRooms());
   $('#scrim').addEventListener('click', () => closeOverlays());
-  $('#backBtn').addEventListener('click', () => navigate('#/'));
+  $('#backBtn').addEventListener('click', () => navigate('#/floorplan'));
+  $('#exteriorBtn').addEventListener('click', () => navigate('#/tower'));
 
   /* ---------- keyboard ---------- */
   window.addEventListener('keydown', e => {
     if (e.key === 'Escape'){
       if (body.classList.contains('drawer-open')){ closeDrawer(); return; }
       if (body.classList.contains('rooms-open')){ closeRooms(); return; }
-      if (state.mode === 'room'){ navigate('#/'); return; }
+      if (state.mode === 'room'){ navigate('#/floorplan'); return; }
       if (document.activeElement && document.activeElement.classList.contains('hotspot')) document.activeElement.blur();
       return;
     }
@@ -908,7 +1247,8 @@ body.rooms-open .rooms-menu{opacity:1;visibility:visible;transform:translate(-50
     return true;
   }
   function goRoom(id){ try { history.replaceState(null, '', '#/room/' + id); } catch(e){} showRoom(id); }
-  function goPlan(){ try { history.replaceState(null, '', '#/'); } catch(e){} showPlan(); }
+  function goPlan(){ try { history.replaceState(null, '', '#/floorplan'); } catch(e){} showPlan(); }
+  function goTower(){ try { history.replaceState(null, '', '#/tower'); } catch(e){} showTower(); }
   function setTourUI(on){
     tourBtn.setAttribute('aria-pressed', on ? 'true' : 'false');
     tourBtn.setAttribute('aria-label', on ? '자동 투어 정지' : '자동 투어 재생');
@@ -930,11 +1270,26 @@ body.rooms-open .rooms-menu{opacity:1;visibility:visible;transform:translate(-50
   async function runTour(token){
     const alive = () => tour.on && tour.token === token;
     const fast = reduced.matches;
-    if (state.mode === 'room') goPlan();
-    await waitFor(() => state.mode === 'plan' && !fly.active, 7000);
+    // reach the tower exterior first (floorplan → exterior, room → floorplan → exterior)
+    if (state.mode === 'room'){
+      goPlan();
+      await waitFor(() => state.mode === 'plan' && !fly.active, 9000);
+    }
     if (!alive()) return;
-    await wait(fast ? 900 : 1500);
+    if (state.mode === 'plan'){
+      await wait(fast ? 500 : 1300);
+      if (!alive()) return;
+      goTower();
+      await waitFor(() => state.mode === 'tower' && !fly.active, 9000);
+    }
+    if (!alive()) return;
+    await wait(fast ? 900 : 1600);
     while (alive()){
+      // exterior → 14F slab out → floorplan
+      goPlan();
+      await waitFor(() => state.mode === 'plan' && !fly.active, 9000);
+      if (!alive()) return;
+      await wait(fast ? 800 : 1300);
       for (let i = 0; i < ROOMS.length; i++){
         if (!alive()) return;
         const r = ROOMS[i];
@@ -949,7 +1304,13 @@ body.rooms-open .rooms-menu{opacity:1;visibility:visible;transform:translate(-50
         await wait(fast ? 400 : 750);
       }
       if (!alive()) return;
-      await wait(900);
+      // floorplan → exterior
+      await wait(400);
+      if (!alive()) return;
+      goTower();
+      await waitFor(() => state.mode === 'tower' && !fly.active, 9000);
+      if (!alive()) return;
+      await wait(fast ? 900 : 1900);
     }
   }
   tourBtn.addEventListener('click', e => {
@@ -968,9 +1329,9 @@ body.rooms-open .rooms-menu{opacity:1;visibility:visible;transform:translate(-50
   window.addEventListener('load', () => {
     idle(() => {
       buildSlides();
-      if (canFly()) ensureFly('fwd');
+      if (canFly()){ ensureFly('fwd'); ensureTower(); }
     }, { timeout: 1500 });
-    setTimeout(() => { if (canFly()) ensureFly('rev'); }, 3200);
+    setTimeout(() => { if (canFly()){ ensureFly('rev'); ensureTower(); } }, 3200);
   });
 
   /* ---------- boot ---------- */
