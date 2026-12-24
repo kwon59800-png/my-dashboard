@@ -78,17 +78,17 @@ body.view-room .plan-view{opacity:0;visibility:hidden;pointer-events:none;transi
 body.ready.view-tower .tower-view{opacity:1;visibility:visible;pointer-events:auto;transition:opacity 1s ease,visibility 0s linear 0s}
 body.flying .tower-view{opacity:0 !important;visibility:hidden !important;transition:none !important}
 body.touchdown.view-tower .tower-view{opacity:1 !important;visibility:visible !important;transition:none !important}
-.tower-stage{position:absolute;left:50%;top:50%;width:max(100vw,calc(100dvh * 16 / 9));aspect-ratio:16/9;transform:translate(-50%,-50%);will-change:transform}
+.tower-stage{position:absolute;left:50%;top:calc(50% + 2.4vh);width:max(100vw,calc(100dvh * 16 / 9));aspect-ratio:16/9;transform:translate(-50%,-50%);will-change:transform}
 .tower-stage img{display:block;width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none;pointer-events:none}
 .tower-light{position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(15% 22% at 49.9% 45.5%,rgba(255,206,140,.16),rgba(255,206,140,0) 72%);animation:towerGlow 7s ease-in-out infinite alternate}
 @keyframes towerGlow{from{opacity:.3}to{opacity:1}}
 .tower-shade{position:absolute;inset:0;pointer-events:none;background:
-  linear-gradient(to bottom,rgba(4,8,15,.7) 0%,rgba(4,8,15,.18) 11%,rgba(4,8,15,0) 24%),
+  linear-gradient(to bottom,rgba(4,8,15,.8) 0%,rgba(4,8,15,.32) 8%,rgba(4,8,15,0) 20%),
   linear-gradient(to top,rgba(4,8,15,.84) 0%,rgba(4,8,15,.4) 13%,rgba(4,8,15,.05) 30%,rgba(4,8,15,0) 46%)}
 
 /* floor hover bands + glass callout card */
 .tower-floors{position:absolute;inset:0;z-index:2}
-.floor-band{appearance:none;position:absolute;left:41.4%;width:17.2%;top:var(--t);height:var(--h);padding:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.floor-band{appearance:none;position:absolute;left:41.8%;width:16.2%;top:var(--t);height:var(--h);padding:0;border:0;background:transparent;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .floor-band::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(242,201,138,0),rgba(255,222,168,.2) 16%,rgba(255,222,168,.24) 50%,rgba(255,222,168,.2) 84%,rgba(242,201,138,0));border-top:1px solid rgba(255,226,180,.5);border-bottom:1px solid rgba(255,226,180,.5);box-shadow:0 0 26px rgba(255,196,120,.28);opacity:0;transition:opacity .35s ease}
 .floor-band:hover::before,.floor-band.is-active::before,.floor-band:focus-visible::before{opacity:1}
 .floor-band:focus-visible{outline:1px solid rgba(242,201,138,.7);outline-offset:2px}
@@ -119,7 +119,8 @@ body.ready .floor-callout{opacity:1}
 .tower-pin-label em{font-style:normal;font-size:11px;line-height:1.2;letter-spacing:.12em;color:var(--gold)}
 
 .tower-hint{position:absolute;left:var(--edge);bottom:clamp(24px,4.4vh,42px);z-index:3;display:flex;align-items:center;gap:10px;font-size:9.5px;letter-spacing:.3em;color:rgba(244,239,230,.55);pointer-events:none}
-.tower-hint .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(242,201,138,.9);animation:live 2.8s infinite}
+.tower-hint .dot{width:5px;height:5px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(242,201,138,.9);animation:hintDot 2.8s ease-in-out infinite}
+@keyframes hintDot{0%,100%{opacity:.45}50%{opacity:1}}
 .tower-mcopy{display:none}
 .tower-actions{position:absolute;right:var(--edge);bottom:clamp(24px,4.4vh,42px);z-index:3;display:flex;flex-direction:column;align-items:flex-end;gap:12px}
 .tower-caption{font-size:9.5px;letter-spacing:.28em;color:var(--ink-faint);pointer-events:none}
@@ -663,7 +664,7 @@ body.rooms-open .rooms-menu{opacity:1;visibility:visible;transform:translate(-50
     roomTitleEl.textContent = room.name;
     roomRoleEl.textContent = room.role;
     roomDescEl.textContent = room.desc;
-    $('#roomEyebrow').textContent = 'WING 01 · AI HEADQUARTERS';
+    $('#roomEyebrow').textContent = 'FLOOR 14 · AI STUDIO';
   }
 
   function setRoomText(room, instant){
@@ -878,7 +879,23 @@ body.rooms-open .rooms-menu{opacity:1;visibility:visible;transform:translate(-50
     const vw = window.innerWidth, vh = window.innerHeight;
     let w, h;
     if (vw / vh > 16 / 9){ w = vw; h = w * 9 / 16; } else { h = vh; w = h * 16 / 9; }
-    return { w, h, left: (vw - w) / 2, top: (vh - h) / 2 };
+    return { w, h, left: (vw - w) / 2, top: (vh - h) / 2 + vh * 0.024 };
+  }
+  function whenFlyReady(v, cb, ms){
+    if (v.readyState >= 2){ cb(true); return; }
+    let done = false;
+    const finish = ok => {
+      if (done) return;
+      done = true;
+      clearTimeout(t);
+      v.removeEventListener('canplay', on);
+      v.removeEventListener('loadeddata', on);
+      cb(ok);
+    };
+    const on = () => finish(true);
+    const t = setTimeout(() => finish(v.readyState >= 2), ms);
+    v.addEventListener('canplay', on);
+    v.addEventListener('loadeddata', on);
   }
   function setStageRect(r){
     flyStage.style.transition = 'none';
@@ -941,12 +958,16 @@ body.rooms-open .rooms-menu{opacity:1;visibility:visible;transform:translate(-50
       if (v.ended){ finish(); return; }
       fly.raf = requestAnimationFrame(tick);
     };
-    fly.raf = requestAnimationFrame(tick);
-    v.addEventListener('ended', finish, { once:true });
     clearTimeout(fly.safety);
-    fly.safety = setTimeout(finish, 6500);
-    const p = v.play();
-    if (p && p.catch) p.catch(finish);
+    fly.safety = setTimeout(finish, 9000);
+    whenFlyReady(v, ok => {
+      if (token !== fly.token || !fly.active) return;
+      if (!ok){ finish(); return; }
+      fly.raf = requestAnimationFrame(tick);
+      v.addEventListener('ended', finish, { once:true });
+      const p = v.play();
+      if (p && p.catch) p.catch(finish);
+    }, 2600);
   }
   function flyTowerOut(){
     const token = ++fly.token;
@@ -961,13 +982,6 @@ body.rooms-open .rooms-menu{opacity:1;visibility:visible;transform:translate(-50
     Object.values(fly.tower).forEach(x => x.classList.toggle('is-active', x === v));
     flyLayer.classList.add('is-on');
     flyLayer.style.opacity = '';
-    // reversed xfade spans the first ~0.7s: widen the floorplan frame out to the full tower cover
-    const s = g.w / r0.w;
-    const dx = (g.left + g.w / 2) - (r0.left + r0.w / 2);
-    const dy = (g.top + g.h / 2) - (r0.top + r0.h / 2);
-    void flyStage.offsetWidth;
-    flyStage.style.transition = 'transform .72s cubic-bezier(.33,.06,.2,1)';
-    flyStage.style.transform = 'translate(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px) scale(' + s.toFixed(5) + ')';
     try { v.pause(); v.currentTime = 0; } catch(e){}
     let landed = false;
     const land = () => {
@@ -982,11 +996,22 @@ body.rooms-open .rooms-menu{opacity:1;visibility:visible;transform:translate(-50
       updateNav();
     };
     const finish = () => { land(); endTowerFlight(token); };
-    v.addEventListener('ended', finish, { once:true });
     clearTimeout(fly.safety);
-    fly.safety = setTimeout(finish, 6000);
-    const p = v.play();
-    if (p && p.catch) p.catch(finish);
+    fly.safety = setTimeout(finish, 9000);
+    whenFlyReady(v, ok => {
+      if (token !== fly.token || !fly.active) return;
+      if (!ok){ finish(); return; }
+      // reversed xfade spans the first ~0.7s: widen the floorplan frame out to the full tower cover
+      const s = g.w / r0.w;
+      const dx = (g.left + g.w / 2) - (r0.left + r0.w / 2);
+      const dy = (g.top + g.h / 2) - (r0.top + r0.h / 2);
+      void flyStage.offsetWidth;
+      flyStage.style.transition = 'transform .72s cubic-bezier(.33,.06,.2,1)';
+      flyStage.style.transform = 'translate(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px) scale(' + s.toFixed(5) + ')';
+      v.addEventListener('ended', finish, { once:true });
+      const p = v.play();
+      if (p && p.catch) p.catch(finish);
+    }, 2600);
   }
 
   /* ---------- view transitions ---------- */
