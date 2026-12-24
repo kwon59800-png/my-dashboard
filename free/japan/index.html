@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>일본 여행 패스 · 일정·체크리스트·엔화 환율·1/N 정산 한 방에 | @ai.money.brief</title>
-  <meta name="description" content="채팅 몇 줄로 일정·체크리스트·엔화 환율·1/N 정산까지 한 번에 챙기는 일본 여행 올인원 템플릿. 피클 미니앱 '일본 여행 패스' 무료 배포 · @ai.money.brief 무료 자료실.">
-  <meta property="og:title" content="일본 여행 패스 · 채팅 몇 줄로 끝내는 일본 여행 올인원 템플릿">
-  <meta property="og:description" content="자동 D-DAY · 출발 전 체크리스트 · 일차별 일정 · 오프라인 엔화 환율 · 5,500엔 면세 · 한국 입국 한도 · 1/N 최소 이체 정산까지 한 앱에. @ai.money.brief 무료 자료.">
+  <title>일본 여행 패스 · 일정·날씨·지도·QR·엔화 환율·1/N 정산 한 방에 | @ai.money.brief</title>
+  <meta name="description" content="채팅 몇 줄로 일정·실시간 날씨·구글맵·식당 예약·QR 월렛·엔화 환율·1/N 정산까지 한 번에 챙기는 일본 여행 올인원 템플릿. 피클 미니앱 '일본 여행 패스 v3' 무료 배포 · @ai.money.brief 무료 자료실.">
+  <meta property="og:title" content="일본 여행 패스 v3 · 5탭 · 라이트/다크 · 벚꽃 모션 · QR 자동 수집">
+  <meta property="og:description" content="자동 D-DAY · 실시간 3일 날씨 · 체크리스트 10항목 · 일차별 일정 · 구글맵 핀 저장 · 식당 예약 · 피클 QR 자동 수집 · 일본어 12문장 · 엔화 환율·면세·1/N 정산까지 한 앱에. @ai.money.brief 무료 자료.">
   <meta name="theme-color" content="#060A18">
   <link rel="preconnect" href="https://cdn.jsdelivr.net">
   <link rel="preconnect" href="https://fastly.jsdelivr.net" crossorigin>
@@ -731,7 +731,8 @@
     .f-card.c1 { --fc: #E3B65B; }
     .f-card.c2 { --fc: #F0616D; }
     .f-card.c3 { --fc: #62D2C4; }
-    .f-card.c4 { --fc: #7FA9EA; }
+    .f-card.c4 { --fc: #B79CFF; }
+    .f-card.c5 { --fc: #7FA9EA; }
 
     .f-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
 
@@ -1650,6 +1651,100 @@
     .reveal-node { opacity: 0; transform: translateY(14px); transition: opacity 0.55s ease, transform 0.55s ease; }
     .reveal-node.is-visible { opacity: 1; transform: none; }
 
+    /* ================= v3 additions ================= */
+    .m-tabbar { grid-template-columns: repeat(5, 1fr); }
+    .m-tabbar span { font-size: 7.6px; letter-spacing: -0.04em; white-space: nowrap; }
+    .m-tabbar span i { font-size: 11px; }
+
+    .m-theme-row { display: flex; align-items: center; gap: 5px; margin-bottom: 8px; }
+    .m-theme-seg { display: inline-flex; border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.09); padding: 2px; }
+    .m-theme-seg span { padding: 3px 8px; border-radius: 999px; font-size: 8.5px; font-weight: 800; color: #9aa2b1; white-space: nowrap; }
+    .m-theme-seg span.on { background: var(--fc, var(--gold)); color: #111318; }
+    .m-theme-fx { margin-left: auto; padding: 4px 8px; border-radius: 999px; font-size: 8.5px; font-weight: 800; color: #FFB7D0; background: rgba(255, 145, 180, 0.12); border: 1px solid rgba(255, 145, 180, 0.3); white-space: nowrap; }
+
+    .m-wx { display: flex; align-items: center; gap: 8px; padding: 8px 9px; border-radius: 13px; background: rgba(127, 169, 234, 0.08); border: 1px solid rgba(127, 169, 234, 0.22); }
+    .m-wx-main { flex-shrink: 0; line-height: 1.25; }
+    .m-wx-main small { display: block; font-size: 8px; font-weight: 800; color: #8fb0e8; letter-spacing: 0.04em; white-space: nowrap; }
+    .m-wx-main b { display: block; font-family: 'Paperlogy', 'Pretendard Variable', sans-serif; font-size: 15px; font-weight: 900; color: #F4F6FA; }
+    .m-wx-main span { display: block; font-size: 8.5px; color: #9aa8c0; margin-top: 1px; white-space: nowrap; }
+    .m-wx-days { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+    .m-wx-day { padding: 5px 2px; border-radius: 9px; background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.06); text-align: center; }
+    .m-wx-day small { display: block; font-size: 7.5px; color: #8f96a3; font-weight: 700; white-space: nowrap; }
+    .m-wx-day b { display: block; font-size: 8.6px; font-weight: 800; color: #dfe6f2; margin-top: 1px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .m-wx-day em { display: block; font-style: normal; font-size: 7.5px; color: #c7d4ea; white-space: nowrap; }
+
+    .m-search { display: flex; gap: 5px; margin-bottom: 8px; }
+    .m-search span { flex: 1; min-width: 0; padding: 8px 9px; border-radius: 10px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); font-size: 9.5px; color: #b4bbc7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .m-search b { flex-shrink: 0; padding: 8px 10px; border-radius: 10px; background: var(--fc); color: #111318; font-size: 9px; font-weight: 800; }
+    .m-pin { display: flex; align-items: center; gap: 7px; padding: 7px 8px; border-radius: 11px; background: rgba(255, 255, 255, 0.032); border: 1px solid rgba(255, 255, 255, 0.055); margin-bottom: 5px; }
+    .m-pin i { font-style: normal; font-size: 11px; }
+    .m-pin div { min-width: 0; flex: 1; }
+    .m-pin b { display: block; font-size: 10.5px; font-weight: 800; color: #F4F6FA; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .m-pin span { display: block; font-size: 8.5px; color: #8f96a3; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .m-pin em { font-style: normal; font-size: 8px; font-weight: 800; color: var(--fc); white-space: nowrap; }
+    .m-rsv { padding: 9px 10px; border-radius: 12px; background: rgba(98, 210, 196, 0.08); border: 1px solid rgba(98, 210, 196, 0.24); margin-top: 7px; }
+    .m-rsv b { display: flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 800; color: #c2c8d3; margin-bottom: 5px; }
+    .m-rsv b::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--fc); }
+    .m-rsv-row { display: flex; gap: 4px; flex-wrap: wrap; }
+    .m-rsv-row span { padding: 3px 7px; border-radius: 999px; font-size: 8.5px; font-weight: 700; color: #c8d3e3; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.08); white-space: nowrap; }
+    .m-rsv-cta { display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 7px; padding: 8px; border-radius: 11px; background: linear-gradient(135deg, #FBEBC2, #E3B65B); color: #0A1322; font-size: 9.5px; font-weight: 800; white-space: nowrap; }
+
+    .m-memo.map { color: #9FE8DD; background: rgba(98, 210, 196, 0.12); border-color: rgba(98, 210, 196, 0.28); }
+
+    .m-qa { padding: 10px; border-radius: 14px; background: linear-gradient(135deg, rgba(240, 97, 109, 0.14), rgba(183, 156, 255, 0.1)); border: 1px solid rgba(240, 97, 109, 0.3); margin-bottom: 7px; }
+    .m-qa-title { font-size: 11px; font-weight: 800; color: #F4F6FA; margin-bottom: 3px; }
+    .m-qa-desc { font-size: 8.8px; line-height: 1.5; color: #a7aebb; margin-bottom: 6px; word-break: keep-all; }
+    .m-qa-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+    .m-qa-chips span { padding: 4px 7px; border-radius: 999px; background: rgba(244, 246, 250, 0.9); color: #10131a; font-size: 8.3px; font-weight: 800; white-space: nowrap; }
+    .m-qa-cta { display: flex; align-items: center; justify-content: center; gap: 5px; margin-top: 7px; padding: 8px; border-radius: 11px; background: linear-gradient(135deg, #FFD0D6, #F0616D); color: #2A070C; font-size: 9.5px; font-weight: 800; white-space: nowrap; }
+    .m-qr-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .m-qr-tile { padding: 8px; border-radius: 11px; background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(255, 255, 255, 0.07); }
+    .m-qr-tile b { display: block; font-size: 9.8px; font-weight: 800; color: #F4F6FA; white-space: nowrap; }
+    .m-qr-tile span { display: block; font-size: 8px; color: #8f96a3; margin-top: 1px; white-space: nowrap; }
+    .m-tip-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 7px 8px; border-radius: 10px; background: rgba(255, 255, 255, 0.032); border: 1px solid rgba(255, 255, 255, 0.055); margin-top: 5px; }
+    .m-tip-row b { color: #F4F6FA; font-size: 10px; }
+    .m-tip-row em { font-style: normal; font-size: 8.3px; color: #8f96a3; white-space: nowrap; }
+
+    /* v3 real screenshots */
+    .shots-block { margin-top: 14px; padding: 14px 12px 13px; scroll-margin-top: 86px; border-radius: 22px; background: linear-gradient(180deg, rgba(6, 10, 24, 0.55), rgba(6, 10, 24, 0.32)); border: 1px solid rgba(201, 211, 227, 0.14); }
+    .shots-head { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+    .shots-head .sh-ico { width: 28px; height: 28px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 14px; background: rgba(98, 210, 196, 0.14); border: 1px solid rgba(98, 210, 196, 0.32); flex-shrink: 0; }
+    .shots-title { font-family: 'Paperlogy', 'Pretendard Variable', sans-serif; font-weight: 800; font-size: 15px; letter-spacing: -0.03em; color: var(--ink); line-height: 1.3; }
+    .shots-sub { font-size: 11px; color: var(--ink-muted); line-height: 1.5; word-break: keep-all; margin-bottom: 10px; }
+    .shots-sub b { color: var(--gold-hi); font-weight: 800; }
+    .shots-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .shot-fig { display: flex; flex-direction: column; gap: 7px; text-decoration: none; color: inherit; }
+    .shot-frame { position: relative; display: block; padding: 5px; border-radius: 22px; background: linear-gradient(160deg, #52618a 0%, #22304f 38%, #0a101f 100%); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 18px 32px -20px rgba(0, 0, 0, 0.9); }
+    .shot-frame img { display: block; width: 100%; height: auto; border-radius: 17px; background: #FBF5F1; }
+    .shot-cap { display: block; font-size: 10.5px; font-weight: 800; color: var(--ink-sub); line-height: 1.4; text-align: center; word-break: keep-all; }
+    .shot-cap em { display: block; font-style: normal; font-size: 9.5px; font-weight: 600; color: var(--ink-muted); margin-top: 1px; }
+
+    /* QR auto collect highlight */
+    .qr-highlight { position: relative; margin-top: 15px; padding: 16px 13px 14px; scroll-margin-top: 86px; border-radius: 22px; background: linear-gradient(165deg, rgba(240, 97, 109, 0.16), rgba(183, 156, 255, 0.1) 55%, rgba(227, 182, 91, 0.08)); border: 1px solid rgba(240, 97, 109, 0.34); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 20px 40px -28px rgba(240, 97, 109, 0.5); overflow: hidden; }
+    .qr-highlight::before { content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: radial-gradient(90% 60% at 100% 0%, rgba(240, 97, 109, 0.2), transparent 70%); }
+    .qr-highlight > * { position: relative; z-index: 1; }
+    .qh-badge { display: inline-flex; align-items: center; gap: 5px; padding: 5px 10px; border-radius: 999px; background: rgba(240, 97, 109, 0.18); border: 1px solid rgba(240, 97, 109, 0.4); color: #FFC2C7; font-size: 9.5px; font-weight: 800; letter-spacing: 0.06em; margin-bottom: 8px; }
+    .qh-title { font-family: 'Paperlogy', 'Pretendard Variable', sans-serif; font-weight: 900; font-size: 20px; line-height: 1.28; letter-spacing: -0.035em; color: var(--ink); word-break: keep-all; }
+    .qh-title em { font-style: normal; color: #FFB7BE; }
+    .qh-desc { margin-top: 6px; font-size: 12px; line-height: 1.55; color: var(--ink-sub); word-break: keep-all; }
+    .qh-steps { list-style: none; display: flex; flex-direction: column; gap: 7px; margin-top: 11px; }
+    .qh-step { display: flex; align-items: flex-start; gap: 10px; padding: 10px 11px; border-radius: 14px; background: rgba(6, 10, 24, 0.48); border: 1px solid rgba(201, 211, 227, 0.13); }
+    .qh-num { flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: linear-gradient(140deg, #FFC2C7, #F0616D); color: #2A070C; font-family: 'Paperlogy', 'Pretendard Variable', sans-serif; font-size: 12px; font-weight: 900; line-height: 1; }
+    .qh-step div { min-width: 0; }
+    .qh-step b { display: block; font-size: 12.5px; font-weight: 800; color: var(--ink); line-height: 1.4; word-break: keep-all; }
+    .qh-step > div > span { display: block; font-size: 11px; line-height: 1.55; color: var(--ink-muted); margin-top: 2px; word-break: keep-all; }
+    .qh-step > div > span strong { color: var(--ink-sub); font-weight: 800; }
+    .qh-foot { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 10px; }
+    .copy-btn.qh-copy { padding: 8px 12px; background: rgba(6, 10, 24, 0.55); border-color: rgba(255, 194, 199, 0.4); color: #FFD4D8; font-size: 11px; }
+    .copy-btn.qh-copy.copied { color: #9AF0CD; border-color: rgba(74, 210, 149, 0.5); background: rgba(74, 210, 149, 0.18); }
+    .qh-note { font-size: 10px; color: var(--ink-muted); line-height: 1.5; word-break: keep-all; }
+
+    @media (max-width: 380px) {
+      .shots-grid { gap: 7px; }
+      .qh-title { font-size: 18.5px; }
+      .m-wx-day b { font-size: 8.2px; }
+    }
+
     /* ---------- Responsive ---------- */
     @media (max-width: 380px) {
       .hero-title { font-size: 35px; }
@@ -1691,7 +1786,7 @@
         <span class="hero-badge"><span class="badge-logo">ai.</span><span class="badge-dot"></span>@ai.money.brief · FREE TEMPLATE</span>
       </div>
       <h1 class="hero-title">일본 여행<br><span class="title-grad">패스</span></h1>
-      <p class="hero-desc">채팅 몇 줄로 <strong>일정·체크리스트·엔화 환율·1/N 정산</strong>까지 한 번에 챙기는 <strong>일본 여행 올인원 템플릿</strong></p>
+      <p class="hero-desc">채팅 몇 줄로 <strong>일정·날씨·지도·QR·환율·1/N 정산</strong>까지 한 번에 챙기는 <strong>일본 여행 올인원 템플릿</strong></p>
 
       <div class="hero-stage">
         <div class="phone" aria-hidden="true">
@@ -1707,6 +1802,11 @@
               <span class="m-city">오사카</span>
             </div>
 
+            <div class="m-theme-row">
+              <span class="m-theme-seg"><span class="on">☀️ 라이트</span><span>🌙 다크</span></span>
+              <span class="m-theme-fx">🌸 모션</span>
+            </div>
+
             <div class="m-dday-row">
               <div class="m-dday">
                 <small>D-DAY</small>
@@ -1718,44 +1818,57 @@
               </div>
             </div>
 
+            <div class="m-wx" style="margin-top:8px">
+              <div class="m-wx-main">
+                <small>현지 날씨</small>
+                <b>11°</b>
+                <span>대체로 맑음</span>
+              </div>
+              <div class="m-wx-days">
+                <div class="m-wx-day"><small>오늘</small><b>14° / 7°</b><em>이슬비</em></div>
+                <div class="m-wx-day"><small>금</small><b>10° / 6°</b><em>비</em></div>
+                <div class="m-wx-day"><small>토</small><b>6° / 1°</b><em>진눈깨비</em></div>
+              </div>
+            </div>
+
             <div class="m-list-head">
               <span>출발 전 체크리스트</span>
-              <b>3 / 6</b>
+              <b>3 / 10</b>
             </div>
-            <div class="m-progress"><i style="width:50%"></i></div>
+            <div class="m-progress"><i style="width:30%"></i></div>
 
             <ul class="m-chk">
-              <li class="done"><i>✓</i>여권 6개월 이상 유효</li>
-              <li class="done"><i>✓</i>Visit Japan Web QR</li>
-              <li class="done"><i>✓</i>eSIM / 로밍</li>
-              <li><i></i>돼지코 110V</li>
-              <li><i></i>엔화 현금</li>
-              <li><i></i>트래블카드</li>
+              <li class="done"><i>✓</i>여권 유효기간 6개월 이상</li>
+              <li class="done"><i>✓</i>Visit Japan Web 입국·세관 QR</li>
+              <li class="done"><i>✓</i>eSIM·로밍 데이터 준비</li>
+              <li><i></i>돼지코(110V) 변환 플러그</li>
             </ul>
 
             <div class="m-tabbar">
               <span class="on"><i>🏠</i>홈</span>
               <span><i>🗓️</i>일정</span>
-              <span><i>💱</i>환율·면세</span>
-              <span><i>🧾</i>정산</span>
+              <span><i>📍</i>지도·예약</span>
+              <span><i>🔳</i>QR·팁</span>
+              <span><i>🧾</i>정산·환율</span>
             </div>
           </div>
         </div>
         <div class="stage-caption">
-          <span class="live-dot"><i></i>4 TABS</span>
-          <span>홈 · 일정 · 환율·면세 · 정산</span>
+          <span class="live-dot"><i></i>5 TABS · v3</span>
+          <span>홈 · 일정 · 지도·예약 · QR·팁 · 정산·환율</span>
         </div>
       </div>
 
       <div class="hero-jump-row">
-        <a class="hero-jump" href="#features">🧳 4개 탭 미리보기</a>
+        <a class="hero-jump" href="#features">🧳 5개 탭 미리보기</a>
+        <a class="hero-jump" href="#qr-auto">✨ QR 자동 수집</a>
         <a class="hero-jump" href="#get">🛍️ 받는 방법</a>
         <a class="hero-jump ghost" href="#invite">🎟️ 피클 시작하기</a>
       </div>
 
       <div class="fact-strip" aria-label="핵심 요약">
-        <div class="fact"><b>4탭</b><span>홈·일정·환율·정산</span></div>
-        <div class="fact"><b>자동 D-DAY</b><span>출발일만 넣으면</span></div>
+        <div class="fact"><b>5탭</b><span>홈·일정·지도·QR·정산</span></div>
+        <div class="fact"><b>QR 자동</b><span>피클이 찾아 등록</span></div>
         <div class="fact"><b>무료</b><span>피클 미니앱 템플릿</span></div>
       </div>
     </section>
@@ -1766,67 +1879,81 @@
       <div class="conn-dot soft"></div>
     </div>
 
-    <!-- ② 4개 탭 미리보기 -->
+    <!-- ② 5개 탭 미리보기 -->
     <section class="node reveal-node" id="features">
       <div class="node-head">
         <div class="node-badge" aria-hidden="true">🧳</div>
         <div class="node-title-wrap">
-          <div class="node-eyebrow">FOUR TABS</div>
-          <h2 class="node-title">4개 탭, 이렇게 생겼어요</h2>
-          <p class="node-sub">피클 미니앱 <b>일본 여행 패스</b>의 실제 탭 구성을 그대로 담은 미리보기예요. 복잡한 기능 없이, 여행에 필요한 것만.</p>
+          <div class="node-eyebrow">FIVE TABS · v3</div>
+          <h2 class="node-title">5개 탭, 이렇게 생겼어요</h2>
+          <p class="node-sub">피클 미니앱 <b>일본 여행 패스 v3</b>의 실제 탭 구성을 그대로 담은 미리보기예요. 라이트·다크와 벚꽃 모션, 실시간 날씨, 지도·예약, QR 자동 수집까지.</p>
         </div>
       </div>
 
       <div class="feature-grid">
 
-        <!-- 01 홈 -->
+        <!-- 01 홈·날씨·체크리스트 -->
         <article class="f-card c1">
           <div class="f-head">
             <div class="f-ico" aria-hidden="true">🏠</div>
             <div class="f-titles">
-              <span class="f-tab">TAB 01 · 홈</span>
-              <h3 class="f-title">홈 &amp; 자동 D-DAY · 출발 전 체크리스트</h3>
+              <span class="f-tab">TAB 01 · 홈·날씨·체크리스트</span>
+              <h3 class="f-title">자동 D-DAY · 실시간 3일 날씨 · 체크리스트 10항목</h3>
             </div>
           </div>
-          <p class="f-desc">여행 제목·도시·출발일만 넣으면 <b>D-DAY가 알아서 바뀌고</b>, 출발 전 꼭 챙길 것들을 탭 한 번으로 저장해요.</p>
+          <p class="f-desc">여행 제목·도시·출발일만 넣으면 <b>D-DAY가 알아서 바뀌고</b>, 현지 날씨는 <b>3일 예보</b>로 실시간 확인. 출발 전 챙길 것 <b>10항목 체크리스트</b>와 <b>화이트/다크 전환·벚꽃 모션</b>까지 한 화면에 있어요.</p>
 
           <div class="m-app" aria-hidden="true">
             <div class="m-top">
               <span class="m-name">일본 여행 패스</span>
               <span class="m-city">오사카</span>
             </div>
+            <div class="m-theme-row">
+              <span class="m-theme-seg"><span class="on">☀️ 라이트</span><span>🌙 다크</span></span>
+              <span class="m-theme-fx">🌸 모션</span>
+            </div>
             <div class="m-dday-row">
               <div class="m-dday">
                 <small>D-DAY</small>
-                <b>D-12</b>
+                <b>D-22</b>
               </div>
               <div class="m-dday-info">
                 <b>오사카 2박 3일</b>
-                <span>도시 선택칩 · 직접 입력 · 여행 메모</span>
+                <span>2027.01.15(금) – 01.17(일) · 도시 선택칩 · 직접 입력</span>
+              </div>
+            </div>
+            <div class="m-wx" style="margin-top:7px">
+              <div class="m-wx-main">
+                <small>현지 날씨</small>
+                <b>11°</b>
+                <span>대체로 맑음 · 체감 10°</span>
+              </div>
+              <div class="m-wx-days">
+                <div class="m-wx-day"><small>오늘</small><b>14° / 7°</b><em>이슬비 71%</em></div>
+                <div class="m-wx-day"><small>금요일</small><b>10° / 6°</b><em>비 100%</em></div>
+                <div class="m-wx-day"><small>토요일</small><b>6° / 1°</b><em>진눈깨비</em></div>
               </div>
             </div>
             <div class="m-list-head">
               <span>출발 전 체크리스트</span>
-              <b>3 / 6</b>
+              <b>3 / 10</b>
             </div>
-            <div class="m-progress"><i style="width:50%"></i></div>
+            <div class="m-progress"><i style="width:30%"></i></div>
             <ul class="m-chk">
-              <li class="done"><i>✓</i>여권 6개월 이상 유효</li>
-              <li class="done"><i>✓</i>Visit Japan Web QR</li>
-              <li class="done"><i>✓</i>eSIM / 로밍</li>
-              <li><i></i>돼지코 110V</li>
-              <li><i></i>엔화 현금</li>
-              <li><i></i>트래블카드</li>
+              <li class="done"><i>✓</i>여권 유효기간 6개월 이상 확인</li>
+              <li class="done"><i>✓</i>Visit Japan Web 입국·세관 QR</li>
+              <li class="done"><i>✓</i>eSIM·로밍 데이터 준비</li>
+              <li><i></i>돼지코(110V) 변환 플러그</li>
+              <li><i></i>엔화 현금 준비</li>
             </ul>
           </div>
 
           <div class="f-points">
-            <span class="f-point">여권</span>
-            <span class="f-point">VJW</span>
-            <span class="f-point">eSIM</span>
-            <span class="f-point">110V</span>
-            <span class="f-point">현금</span>
-            <span class="f-point">트래블카드</span>
+            <span class="f-point">자동 D-DAY</span>
+            <span class="f-point">실시간 3일 날씨</span>
+            <span class="f-point">체크리스트 10항목</span>
+            <span class="f-point">화이트/다크</span>
+            <span class="f-point">벚꽃 모션</span>
             <span class="f-point">내 항목 추가</span>
           </div>
         </article>
@@ -1837,10 +1964,10 @@
             <div class="f-ico" aria-hidden="true">🗓️</div>
             <div class="f-titles">
               <span class="f-tab">TAB 02 · 일정</span>
-              <h3 class="f-title">일차별 일정 &amp; 예약 메모</h3>
+              <h3 class="f-title">일차별 타임라인 · 지도 보기 바로 연결</h3>
             </div>
           </div>
-          <p class="f-desc">1~3일차는 기본, <b>+ 일차</b>로 며칠이든 자유롭게 추가. 시간·장소·예약 메모를 타임라인 카드 하나에 담아요.</p>
+          <p class="f-desc">1~3일차는 기본, <b>+ 일차</b>로 며칠이든 자유롭게 추가. 시간·장소·예약 메모를 타임라인 카드 하나에 담고, 장소마다 <b>지도 보기</b>로 바로 이어져요.</p>
 
           <div class="m-app" aria-hidden="true">
             <div class="m-top">
@@ -1873,6 +2000,7 @@
                 <div class="m-tl-body">
                   <b>도톤보리 산책</b>
                   <span>저녁 · 강변 사진 스팟</span>
+                  <span class="m-memo map">📍 지도 보기</span>
                 </div>
               </div>
             </div>
@@ -1882,24 +2010,119 @@
             <span class="f-point">1~3일차 + 자유 추가</span>
             <span class="f-point">시간·장소·메모</span>
             <span class="f-point">완료 체크</span>
-            <span class="f-point">바로 수정·삭제</span>
+            <span class="f-point">지도 보기 연결</span>
           </div>
         </article>
 
-        <!-- 03 환율·면세 -->
+        <!-- 03 지도·예약 -->
         <article class="f-card c3">
           <div class="f-head">
-            <div class="f-ico" aria-hidden="true">💱</div>
+            <div class="f-ico" aria-hidden="true">📍</div>
             <div class="f-titles">
-              <span class="f-tab">TAB 03 · 환율·면세</span>
-              <h3 class="f-title">오프라인 엔↔원 환율 · 5,500엔 면세 · 한국 입국 한도 계산기</h3>
+              <span class="f-tab">TAB 03 · 지도·예약</span>
+              <h3 class="f-title">구글맵 핀 저장 · 식당 예약 후보 → 피클에게 요청</h3>
             </div>
           </div>
-          <p class="f-desc">인터넷이 없어도 켜지는 <b>엔↔원 환율 계산기</b>. 면세 기준과 한국 입국 한도까지 한 화면에서 바로 확인해요.</p>
+          <p class="f-desc">가고 싶은 곳은 <b>구글맵에서 검색해 핀으로 저장</b>. 식당은 인원·날짜·시간·요청 사항까지 <b>예약 후보</b>로 남겨두고, 버튼 한 번으로 <b>피클에게 예약 확인·전화를 맡겨요</b>.</p>
 
           <div class="m-app" aria-hidden="true">
             <div class="m-top">
-              <span class="m-name">환율·면세</span>
+              <span class="m-name">지도·예약</span>
+              <span class="m-city">오사카</span>
+            </div>
+            <div class="m-search">
+              <span>🔍 도톤보리</span>
+              <b>찾기</b>
+            </div>
+            <div class="m-pin">
+              <i aria-hidden="true">📌</i>
+              <div><b>도톤보리 글리코 사인</b><span>오사카 주오구 도톤보리</span></div>
+              <em>지도 열기</em>
+            </div>
+            <div class="m-pin">
+              <i aria-hidden="true">📌</i>
+              <div><b>오사카성</b><span>오사카 주오구 오사카성 1-1</span></div>
+              <em>지도 열기</em>
+            </div>
+            <div class="m-rsv">
+              <b>식당 예약 후보</b>
+              <div class="m-rsv-row">
+                <span>난바 라멘집</span>
+                <span>4명</span>
+                <span>1/15 19:00</span>
+                <span>금연석</span>
+              </div>
+              <div class="m-rsv-cta">💬 피클에게 이 식당 예약 맡기기</div>
+            </div>
+          </div>
+
+          <div class="f-points">
+            <span class="f-point">구글맵 검색</span>
+            <span class="f-point">핀 20곳 저장</span>
+            <span class="f-point">예약 후보 20곳</span>
+            <span class="f-point">피클 예약·전화 요청</span>
+          </div>
+        </article>
+
+        <!-- 04 QR·팁 -->
+        <article class="f-card c4">
+          <div class="f-head">
+            <div class="f-ico" aria-hidden="true">🔳</div>
+            <div class="f-titles">
+              <span class="f-tab">TAB 04 · QR·팁</span>
+              <h3 class="f-title">✨ 피클이 QR 4종 자동 수집 · 전체화면 뷰어 · 일본어 12문장</h3>
+            </div>
+          </div>
+          <p class="f-desc"><b>입국·탑승권·숙소·면세 QR</b>을 피클이 메일·첨부에서 찾아 QR 월렛에 <b>자동으로 등록</b>. 탭 한 번이면 <b>흰 배경 전체화면</b>으로 커지고, 직원에게 보여줄 <b>일본어 12문장</b>과 긴급번호도 함께 있어요.</p>
+
+          <div class="m-app" aria-hidden="true">
+            <div class="m-top">
+              <span class="m-name">QR·팁</span>
+              <span class="m-city">QR 월렛</span>
+            </div>
+            <div class="m-qa">
+              <div class="m-qa-title">✨ 피클이 내 QR 자동 수집·등록</div>
+              <div class="m-qa-desc">메일·첨부·예약 확인증·Visit Japan Web에 흩어진 QR을 피클이 찾아 이 앱에 자동으로 채워 줘요.</div>
+              <div class="m-qa-chips">
+                <span>입국 QR</span>
+                <span>항공 탑승권</span>
+                <span>숙소·패스 바우처</span>
+                <span>면세·쿠폰</span>
+              </div>
+              <div class="m-qa-cta">✨ 피클에게 QR 자동 수집 맡기기</div>
+            </div>
+            <div class="m-qr-grid">
+              <div class="m-qr-tile"><b>▣ 입국 QR</b><span>Visit Japan Web</span></div>
+              <div class="m-qr-tile"><b>▣ 항공 탑승권</b><span>모바일 탑승권·좌석</span></div>
+              <div class="m-qr-tile"><b>▣ 숙소·패스</b><span>호텔·조이패스·티켓</span></div>
+              <div class="m-qr-tile"><b>▣ 면세·쿠폰</b><span>택스프리·매장 쿠폰</span></div>
+            </div>
+            <div class="m-tip-row"><b>すみません</b><em>실례합니다 · 직원 부를 때</em></div>
+            <div class="m-tip-row"><b>免税できますか</b><em>면세 되나요?</em></div>
+          </div>
+
+          <div class="f-points">
+            <span class="f-point">QR 4종 자동 수집</span>
+            <span class="f-point">전체화면 흰 배경 뷰어</span>
+            <span class="f-point">일본어 12문장</span>
+            <span class="f-point">긴급번호 110·119</span>
+          </div>
+        </article>
+
+        <!-- 05 정산·환율 -->
+        <article class="f-card c5">
+          <div class="f-head">
+            <div class="f-ico" aria-hidden="true">🧾</div>
+            <div class="f-titles">
+              <span class="f-tab">TAB 05 · 정산·환율</span>
+              <h3 class="f-title">엔화 환율 · 면세 10% 계산기 · 1/N 최소 이체 정산</h3>
+            </div>
+          </div>
+          <p class="f-desc">인터넷이 없어도 켜지는 <b>엔↔원 환율 계산기</b>와 <b>5,500엔 면세·한국 입국 한도</b>. 엔·원 섞인 공동경비는 <b>2~8명 1/N 최소 이체</b>로 누가 누구에게 얼마 보낼지만 딱 알려줘요.</p>
+
+          <div class="m-app" aria-hidden="true">
+            <div class="m-top">
+              <span class="m-name">정산·환율</span>
               <span class="m-city">오프라인</span>
             </div>
             <div class="m-fx-rate">
@@ -1916,47 +2139,6 @@
               <b>면세 계산</b>
               <div class="m-fx-line">5,500엔(세금 포함)부터 면세 · 10% 예상 절감 <em>¥500</em></div>
             </div>
-            <div class="m-fx-box">
-              <b>한국 입국 한도</b>
-              <div class="m-chips">
-                <span>기본 $800</span>
-                <span>주류 2병 · 2L · $400</span>
-                <span>향수 100ml</span>
-                <span>담배 200개비</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="f-points">
-            <span class="f-point">오프라인 환율</span>
-            <span class="f-point">5,500엔 면세</span>
-            <span class="f-point">한국 입국 한도</span>
-          </div>
-        </article>
-
-        <!-- 04 정산 -->
-        <article class="f-card c4">
-          <div class="f-head">
-            <div class="f-ico" aria-hidden="true">🧾</div>
-            <div class="f-titles">
-              <span class="f-tab">TAB 04 · 정산</span>
-              <h3 class="f-title">2~8명 1/N 최소 이체 정산 계산기</h3>
-            </div>
-          </div>
-          <p class="f-desc">엔·원 섞인 공동경비를 넣으면 <b>누가 누구에게 얼마 보낼지</b>만 딱 알려줘요. 정산 탭의 원탭 버튼으로 내 피클에게 정리를 맡길 수도 있어요.</p>
-
-          <div class="m-app" aria-hidden="true">
-            <div class="m-top">
-              <span class="m-name">정산</span>
-              <span class="m-city">4명 · 1/N</span>
-            </div>
-            <div class="m-members">
-              <span class="m-member me">나</span>
-              <span class="m-member">민수</span>
-              <span class="m-member">지영</span>
-              <span class="m-member">서준</span>
-              <span class="m-member add">+ 인원 추가</span>
-            </div>
             <div class="m-settle">
               <div class="m-settle-row">
                 <span><b>나</b> → 민수</span>
@@ -1972,13 +2154,67 @@
           </div>
 
           <div class="f-points">
-            <span class="f-point">2~8명</span>
-            <span class="f-point">엔/원 입력</span>
-            <span class="f-point">최소 이체 계산</span>
-            <span class="f-point">피클 원탭 정리</span>
+            <span class="f-point">오프라인 환율</span>
+            <span class="f-point">5,500엔 면세 10%</span>
+            <span class="f-point">한국 입국 한도</span>
+            <span class="f-point">2~8명 1/N</span>
+            <span class="f-point">최소 이체</span>
           </div>
         </article>
 
+      </div>
+
+      <!-- 실제 v3 화면 미리보기 -->
+      <div class="shots-block" id="shots">
+        <div class="shots-head">
+          <span class="sh-ico" aria-hidden="true">📷</span>
+          <h3 class="shots-title">실제 v3 화면 미리보기</h3>
+        </div>
+        <p class="shots-sub">지금 올라온 <b>일본 여행 패스 v3</b>의 실물 화면이에요. 이미지를 누르면 크게 볼 수 있어요.</p>
+        <div class="shots-grid">
+          <a class="shot-fig" href="assets/home_light_sakura.webp" target="_blank" rel="noopener">
+            <span class="shot-frame"><img src="assets/home_light_sakura.webp" alt="일본 여행 패스 v3 홈 탭 — 라이트 테마, 벚꽃 모션, D-DAY, 현지 3일 날씨" loading="lazy" width="780" height="1688"></span>
+            <span class="shot-cap">라이트 · 벚꽃 모션 홈<em>D-DAY · 3일 날씨 · 체크리스트</em></span>
+          </a>
+          <a class="shot-fig" href="assets/qr_auto_collect_light.webp" target="_blank" rel="noopener">
+            <span class="shot-frame"><img src="assets/qr_auto_collect_light.webp" alt="일본 여행 패스 v3 QR·팁 탭 — 피클 QR 자동 수집·등록과 QR 월렛" loading="lazy" width="780" height="1688"></span>
+            <span class="shot-cap">QR 자동 수집·등록<em>입국·탑승권·숙소·면세 QR 월렛</em></span>
+          </a>
+        </div>
+      </div>
+
+      <!-- QR 자동 수집 하이라이트 -->
+      <div class="qr-highlight" id="qr-auto">
+        <span class="qh-badge">✨ v3 NEW · PICKLE AUTO COLLECT</span>
+        <h3 class="qh-title">QR, 아직도 캡처하세요?<br><em>피클이 알아서 찾아 등록!</em></h3>
+        <p class="qh-desc">입국 QR·탑승권·숙소 바우처·면세 쿠폰 QR, 메일과 첨부파일마다 흩어져 있죠. 이제 피클이 찾아서 QR 월렛에 차곡차곡 넣어줘요.</p>
+        <ol class="qh-steps">
+          <li class="qh-step">
+            <span class="qh-num" aria-hidden="true">1</span>
+            <div>
+              <b>버튼 한 번, 피클에게 맡기기</b>
+              <span>QR·팁 탭에서 <strong>수집할 대상 4종</strong>을 고르고 '피클에게 QR 자동 수집 맡기기'를 눌러요.</span>
+            </div>
+          </li>
+          <li class="qh-step">
+            <span class="qh-num" aria-hidden="true">2</span>
+            <div>
+              <b>피클이 메일·첨부에서 찾아요</b>
+              <span>메일·첨부·예약 확인증·Visit Japan Web에 흩어진 QR을 피클이 찾고 원본을 확인해 <strong>QR 월렛 4칸에 자동 등록</strong>해요.</span>
+            </div>
+          </li>
+          <li class="qh-step">
+            <span class="qh-num" aria-hidden="true">3</span>
+            <div>
+              <b>현장에서는 흰 배경 전체화면으로</b>
+              <span>공항·매장에서 탭 한 번이면 <strong>흰 배경 전체화면 뷰어</strong>로 커져 스캐너에 바로 대요.</span>
+            </div>
+          </li>
+        </ol>
+        <div class="qh-foot">
+          <button type="button" class="copy-btn qh-copy" data-copy-text="내 메일과 첨부파일에서 일본 여행 입국 QR·항공 탑승권·숙소·패스 바우처·면세 쿠폰 QR을 찾아서, 내 '일본 여행 패스' 미니앱 QR 월렛에 자동으로 등록해 줘.">💬 요청 문구 복사</button>
+          <span class="qh-note">복사해서 내 피클에게 그대로 보내면 돼요.</span>
+        </div>
       </div>
 
       <!-- 프롬프트 복사 -->
@@ -1987,7 +2223,7 @@
           <span class="pb-ico" aria-hidden="true">💬</span>
           <h3 class="prompt-box-title">내 피클한테 한 줄만 시켜보세요</h3>
         </div>
-        <p class="prompt-box-sub">피클에게 <b>메일·캘린더를 보고 채워달라</b>고 말하면, 예약 내역과 영수증을 찾아 이 패스에 차곡차곡 넣어줘요.</p>
+        <p class="prompt-box-sub">피클에게 <b>메일·캘린더를 보고 채워달라</b>고 말하면, 예약 내역과 영수증은 물론 <b>QR까지</b> 찾아 이 패스에 차곡차곡 넣어줘요.</p>
 
         <div class="prompt-item">
           <div class="prompt-item-top">
@@ -2003,6 +2239,14 @@
             <button type="button" class="copy-btn" data-copy-text="내 메일에서 일본 여행 중 결제한 영수증을 찾아 '일본 여행 패스' 정산 탭에 항목별로 입력하고, 1/N 최소 이체 정산까지 계산해 줘.">복사</button>
           </div>
           <p class="prompt-text">내 메일에서 일본 여행 중 결제한 영수증을 찾아 <strong>'일본 여행 패스'</strong> 정산 탭에 항목별로 입력하고, <strong>1/N 최소 이체 정산</strong>까지 계산해 줘.</p>
+        </div>
+
+        <div class="prompt-item">
+          <div class="prompt-item-top">
+            <span class="prompt-item-label">③ QR 자동 수집</span>
+            <button type="button" class="copy-btn" data-copy-text="내 메일과 첨부파일에서 일본 여행 입국 QR·항공 탑승권·숙소·패스 바우처·면세 쿠폰 QR을 찾아서, 내 '일본 여행 패스' 미니앱 QR 월렛에 자동으로 등록해 줘.">복사</button>
+          </div>
+          <p class="prompt-text">내 메일과 첨부파일에서 <strong>입국 QR·탑승권·숙소·면세 QR</strong>을 찾아 <strong>'일본 여행 패스' QR 월렛</strong>에 자동으로 등록해 줘.</p>
         </div>
       </div>
     </section>
@@ -2080,7 +2324,7 @@
           </li>
         </ol>
 
-        <p class="disclosure">※ 대가성 안내: 이 초대 링크로 가입이 완료되면 링크 주인도 하루 사용량 초기화 티켓 1장을 받습니다. 피클은 무료이며 돈이나 비밀번호를 요구하면 사기입니다.</p>
+        <p class="disclosure">※ 대가성 안내: 위 링크·코드로 가입이 완료되면 링크 주인도 하루 사용량 초기화 티켓 1장을 받습니다. 피클은 무료이며 돈이나 비밀번호를 요구하면 사기입니다.</p>
       </div>
     </section>
 
