@@ -1,0 +1,2220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>일본 여행 패스 · 일정·체크리스트·엔화 환율·1/N 정산 한 방에 | @ai.money.brief</title>
+  <meta name="description" content="채팅 몇 줄로 일정·체크리스트·엔화 환율·1/N 정산까지 한 번에 챙기는 일본 여행 올인원 템플릿. 피클 미니앱 '일본 여행 패스' 무료 배포 · @ai.money.brief 무료 자료실.">
+  <meta property="og:title" content="일본 여행 패스 · 채팅 몇 줄로 끝내는 일본 여행 올인원 템플릿">
+  <meta property="og:description" content="자동 D-DAY · 출발 전 체크리스트 · 일차별 일정 · 오프라인 엔화 환율 · 5,500엔 면세 · 한국 입국 한도 · 1/N 최소 이체 정산까지 한 앱에. @ai.money.brief 무료 자료.">
+  <meta name="theme-color" content="#060A18">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://fastly.jsdelivr.net" crossorigin>
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+  <noscript><style>.reveal-node { opacity: 1 !important; transform: none !important; }</style></noscript>
+  <style>
+    @font-face {
+      font-family: 'Paperlogy';
+      font-weight: 700;
+      font-display: swap;
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Paperlogy';
+      font-weight: 800;
+      font-display: swap;
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2') format('woff2');
+    }
+    @font-face {
+      font-family: 'Paperlogy';
+      font-weight: 900;
+      font-display: swap;
+      src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-9Black.woff2') format('woff2');
+    }
+
+    :root {
+      --bg-1: #060A18;
+      --bg-2: #0E1834;
+      --ink: #F4EFE6;
+      --ink-sub: #C3CCDE;
+      --ink-muted: #8190AA;
+      --gold: #E3B65B;
+      --gold-hi: #F5D694;
+      --gold-lo: #A97C2A;
+      --gold-soft: rgba(227, 182, 91, 0.14);
+      --silver: #C9D3E3;
+      --glass: rgba(201, 211, 227, 0.055);
+      --glass-line: rgba(201, 211, 227, 0.15);
+      --glass-hi: rgba(255, 255, 255, 0.18);
+      --green: #4AD295;
+      --blue: #7FA9EA;
+      --copper: #E89A74;
+      --jade: #7BC9A8;
+      --coral: #F0616D;
+      --teal: #62D2C4;
+      --node-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 24px 60px -30px rgba(0, 0, 0, 0.92);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-1);
+    }
+
+    body {
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      background-color: var(--bg-1);
+      background-image:
+        radial-gradient(58% 36% at 88% -4%, rgba(227, 182, 91, 0.20), transparent 70%),
+        radial-gradient(52% 34% at 0% 14%, rgba(46, 78, 146, 0.34), transparent 70%),
+        radial-gradient(54% 34% at 100% 58%, rgba(240, 97, 109, 0.08), transparent 70%),
+        radial-gradient(46% 30% at 0% 96%, rgba(44, 92, 140, 0.20), transparent 70%),
+        radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+      background-attachment: fixed;
+      padding: 14px 14px 56px;
+      overflow-x: hidden;
+    }
+
+    ::selection { background: rgba(227, 182, 91, 0.42); color: #fff; }
+
+    .canvas {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* ---------- Floating Top Pill Bar ---------- */
+    .top-pill-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px 8px 12px;
+      margin-bottom: 18px;
+      background: rgba(8, 14, 30, 0.76);
+      backdrop-filter: blur(20px) saturate(140%);
+      -webkit-backdrop-filter: blur(20px) saturate(140%);
+      border: 1px solid rgba(201, 211, 227, 0.16);
+      border-radius: 999px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 14px 34px -14px rgba(0, 0, 0, 0.85);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-logo {
+      position: relative;
+      width: 36px;
+      height: 36px;
+      border-radius: 13px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(150deg, #FBEBC2 0%, var(--gold) 52%, var(--gold-lo) 100%);
+      box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.6), inset 0 -6px 10px rgba(90, 60, 10, 0.28), 0 5px 16px -3px rgba(227, 182, 91, 0.55);
+      overflow: hidden;
+      font-family: 'Paperlogy', 'Pretendard Variable', sans-serif;
+    }
+
+    .brand-logo::after {
+      content: '';
+      position: absolute;
+      left: 4px; right: 4px; top: 3px;
+      height: 42%;
+      border-radius: 10px 10px 50% 50%;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.46), rgba(255, 255, 255, 0));
+      pointer-events: none;
+    }
+
+    .brand-logo .ai-word {
+      position: relative;
+      z-index: 1;
+      font-weight: 900;
+      font-size: 17px;
+      letter-spacing: -0.05em;
+      color: #0A1322;
+      line-height: 1;
+      transform: translateY(-0.5px);
+    }
+
+    .brand-meta { min-width: 0; }
+
+    .brand-handle {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .brand-desc {
+      font-size: 11px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .follow-pill-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 55%, #fcb045 100%);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 6px 16px -4px rgba(253, 29, 29, 0.4);
+      transition: transform 0.15s ease;
+    }
+
+    .follow-pill-btn:active { transform: scale(0.95); }
+
+    /* ---------- Node Card — Deep Navy Glass ---------- */
+    .node {
+      background: linear-gradient(180deg, rgba(26, 40, 76, 0.62), rgba(10, 18, 40, 0.56));
+      backdrop-filter: blur(22px) saturate(140%);
+      -webkit-backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid var(--glass-line);
+      border-radius: 26px;
+      box-shadow: var(--node-shadow);
+      padding: 20px 18px;
+      position: relative;
+      overflow: hidden;
+      scroll-margin-top: 74px;
+    }
+
+    .node::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background:
+        radial-gradient(120% 55% at 0% 0%, rgba(227, 182, 91, 0.14), transparent 58%),
+        radial-gradient(90% 50% at 100% 100%, rgba(90, 130, 220, 0.12), transparent 60%);
+    }
+
+    .node > * { position: relative; z-index: 1; }
+
+    /* ---------- Connector ---------- */
+    .connector {
+      height: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .conn-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #0b1428;
+      border: 2.5px solid var(--gold);
+      z-index: 2;
+      box-shadow: 0 0 12px rgba(227, 182, 91, 0.55);
+      animation: connPulse 2.4s ease-in-out infinite;
+    }
+
+    .conn-dot.soft { border-color: rgba(245, 214, 148, 0.55); box-shadow: 0 0 10px rgba(227, 182, 91, 0.3); }
+
+    .conn-line {
+      width: 0;
+      height: 14px;
+      border-left: 2px dashed rgba(201, 211, 227, 0.24);
+    }
+
+    @keyframes connPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.22); opacity: 0.75; }
+    }
+
+    /* ---------- Node Head ---------- */
+    .node-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .node-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      background: linear-gradient(150deg, rgba(245, 214, 148, 0.24), rgba(227, 182, 91, 0.06));
+      border: 1px solid rgba(227, 182, 91, 0.34);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .node-title-wrap { flex: 1; min-width: 0; }
+
+    .node-eyebrow {
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: var(--gold);
+      margin-bottom: 3px;
+      text-transform: uppercase;
+    }
+
+    .node-title {
+      font-family: 'Paperlogy', 'Pretendard Variable', sans-serif;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.03em;
+      line-height: 1.28;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    .node-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      margin-top: 4px;
+      word-break: keep-all;
+    }
+
+    .node-sub b { color: var(--ink-sub); font-weight: 800; }
+
+    /* ---------- Hero ---------- */
+    .hero-node { padding: 22px 18px 20px; }
+
+    .hero-badge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px 6px 7px;
+      border-radius: 999px;
+      background: linear-gradient(140deg, rgba(245, 214, 148, 0.18), rgba(227, 182, 91, 0.05));
+      border: 1px solid rgba(227, 182, 91, 0.34);
+      font-size: 10.5px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--gold-hi);
+    }
+
+    .badge-logo {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 24px;
+      height: 22px;
+      padding: 0 6px;
+      border-radius: 8px;
+      background: linear-gradient(150deg, #FBEBC2 0%, var(--gold) 60%, var(--gold-lo) 100%);
+      color: #0A1322;
+      font-family: 'Paperlogy', 'Pretendard Variable', sans-serif;
+      font-weight: 900;
+      font-size: 12px;
+      letter-spacing: -0.04em;
+    }
+
+    .badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold);
+      box-shadow: 0 0 0 0 rgba(227, 182, 91, 0.55);
+      animation: badgePing 2.4s ease-out infinite;
+    }
+
+    @keyframes badgePing {
+      0% { box-shadow: 0 0 0 0 rgba(227, 182, 91, 0.55); }
+      70% { box-shadow: 0 0 0 7px rgba(227, 182, 91, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(227, 182, 91, 0); }
+    }
+
+    .hero-title {
+      font-family: 'Paperlogy', 'Pretendard Variable', sans-serif;
+      font-weight: 900;
+      font-size: 40px;
+      line-height: 1.1;
+      letter-spacing: -0.05em;
+      color: var(--ink);
+      word-break: keep-all;
+      text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+    }
+
+    .title-grad {
+      background: linear-gradient(100deg, #F9E4B0 0%, var(--gold-hi) 30%, var(--gold) 68%, #C9973B 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      color: transparent;
+    }
+
+    .hero-desc {
+      margin-top: 10px;
+      font-size: 13.5px;
+      line-height: 1.62;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .hero-desc strong { color: var(--gold-hi); font-weight: 800; }
+
+    /* Hero preview stage */
+    .hero-stage {
+      position: relative;
+      margin-top: 16px;
+      padding: 18px 12px 13px;
+      border-radius: 22px;
+      background:
+        radial-gradient(70% 62% at 50% 42%, rgba(227, 182, 91, 0.16), transparent 72%),
+        radial-gradient(58% 44% at 92% 4%, rgba(240, 97, 109, 0.14), transparent 70%),
+        linear-gradient(180deg, rgba(8, 14, 30, 0.72), rgba(6, 10, 24, 0.86));
+      border: 1px solid rgba(201, 211, 227, 0.13);
+      overflow: hidden;
+    }
+
+    .hero-stage::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(201, 211, 227, 0.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(201, 211, 227, 0.045) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: radial-gradient(72% 72% at 50% 46%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(72% 72% at 50% 46%, #000 30%, transparent 100%);
+      pointer-events: none;
+    }
+
+    .phone {
+      position: relative;
+      z-index: 1;
+      width: min(266px, 100%);
+      margin: 0 auto;
+      padding: 7px;
+      border-radius: 36px;
+      background: linear-gradient(160deg, #2d3a5c 0%, #101a32 40%, #070c18 100%);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.26),
+        0 0 0 1px rgba(201, 211, 227, 0.16),
+        0 30px 54px -26px rgba(0, 0, 0, 0.95);
+    }
+
+    .phone-screen {
+      border-radius: 30px;
+      background: #111318;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      overflow: hidden;
+      padding: 8px 12px 0;
+    }
+
+    .phone-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 2px 4px 8px;
+      font-size: 9px;
+      font-weight: 800;
+      color: #8f96a3;
+      letter-spacing: 0.02em;
+    }
+
+    .phone-island {
+      width: 58px;
+      height: 15px;
+      border-radius: 999px;
+      background: #05070c;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+    }
+
+    .stage-caption {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 11px;
+      font-size: 8.5px;
+      font-weight: 700;
+      letter-spacing: 0.13em;
+      color: rgba(201, 211, 227, 0.5);
+      position: relative;
+      z-index: 1;
+      white-space: nowrap;
+    }
+
+    .stage-caption .live-dot {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      color: var(--gold);
+    }
+
+    .stage-caption .live-dot i {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px rgba(74, 210, 149, 0.8);
+    }
+
+    .hero-jump-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .hero-jump {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 9px 13px;
+      border-radius: 999px;
+      background: linear-gradient(140deg, rgba(245, 214, 148, 0.2), rgba(227, 182, 91, 0.09));
+      border: 1px solid rgba(227, 182, 91, 0.36);
+      color: var(--gold-hi);
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .hero-jump.ghost {
+      background: rgba(201, 211, 227, 0.055);
+      border-color: rgba(201, 211, 227, 0.15);
+      color: var(--ink-sub);
+    }
+
+    .hero-jump:active { transform: scale(0.96); }
+
+    .fact-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .fact {
+      padding: 9px 8px;
+      border-radius: 14px;
+      background: rgba(201, 211, 227, 0.05);
+      border: 1px solid rgba(201, 211, 227, 0.11);
+      text-align: center;
+    }
+
+    .fact b {
+      display: block;
+      font-family: 'Paperlogy', 'Pretendard Variable', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      color: var(--gold-hi);
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+
+    .fact span { font-size: 10px; color: var(--ink-muted); line-height: 1.3; display: block; margin-top: 2px; }
+
+    /* ---------- Mini-app mock (shared) ---------- */
+    .m-app {
+      position: relative;
+      border-radius: 22px;
+      padding: 12px 12px 11px;
+      background: linear-gradient(180deg, #15181e 0%, #101216 100%);
+      border: 1px solid rgba(201, 211, 227, 0.13);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 18px 36px -24px rgba(0, 0, 0, 0.95);
+      color: #EEF1F6;
+      overflow: hidden;
+    }
+
+    .m-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .m-name {
+      font-family: 'Paperlogy', 'Pretendard Variable', sans-serif;
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: -0.03em;
+      color: #F4F6FA;
+    }
+
+    .m-city {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: var(--fc, var(--gold-hi));
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      white-space: nowrap;
+    }
+
+    .m-dday-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px;
+      border-radius: 15px;
+      background: linear-gradient(140deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.018));
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .m-dday {
+      flex-shrink: 0;
+      min-width: 62px;
+      padding: 7px 9px 6px;
+      border-radius: 12px;
+      background: rgba(227, 182, 91, 0.13);
+      border: 1px solid rgba(227, 182, 91, 0.35);
+      text-align: center;
+    }
+
+    .m-dday small {
+      display: block;
+      font-size: 7.5px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: var(--gold);
+      line-height: 1;
+    }
+
+    .m-dday b {
+      display: block;
+      font-family: 'Paperlogy', 'Pretendard Variable', sans-serif;
+      font-weight: 900;
+      font-size: 22px;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--gold-hi);
+      margin-top: 2px;
+    }
+
+    .m-dday-info { min-width: 0; }
+    .m-dday-info b { display: block; font-size: 12px; font-weight: 800; color: #F4F6FA; letter-spacing: -0.02em; }
+    .m-dday-info span { display: block; font-size: 9.5px; color: #8f96a3; margin-top: 1px; line-height: 1.4; word-break: keep-all; }
+
+    .m-list-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin: 11px 2px 5px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #c2c8d3;
+    }
+
+    .m-list-head b { color: var(--fc, var(--gold)); font-weight: 800; font-variant-numeric: tabular-nums; }
+
+    .m-progress {
+      height: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      overflow: hidden;
+      margin-bottom: 8px;
+    }
+
+    .m-progress i {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--fc, var(--gold)), var(--fc, var(--gold)));
+      opacity: 0.9;
+    }
+
+    .m-chk { list-style: none; display: flex; flex-direction: column; gap: 4px; }
+
+    .m-chk li {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.032);
+      border: 1px solid rgba(255, 255, 255, 0.055);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #b4bbc7;
+      line-height: 1.35;
+    }
+
+    .m-chk li i {
+      width: 14px;
+      height: 14px;
+      border-radius: 5px;
+      border: 1.5px solid rgba(201, 211, 227, 0.32);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-style: normal;
+      font-size: 8.5px;
+      font-weight: 900;
+      color: transparent;
+    }
+
+    .m-chk li.done { color: #EEF1F6; }
+    .m-chk li.done i { background: var(--fc, var(--gold)); border-color: var(--fc, var(--gold)); color: #0A1322; }
+
+    .m-tabbar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin: 10px -12px 0;
+      padding: 7px 4px 9px;
+      border-top: 1px solid rgba(255, 255, 255, 0.07);
+      background: rgba(255, 255, 255, 0.018);
+    }
+
+    .m-tabbar span {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      font-size: 8.5px;
+      font-weight: 700;
+      color: #7d8493;
+      letter-spacing: -0.01em;
+    }
+
+    .m-tabbar span i { font-style: normal; font-size: 12px; line-height: 1; opacity: 0.72; }
+    .m-tabbar span.on { color: var(--fc, var(--gold-hi)); }
+    .m-tabbar span.on i { opacity: 1; }
+
+    /* ---------- Features ---------- */
+    .feature-grid { display: flex; flex-direction: column; gap: 13px; }
+
+    .f-card {
+      --fc: var(--gold);
+      position: relative;
+      border-radius: 22px;
+      padding: 15px 13px 13px;
+      background: linear-gradient(180deg, rgba(201, 211, 227, 0.07), rgba(201, 211, 227, 0.025));
+      border: 1px solid rgba(201, 211, 227, 0.12);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+    }
+
+    .f-card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: var(--fc);
+      opacity: 0.85;
+    }
+
+    .f-card.c1 { --fc: #E3B65B; }
+    .f-card.c2 { --fc: #F0616D; }
+    .f-card.c3 { --fc: #62D2C4; }
+    .f-card.c4 { --fc: #7FA9EA; }
+
+    .f-head { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+
+    .f-ico {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      background: rgba(6, 10, 24, 0.55);
+      border: 1px solid rgba(201, 211, 227, 0.16);
+    }
+
+    .f-titles { flex: 1; min-width: 0; }
+
+    .f-tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: 'Paperlogy', 'Pretendard Variable', sans-serif;
+      font-weight: 800;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--fc);
+    }
+
+    .f-tab::before {
+      content: '';
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--fc);
+    }
+
+    .f-title {
+      font-family: 'Paperlogy', 'Pretendard Variable', sans-serif;
+      font-weight: 800;
+      font-size: 16.5px;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+      color: var(--ink);
+      word-break: keep-all;
+      margin-top: 1px;
+    }
+
+    .f-desc {
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink-sub);
+      word-break: keep-all;
+      margin-bottom: 10px;
+    }
+
+    .f-desc b { color: var(--ink); font-weight: 800; }
+
+    .f-points {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .f-point {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      background: rgba(6, 10, 24, 0.42);
+      border: 1px solid rgba(201, 211, 227, 0.13);
+      white-space: nowrap;
+    }
+
+    .f-point::before { content: '✓'; color: var(--fc); font-weight: 900; font-size: 9px; }
+
+    /* mock: itinerary */
+    .m-days { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 9px; }
+
+    .m-day {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #9aa2b1;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      white-space: nowrap;
+    }
+
+    .m-day.on { color: #111318; background: var(--fc); border-color: var(--fc); }
+    .m-day.add { color: var(--fc); border-style: dashed; border-color: rgba(240, 97, 109, 0.45); background: transparent; }
+
+    .m-tl { display: flex; flex-direction: column; gap: 6px; }
+
+    .m-tl-item {
+      display: flex;
+      gap: 9px;
+      padding: 8px 9px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.032);
+      border: 1px solid rgba(255, 255, 255, 0.055);
+    }
+
+    .m-tl-item time {
+      flex-shrink: 0;
+      width: 38px;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: var(--fc);
+      letter-spacing: 0.01em;
+      font-variant-numeric: tabular-nums;
+      padding-top: 1px;
+    }
+
+    .m-tl-body { min-width: 0; }
+    .m-tl-body b { display: block; font-size: 11px; font-weight: 800; color: #F4F6FA; letter-spacing: -0.02em; line-height: 1.35; }
+    .m-tl-body span { display: block; font-size: 9.5px; color: #8f96a3; line-height: 1.4; margin-top: 1px; }
+
+    .m-memo {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+      padding: 3px 7px;
+      border-radius: 7px;
+      font-size: 9px;
+      font-weight: 700;
+      color: #FFB3B9;
+      background: rgba(240, 97, 109, 0.12);
+      border: 1px solid rgba(240, 97, 109, 0.28);
+      line-height: 1.35;
+    }
+
+    /* mock: fx */
+    .m-fx-rate {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 13px;
+      background: rgba(98, 210, 196, 0.08);
+      border: 1px solid rgba(98, 210, 196, 0.24);
+      margin-bottom: 7px;
+    }
+
+    .m-fx-rate span { font-size: 10px; font-weight: 700; color: #9fc8c2; }
+    .m-fx-rate b { font-family: 'Paperlogy', 'Pretendard Variable', sans-serif; font-weight: 900; font-size: 18px; letter-spacing: -0.03em; color: #9FE8DD; font-variant-numeric: tabular-nums; }
+    .m-fx-rate em { font-style: normal; font-size: 8.5px; font-weight: 700; color: #7b9e99; padding: 2px 6px; border-radius: 999px; border: 1px solid rgba(98, 210, 196, 0.25); white-space: nowrap; }
+
+    .m-fx-convert {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 9px 10px;
+      border-radius: 13px;
+      background: rgba(255, 255, 255, 0.038);
+      border: 1px solid rgba(255, 255, 255, 0.065);
+      margin-bottom: 7px;
+    }
+
+    .m-fx-convert span { font-size: 12px; font-weight: 800; color: #d9dee6; font-variant-numeric: tabular-nums; }
+    .m-fx-convert i { font-style: normal; font-size: 11px; color: #6d7482; }
+    .m-fx-convert b { font-family: 'Paperlogy', 'Pretendard Variable', sans-serif; font-weight: 900; font-size: 17px; letter-spacing: -0.03em; color: #F4F6FA; font-variant-numeric: tabular-nums; }
+
+    .m-fx-box {
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.028);
+      border: 1px solid rgba(255, 255, 255, 0.055);
+      margin-bottom: 6px;
+    }
+
+    .m-fx-box:last-child { margin-bottom: 0; }
+
+    .m-fx-box > b {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 9.5px;
+      font-weight: 800;
+      color: #c2c8d3;
+      margin-bottom: 5px;
+      letter-spacing: -0.01em;
+    }
+
+    .m-fx-box > b::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--fc); }
+
+    .m-fx-line { font-size: 10px; line-height: 1.5; color: #a7aebb; }
+    .m-fx-line strong { color: #9FE8DD; font-weight: 800; }
+    .m-fx-line em { font-style: normal; font-weight: 800; color: var(--fc); }
+
+    .m-chips { display: flex; flex-wrap: wrap; gap: 4px; }
+
+    .m-chips span {
+      padding: 3px 7px;
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 700;
+      color: #b9c0cc;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      white-space: nowrap;
+    }
+
+    /* mock: split */
+    .m-members { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 8px; }
+
+    .m-member {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 800;
+      color: #d5dbe5;
+      background: rgba(127, 169, 234, 0.1);
+      border: 1px solid rgba(127, 169, 234, 0.3);
+    }
+
+    .m-member.me { background: rgba(127, 169, 234, 0.24); color: #CFE0FA; }
+    .m-member.add { color: #8ea4c6; background: transparent; border-style: dashed; border-color: rgba(127, 169, 234, 0.35); }
+
+    .m-settle { display: flex; flex-direction: column; gap: 5px; margin-bottom: 7px; }
+
+    .m-settle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px;
+      border-radius: 12px;
+      background: rgba(127, 169, 234, 0.075);
+      border: 1px solid rgba(127, 169, 234, 0.2);
+    }
+
+    .m-settle-row span { font-size: 10.5px; font-weight: 700; color: #b5c1d6; }
+    .m-settle-row span b { color: #F4F6FA; font-weight: 800; }
+    .m-settle-row strong { font-family: 'Paperlogy', 'Pretendard Variable', sans-serif; font-weight: 900; font-size: 14.5px; letter-spacing: -0.02em; color: #BFD6FA; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    .m-settle-note {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      margin-bottom: 9px;
+      font-size: 9.5px;
+      font-weight: 700;
+      color: #8f96a3;
+    }
+
+    .m-settle-note b { color: var(--fc); font-weight: 800; }
+
+    .m-onetap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 10px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #FBEBC2 0%, var(--gold) 52%, #C9973B 100%);
+      color: #0A1322;
+      font-family: 'Paperlogy', 'Pretendard Variable', sans-serif;
+      font-weight: 800;
+      font-size: 11.5px;
+      letter-spacing: -0.02em;
+      text-align: center;
+      box-shadow: 0 10px 22px -12px rgba(227, 182, 91, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+      word-break: keep-all;
+    }
+
+    /* prompt copy box */
+    .prompt-box {
+      margin-top: 14px;
+      padding: 14px 13px 12px;
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(6, 10, 24, 0.62), rgba(6, 10, 24, 0.42));
+      border: 1px solid rgba(227, 182, 91, 0.24);
+    }
+
+    .prompt-box-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .prompt-box-head .pb-ico {
+      width: 28px;
+      height: 28px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      background: rgba(227, 182, 91, 0.14);
+      border: 1px solid rgba(227, 182, 91, 0.32);
+      flex-shrink: 0;
+    }
+
+    .prompt-box-title {
+      font-family: 'Paperlogy', 'Pretendard Variable', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.3;
+    }
+
+    .prompt-box-sub {
+      font-size: 11px;
+      color: var(--ink-muted);
+      line-height: 1.5;
+      word-break: keep-all;
+      margin-bottom: 10px;
+    }
+
+    .prompt-box-sub b { color: var(--gold-hi); font-weight: 800; }
+
+    .prompt-item {
+      position: relative;
+      border-radius: 14px;
+      padding: 11px 11px 10px;
+      background: rgba(201, 211, 227, 0.055);
+      border: 1px solid rgba(201, 211, 227, 0.13);
+      margin-top: 8px;
+    }
+
+    .prompt-item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .prompt-item-label {
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      color: var(--gold);
+    }
+
+    .copy-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(227, 182, 91, 0.14);
+      border: 1px solid rgba(227, 182, 91, 0.4);
+      color: var(--gold-hi);
+      font-family: inherit;
+      font-size: 10.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .copy-btn:active { transform: scale(0.95); }
+    .copy-btn.copied { background: rgba(74, 210, 149, 0.18); border-color: rgba(74, 210, 149, 0.5); color: #9AF0CD; }
+
+    .prompt-text {
+      font-size: 12px;
+      line-height: 1.6;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .prompt-text strong { color: var(--ink); font-weight: 800; }
+
+    /* ---------- 2-path CTA ---------- */
+    .path-card {
+      position: relative;
+      border-radius: 22px;
+      padding: 16px 13px 14px;
+      background: linear-gradient(180deg, rgba(201, 211, 227, 0.07), rgba(201, 211, 227, 0.025));
+      border: 1px solid rgba(201, 211, 227, 0.13);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      overflow: hidden;
+    }
+
+    .path-card.path-b {
+      border-color: rgba(227, 182, 91, 0.3);
+      background: linear-gradient(180deg, rgba(227, 182, 91, 0.09), rgba(201, 211, 227, 0.025));
+    }
+
+    .path-card.path-b::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: radial-gradient(90% 56% at 100% 0%, rgba(240, 97, 109, 0.12), transparent 70%);
+    }
+
+    .path-card > * { position: relative; z-index: 1; }
+
+    .path-head { display: flex; align-items: center; gap: 9px; margin-bottom: 10px; }
+
+    .path-step {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-family: 'Paperlogy', 'Pretendard Variable', sans-serif;
+      font-weight: 900;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: #0A1322;
+      background: linear-gradient(140deg, #FBEBC2, var(--gold));
+      box-shadow: 0 6px 14px -8px rgba(227, 182, 91, 0.8);
+    }
+
+    .path-step.b {
+      background: linear-gradient(140deg, #FFC2C7, var(--coral));
+      color: #2A070C;
+      box-shadow: 0 6px 14px -8px rgba(240, 97, 109, 0.8);
+    }
+
+    .path-title {
+      font-family: 'Paperlogy', 'Pretendard Variable', sans-serif;
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+
+    .path-lead {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink);
+      word-break: keep-all;
+      margin-bottom: 12px;
+    }
+
+    .path-lead b { color: var(--gold-hi); font-weight: 800; }
+
+    /* Step A: store button */
+    .store-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 13px 13px;
+      border-radius: 18px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.16s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+      border: 0;
+      font: inherit;
+      text-align: left;
+    }
+
+    .store-btn.is-pending {
+      background: linear-gradient(140deg, rgba(245, 214, 148, 0.15), rgba(227, 182, 91, 0.05));
+      border: 1.5px dashed rgba(227, 182, 91, 0.5);
+      color: var(--gold-hi);
+    }
+
+    .store-btn:not(.is-pending) {
+      background: linear-gradient(135deg, #FBEBC2 0%, var(--gold) 46%, #C9973B 100%);
+      color: #0A1322;
+      box-shadow: 0 14px 34px -14px rgba(227, 182, 91, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+    }
+
+    .store-btn:active { transform: scale(0.985); }
+
+    .store-btn-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      background: rgba(6, 10, 24, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .store-btn:not(.is-pending) .store-btn-ico {
+      background: rgba(10, 19, 34, 0.92);
+      border-color: transparent;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .store-btn-text { flex: 1; min-width: 0; text-align: left; }
+
+    .store-btn-text b {
+      display: block;
+      font-family: 'Paperlogy', 'Pretendard Variable', sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+
+    .store-btn-text small {
+      display: block;
+      font-size: 10.5px;
+      font-weight: 600;
+      margin-top: 2px;
+      opacity: 0.74;
+      letter-spacing: -0.01em;
+    }
+
+    .store-btn-arrow { font-size: 19px; font-weight: 800; line-height: 1; flex-shrink: 0; }
+
+    .store-status {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin-top: 9px;
+      padding: 8px 11px;
+      border-radius: 12px;
+      background: rgba(6, 10, 24, 0.5);
+      border: 1px solid rgba(201, 211, 227, 0.12);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      line-height: 1.45;
+      word-break: keep-all;
+    }
+
+    .store-status[hidden] { display: none; }
+
+    .store-status .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      background: var(--gold);
+      box-shadow: 0 0 0 0 rgba(227, 182, 91, 0.5);
+      animation: badgePing 2.2s ease-out infinite;
+    }
+
+    .store-help {
+      margin-top: 8px;
+      font-size: 11.5px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      word-break: keep-all;
+    }
+
+    .store-help b { color: var(--ink-sub); font-weight: 800; }
+
+    .store-help .kw {
+      color: var(--gold-hi);
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 6px;
+      background: rgba(227, 182, 91, 0.12);
+      border: 1px dashed rgba(227, 182, 91, 0.35);
+    }
+
+    .inline-copy {
+      display: inline-flex;
+      align-items: center;
+      margin-left: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(201, 211, 227, 0.07);
+      border: 1px solid rgba(201, 211, 227, 0.18);
+      color: var(--ink-sub);
+      font-family: inherit;
+      font-size: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      vertical-align: 1px;
+      transition: transform 0.15s ease;
+    }
+
+    .inline-copy:active { transform: scale(0.95); }
+    .inline-copy.copied { color: #9AF0CD; border-color: rgba(74, 210, 149, 0.45); }
+
+    /* OR connector between paths */
+    .path-or {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 9px 0;
+    }
+
+    .path-or::before,
+    .path-or::after {
+      content: '';
+      flex: 1;
+      border-top: 2px dashed rgba(201, 211, 227, 0.2);
+    }
+
+    .path-or span {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #0b1428;
+      border: 1.5px solid rgba(201, 211, 227, 0.24);
+      font-family: 'Paperlogy', 'Pretendard Variable', sans-serif;
+      font-weight: 900;
+      font-size: 10px;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+    }
+
+    /* Step B: invite */
+    .invite-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 14px 14px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, #FBEBC2 0%, var(--gold) 44%, #C9973B 100%);
+      color: #0A1322;
+      text-decoration: none;
+      box-shadow: 0 16px 36px -14px rgba(227, 182, 91, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: transform 0.16s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .invite-btn::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -40%;
+      width: 36%;
+      height: 100%;
+      background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+      transform: skewX(-18deg);
+      animation: demoSheen 4.8s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    @keyframes demoSheen {
+      0%, 55% { left: -45%; }
+      85%, 100% { left: 130%; }
+    }
+
+    .invite-btn:active { transform: scale(0.985); }
+
+    .invite-ico {
+      width: 40px;
+      height: 40px;
+      border-radius: 13px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      background: rgba(10, 19, 34, 0.92);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    }
+
+    .invite-text { flex: 1; min-width: 0; text-align: left; }
+
+    .invite-text b {
+      display: block;
+      font-family: 'Paperlogy', 'Pretendard Variable', sans-serif;
+      font-weight: 800;
+      font-size: 15.5px;
+      letter-spacing: -0.03em;
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+
+    .invite-text small {
+      display: block;
+      margin-top: 2px;
+      font-size: 11px;
+      font-weight: 700;
+      color: rgba(10, 19, 34, 0.74);
+    }
+
+    .invite-text code {
+      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      padding: 1px 5px;
+      border-radius: 6px;
+      background: rgba(10, 19, 34, 0.14);
+    }
+
+    .invite-arrow { font-size: 20px; font-weight: 800; line-height: 1; flex-shrink: 0; }
+
+    .invite-steps {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 12px;
+    }
+
+    .invite-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 11px;
+      border-radius: 14px;
+      background: rgba(6, 10, 24, 0.48);
+      border: 1px solid rgba(201, 211, 227, 0.12);
+      font-size: 12px;
+      line-height: 1.55;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .invite-steps .num {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(140deg, #FBEBC2, var(--gold));
+      color: #0A1322;
+      font-family: 'Paperlogy', 'Pretendard Variable', sans-serif;
+      font-weight: 900;
+      font-size: 11.5px;
+      line-height: 1;
+      margin-top: 0;
+    }
+
+    .invite-steps b { color: var(--ink); font-weight: 800; }
+    .invite-steps em { font-style: normal; color: var(--ink-muted); font-size: 11px; }
+
+    .disclosure {
+      margin-top: 11px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(6, 10, 24, 0.6);
+      border: 1px dashed rgba(201, 211, 227, 0.24);
+      font-size: 10.5px;
+      line-height: 1.62;
+      color: var(--ink-muted);
+      word-break: keep-all;
+    }
+
+    .disclosure b { color: var(--ink-sub); font-weight: 800; }
+
+    /* ---------- Follow CTA ---------- */
+    .follow-node { text-align: center; padding: 26px 18px 22px; }
+
+    .follow-node::before {
+      background:
+        radial-gradient(80% 60% at 50% 0%, rgba(227, 182, 91, 0.18), transparent 65%),
+        radial-gradient(70% 50% at 50% 100%, rgba(90, 130, 220, 0.14), transparent 65%);
+    }
+
+    .follow-emoji { font-size: 36px; line-height: 1; margin-bottom: 8px; animation: floatB 3.2s ease-in-out infinite alternate; }
+
+    @keyframes floatB {
+      from { transform: translateY(0); }
+      to { transform: translateY(-5px); }
+    }
+
+    .follow-title {
+      font-family: 'Paperlogy', 'Pretendard Variable', sans-serif;
+      font-weight: 900;
+      font-size: 21px;
+      line-height: 1.34;
+      letter-spacing: -0.035em;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    .follow-desc {
+      margin-top: 8px;
+      font-size: 12.3px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      word-break: keep-all;
+    }
+
+    .dm-keyword-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      margin-top: 14px;
+      padding: 9px 14px;
+      border-radius: 999px;
+      background: rgba(227, 182, 91, 0.1);
+      border: 1px dashed rgba(227, 182, 91, 0.42);
+      font-size: 11.5px;
+      line-height: 1.5;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .dm-keyword-pill strong { color: var(--gold-hi); font-weight: 800; }
+
+    .bottom-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: 12px;
+      padding: 14px 18px;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 55%, #fcb045 100%);
+      color: #fff;
+      font-family: 'Paperlogy', 'Pretendard Variable', sans-serif;
+      font-weight: 800;
+      font-size: 14.5px;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      box-shadow: 0 14px 32px -14px rgba(253, 29, 29, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+      transition: transform 0.15s ease;
+    }
+
+    .bottom-cta-btn:active { transform: scale(0.98); }
+
+    .guide-links-title {
+      margin-top: 22px;
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink-muted);
+      letter-spacing: 0.01em;
+    }
+
+    .guide-links {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 9px;
+      text-align: left;
+    }
+
+    .guide-link {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      padding: 11px 11px;
+      border-radius: 14px;
+      background: rgba(201, 211, 227, 0.055);
+      border: 1px solid rgba(201, 211, 227, 0.12);
+      text-decoration: none;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .guide-link:active { transform: scale(0.97); background: rgba(201, 211, 227, 0.09); }
+
+    .guide-link b {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11.5px;
+      font-weight: 800;
+      line-height: 1.35;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+      word-break: keep-all;
+    }
+
+    .guide-link span { font-size: 10px; color: var(--ink-muted); line-height: 1.35; word-break: keep-all; }
+    .guide-link .g-emoji { font-size: 12.5px; }
+
+    .footer-note {
+      margin-top: 16px;
+      text-align: center;
+      font-size: 10px;
+      line-height: 1.65;
+      color: rgba(129, 144, 170, 0.82);
+      word-break: keep-all;
+      padding: 0 6px;
+    }
+
+    /* ---------- Toast ---------- */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 100;
+      max-width: calc(100vw - 36px);
+      padding: 11px 20px;
+      border-radius: 18px;
+      background: rgba(10, 19, 34, 0.94);
+      border: 1px solid rgba(227, 182, 91, 0.55);
+      color: var(--gold-hi);
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.45;
+      text-align: center;
+      box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.85), 0 0 24px rgba(227, 182, 91, 0.2);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.3s cubic-bezier(0.22, 0.61, 0.36, 1);
+      word-break: keep-all;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    /* ---------- Reveal ---------- */
+    .reveal-node { opacity: 0; transform: translateY(14px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal-node.is-visible { opacity: 1; transform: none; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 380px) {
+      .hero-title { font-size: 35px; }
+      .node-title { font-size: 18.5px; }
+      .follow-title { font-size: 19px; }
+      .guide-links { grid-template-columns: 1fr; }
+      .hero-badge { font-size: 9.5px; }
+      .f-title { font-size: 15.5px; }
+      .path-title { font-size: 16px; }
+      .m-onetap { font-size: 10.5px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal-node { opacity: 1; transform: none; transition: none; }
+      .conn-dot, .follow-emoji, .badge-dot, .store-status .pulse-dot, .invite-btn::after { animation: none; }
+      .invite-btn::after { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+
+    <!-- Floating Top Pill Bar -->
+    <div class="top-pill-bar">
+      <div class="brand-left">
+        <div class="brand-logo" aria-label="ai.money.brief"><span class="ai-word">ai.</span></div>
+        <div class="brand-meta">
+          <div class="brand-handle">@ai.money.brief</div>
+          <div class="brand-desc">매일 아침 1분 AI 뉴스 · 무료 자료실</div>
+        </div>
+      </div>
+      <a class="follow-pill-btn" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener">팔로우하기</a>
+    </div>
+
+    <!-- ① 히어로 -->
+    <section class="node hero-node reveal-node is-visible" id="top">
+      <div class="hero-badge-row">
+        <span class="hero-badge"><span class="badge-logo">ai.</span><span class="badge-dot"></span>@ai.money.brief · FREE TEMPLATE</span>
+      </div>
+      <h1 class="hero-title">일본 여행<br><span class="title-grad">패스</span></h1>
+      <p class="hero-desc">채팅 몇 줄로 <strong>일정·체크리스트·엔화 환율·1/N 정산</strong>까지 한 번에 챙기는 <strong>일본 여행 올인원 템플릿</strong></p>
+
+      <div class="hero-stage">
+        <div class="phone" aria-hidden="true">
+          <div class="phone-screen">
+            <div class="phone-status">
+              <span>9:41</span>
+              <span class="phone-island"></span>
+              <span>5G ▮</span>
+            </div>
+
+            <div class="m-top">
+              <span class="m-name">일본 여행 패스</span>
+              <span class="m-city">오사카</span>
+            </div>
+
+            <div class="m-dday-row">
+              <div class="m-dday">
+                <small>D-DAY</small>
+                <b>D-12</b>
+              </div>
+              <div class="m-dday-info">
+                <b>오사카 2박 3일</b>
+                <span>출발일만 넣으면 자동 계산</span>
+              </div>
+            </div>
+
+            <div class="m-list-head">
+              <span>출발 전 체크리스트</span>
+              <b>3 / 6</b>
+            </div>
+            <div class="m-progress"><i style="width:50%"></i></div>
+
+            <ul class="m-chk">
+              <li class="done"><i>✓</i>여권 6개월 이상 유효</li>
+              <li class="done"><i>✓</i>Visit Japan Web QR</li>
+              <li class="done"><i>✓</i>eSIM / 로밍</li>
+              <li><i></i>돼지코 110V</li>
+              <li><i></i>엔화 현금</li>
+              <li><i></i>트래블카드</li>
+            </ul>
+
+            <div class="m-tabbar">
+              <span class="on"><i>🏠</i>홈</span>
+              <span><i>🗓️</i>일정</span>
+              <span><i>💱</i>환율·면세</span>
+              <span><i>🧾</i>정산</span>
+            </div>
+          </div>
+        </div>
+        <div class="stage-caption">
+          <span class="live-dot"><i></i>4 TABS</span>
+          <span>홈 · 일정 · 환율·면세 · 정산</span>
+        </div>
+      </div>
+
+      <div class="hero-jump-row">
+        <a class="hero-jump" href="#features">🧳 4개 탭 미리보기</a>
+        <a class="hero-jump" href="#get">🛍️ 받는 방법</a>
+        <a class="hero-jump ghost" href="#invite">🎟️ 피클 초대 링크</a>
+      </div>
+
+      <div class="fact-strip" aria-label="핵심 요약">
+        <div class="fact"><b>4탭</b><span>홈·일정·환율·정산</span></div>
+        <div class="fact"><b>자동 D-DAY</b><span>출발일만 넣으면</span></div>
+        <div class="fact"><b>무료</b><span>피클 미니앱 템플릿</span></div>
+      </div>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot soft"></div>
+    </div>
+
+    <!-- ② 4개 탭 미리보기 -->
+    <section class="node reveal-node" id="features">
+      <div class="node-head">
+        <div class="node-badge" aria-hidden="true">🧳</div>
+        <div class="node-title-wrap">
+          <div class="node-eyebrow">FOUR TABS</div>
+          <h2 class="node-title">4개 탭, 이렇게 생겼어요</h2>
+          <p class="node-sub">피클 미니앱 <b>일본 여행 패스</b>의 실제 탭 구성을 그대로 담은 미리보기예요. 복잡한 기능 없이, 여행에 필요한 것만.</p>
+        </div>
+      </div>
+
+      <div class="feature-grid">
+
+        <!-- 01 홈 -->
+        <article class="f-card c1">
+          <div class="f-head">
+            <div class="f-ico" aria-hidden="true">🏠</div>
+            <div class="f-titles">
+              <span class="f-tab">TAB 01 · 홈</span>
+              <h3 class="f-title">홈 &amp; 자동 D-DAY · 출발 전 체크리스트</h3>
+            </div>
+          </div>
+          <p class="f-desc">여행 제목·도시·출발일만 넣으면 <b>D-DAY가 알아서 바뀌고</b>, 출발 전 꼭 챙길 것들을 탭 한 번으로 저장해요.</p>
+
+          <div class="m-app" aria-hidden="true">
+            <div class="m-top">
+              <span class="m-name">일본 여행 패스</span>
+              <span class="m-city">오사카</span>
+            </div>
+            <div class="m-dday-row">
+              <div class="m-dday">
+                <small>D-DAY</small>
+                <b>D-12</b>
+              </div>
+              <div class="m-dday-info">
+                <b>오사카 2박 3일</b>
+                <span>도시 선택칩 · 직접 입력 · 여행 메모</span>
+              </div>
+            </div>
+            <div class="m-list-head">
+              <span>출발 전 체크리스트</span>
+              <b>3 / 6</b>
+            </div>
+            <div class="m-progress"><i style="width:50%"></i></div>
+            <ul class="m-chk">
+              <li class="done"><i>✓</i>여권 6개월 이상 유효</li>
+              <li class="done"><i>✓</i>Visit Japan Web QR</li>
+              <li class="done"><i>✓</i>eSIM / 로밍</li>
+              <li><i></i>돼지코 110V</li>
+              <li><i></i>엔화 현금</li>
+              <li><i></i>트래블카드</li>
+            </ul>
+          </div>
+
+          <div class="f-points">
+            <span class="f-point">여권</span>
+            <span class="f-point">VJW</span>
+            <span class="f-point">eSIM</span>
+            <span class="f-point">110V</span>
+            <span class="f-point">현금</span>
+            <span class="f-point">트래블카드</span>
+            <span class="f-point">내 항목 추가</span>
+          </div>
+        </article>
+
+        <!-- 02 일정 -->
+        <article class="f-card c2">
+          <div class="f-head">
+            <div class="f-ico" aria-hidden="true">🗓️</div>
+            <div class="f-titles">
+              <span class="f-tab">TAB 02 · 일정</span>
+              <h3 class="f-title">일차별 일정 &amp; 예약 메모</h3>
+            </div>
+          </div>
+          <p class="f-desc">1~3일차는 기본, <b>+ 일차</b>로 며칠이든 자유롭게 추가. 시간·장소·예약 메모를 타임라인 카드 하나에 담아요.</p>
+
+          <div class="m-app" aria-hidden="true">
+            <div class="m-top">
+              <span class="m-name">일정</span>
+              <span class="m-city">1일차</span>
+            </div>
+            <div class="m-days">
+              <span class="m-day on">1일차</span>
+              <span class="m-day">2일차</span>
+              <span class="m-day">3일차</span>
+              <span class="m-day add">+ 일차</span>
+            </div>
+            <div class="m-tl">
+              <div class="m-tl-item">
+                <time>10:20</time>
+                <div class="m-tl-body">
+                  <b>간사이 공항 도착</b>
+                  <span>입국 · eSIM 연결 확인</span>
+                </div>
+              </div>
+              <div class="m-tl-item">
+                <time>13:00</time>
+                <div class="m-tl-body">
+                  <b>난바 숙소 체크인</b>
+                  <span class="m-memo">📝 예약 메모 · 체크인 15:00, 짐 맡기기</span>
+                </div>
+              </div>
+              <div class="m-tl-item">
+                <time>18:30</time>
+                <div class="m-tl-body">
+                  <b>도톤보리 산책</b>
+                  <span>저녁 · 강변 사진 스팟</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="f-points">
+            <span class="f-point">1~3일차 + 자유 추가</span>
+            <span class="f-point">시간·장소·메모</span>
+            <span class="f-point">완료 체크</span>
+            <span class="f-point">바로 수정·삭제</span>
+          </div>
+        </article>
+
+        <!-- 03 환율·면세 -->
+        <article class="f-card c3">
+          <div class="f-head">
+            <div class="f-ico" aria-hidden="true">💱</div>
+            <div class="f-titles">
+              <span class="f-tab">TAB 03 · 환율·면세</span>
+              <h3 class="f-title">오프라인 엔↔원 환율 · 5,500엔 면세 · 한국 입국 한도 계산기</h3>
+            </div>
+          </div>
+          <p class="f-desc">인터넷이 없어도 켜지는 <b>엔↔원 환율 계산기</b>. 면세 기준과 한국 입국 한도까지 한 화면에서 바로 확인해요.</p>
+
+          <div class="m-app" aria-hidden="true">
+            <div class="m-top">
+              <span class="m-name">환율·면세</span>
+              <span class="m-city">오프라인</span>
+            </div>
+            <div class="m-fx-rate">
+              <span>100엔 =</span>
+              <b>920원</b>
+              <em>직접 수정</em>
+            </div>
+            <div class="m-fx-convert">
+              <span>¥5,500</span>
+              <i>→</i>
+              <b>50,600원</b>
+            </div>
+            <div class="m-fx-box">
+              <b>면세 계산</b>
+              <div class="m-fx-line">5,500엔(세금 포함)부터 면세 · 10% 예상 절감 <em>¥500</em></div>
+            </div>
+            <div class="m-fx-box">
+              <b>한국 입국 한도</b>
+              <div class="m-chips">
+                <span>기본 $800</span>
+                <span>주류 2병 · 2L · $400</span>
+                <span>향수 100ml</span>
+                <span>담배 200개비</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="f-points">
+            <span class="f-point">오프라인 환율</span>
+            <span class="f-point">5,500엔 면세</span>
+            <span class="f-point">한국 입국 한도</span>
+          </div>
+        </article>
+
+        <!-- 04 정산 -->
+        <article class="f-card c4">
+          <div class="f-head">
+            <div class="f-ico" aria-hidden="true">🧾</div>
+            <div class="f-titles">
+              <span class="f-tab">TAB 04 · 정산</span>
+              <h3 class="f-title">2~8명 1/N 최소 이체 정산 계산기</h3>
+            </div>
+          </div>
+          <p class="f-desc">엔·원 섞인 공동경비를 넣으면 <b>누가 누구에게 얼마 보낼지</b>만 딱 알려줘요. 정산 탭의 원탭 버튼으로 내 피클에게 정리를 맡길 수도 있어요.</p>
+
+          <div class="m-app" aria-hidden="true">
+            <div class="m-top">
+              <span class="m-name">정산</span>
+              <span class="m-city">4명 · 1/N</span>
+            </div>
+            <div class="m-members">
+              <span class="m-member me">나</span>
+              <span class="m-member">민수</span>
+              <span class="m-member">지영</span>
+              <span class="m-member">서준</span>
+              <span class="m-member add">+ 인원 추가</span>
+            </div>
+            <div class="m-settle">
+              <div class="m-settle-row">
+                <span><b>나</b> → 민수</span>
+                <strong>43,600원</strong>
+              </div>
+              <div class="m-settle-row">
+                <span><b>서준</b> → 민수</span>
+                <strong>43,600원</strong>
+              </div>
+            </div>
+            <div class="m-settle-note">최소 이체 <b>2건</b>으로 정산 끝 ✓</div>
+            <div class="m-onetap"><span aria-hidden="true">💬</span>내 피클한테 메일 보고 채워달라 하기</div>
+          </div>
+
+          <div class="f-points">
+            <span class="f-point">2~8명</span>
+            <span class="f-point">엔/원 입력</span>
+            <span class="f-point">최소 이체 계산</span>
+            <span class="f-point">피클 원탭 정리</span>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- 프롬프트 복사 -->
+      <div class="prompt-box" id="prompts">
+        <div class="prompt-box-head">
+          <span class="pb-ico" aria-hidden="true">💬</span>
+          <h3 class="prompt-box-title">내 피클한테 한 줄만 시켜보세요</h3>
+        </div>
+        <p class="prompt-box-sub">피클에게 <b>메일·캘린더를 보고 채워달라</b>고 말하면, 예약 내역과 영수증을 찾아 이 패스에 차곡차곡 넣어줘요.</p>
+
+        <div class="prompt-item">
+          <div class="prompt-item-top">
+            <span class="prompt-item-label">① 일정 채우기</span>
+            <button type="button" class="copy-btn" data-copy-text="내 메일과 캘린더에 있는 일본 여행 항공권·숙소 예약 내역을 확인해서, 내 '일본 여행 패스' 미니앱의 홈 탭과 일정 탭에 채워 줘.">복사</button>
+          </div>
+          <p class="prompt-text">내 메일과 캘린더에 있는 일본 여행 항공권·숙소 예약 내역을 확인해서, 내 <strong>'일본 여행 패스'</strong> 미니앱의 홈 탭과 일정 탭에 채워 줘.</p>
+        </div>
+
+        <div class="prompt-item">
+          <div class="prompt-item-top">
+            <span class="prompt-item-label">② 정산 채우기</span>
+            <button type="button" class="copy-btn" data-copy-text="내 메일에서 일본 여행 중 결제한 영수증을 찾아 '일본 여행 패스' 정산 탭에 항목별로 입력하고, 1/N 최소 이체 정산까지 계산해 줘.">복사</button>
+          </div>
+          <p class="prompt-text">내 메일에서 일본 여행 중 결제한 영수증을 찾아 <strong>'일본 여행 패스'</strong> 정산 탭에 항목별로 입력하고, <strong>1/N 최소 이체 정산</strong>까지 계산해 줘.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot soft"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot"></div>
+    </div>
+
+    <!-- ③ 받는 방법 (2-path CTA) -->
+    <section class="node reveal-node" id="get">
+      <div class="node-head">
+        <div class="node-badge" aria-hidden="true">🎁</div>
+        <div class="node-title-wrap">
+          <div class="node-eyebrow">TWO WAYS</div>
+          <h2 class="node-title">받는 방법은 딱 두 가지</h2>
+          <p class="node-sub">이미 피클이 있다면 <b>STEP A</b>, 아직 없다면 <b>STEP B</b> 하나만 보면 돼요.</p>
+        </div>
+      </div>
+
+      <!-- STEP A -->
+      <div class="path-card path-a" id="store">
+        <div class="path-head">
+          <span class="path-step">STEP A</span>
+          <h3 class="path-title">이미 피클이 있으신 분</h3>
+        </div>
+
+        <a class="store-btn is-pending" id="storeBtn" data-store-url="" role="button" aria-disabled="true">
+          <span class="store-btn-ico" aria-hidden="true">🛍️</span>
+          <span class="store-btn-text">
+            <b>피클 스토어에서 일본 여행 패스 받기</b>
+            <small>피클 미니앱 · 무료</small>
+          </span>
+          <span class="store-btn-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <div class="store-status" id="storeStatus"><span class="pulse-dot" aria-hidden="true"></span>스토어 심사 완료 후 버튼이 자동으로 열려요</div>
+
+        <p class="store-help">지금은 <b>피클 앱 → 스토어</b>에서 <span class="kw">일본 여행 패스</span>를 검색해 보세요.<button type="button" class="inline-copy" data-copy-text="일본 여행 패스">검색어 복사</button></p>
+      </div>
+
+      <div class="path-or" aria-hidden="true"><span>OR</span></div>
+
+      <!-- STEP B -->
+      <div class="path-card path-b" id="invite">
+        <div class="path-head">
+          <span class="path-step b">STEP B</span>
+          <h3 class="path-title">피클이 아직 없으신 분</h3>
+        </div>
+
+        <p class="path-lead">이 템플릿을 동일하게 사용하려면 <b>피클(Pickle)</b>이 필요해요</p>
+
+        <a class="invite-btn" id="inviteBtn" href="https://pickle.com/i/7WNWB4FYHPS4" target="_blank" rel="noopener">
+          <span class="invite-ico" aria-hidden="true">🎟️</span>
+          <span class="invite-text">
+            <b>무료 초대 링크로 피클 시작하기</b>
+            <small>코드: <code>7WNWB4FYHPS4</code></small>
+          </span>
+          <span class="invite-arrow" aria-hidden="true">→</span>
+        </a>
+
+        <ol class="invite-steps">
+          <li>
+            <span class="num" aria-hidden="true">1</span>
+            <div>앱을 먼저 깔지 말고 <b>위 링크부터 열기</b></div>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">2</span>
+            <div><b>[시작하기]</b> → 가입에 쓰는 <b>같은 휴대폰 번호</b>로 문자 인증까지 완료</div>
+          </li>
+          <li>
+            <span class="num" aria-hidden="true">3</span>
+            <div>인증 완료 시 <b>가입한 분과 링크 주인 모두 하루 사용량 전체 초기화 티켓 1장</b> 지급 <em>(선착순, 마감 시 링크 종료)</em></div>
+          </li>
+        </ol>
+
+        <p class="disclosure">※ 대가성 안내: 이 초대 링크로 가입이 완료되면 링크 주인도 하루 사용량 초기화 티켓 1장을 받습니다. 피클은 무료이며 돈이나 비밀번호를 요구하면 사기입니다.</p>
+      </div>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot soft"></div>
+    </div>
+
+    <!-- ④ 하단 CTA -->
+    <section class="node follow-node reveal-node" id="follow">
+      <div class="follow-emoji" aria-hidden="true">💌</div>
+      <h2 class="follow-title">@ai.money.brief 팔로우하고<br>다음 무료 자료도 받아보세요</h2>
+      <p class="follow-desc">@ai.money.brief · 매일 아침 1분, 직장인을 위한 AI 뉴스와<br>바로 쓰는 자동화 세팅법을 올려요.</p>
+      <div class="dm-keyword-pill"><span>💬 영상에 댓글로 <strong>'일본'</strong> 남기면 이 페이지를 DM으로 보내드려요</span></div>
+      <a class="bottom-cta-btn" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener">
+        📸 @ai.money.brief 팔로우하기 →
+      </a>
+
+      <div class="guide-links-title">🎁 free/ 다른 무료 가이드 바로가기</div>
+      <div class="guide-links">
+        <a class="guide-link" href="../office/"><b><span class="g-emoji" aria-hidden="true">🏢</span>AI 1인 회사 HQ 세팅</b><span>4부서 역할 · 프롬프트 5종</span></a>
+        <a class="guide-link" href="../glass/"><b><span class="g-emoji" aria-hidden="true">🧊</span>유리 질감 탭바 4종</b><span>라이브 데모 &amp; 복붙 코드</span></a>
+        <a class="guide-link" href="../dreamteam/"><b><span class="g-emoji" aria-hidden="true">🧑‍🚀</span>드림팀 빌더</b><span>실전 가이드 &amp; 발주서</span></a>
+        <a class="guide-link" href="../sort/"><b><span class="g-emoji" aria-hidden="true">🗂️</span>다운로드 폴더 정리</b><span>AI 4인방 정리 프롬프트</span></a>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      ※ 이 페이지는 특정 여행사·항공사·서비스와 무관한 범용 템플릿 안내예요. 환율·면세·입국 한도는 기준 시점에 따라 달라질 수 있으니 출국 전 공식 정보를 확인해 주세요.<br>
+      © 2026 AI 머니브리프 (@ai.money.brief)
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">복사됨 ✓</div>
+
+  <script>
+    (function () {
+      var toast = document.getElementById('toast');
+      var toastTimer = null;
+
+      function showToast(message) {
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2400);
+      }
+
+      function fallbackCopy(text) {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '0';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+
+      function copyText(text, btn, doneLabel) {
+        function done() {
+          showToast('복사됨 ✓');
+          if (btn) {
+            var original = btn.dataset.label || btn.textContent;
+            btn.dataset.label = original;
+            btn.textContent = doneLabel || '복사됨 ✓';
+            btn.classList.add('copied');
+            clearTimeout(btn._t1);
+            btn._t1 = setTimeout(function () {
+              btn.textContent = original;
+              btn.classList.remove('copied');
+            }, 1800);
+          }
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () {
+            fallbackCopy(text);
+            done();
+          });
+        } else {
+          fallbackCopy(text);
+          done();
+        }
+      }
+
+      // Copy buttons (prompts + search keyword)
+      document.querySelectorAll('.copy-btn, .inline-copy').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var text = btn.getAttribute('data-copy-text') || '';
+          var isInline = btn.classList.contains('inline-copy');
+          copyText(text, btn, isInline ? '복사됨 ✓' : '복사됨 ✓');
+        });
+      });
+
+      // Store button: opens automatically once data-store-url is filled in
+      var storeBtn = document.getElementById('storeBtn');
+      var storeStatus = document.getElementById('storeStatus');
+      if (storeBtn) {
+        var storeUrl = (storeBtn.getAttribute('data-store-url') || '').trim();
+        if (storeUrl) {
+          storeBtn.setAttribute('href', storeUrl);
+          storeBtn.setAttribute('target', '_blank');
+          storeBtn.setAttribute('rel', 'noopener');
+          storeBtn.classList.remove('is-pending');
+          storeBtn.removeAttribute('aria-disabled');
+          storeBtn.removeAttribute('role');
+          if (storeStatus) storeStatus.hidden = true;
+        } else {
+          storeBtn.addEventListener('click', function (e) {
+            e.preventDefault();
+            showToast('스토어 심사 완료 후 열려요 · 지금은 피클 앱 → 스토어에서 검색 ✈️');
+          });
+        }
+      }
+
+      // Scroll reveal
+      var nodes = document.querySelectorAll('.reveal-node');
+      if (!('IntersectionObserver' in window)) {
+        nodes.forEach(function (n) { n.classList.add('is-visible'); });
+      } else {
+        var observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.06 });
+        nodes.forEach(function (n) { observer.observe(n); });
+      }
+    })();
+  </script>
+</body>
+</html>
