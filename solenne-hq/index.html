@@ -184,7 +184,7 @@ body.view-room .room-slide.active picture{animation:roomDrift 30s ease-in-out 1s
 /* ---------- real camera fly-through layer ---------- */
 .fly{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .28s ease,visibility 0s linear .28s}
 .fly.is-on{opacity:1;visibility:visible;transition:opacity .12s ease,visibility 0s}
-.fly-stage{position:absolute;overflow:hidden;transform-origin:50% 50%;background:#070D19;will-change:transform;backface-visibility:hidden}
+.fly-stage{position:absolute;overflow:hidden;transform-origin:50% 50%;background:transparent;will-change:transform;backface-visibility:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(to right,transparent 0,#000 4%,#000 96%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(to right,transparent 0,#000 4%,#000 96%,transparent 100%);mask-composite:intersect}
 .fly-video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:0;pointer-events:none}
 .fly-video.is-active{opacity:1}
 body.flying .plan-view{opacity:0 !important;visibility:hidden !important;transition:none !important}
@@ -559,7 +559,7 @@ body.rooms-open .rooms-menu{opacity:1;visibility:visible;transform:translate(-50
       v.setAttribute('playsinline', '');
       v.setAttribute('webkit-playsinline', '');
       v.preload = 'auto';
-      v.poster = 'assets/fly-' + r.id + '-poster.webp';
+      v.poster = 'assets/' + (dir === 'fwd' ? 'fly-' + r.id + '-poster.webp' : 'room-' + r.id + '.webp');
       v.src = 'assets/' + (dir === 'fwd' ? 'fly-' : 'back-') + r.id + '.mp4';
       v.tabIndex = -1;
       v.setAttribute('aria-hidden', 'true');
