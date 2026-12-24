@@ -62,7 +62,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 @keyframes live{0%{box-shadow:0 0 0 0 rgba(46,158,107,.55)}70%{box-shadow:0 0 0 7px rgba(46,158,107,0)}100%{box-shadow:0 0 0 0 rgba(46,158,107,0)}}
 
 /* ---------- floor plan view ---------- */
-.plan-view{position:fixed;inset:0;z-index:10;display:grid;place-items:center;overflow:hidden;opacity:0;transition:opacity .9s ease,visibility 0s linear 0s;--plan-zoom:1}
+.plan-view{position:fixed;inset:0;z-index:10;display:grid;place-items:center;justify-content:center;align-content:center;overflow:hidden;opacity:0;transition:opacity .9s ease,visibility 0s linear 0s;--plan-zoom:1}
 body.ready .plan-view{opacity:1}
 body.view-room .plan-view{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .7s ease .16s,visibility 0s linear .92s}
 
