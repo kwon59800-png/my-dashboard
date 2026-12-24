@@ -1513,7 +1513,9 @@ body.flying .plan-drift,body.flying .plan-light,body.flying .room-light,body.fly
   function syncFromHash(opts){
     if (fly.active){
       if (opts && opts.noFly) return;
-      stopFlight();                         // browser back / forward mid-flight → cancel and follow the hash
+      stopFlight();                         // browser back / forward / double-tap mid-flight → cancel and follow the hash
+      state.mode = 'plan'; state.room = null;   // the cancelled flight had already flipped state to its target room
+      body.classList.remove('view-room', 'view-tower');
     }
     const m = location.hash.match(/^#\/room\/([a-z]+)$/);
     if (m && roomById(m[1])){
