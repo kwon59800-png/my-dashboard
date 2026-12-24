@@ -3,15 +3,19 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>ai. HQ — Interactive Floor Plan</title>
 <meta name="description" content="ai. HQ — AI 1인 회사 · @ai.money.brief. 아이소메트릭 3D 플랜으로 둘러보는 1인 AI 오피스 인터랙티브 투어. 4개의 방 핫스팟을 눌러 기획실 · 제작실 · 분석실 · 전략실을 들어가 보세요.">
 <meta name="theme-color" content="#070D19">
 <meta property="og:title" content="ai. HQ — Interactive Floor Plan">
 <meta property="og:description" content="아이소메트릭 커트어웨이 플랜을 눌러 기획실 · 제작실 · 분석실 · 전략실 4개의 방으로 들어가는 인터랙티브 오피스 투어.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070D19'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='25' text-anchor='middle' fill='%23F4EFE6'%3Eai.%3C/text%3E%3C/svg%3E">
-<script>/* early prefetch: start the two opening transition clips before the rest of the page finishes parsing */
+<script>/* build tag → every asset URL carries ?v=<BUILD>, so a new deploy can never replay a stale cached video/frame */
+window.__HQ_BUILD__ = '20261224-2';
 window.__HQ_EARLY__ = {};
-try { window.__HQ_EARLY__['assets/tower-to-floor.mp4'] = fetch('assets/tower-to-floor.mp4', { cache: 'force-cache' }); } catch(e){}
+try { var __u = 'assets/tower-to-floor.mp4?v=' + window.__HQ_BUILD__; window.__HQ_EARLY__[__u] = fetch(__u, { cache: 'force-cache' }); } catch(e){}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -383,7 +387,7 @@ body.flying .plan-drift{animation:none}
 <main>
   <section class="tower-view" id="towerView" aria-label="ai. HQ 타워 외관 — 14F AI STUDIO">
     <div class="tower-stage" id="towerStage">
-      <img src="assets/tower-exterior.webp" alt="ai. HQ 타워 외관 — 블루아워에 불 켜진 정면 고층 타워, 14층 AI 스튜디오가 강조된 야경" width="1344" height="756" fetchpriority="high" draggable="false">
+      <img src="assets/tower-exterior.webp?v=20261224-2" alt="ai. HQ 타워 외관 — 블루아워에 불 켜진 정면 고층 타워, 14층 AI 스튜디오가 강조된 야경" width="1344" height="756" fetchpriority="high" draggable="false">
       <i class="tower-light" aria-hidden="true"></i>
       <div class="tower-floors" id="towerFloors" aria-label="층 선택"></div>
       <div class="floor-callout" id="floorCallout">
@@ -418,8 +422,8 @@ body.flying .plan-drift{animation:none}
     <div class="plan-frame" id="planFrame">
       <div class="plan-tilt" id="planTilt">
         <picture>
-          <source srcset="assets/floorplan.webp?v=2" type="image/webp">
-          <img src="assets/floorplan.jpg?v=2" alt="ai. HQ 아이소메트릭 커트어웨이 플랜 — 왼쪽부터 기획실, 제작실, 분석실, 전략실" width="1344" height="756" fetchpriority="high" draggable="false">
+          <source srcset="assets/floorplan.webp?v=20261224-2" type="image/webp">
+          <img src="assets/floorplan.jpg?v=20261224-2" alt="ai. HQ 아이소메트릭 커트어웨이 플랜 — 왼쪽부터 기획실, 제작실, 분석실, 전략실" width="1344" height="756" fetchpriority="high" draggable="false">
         </picture>
         <i class="plan-light" aria-hidden="true"></i>
         <div class="hotspots" id="hotspots"></div>
@@ -486,6 +490,8 @@ body.flying .plan-drift{animation:none}
   'use strict';
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+  const BUILD = window.__HQ_BUILD__ || 'dev';
+  const assetUrl = u => u + (u.indexOf('?') < 0 ? '?' : '&') + 'v=' + BUILD;
 
   /* ---------- data ---------- */
   const ROOMS = [
@@ -622,8 +628,8 @@ body.flying .plan-drift{animation:none}
       fig.className = 'room-slide';
       fig.dataset.room = r.id;
       fig.setAttribute('aria-hidden', 'true');
-      fig.innerHTML = '<picture><source srcset="assets/room-' + r.id + '.webp" type="image/webp">' +
-                      '<img src="assets/room-' + r.id + '.jpg" alt="' + r.ko + ' 실내 렌더" width="1344" height="756" decoding="async" draggable="false"></picture>';
+      fig.innerHTML = '<picture><source srcset="' + assetUrl('assets/room-' + r.id + '.webp') + '" type="image/webp">' +
+                      '<img src="' + assetUrl('assets/room-' + r.id + '.jpg') + '" alt="' + r.ko + ' 실내 렌더" width="1344" height="756" decoding="async" draggable="false"></picture>';
       roomSlidesEl.appendChild(fig);
     });
     if (state.room) markSlide(state.room);
@@ -656,7 +662,7 @@ body.flying .plan-drift{animation:none}
     b.className = 'room-card';
     b.dataset.enter = r.id;
     b.innerHTML =
-      '<span class="room-card-thumb" style="background-image:url(\'assets/room-' + r.id + '.jpg\')" aria-hidden="true"></span>' +
+      '<span class="room-card-thumb" style="background-image:url(\'' + assetUrl('assets/room-' + r.id + '.jpg') + '\')" aria-hidden="true"></span>' +
       '<span class="room-card-body"><span class="room-card-num">' + r.num + ' / 04</span>' +
       '<span class="room-card-name">' + r.en + '</span><span class="room-card-role">' + r.ko + ' · ' + r.role + '</span></span>';
     b.addEventListener('click', () => { closeRooms(false); navigate('#/room/' + r.id); });
@@ -818,8 +824,8 @@ body.flying .plan-drift{animation:none}
   function ensureTower(){
     if (fly.towerBuilt) return;
     fly.towerBuilt = true;
-    [['fwd', 'assets/tower-to-floor.mp4', 'assets/tower-to-floor-poster.webp'],
-     ['rev', 'assets/floor-to-tower.mp4', 'assets/tower-exterior.webp']].forEach(([dir, src, poster]) => {
+    [['fwd', assetUrl('assets/tower-to-floor.mp4'), assetUrl('assets/tower-to-floor-poster.webp')],
+     ['rev', assetUrl('assets/floor-to-tower.mp4'), assetUrl('assets/tower-exterior.webp')]].forEach(([dir, src, poster]) => {
       const v = makeClip(src, poster);
       v.dataset.tower = dir;
       flyStage.appendChild(v);
@@ -832,8 +838,8 @@ body.flying .plan-drift{animation:none}
     if (dir === 'fwd') fly.builtFwd = true; else fly.builtRev = true;
     const store = dir === 'fwd' ? fly.fwd : fly.rev;
     ROOMS.forEach(r => {
-      const url = 'assets/' + (dir === 'fwd' ? 'fly-' : 'back-') + r.id + '.mp4';
-      const poster = dir === 'fwd' ? 'assets/fly-' + r.id + '-poster.webp' : 'assets/room-' + r.id + '.webp';
+      const url = assetUrl('assets/' + (dir === 'fwd' ? 'fly-' : 'back-') + r.id + '.mp4');
+      const poster = assetUrl(dir === 'fwd' ? 'assets/fly-' + r.id + '-poster.webp' : 'assets/room-' + r.id + '.webp');
       const v = makeClip(url, poster);
       v.dataset.room = r.id;
       flyStage.appendChild(v);
@@ -1542,16 +1548,16 @@ body.flying .plan-drift{animation:none}
     if (lite) return;                      // data saver: every clip loads on demand behind the progress bar
     const ids = ['ceo', 'render', 'commerce', 'war'];
     ensureFly('fwd');
-    for (const id of ids){ if ((await MEDIA.get('assets/fly-' + id + '.mp4').promise).failed) return; }
+    for (const id of ids){ if ((await MEDIA.get(assetUrl('assets/fly-' + id + '.mp4')).promise).failed) return; }
     ensureFly('rev');
     if (document.visibilityState === 'hidden') return;
-    for (const id of ids){ await MEDIA.get('assets/back-' + id + '.mp4').promise; }
+    for (const id of ids){ await MEDIA.get(assetUrl('assets/back-' + id + '.mp4')).promise; }
   }
 
   /* ---------- boot ---------- */
   ensureTower();                           // opening <video> elements exist from the start; tower-to-floor fetch was kicked off in <head>
-  MEDIA.get('assets/tower-to-floor.mp4').promise.then(() => {
-    MEDIA.get('assets/floor-to-tower.mp4');   // queued behind the entry clip so a slow link never starves it
+  MEDIA.get(assetUrl('assets/tower-to-floor.mp4')).promise.then(() => {
+    MEDIA.get(assetUrl('assets/floor-to-tower.mp4'));   // queued behind the entry clip so a slow link never starves it
     warmMedia();
   });
   syncFromHash({ noFly:true });
