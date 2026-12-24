@@ -45,13 +45,13 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 /* ---------- top bar ---------- */
 .topbar{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px var(--edge);pointer-events:none}
 .topbar>*{pointer-events:auto}
-.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);min-width:0}
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);min-width:0;text-shadow:0 1px 14px rgba(0,0,0,.45)}
 .brand-mark{display:grid;place-items:center;width:30px;height:30px;border:1px solid rgba(244,239,230,.42);border-radius:2px;font-family:var(--serif);font-weight:500;font-size:17px;line-height:1;flex:none}
 .brand-name{font-family:var(--serif);font-weight:500;font-size:16px;letter-spacing:.34em;line-height:1;white-space:nowrap}
 .brand-sub{display:inline-flex;align-items:center;font-size:9.5px;font-weight:500;letter-spacing:.3em;color:var(--ink-dim);white-space:nowrap}
 .brand-sub::before{content:"";width:1px;height:11px;background:rgba(244,239,230,.28);margin-right:14px}
 .nav{display:flex;align-items:center;gap:clamp(14px,2.4vw,34px);position:absolute;left:50%;transform:translateX(-50%)}
-.nav-link{appearance:none;border:0;background:none;padding:8px 2px;font-size:10.5px;font-weight:500;letter-spacing:.24em;color:rgba(244,239,230,.58);cursor:pointer;position:relative;transition:color .3s}
+.nav-link{appearance:none;border:0;background:none;padding:8px 2px;font-size:10.5px;font-weight:500;letter-spacing:.24em;color:rgba(244,239,230,.62);cursor:pointer;position:relative;transition:color .3s;text-shadow:0 1px 14px rgba(0,0,0,.5)}
 .nav-link::after{content:"";position:absolute;left:0;right:.24em;bottom:2px;height:1px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease-out)}
 .nav-link:hover,.nav-link.is-active{color:#fff}
 .nav-link.is-active::after{transform:scaleX(1)}
@@ -64,7 +64,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
 /* ---------- floor plan view ---------- */
 .plan-view{position:fixed;inset:0;z-index:10;display:grid;place-items:center;overflow:hidden;opacity:0;transition:opacity .9s ease,visibility 0s linear 0s;--plan-zoom:1}
 body.ready .plan-view{opacity:1}
-body.view-room .plan-view{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .55s ease .08s,visibility 0s linear .66s}
+body.view-room .plan-view{opacity:0;visibility:hidden;pointer-events:none;transition:opacity .7s ease .16s,visibility 0s linear .92s}
 
 .plan-frame{position:relative;width:calc(min(1240px,96vw,calc((100dvh - 150px) * 16 / 9)) * var(--plan-zoom));aspect-ratio:16/9;transform-origin:var(--ox,50%) var(--oy,50%);transform:translate3d(0,0,0) scale(1);transition:transform 1.05s var(--ease-zoom);will-change:transform}
 body.view-room .plan-frame{transform:translate3d(var(--tx,0%),var(--ty,0%),0) scale(2.35)}
@@ -115,7 +115,7 @@ body.view-room .plan-hint{opacity:0}
 
 /* ---------- room interior view ---------- */
 .room-view{position:fixed;inset:0;z-index:20;overflow:hidden;background:#05090F;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s linear .5s}
-body.view-room .room-view{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .75s ease .1s,visibility 0s linear 0s}
+body.view-room .room-view{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .85s ease .22s,visibility 0s linear 0s}
 .room-slides{position:absolute;inset:0}
 .room-slide{position:absolute;inset:0;margin:0;opacity:0;transform:scale(1.06);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform 1.7s var(--ease-out);will-change:opacity,transform}
 .room-slide.active{opacity:1;transform:scale(1)}
@@ -159,7 +159,10 @@ body.drawer-open .drawer{transform:none;visibility:visible;transition:transform 
 .icon-btn:hover{background:rgba(244,239,230,.14);transform:rotate(90deg)}
 .demo-note{margin:0;display:flex;gap:10px;align-items:flex-start;font-size:11.5px;line-height:1.55;color:rgba(244,239,230,.66);padding:10px 12px;border:1px dashed rgba(244,239,230,.2);border-radius:10px;background:rgba(244,239,230,.03)}
 .demo-tag{flex:none;font-size:9px;font-weight:600;letter-spacing:.2em;color:#0A1322;background:var(--gold);padding:4px 7px;border-radius:4px;margin-top:1px}
-.status-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin:0 -6px;padding:2px 6px 6px;scrollbar-width:thin}
+.status-list{flex:1;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin:0 -6px;padding:2px 6px 6px;scrollbar-width:thin;scrollbar-color:rgba(244,239,230,.22) transparent}
+.status-list::-webkit-scrollbar,.rooms-menu::-webkit-scrollbar{width:6px}
+.status-list::-webkit-scrollbar-thumb,.rooms-menu::-webkit-scrollbar-thumb{background:rgba(244,239,230,.2);border-radius:3px}
+.status-list::-webkit-scrollbar-track,.rooms-menu::-webkit-scrollbar-track{background:transparent}
 .status-card{border:1px solid rgba(244,239,230,.12);border-radius:14px;padding:14px 15px;background:linear-gradient(180deg,rgba(244,239,230,.055),rgba(244,239,230,.015));transition:border-color .3s,background .3s}
 .status-card.is-current{border-color:rgba(242,201,138,.5);background:linear-gradient(180deg,rgba(242,201,138,.1),rgba(244,239,230,.02))}
 .status-card-head{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
