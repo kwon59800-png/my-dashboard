@@ -2275,7 +2275,7 @@
           <h3 class="path-title">이미 피클이 있으신 분</h3>
         </div>
 
-        <a class="store-btn is-pending" id="storeBtn" data-store-url="" role="button" aria-disabled="true">
+        <a class="store-btn" id="storeBtn" data-store-url="https://pickle.com/s/L9WhUMKxs0EA5CDOls0aQw" href="https://pickle.com/s/L9WhUMKxs0EA5CDOls0aQw" target="_blank" rel="noopener">
           <span class="store-btn-ico" aria-hidden="true">🛍️</span>
           <span class="store-btn-text">
             <b>피클 스토어에서 일본 여행 패스 받기</b>
@@ -2284,9 +2284,7 @@
           <span class="store-btn-arrow" aria-hidden="true">→</span>
         </a>
 
-        <div class="store-status" id="storeStatus"><span class="pulse-dot" aria-hidden="true"></span>스토어 심사 완료 후 버튼이 자동으로 열려요</div>
-
-        <p class="store-help">지금은 <b>피클 앱 → 스토어</b>에서 <span class="kw">일본 여행 패스</span>를 검색해 보세요.<button type="button" class="inline-copy" data-copy-text="일본 여행 패스">검색어 복사</button></p>
+        <p class="store-help"><b>지금 무료로 받을 수 있어요.</b> 버튼을 누르면 <span class="kw">일본 여행 패스</span> 피클 스토어 페이지가 바로 열려요.</p>
       </div>
 
       <div class="path-or" aria-hidden="true"><span>OR</span></div>
@@ -2422,9 +2420,8 @@
         });
       });
 
-      // Store button: opens automatically once data-store-url is filled in
+      // Store button: link is live in static HTML; data-store-url stays in sync here
       var storeBtn = document.getElementById('storeBtn');
-      var storeStatus = document.getElementById('storeStatus');
       if (storeBtn) {
         var storeUrl = (storeBtn.getAttribute('data-store-url') || '').trim();
         if (storeUrl) {
@@ -2434,12 +2431,6 @@
           storeBtn.classList.remove('is-pending');
           storeBtn.removeAttribute('aria-disabled');
           storeBtn.removeAttribute('role');
-          if (storeStatus) storeStatus.hidden = true;
-        } else {
-          storeBtn.addEventListener('click', function (e) {
-            e.preventDefault();
-            showToast('스토어 심사 완료 후 열려요 · 지금은 피클 앱 → 스토어에서 검색 ✈️');
-          });
         }
       }
 
