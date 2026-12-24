@@ -13,7 +13,7 @@
 <meta property="og:description" content="아이소메트릭 커트어웨이 플랜을 눌러 기획실 · 제작실 · 분석실 · 전략실 4개의 방으로 들어가는 인터랙티브 오피스 투어.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070D19'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='25' text-anchor='middle' fill='%23F4EFE6'%3Eai.%3C/text%3E%3C/svg%3E">
 <script>/* build tag → every asset URL carries ?v=<BUILD>, so a new deploy can never replay a stale cached video/frame */
-window.__HQ_BUILD__ = '20261224-2';
+window.__HQ_BUILD__ = '20261224-3';
 window.__HQ_EARLY__ = {};
 try { var __u = 'assets/tower-to-floor.mp4?v=' + window.__HQ_BUILD__; window.__HQ_EARLY__[__u] = fetch(__u, { cache: 'force-cache' }); } catch(e){}
 </script>
@@ -192,15 +192,32 @@ body.view-room .plan-hint{opacity:0}
 /* ---------- room interior view ---------- */
 .room-view{position:fixed;inset:0;z-index:20;overflow:hidden;background:#05090F;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s ease,visibility 0s linear .5s}
 body.view-room .room-view{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .85s ease .22s,visibility 0s linear 0s}
-.room-slides{position:absolute;inset:0}
-.room-slide{position:absolute;inset:0;margin:0;opacity:0;transform:scale(1.06);transition:opacity .8s cubic-bezier(.4,0,.2,1),transform 1.7s var(--ease-out);will-change:opacity,transform}
-.room-slide.active{opacity:1;transform:scale(1)}
-.room-slide picture,.room-slide img{display:block;width:100%;height:100%}
-.room-slide img{object-fit:cover;object-position:50% 50%;user-select:none;-webkit-user-drag:none}
-.room-shade{position:absolute;inset:0;pointer-events:none;background:
+/* model-house panorama viewer: a wide 21:9 room plate that pans left/right under a 16:9 window.
+   At yaw 0 the plate is cover-centred == the exact last frame of fly-*.mp4 (no seam). */
+.pano{position:absolute;inset:0;overflow:hidden;background:#05090F;touch-action:none;cursor:grab;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+.pano.is-dragging{cursor:grabbing}
+.pano-track{position:absolute;left:0;top:0;will-change:transform;transform:translate3d(0,0,0);backface-visibility:hidden}
+.pano-track img{display:block;width:100%;height:100%;max-width:none;object-fit:fill;pointer-events:none;-webkit-user-drag:none;user-select:none;opacity:1;transition:opacity .5s ease}
+.pano.is-swap .pano-track img{opacity:0;transition:opacity .16s ease}
+.pano-hud{position:absolute;left:50%;bottom:clamp(16px,2.8vh,28px);transform:translateX(-50%);z-index:3;display:flex;align-items:center;gap:9px;padding:8px 15px;border-radius:999px;background:rgba(8,13,23,.5);border:1px solid rgba(244,239,230,.16);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);box-shadow:0 12px 32px rgba(0,0,0,.32);opacity:0;pointer-events:none;white-space:nowrap;transition:opacity .5s ease .35s}
+body.view-room .pano-hud{opacity:1}
+body:not(.view-room) .pano-hud{transition-delay:0s;transition-duration:.25s}
+.pano-hud .ar{font-size:8px;letter-spacing:0;line-height:1;color:rgba(244,239,230,.72);display:inline-block}
+body.view-room .pano-hud .ar{animation:panoNudgeL 3.2s ease-in-out infinite}
+.pano-hud .ar:last-of-type{animation-name:panoNudgeR}
+@keyframes panoNudgeL{0%,100%{transform:translateX(0);opacity:.45}50%{transform:translateX(-3px);opacity:1}}
+@keyframes panoNudgeR{0%,100%{transform:translateX(0);opacity:.45}50%{transform:translateX(3px);opacity:1}}
+.pano-hud .lbl{font-size:9px;font-weight:500;letter-spacing:.22em;color:rgba(244,239,230,.84);text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.pano-gauge{position:relative;width:56px;height:14px;display:inline-flex;align-items:center;margin-left:4px}
+.pano-gauge::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:rgba(244,239,230,.24)}
+.pano-gauge i{position:absolute;top:50%;left:50%;width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px rgba(242,201,138,.85);will-change:transform}
+.pano-deg{font-size:9.5px;font-weight:600;letter-spacing:.04em;color:var(--gold);font-variant-numeric:tabular-nums;min-width:30px;text-align:right;text-shadow:0 1px 10px rgba(0,0,0,.5)}
+.room-shade{position:absolute;inset:0;pointer-events:none;opacity:1;transition:opacity 1.1s ease .1s;background:
   linear-gradient(to bottom,rgba(4,8,15,.74) 0%,rgba(4,8,15,.32) 11%,rgba(4,8,15,0) 24%),
   linear-gradient(to top,rgba(4,8,15,.9) 0%,rgba(4,8,15,.62) 15%,rgba(4,8,15,.18) 34%,rgba(4,8,15,0) 52%);}
-.room-ui{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:0 var(--edge) clamp(22px,4vh,40px);opacity:0;transform:translateY(16px);transition:opacity .5s ease .3s,transform .7s var(--ease-out) .3s}
+.room-ui{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;padding:0 var(--edge) clamp(22px,4vh,40px);opacity:0;transform:translateY(16px);transition:opacity .5s ease .3s,transform .7s var(--ease-out) .3s;pointer-events:none}
+.room-ui button{pointer-events:auto}
+.room-ui .switcher{pointer-events:auto}
 body.view-room .room-ui{opacity:1;transform:none}
 body:not(.view-room) .room-ui{transition-delay:0s;transition-duration:.3s}
 .room-info{display:flex;align-items:flex-end;gap:22px;min-width:0}
@@ -236,13 +253,6 @@ body:not(.view-room) .room-ui{transition-delay:0s;transition-duration:.3s}
 @keyframes pinBob{from{transform:translate3d(0,0,0)}to{transform:translate3d(0,-2.5px,0)}}
 
 /* ---------- living room motion ---------- */
-.room-slide picture{position:absolute;inset:0;will-change:transform;transform-origin:50% 56%}
-.room-slide[data-room="ceo"] picture{transform-origin:46% 56%}
-.room-slide[data-room="render"] picture{transform-origin:42% 56%}
-.room-slide[data-room="commerce"] picture{transform-origin:56% 56%}
-.room-slide[data-room="war"] picture{transform-origin:50% 56%}
-body.view-room .room-slide.active picture{animation:roomDrift 30s ease-in-out 1s infinite alternate}
-@keyframes roomDrift{0%{transform:scale(1.01) translate3d(0,0,0)}100%{transform:scale(1.085) translate3d(-1.3%,-.9%,0)}}
 .room-light{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;background:radial-gradient(46% 54% at 72% 22%,rgba(255,214,160,.85),rgba(255,214,160,0) 70%);opacity:.3;animation:roomLight 16s ease-in-out infinite alternate}
 @keyframes roomLight{from{opacity:.16;transform:translate3d(0,0,0) scale(1)}to{opacity:.42;transform:translate3d(-4%,3%,0) scale(1.08)}}
 
@@ -304,9 +314,9 @@ body.rooms-open .rooms-menu{opacity:1;visibility:visible;transform:translate(-50
 
 /* ---------- landing hand-off + fly loading indicator (v2) ---------- */
 body.is-landing .room-view{opacity:1 !important;visibility:visible !important;pointer-events:auto !important;transition:none !important}
-body.is-landing .room-slide{transition:none !important}
-body.is-landing .room-slide.active{opacity:1 !important;transform:none !important}
-body.flying .plan-drift{animation:none}
+body.is-landing .pano-track,body.is-landing .pano-track img{transition:none !important}
+body.is-landing .room-shade{opacity:0 !important;transition:none !important}
+body.flying .plan-drift,body.flying .plan-light,body.flying .room-light,body.flying .tower-light{animation:none}
 .fly-load{position:fixed;left:50%;bottom:clamp(22px,4.2vh,42px);transform:translateX(-50%);z-index:46;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .25s ease,visibility 0s linear .25s}
 .fly-load.is-on{opacity:1;visibility:visible;transition:opacity .2s ease}
 .fly-load-label{font-size:9.5px;font-weight:500;letter-spacing:.28em;color:rgba(244,239,230,.8);text-shadow:0 1px 12px rgba(0,0,0,.65);white-space:nowrap}
@@ -337,6 +347,10 @@ body.flying .plan-drift{animation:none}
   .plan-caption{display:none}
   .plan-hint{bottom:24px;font-size:9px;letter-spacing:.22em;gap:10px}
   .hint-line{width:22px}
+  .pano-hud{top:calc(64px + env(safe-area-inset-top));bottom:auto;gap:7px;padding:7px 12px}
+  .pano-hud .lbl{font-size:8.5px;letter-spacing:.16em}
+  .pano-gauge{width:40px}
+  .pano-deg{min-width:26px}
   .room-ui{flex-direction:column;align-items:stretch;gap:16px;padding-bottom:max(18px,env(safe-area-inset-bottom))}
   .room-info{flex-direction:column;align-items:flex-start;gap:14px}
   .room-title{font-size:clamp(2.3rem,10.5vw,3.1rem)}
@@ -360,7 +374,7 @@ body.flying .plan-drift{animation:none}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important}
   .plan-tilt{transform:none !important}
-  .plan-drift,.plan-light,.pin,.sonar,.room-light,.room-slide picture,.tower-light,.tower-pin-dot{animation:none !important}
+  .plan-drift,.plan-light,.pin,.sonar,.room-light,.tower-light,.tower-pin-dot,.pano-hud .ar{animation:none !important}
 }
 </style>
 </head>
@@ -387,7 +401,7 @@ body.flying .plan-drift{animation:none}
 <main>
   <section class="tower-view" id="towerView" aria-label="ai. HQ 타워 외관 — 14F AI STUDIO">
     <div class="tower-stage" id="towerStage">
-      <img src="assets/tower-exterior.webp?v=20261224-2" alt="ai. HQ 타워 외관 — 블루아워에 불 켜진 정면 고층 타워, 14층 AI 스튜디오가 강조된 야경" width="1344" height="756" fetchpriority="high" draggable="false">
+      <img src="assets/tower-exterior.webp?v=20261224-3" alt="ai. HQ 타워 외관 — 블루아워에 불 켜진 정면 고층 타워, 14층 AI 스튜디오가 강조된 야경" width="1344" height="756" fetchpriority="high" draggable="false">
       <i class="tower-light" aria-hidden="true"></i>
       <div class="tower-floors" id="towerFloors" aria-label="층 선택"></div>
       <div class="floor-callout" id="floorCallout">
@@ -422,8 +436,8 @@ body.flying .plan-drift{animation:none}
     <div class="plan-frame" id="planFrame">
       <div class="plan-tilt" id="planTilt">
         <picture>
-          <source srcset="assets/floorplan.webp?v=20261224-2" type="image/webp">
-          <img src="assets/floorplan.jpg?v=20261224-2" alt="ai. HQ 아이소메트릭 커트어웨이 플랜 — 왼쪽부터 기획실, 제작실, 분석실, 전략실" width="1344" height="756" fetchpriority="high" draggable="false">
+          <source srcset="assets/floorplan.webp?v=20261224-3" type="image/webp">
+          <img src="assets/floorplan.jpg?v=20261224-3" alt="ai. HQ 아이소메트릭 커트어웨이 플랜 — 왼쪽부터 기획실, 제작실, 분석실, 전략실" width="1344" height="756" fetchpriority="high" draggable="false">
         </picture>
         <i class="plan-light" aria-hidden="true"></i>
         <div class="hotspots" id="hotspots"></div>
@@ -437,9 +451,18 @@ body.flying .plan-drift{animation:none}
   </section>
 
   <section class="room-view" id="roomView" aria-hidden="true" aria-label="룸 내부">
-    <div class="room-slides" id="roomSlides"></div>
+    <div class="pano" id="pano" role="img" aria-label="룸 파노라마 — 좌우로 드래그해 둘러보기">
+      <div class="pano-track" id="panoTrack">
+        <img id="panoImg" alt="" width="2940" height="1260" draggable="false" decoding="async">
+      </div>
+    </div>
     <div class="room-light" aria-hidden="true"></div>
     <div class="room-shade" aria-hidden="true"></div>
+    <div class="pano-hud" id="panoHud" aria-hidden="true">
+      <span class="ar" aria-hidden="true">◀</span><span class="lbl">좌우 드래그해 둘러보기</span><span class="ar" aria-hidden="true">▶</span>
+      <span class="pano-gauge"><i id="panoKnob"></i></span>
+      <span class="pano-deg" id="panoDeg">0°</span>
+    </div>
     <div class="room-ui">
       <div class="room-info">
         <button type="button" class="pill-back" id="backBtn"><span class="arrow" aria-hidden="true">←</span>BACK TO FLOOR PLAN</button>
@@ -519,7 +542,6 @@ body.flying .plan-drift{animation:none}
   const planTilt = $('#planTilt');
   const planView = $('#planView');
   const hotspotsEl = $('#hotspots');
-  const roomSlidesEl = $('#roomSlides');
   const switcherEl = $('#switcher');
   const roomTextEl = $('.room-text');
   const roomTitleEl = $('#roomTitle');
@@ -545,7 +567,6 @@ body.flying .plan-drift{animation:none}
 
   const state = { mode:'boot', room:null };
   const baseTitle = 'ai. HQ — Interactive Floor Plan';
-  let slidesBuilt = false;
   let slideTimer = 0;
   let swapTimer = 0;
   let lastFocus = null;
@@ -619,22 +640,6 @@ body.flying .plan-drift{animation:none}
     switcherEl.appendChild(b);
   });
 
-  /* ---------- build room slides lazily (after first paint) ---------- */
-  function buildSlides(){
-    if (slidesBuilt) return;
-    slidesBuilt = true;
-    ROOMS.forEach(r => {
-      const fig = document.createElement('figure');
-      fig.className = 'room-slide';
-      fig.dataset.room = r.id;
-      fig.setAttribute('aria-hidden', 'true');
-      fig.innerHTML = '<picture><source srcset="' + assetUrl('assets/room-' + r.id + '.webp') + '" type="image/webp">' +
-                      '<img src="' + assetUrl('assets/room-' + r.id + '.jpg') + '" alt="' + r.ko + ' 실내 렌더" width="1344" height="756" decoding="async" draggable="false"></picture>';
-      roomSlidesEl.appendChild(fig);
-    });
-    if (state.room) markSlide(state.room);
-  }
-
   /* ---------- build status cards (sample demo state) ---------- */
   ROOMS.forEach(r => {
     const card = document.createElement('article');
@@ -671,14 +676,6 @@ body.flying .plan-drift{animation:none}
 
   /* ---------- helpers ---------- */
   function roomById(id){ return ROOMS.find(r => r.id === id) || null; }
-
-  function markSlide(id){
-    $$('.room-slide', roomSlidesEl).forEach(s => {
-      const on = s.dataset.room === id;
-      s.classList.toggle('active', on);
-      s.setAttribute('aria-hidden', on ? 'false' : 'true');
-    });
-  }
 
   function applyRoomText(room){
     roomTitleEl.textContent = room.en;
@@ -896,14 +893,253 @@ body.flying .plan-drift{animation:none}
     body.classList.remove('flying', 'touchdown', 'is-landing');
   }
 
-  function markRoomState(room, instantText){
+  /* ---------- model-house panorama viewer (v4) — wide 21:9 plate pans left/right under a 16:9 window.
+     yaw 0 is cover-centred == the exact last frame of fly-*.mp4, so landing has no seam. ---------- */
+  const Pano = (() => {
+    const el = $('#pano');
+    const track = $('#panoTrack');
+    const img = $('#panoImg');
+    const degEl = $('#panoDeg');
+    const knobEl = $('#panoKnob');
+    const PAN_MAX = 40;                 // virtual yaw (deg) when the plate is pushed to its edge
+    const PERIOD = 9.6;                 // idle auto-pan full left↔right cycle (s)
+    const IDLE_RESUME = 3600;           // ms after a drag before auto-pan resumes
+    const p = {
+      room: null, off: 0, maxOff: 0, W: 0, H: 0, vw: 0, vh: 0,
+      ready: {}, loading: {},
+      dragging: false, pointerId: null, startX: 0, startOff: 0, lastX: 0, lastT: 0, vel: 0,
+      inertiaRaf: 0, autoRaf: 0, autoOn: false, autoT0: 0, autoOff0: 0, autoTimer: 0,
+      scripted: false, scriptToken: 0, animRaf: 0, showToken: 0
+    };
+    const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+    const clampOff = v => clamp(v, -p.maxOff, p.maxOff);
+    const easeInOut = u => 0.5 - 0.5 * Math.cos(Math.PI * u);
+    const easeOut = u => 1 - Math.pow(1 - u, 3);
+
+    function layout(){
+      const r = el.getBoundingClientRect();
+      p.vw = Math.max(1, Math.round(r.width) || window.innerWidth);
+      p.vh = Math.max(1, Math.round(r.height) || window.innerHeight);
+      const nw = img.naturalWidth, nh = img.naturalHeight;
+      if (!nw || !nh) return;
+      const s = Math.max(p.vw / nw, p.vh / nh);   // cover: the 16:9 centre of the plate fills the screen exactly like the clip's last frame
+      p.W = nw * s; p.H = nh * s;
+      p.maxOff = Math.max(0, (p.W - p.vw) / 2);
+      track.style.width = p.W.toFixed(2) + 'px';
+      track.style.height = p.H.toFixed(2) + 'px';
+      p.off = clampOff(p.off);
+      apply();
+    }
+    function apply(){
+      const cx = (p.vw - p.W) / 2;
+      const cy = (p.vh - p.H) / 2;
+      track.style.transform = 'translate3d(' + (cx - p.off).toFixed(2) + 'px,' + cy.toFixed(2) + 'px,0)';
+      const deg = p.maxOff > 0 ? (p.off / p.maxOff) * PAN_MAX : 0;
+      degEl.textContent = deg > 0.5 ? '+' + Math.round(deg) + '°' : Math.round(deg) + '°';
+      const k = p.maxOff > 0 ? p.off / p.maxOff : 0;
+      knobEl.style.left = (50 + k * 42).toFixed(2) + '%';
+    }
+
+    function ensure(roomId){
+      if (p.ready[roomId]) return Promise.resolve();
+      if (p.loading[roomId]) return p.loading[roomId];
+      p.loading[roomId] = new Promise(res => {
+        const im = new Image();
+        let done = false;
+        const fin = ok => { if (done) return; done = true; p.ready[roomId] = ok; if (!ok) p.loading[roomId] = null; res(); };
+        im.onload = () => {
+          if (im.decode) im.decode().then(() => fin(true)).catch(() => fin(true)); else fin(true);
+        };
+        im.onerror = () => fin(false);
+        im.src = assetUrl('assets/room-' + roomId + '-pano.webp');
+      });
+      return p.loading[roomId];
+    }
+    function isReady(id){ return !!p.ready[id]; }
+
+    function show(roomId, opts){
+      opts = opts || {};
+      const token = ++p.showToken;
+      stopAuto(); stopInertia(); abortScript(true);
+      p.room = roomId;
+      p.off = 0;
+      const room = roomById(roomId);
+      const src = assetUrl('assets/room-' + roomId + '-pano.webp');
+      const paint = () => {
+        if (token !== p.showToken) return;
+        if (img.getAttribute('src') !== src) img.setAttribute('src', src);
+        img.alt = (room ? room.ko : '') + ' 실내 파노라마';
+        p.off = 0;
+        layout();
+      };
+      if (opts.fade && img.getAttribute('src') && img.getAttribute('src') !== src){
+        el.classList.add('is-swap');
+        setTimeout(() => {
+          if (token !== p.showToken) return;
+          paint();
+          requestAnimationFrame(() => requestAnimationFrame(() => {
+            if (token === p.showToken) el.classList.remove('is-swap');
+          }));
+        }, 170);
+      } else {
+        el.classList.remove('is-swap');
+        paint();
+      }
+      if (!opts.manualAuto && !opts.noAuto) scheduleAuto(500);
+    }
+    function landed(){ scheduleAuto(500); }
+
+    function autoAmt(){ return Math.min(p.maxOff * 0.78, p.vw * 0.5); }
+    function stopAuto(){
+      p.autoOn = false;
+      if (p.autoRaf){ cancelAnimationFrame(p.autoRaf); p.autoRaf = 0; }
+      clearTimeout(p.autoTimer); p.autoTimer = 0;
+    }
+    function scheduleAuto(ms){
+      stopAuto();
+      if (reduced.matches) return;
+      p.autoTimer = setTimeout(() => { p.autoTimer = 0; startAuto(); }, ms == null ? 500 : ms);
+    }
+    function startAuto(){
+      if (p.autoOn || p.scripted || p.dragging || state.mode !== 'room' || reduced.matches) return;
+      if (p.maxOff < 2) return;
+      p.autoOn = true;
+      p.autoT0 = performance.now();
+      p.autoOff0 = p.off;
+      const A = autoAmt();
+      const loop = now => {
+        if (!p.autoOn) return;
+        const t = (now - p.autoT0) / 1000;
+        const b = easeInOut(Math.min(1, t / 1.4));
+        const target = -A * Math.sin((2 * Math.PI * t) / PERIOD);
+        p.off = clampOff(p.autoOff0 * (1 - b) + target * b);
+        apply();
+        p.autoRaf = requestAnimationFrame(loop);
+      };
+      p.autoRaf = requestAnimationFrame(loop);
+    }
+    function scheduleResume(){
+      clearTimeout(p.autoTimer);
+      p.autoTimer = setTimeout(() => {
+        p.autoTimer = 0;
+        if (state.mode === 'room' && !p.dragging && !p.scripted) startAuto();
+      }, IDLE_RESUME);
+    }
+
+    function animateTo(from, to, dur, ease){
+      return new Promise(res => {
+        const token = ++p.scriptToken;
+        const t0 = performance.now();
+        if (p.animRaf){ cancelAnimationFrame(p.animRaf); p.animRaf = 0; }
+        const step = now => {
+          if (token !== p.scriptToken){ res(false); return; }
+          const u = Math.min(1, (now - t0) / dur);
+          p.off = clampOff(from + (to - from) * ease(u));
+          apply();
+          if (u < 1) p.animRaf = requestAnimationFrame(step);
+          else { p.animRaf = 0; res(true); }
+        };
+        p.animRaf = requestAnimationFrame(step);
+      });
+    }
+    /* AUTO TOUR: land at 0° → sweep left → sweep right → smoothly recentre to 0° before back-*.mp4 */
+    async function showcase(){
+      if (reduced.matches) return true;
+      stopAuto(); stopInertia();
+      p.scripted = true;
+      const A = autoAmt();
+      const ok1 = await animateTo(0, -A, 1150, easeInOut);
+      if (!ok1) return false;
+      const ok2 = await animateTo(-A, A, 2200, easeInOut);
+      if (!ok2) return false;
+      const ok3 = await animateTo(A, 0, 780, easeInOut);
+      if (ok3) p.scripted = false;
+      return ok3;
+    }
+    function abortScript(silent){
+      p.scriptToken++;
+      if (p.animRaf){ cancelAnimationFrame(p.animRaf); p.animRaf = 0; }
+      if (p.scripted){
+        p.scripted = false;
+        if (!silent && state.mode === 'room' && p.room) scheduleResume();
+      }
+    }
+    function stopInertia(){ if (p.inertiaRaf){ cancelAnimationFrame(p.inertiaRaf); p.inertiaRaf = 0; } }
+
+    function nudge(dir){
+      if (state.mode !== 'room' || p.maxOff < 2) return;
+      stopAuto(); stopInertia();
+      if (p.scripted) abortScript(true);
+      const step = Math.max(40, p.maxOff * 0.16);
+      const to = clampOff(p.off + dir * step);
+      animateTo(p.off, to, 240, easeOut).then(ok => { if (ok) scheduleResume(); });
+    }
+    function snapZero(){ stopAuto(); stopInertia(); abortScript(true); p.off = 0; apply(); }
+    function hide(){ stopAuto(); stopInertia(); abortScript(true); p.off = 0; el.classList.remove('is-dragging'); }
+
+    /* drag + inertia (mouse & touch) */
+    function onDown(e){
+      if (state.mode !== 'room' || fly.active) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      if (p.scripted) abortScript(true);
+      stopAuto(); stopInertia();
+      p.dragging = true; p.pointerId = e.pointerId;
+      p.startX = e.clientX; p.startOff = p.off;
+      p.lastX = e.clientX; p.lastT = performance.now(); p.vel = 0;
+      el.classList.add('is-dragging');
+      try { el.setPointerCapture(e.pointerId); } catch(err){}
+      e.preventDefault();
+    }
+    function onMove(e){
+      if (!p.dragging || e.pointerId !== p.pointerId) return;
+      const dx = e.clientX - p.startX;
+      const now = performance.now();
+      const dt = Math.max(1, now - p.lastT);
+      const inst = (e.clientX - p.lastX) / dt;
+      p.vel = p.vel * 0.55 + inst * 0.45;
+      p.lastX = e.clientX; p.lastT = now;
+      p.off = clampOff(p.startOff - dx);
+      apply();
+      e.preventDefault();
+    }
+    function onUp(e){
+      if (!p.dragging || e.pointerId !== p.pointerId) return;
+      p.dragging = false; el.classList.remove('is-dragging');
+      try { el.releasePointerCapture(e.pointerId); } catch(err){}
+      let v = clamp(p.vel, -3, 3) * 16;                 // px per frame (capped flick speed)
+      if (Math.abs(v) > 0.4 && !reduced.matches){
+        const decay = () => {
+          if (p.dragging || state.mode !== 'room'){ p.inertiaRaf = 0; return; }
+          v *= 0.93;
+          if (Math.abs(v) < 0.35){ p.inertiaRaf = 0; scheduleResume(); return; }
+          const next = clampOff(p.off - v);
+          const atEdge = Math.abs(next) >= p.maxOff && Math.abs(next - p.off) < 0.01;
+          p.off = next; apply();
+          if (atEdge){ p.inertiaRaf = 0; scheduleResume(); return; }
+          p.inertiaRaf = requestAnimationFrame(decay);
+        };
+        p.inertiaRaf = requestAnimationFrame(decay);
+      } else scheduleResume();
+    }
+
+    el.addEventListener('pointerdown', onDown);
+    el.addEventListener('pointermove', onMove);
+    el.addEventListener('pointerup', onUp);
+    el.addEventListener('pointercancel', onUp);
+    img.addEventListener('load', () => { if (state.mode === 'room' && p.room) layout(); });
+    window.addEventListener('resize', () => { if (state.mode === 'room' && p.room) layout(); });
+    if (window.visualViewport) window.visualViewport.addEventListener('resize', () => { if (state.mode === 'room' && p.room) layout(); });
+
+    return { ensure, isReady, show, landed, hide, snapZero, showcase, abortScript, nudge, layout, p, PAN_MAX };
+  })();
+
+  function markRoomState(room, instantText, opts){
     state.mode = 'room'; state.room = room.id;
-    buildSlides();
-    markSlide(room.id);
     setRoomText(room, instantText);
     updateSwitcher(room.id);
     document.title = room.en + ' — ai. HQ';
     updateNav();
+    Pano.show(room.id, opts || {});
   }
   function cssZoomInto(room){
     const fx = room.x / 100, fy = room.y / 100;
@@ -955,21 +1191,26 @@ body.flying .plan-drift{animation:none}
     fly.safety = setTimeout(() => { if (token === fly.token && fly.active && !settled) fail(); }, 30000);
 
     showFlyLoad('LOADING ROOM', v.dataset.src);
+    const panoReady = Pano.ensure(room.id);      // landing plate (21:9 pano) must be decoded before the clip rolls
     whenClipAttached(v, () => {
       if (token !== fly.token || !fly.active) return;
-      try { v.pause(); } catch(e){}
-      try { v.currentTime = 0; } catch(e){}
-      const started = () => {
-        if (token !== fly.token) return;
-        hideFlyLoad();
-        if (!fly.raf && !settled) fly.raf = requestAnimationFrame(tick);
+      const startClip = () => {
+        if (token !== fly.token || !fly.active) return;
+        try { v.pause(); } catch(e){}
+        try { v.currentTime = 0; } catch(e){}
+        const started = () => {
+          if (token !== fly.token) return;
+          hideFlyLoad();
+          if (!fly.raf && !settled) fly.raf = requestAnimationFrame(tick);
+        };
+        v.addEventListener('playing', started, { once: true });
+        v.addEventListener('ended', () => { if (token === fly.token) settle(); }, { once: true });
+        v.addEventListener('error', () => { if (token === fly.token) fail(); }, { once: true });
+        const p = v.play();
+        if (p && p.then) p.then(started).catch(() => { if (token === fly.token && fly.active && !settled) fail(); });
+        if (v.readyState >= 3 && !v.paused) started();
       };
-      v.addEventListener('playing', started, { once: true });
-      v.addEventListener('ended', () => { if (token === fly.token) settle(); }, { once: true });
-      v.addEventListener('error', () => { if (token === fly.token) fail(); }, { once: true });
-      const p = v.play();
-      if (p && p.then) p.then(started).catch(() => { if (token === fly.token && fly.active && !settled) fail(); });
-      if (v.readyState >= 3 && !v.paused) started();
+      if (Pano.isReady(room.id)) startClip(); else panoReady.then(startClip);
     });
   }
   function landRoomFromFly(room, token){
@@ -977,23 +1218,25 @@ body.flying .plan-drift{animation:none}
     clearTimeout(fly.safety); fly.safety = 0;
     hideFlyLoad();
     fly.active = false;
-    markRoomState(room, true);
+    markRoomState(room, true, { instant:true, manualAuto:true });
     body.classList.remove('flying');
-    body.classList.add('view-room', 'is-landing');   // room view snaps on beneath the stage, which already shows the identical still at cover scale
+    body.classList.add('view-room', 'is-landing');   // room view snaps on beneath the stage, which already shows the identical pano-at-0° at cover scale
     roomViewEl.setAttribute('aria-hidden', 'false');
     requestAnimationFrame(() => requestAnimationFrame(() => {
       if (token !== fly.token) return;
-      flyLayer.classList.remove('is-on');            // .fly opacity → 0 over the identical room still
+      flyLayer.classList.remove('is-on');            // .fly opacity → 0 over the identical pano at yaw 0°
       setTimeout(() => { if (token === fly.token && !fly.active) resetFly(token); }, 300);
     }));
+    Pano.landed();                                    // gentle model-house auto-pan starts 0.5s after landing
   }
   function fallbackIntoRoom(room, token){
     cancelAnimationFrame(fly.raf); fly.raf = 0;
     clearTimeout(fly.safety); fly.safety = 0;
     hideFlyLoad();
     stopFlight();
-    markRoomState(room, true);
+    markRoomState(room, true, { instant:true });
     cssZoomInto(room);
+    Pano.landed();
   }
 
   /* ---------- fly out: room → floorplan (exact reverse of fly-*.mp4) ---------- */
@@ -1221,26 +1464,26 @@ body.flying .plan-drift{animation:none}
     if (state.mode === 'room' && state.room === id) return;     // same room → never re-enter
     const fromPlan = state.mode === 'plan';
     const wasRoom = state.mode === 'room';
-    buildSlides();
 
     if (fromPlan && !(opts && opts.noFly) && canFly()){
-      markRoomState(room, true);
+      Pano.ensure(room.id);
+      markRoomState(room, true, { instant:true, manualAuto:true });
       flyIn(room);
       return;
     }
     clearTimeout(slideTimer);
     if (fromPlan){
       resetTilt();
-      markRoomState(room, true);
+      markRoomState(room, true, { instant:true });
       cssZoomInto(room);
       return;
     }
-    // direct entry: deep link, the tower or the rooms directory
+    // direct entry: deep link, the tower, the rooms directory, or a room→room switch
     body.classList.remove('view-tower');
     body.classList.add('view-plan');
     body.classList.add('view-room');
     roomViewEl.setAttribute('aria-hidden', 'false');
-    markRoomState(room, !wasRoom);
+    markRoomState(room, !wasRoom, { fade:wasRoom });
   }
 
   function showPlan(opts){
@@ -1251,6 +1494,7 @@ body.flying .plan-drift{animation:none}
     clearTimeout(slideTimer);
     state.mode = 'plan';
     state.room = null;
+    Pano.hide();                                                // snap the plate to yaw 0° — the reverse clip opens on the 0° still
     updateSwitcher(null);
     document.title = baseTitle;
     roomViewEl.setAttribute('aria-hidden', 'true');
@@ -1266,10 +1510,6 @@ body.flying .plan-drift{animation:none}
       body.classList.add('view-plan');
     }
     slideTimer = setTimeout(() => {
-      $$('.room-slide.active', roomSlidesEl).forEach(s => {
-        s.classList.remove('active');
-        s.setAttribute('aria-hidden', 'true');
-      });
       planFrame.style.setProperty('--ox', '50%');
       planFrame.style.setProperty('--oy', '50%');
       planFrame.style.setProperty('--tx', '0%');
@@ -1289,6 +1529,7 @@ body.flying .plan-drift{animation:none}
     clearTimeout(slideTimer);
     state.mode = 'tower';
     state.room = null;
+    Pano.hide();
     updateSwitcher(null);
     document.title = baseTitle;
     roomViewEl.setAttribute('aria-hidden', 'true');
@@ -1301,10 +1542,6 @@ body.flying .plan-drift{animation:none}
       body.classList.add('view-tower');
     }
     slideTimer = setTimeout(() => {
-      $$('.room-slide.active', roomSlidesEl).forEach(s => {
-        s.classList.remove('active');
-        s.setAttribute('aria-hidden', 'true');
-      });
       planFrame.style.setProperty('--ox', '50%');
       planFrame.style.setProperty('--oy', '50%');
       planFrame.style.setProperty('--tx', '0%');
@@ -1400,9 +1637,7 @@ body.flying .plan-drift{animation:none}
       const dir = e.key === 'ArrowRight' ? 1 : -1;
       if (state.mode === 'room'){
         e.preventDefault();
-        const i = ROOMS.findIndex(r => r.id === state.room);
-        const next = ROOMS[(i + dir + ROOMS.length) % ROOMS.length];
-        navigate('#/room/' + next.id);
+        Pano.nudge(dir);                        // ←/→ turns the model-house panorama ( [ / ] switch rooms )
       } else if (state.mode === 'plan'){
         const hs = $$('.hotspot');
         const cur = hs.indexOf(document.activeElement);
@@ -1412,6 +1647,11 @@ body.flying .plan-drift{animation:none}
           hs[ni].focus();
         }
       }
+    }
+    if ((e.key === '[' || e.key === ']') && state.mode === 'room' && !body.classList.contains('drawer-open') && !body.classList.contains('rooms-open')){
+      const i = ROOMS.findIndex(r => r.id === state.room);
+      const next = ROOMS[(i + (e.key === ']' ? 1 : -1) + ROOMS.length) % ROOMS.length];
+      navigate('#/room/' + next.id);
     }
   });
 
@@ -1481,6 +1721,7 @@ body.flying .plan-drift{animation:none}
     if (!tour.on) return;
     tour.on = false;
     tour.token++;
+    Pano.abortScript();                  // if a room sweep is mid-flight, release the panorama back to idle
     setTourUI(false);
   }
   async function runTour(token){
@@ -1513,7 +1754,15 @@ body.flying .plan-drift{animation:none}
         goRoom(r.id);
         await waitFor(() => state.mode === 'room' && state.room === r.id && !fly.active, T);
         if (!alive()) return;
-        await wait(fast ? 1400 : 2600);
+        if (!fast){
+          await wait(320);                 // settle at 0° after landing
+          if (!alive()) return;
+          await Pano.showcase();           // model-house sweep: 0° → left → right → 0° (≈4.2s), aborts if the tour stops
+          if (!alive()) return;
+          Pano.snapZero();                 // exact 0° for the reverse clip's first frame
+        } else {
+          await wait(900);
+        }
         if (!alive()) return;
         goPlan();
         await waitFor(() => state.mode === 'plan' && !fly.active, T);
@@ -1552,6 +1801,7 @@ body.flying .plan-drift{animation:none}
     ensureFly('rev');
     if (document.visibilityState === 'hidden') return;
     for (const id of ids){ await MEDIA.get(assetUrl('assets/back-' + id + '.mp4')).promise; }
+    for (const id of ids) Pano.ensure(id);      // 21:9 room panoramas for the model-house viewer
   }
 
   /* ---------- boot ---------- */
