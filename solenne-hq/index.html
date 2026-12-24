@@ -12,10 +12,8 @@
 <meta property="og:title" content="ai. HQ — Interactive Floor Plan">
 <meta property="og:description" content="아이소메트릭 커트어웨이 플랜을 눌러 기획실 · 제작실 · 분석실 · 전략실 4개의 방으로 들어가는 인터랙티브 오피스 투어.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23070D19'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='25' text-anchor='middle' fill='%23F4EFE6'%3Eai.%3C/text%3E%3C/svg%3E">
-<script>/* build tag → every asset URL carries ?v=<BUILD>, so a new deploy can never replay a stale cached video/frame */
-window.__HQ_BUILD__ = '20261224-3';
-window.__HQ_EARLY__ = {};
-try { var __u = 'assets/tower-to-floor.mp4?v=' + window.__HQ_BUILD__; window.__HQ_EARLY__[__u] = fetch(__u, { cache: 'force-cache' }); } catch(e){}
+<script>/* build tag → every asset URL carries ?v=<BUILD>, so a new deploy can never replay a stale cached frame */
+window.__HQ_BUILD__ = '20261224-4';
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -256,16 +254,16 @@ body:not(.view-room) .room-ui{transition-delay:0s;transition-duration:.3s}
 .room-light{position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;background:radial-gradient(46% 54% at 72% 22%,rgba(255,214,160,.85),rgba(255,214,160,0) 70%);opacity:.3;animation:roomLight 16s ease-in-out infinite alternate}
 @keyframes roomLight{from{opacity:.16;transform:translate3d(0,0,0) scale(1)}to{opacity:.42;transform:translate3d(-4%,3%,0) scale(1.08)}}
 
-/* ---------- real camera fly-through layer ---------- */
-.fly{position:fixed;inset:0;z-index:30;pointer-events:none;opacity:0;visibility:hidden;transition:opacity .28s ease,visibility 0s linear .28s}
-.fly.is-on{opacity:1;visibility:visible;transition:opacity .12s ease,visibility 0s}
-.fly-stage{position:absolute;overflow:hidden;transform-origin:50% 50%;background:transparent;will-change:transform;backface-visibility:hidden;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(to right,transparent 0,#000 4%,#000 96%,transparent 100%);-webkit-mask-composite:source-in;mask-image:linear-gradient(to bottom,transparent 0,#000 6%,#000 94%,transparent 100%),linear-gradient(to right,transparent 0,#000 4%,#000 96%,transparent 100%);mask-composite:intersect}
-.fly-video{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;opacity:0;pointer-events:none}
-.fly-video.is-active{opacity:1}
+/* ---------- real-time GPU 3-stage zoom layer (v5 — no video, no codec blur) ---------- */
+.zoom{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden;opacity:0;visibility:hidden;transition:opacity .28s ease,visibility 0s linear .28s}
+.zoom.is-on{opacity:1;visibility:visible;transition:opacity .12s ease,visibility 0s}
+.zoom-stage{position:absolute;left:0;top:0;width:100%;height:100%}
+.zoom-layer{position:absolute;left:0;top:0;display:block;max-width:none;transform-origin:0 0;will-change:transform,opacity;backface-visibility:hidden;pointer-events:none;-webkit-user-drag:none;user-select:none;opacity:0}
 body.flying .plan-view{opacity:0 !important;visibility:hidden !important;transition:none !important}
 body.flying .plan-hint{opacity:0 !important}
+body.flying .room-view{opacity:0 !important;visibility:hidden !important;transition:none !important}
 body.touchdown.view-plan .plan-view{opacity:1 !important;visibility:visible !important;transition:none !important}
-body.flying.view-room .room-view{transition:opacity .5s ease,visibility 0s}
+body.touchdown.view-room .room-view{opacity:1 !important;visibility:visible !important;transition:none !important}
 
 /* ---------- overlays ---------- */
 .scrim{position:fixed;inset:0;z-index:50;background:rgba(3,6,12,.6);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);opacity:0;visibility:hidden;transition:opacity .4s ease,visibility 0s linear .4s}
@@ -322,6 +320,8 @@ body.flying .plan-drift,body.flying .plan-light,body.flying .room-light,body.fly
 .fly-load-label{font-size:9.5px;font-weight:500;letter-spacing:.28em;color:rgba(244,239,230,.8);text-shadow:0 1px 12px rgba(0,0,0,.65);white-space:nowrap}
 .fly-load-track{display:block;width:min(240px,56vw);height:2px;border-radius:2px;background:rgba(244,239,230,.18);overflow:hidden}
 .fly-load-fill{display:block;height:100%;width:4%;border-radius:2px;background:var(--gold);box-shadow:0 0 12px rgba(242,201,138,.85);transition:width .16s linear}
+.fly-load.is-on .fly-load-fill{animation:loadSlide 1.1s cubic-bezier(.45,0,.25,1) infinite}
+@keyframes loadSlide{0%{transform:translateX(-110%)}100%{transform:translateX(320%)}}
 
 /* ---------- responsive ---------- */
 @media (max-width:1180px){.brand-sub{display:none}}
@@ -401,7 +401,7 @@ body.flying .plan-drift,body.flying .plan-light,body.flying .room-light,body.fly
 <main>
   <section class="tower-view" id="towerView" aria-label="ai. HQ 타워 외관 — 14F AI STUDIO">
     <div class="tower-stage" id="towerStage">
-      <img src="assets/tower-exterior.webp?v=20261224-3" alt="ai. HQ 타워 외관 — 블루아워에 불 켜진 정면 고층 타워, 14층 AI 스튜디오가 강조된 야경" width="1344" height="756" fetchpriority="high" draggable="false">
+      <img src="assets/tower-exterior.webp?v=20261224-4" alt="ai. HQ 타워 외관 — 블루아워에 불 켜진 정면 고층 타워, 14층 AI 스튜디오가 강조된 야경" width="3840" height="2160" fetchpriority="high" draggable="false">
       <i class="tower-light" aria-hidden="true"></i>
       <div class="tower-floors" id="towerFloors" aria-label="층 선택"></div>
       <div class="floor-callout" id="floorCallout">
@@ -436,8 +436,8 @@ body.flying .plan-drift,body.flying .plan-light,body.flying .room-light,body.fly
     <div class="plan-frame" id="planFrame">
       <div class="plan-tilt" id="planTilt">
         <picture>
-          <source srcset="assets/floorplan.webp?v=20261224-3" type="image/webp">
-          <img src="assets/floorplan.jpg?v=20261224-3" alt="ai. HQ 아이소메트릭 커트어웨이 플랜 — 왼쪽부터 기획실, 제작실, 분석실, 전략실" width="1344" height="756" fetchpriority="high" draggable="false">
+          <source srcset="assets/floorplan.webp?v=20261224-4" type="image/webp">
+          <img src="assets/floorplan.jpg?v=20261224-4" alt="ai. HQ 아이소메트릭 커트어웨이 플랜 — 왼쪽부터 기획실, 제작실, 분석실, 전략실" width="3840" height="2160" fetchpriority="high" draggable="false">
         </picture>
         <i class="plan-light" aria-hidden="true"></i>
         <div class="hotspots" id="hotspots"></div>
@@ -478,7 +478,7 @@ body.flying .plan-drift,body.flying .plan-light,body.flying .room-light,body.fly
   </section>
 </main>
 
-<div class="fly" id="flyLayer" aria-hidden="true"><div class="fly-stage" id="flyStage"></div></div>
+<div class="zoom" id="zoomLayer" aria-hidden="true"><div class="zoom-stage" id="zoomStage"></div></div>
 
 <div class="fly-load" id="flyLoad" role="status" aria-live="polite"><span class="fly-load-label" id="flyLoadLabel">LOADING 14F</span><span class="fly-load-track"><i class="fly-load-fill" id="flyLoadFill"></i></span></div>
 
@@ -552,8 +552,6 @@ body.flying .plan-drift,body.flying .plan-light,body.flying .room-light,body.fly
   const statusListEl = $('#statusList');
   const roomCardsEl = $('#roomCards');
   const roomViewEl = $('#roomView');
-  const flyLayer = $('#flyLayer');
-  const flyStage = $('#flyStage');
   const tourBtn = $('#tourBtn');
   const tourLabel = $('.tour-label', tourBtn);
   const tourIcon = $('.tour-ic', tourBtn);
@@ -713,183 +711,182 @@ body.flying .plan-drift,body.flying .plan-light,body.flying .room-light,body.fly
     });
   }
 
-  /* ---------- media prefetch: fetch → blob cache (iOS Safari ignores <video preload>) ---------- */
-  const MEDIA = (() => {
+  /* ---------- image preloader: every zoom plate is decoded before a flight starts (zero blank flash) ---------- */
+  const IMG = (() => {
     const recs = {};
-    const EARLY = window.__HQ_EARLY__ || {};
     function get(url){
       if (recs[url]) return recs[url];
-      const rec = { url, progress: 0, ready: false, failed: false, blobUrl: '', promise: null };
+      const rec = { url, ok:false, ready:false, img:null };
+      rec.promise = new Promise(res => {
+        const im = new Image();
+        im.decoding = 'async';
+        const fin = ok => { if (rec.ready) return; rec.ok = ok; rec.ready = true; rec.img = im; res(rec); };
+        im.onload = () => { if (im.decode) im.decode().then(() => fin(true)).catch(() => fin(true)); else fin(true); };
+        im.onerror = () => fin(false);
+        im.src = url;
+      });
       recs[url] = rec;
-      rec.promise = (async () => {
-        try {
-          const res = await (EARLY[url] || fetch(url, { cache: 'force-cache' }));
-          delete EARLY[url];
-          if (!res.ok) throw new Error('HTTP ' + res.status);
-          const total = Number(res.headers.get('Content-Length')) || 0;
-          let blob;
-          if (res.body && res.body.getReader && total > 0){
-            const reader = res.body.getReader();
-            const chunks = [];
-            let got = 0;
-            for (;;){
-              const step = await reader.read();
-              if (step.done) break;
-              chunks.push(step.value);
-              got += step.value.length;
-              rec.progress = Math.min(1, got / total);
-            }
-            blob = new Blob(chunks, { type: 'video/mp4' });
-          } else {
-            blob = await res.blob();
-          }
-          rec.blobUrl = URL.createObjectURL(blob);
-          rec.progress = 1; rec.ready = true;
-        } catch (e){
-          rec.failed = true; rec.progress = 1;
-        }
-        return rec;
-      })();
       return rec;
     }
     return { get };
   })();
 
-  /* ---------- real camera fly-through (video) ---------- */
-  const supportsVideo = (() => { try { return !!document.createElement('video').canPlayType('video/mp4'); } catch(e){ return false; } })();
-  function canFly(){ return supportsVideo && !reduced.matches; }
+  /* ---------- real-time GPU 3-stage zoom (v5) — zero MP4 compression blur ----------
+     v4 scaled ONE 1280×720 H.264 clip up to 5.6×; the pixels collapsed and the codec softened the rest.
+     v5 composites decoded high-res plates straight on the GPU (translate3d + scale3d, 60fps, no video):
+       Stage 1  overview plate           floorplan / tower-exterior @ 3840×2160
+       Stage 2  mid-zoom close-up tile   AI detail-enhance of the exact floorplan crop (2016×1134, ECC aligned)
+       Stage 3  room panorama at yaw 0°  2940×1260 == the live model-house viewer (floorplan for tower→plan)
+     Every stage only shows its sharpest window; opacity feathers while the camera keeps moving. */
+  function canFly(){ return !reduced.matches; }
 
-  // clip timeline baked by video-src3/encode-v2.sh — every clip ends with: short dissolve (motion-blurred) + pure still hold
-  const TAIL_ROOM = 16 / 24;     // fly-*.mp4  : 6-frame dissolve + 10-frame still hold
-  const TAIL_TOWER = 18 / 24;    // tower-to-floor.mp4 : 8-frame dissolve + 10-frame still hold
+  const Z_ROOM = 5.6;                 // v4 clip cut zoom: its window (1344/5.6 = 240 canonical px) == the 2240 px 16:9 centre of the pano
+  const Z_TOWER = 4.4;                // v4 clip cut zoom on the 14F slab
+  const T_ROOM = 2.10;                // s — plan ↔ room camera zoom
+  const T_TOWER = 3.30;               // s — tower ↔ plan camera zoom
+  const T_DISS = 0.28;                // s — stage-3 feather (room pano / floorplan; v4's dissolve was 6 frames = 0.25s)
+  const T_HOLD = 0.16;                // s — settle before touchdown
+  const PLATE_W = 1344, PLATE_H = 756;
+  const PANO_W = 2940, PANO_H = 1260;
+  const PANO_K = 2240 / (PLATE_W / Z_ROOM);        // pano native px per canonical px at the v4 cut zoom (≈9.333)
+  const MID_W = 611, MID_H = 344;                  // canonical size of every mid-zoom tile (= camera window at Z 2.2)
+  const TOWER_MID_W = 707, TOWER_MID_H = 398;      // canonical size of the tower-mid tile (= 14F window at Z 1.9)
+  const TOWER_PIN = { x: 0.499 * PLATE_W, y: 0.456 * PLATE_H };
 
-  const fly = { fwd:{}, rev:{}, tower:{}, builtFwd:false, builtRev:false, towerBuilt:false,
-                active:false, dir:null, room:null, leaving:null, token:0, geom:{ w:1, h:1 }, raf:0, safety:0 };
+  // canonical crop boxes (floorplan px) that the AI mid tiles cover — ECC aligned to the overview plate
+  const MID_BOX = {
+    ceo:      [24, 244, 635, 588],
+    render:   [272, 176, 883, 520],
+    commerce: [512, 165, 1123, 508],
+    war:      [703, 146, 1313, 489]
+  };
+  const TOWER_MID_BOX = [317, 146, 1024, 544];
+
+  const zoomLayer = $('#zoomLayer'), zoomStage = $('#zoomStage');
+  const fly = { active:false, dir:null, room:null, leaving:null, token:0, raf:0, safety:0 };
 
   const flyLoad = $('#flyLoad'), flyLoadFill = $('#flyLoadFill'), flyLoadLabel = $('#flyLoadLabel');
-  let loadTick = 0;
-  function showFlyLoad(label, url){
-    const rec = MEDIA.get(url);
-    const paint = () => {
-      const p = rec.ready || rec.failed ? 1 : rec.progress;
-      flyLoadFill.style.width = Math.max(4, Math.round(p * 100)) + '%';
-      flyLoadLabel.textContent = label + (p > 0.01 ? ' · ' + Math.round(p * 100) + '%' : '');
-    };
-    flyLoad.classList.add('is-on');
-    paint();
-    clearInterval(loadTick);
-    loadTick = setInterval(paint, 80);
-  }
-  function hideFlyLoad(){ clearInterval(loadTick); loadTick = 0; flyLoad.classList.remove('is-on'); }
+  function showLoad(label){ flyLoadLabel.textContent = label; flyLoadFill.style.width = '34%'; flyLoad.classList.add('is-on'); }
+  function hideFlyLoad(){ flyLoad.classList.remove('is-on'); flyLoadFill.style.width = '4%'; }
 
-  function makeClip(url, poster){
-    const v = document.createElement('video');
-    v.className = 'fly-video';
-    v.muted = true; v.defaultMuted = true; v.playsInline = true;
-    v.setAttribute('muted', ''); v.setAttribute('playsinline', ''); v.setAttribute('webkit-playsinline', '');
-    v.setAttribute('preload', 'auto');
-    v.setAttribute('tabindex', '-1'); v.setAttribute('aria-hidden', 'true');
-    v.setAttribute('disablepictureinpicture', '');
-    if (poster) v.poster = poster;
-    v.dataset.src = url;
-    return v;
-  }
-  function bindClip(v){
-    const url = v.dataset.src;
-    const rec = MEDIA.get(url);
-    rec.promise.then(r => {
-      if (v.dataset.bound) return;
-      v.dataset.bound = '1';
-      v.src = r.blobUrl || url;           // blob = fully buffered in memory; plain URL if fetch failed
-      try { v.load(); } catch(e){}
-    });
-  }
-  function whenClipAttached(v, cb){
-    const url = v.dataset.src;
-    const rec = MEDIA.get(url);
-    const go = () => {
-      if (!v.dataset.bound){
-        v.dataset.bound = '1';
-        v.src = rec.blobUrl || url;
-        try { v.load(); } catch(e){}
-      }
-      cb(rec);
-    };
-    if (rec.ready || rec.failed) go(); else rec.promise.then(go);
+  const smoother = u => { u = u < 0 ? 0 : u > 1 ? 1 : u; return u*u*u*(u*(u*6 - 15) + 10); };
+  const smooth01 = u => { u = u < 0 ? 0 : u > 1 ? 1 : u; return u*u*(3 - 2*u); };
+  const clampN = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const delay = ms => new Promise(res => setTimeout(res, ms));
+  function inverseSmoother(y){
+    y = clampN(y, 0, 1);
+    let lo = 0, hi = 1;
+    for (let i = 0; i < 40; i++){ const m = (lo + hi) / 2; if (smoother(m) < y) lo = m; else hi = m; }
+    return (lo + hi) / 2;
   }
 
-  function ensureTower(){
-    if (fly.towerBuilt) return;
-    fly.towerBuilt = true;
-    [['fwd', assetUrl('assets/tower-to-floor.mp4'), assetUrl('assets/tower-to-floor-poster.webp')],
-     ['rev', assetUrl('assets/floor-to-tower.mp4'), assetUrl('assets/tower-exterior.webp')]].forEach(([dir, src, poster]) => {
-      const v = makeClip(src, poster);
-      v.dataset.tower = dir;
-      flyStage.appendChild(v);
-      bindClip(v);
-      fly.tower[dir] = v;
+  /* one decoded <img> layer per plate — reused across flights, re-ordered per flight for correct stacking */
+  const layers = {};
+  function layer(key, url, box){
+    let L = layers[key];
+    if (!L){
+      const im = document.createElement('img');
+      im.className = 'zoom-layer';
+      im.alt = ''; im.decoding = 'async'; im.draggable = false; im.setAttribute('aria-hidden', 'true');
+      im.style.opacity = '0';
+      zoomStage.appendChild(im);
+      L = { key, url, im, box: box || null, loaded:false };
+      L.ready = IMG.get(url).promise.then(rec => {
+        if (!rec.ok) return false;
+        if (im.getAttribute('src') !== url) im.src = url;
+        return (im.decode ? im.decode().catch(() => {}) : Promise.resolve()).then(() => {
+          L.loaded = !!(im.complete && im.naturalWidth > 0);
+          return L.loaded;
+        });
+      });
+      layers[key] = L;
+    }
+    if (box) L.box = box;
+    const b = L.box;
+    if (b){ L.im.style.width = (b[2] - b[0]).toFixed(2) + 'px'; L.im.style.height = (b[3] - b[1]).toFixed(2) + 'px'; }
+    else { L.im.style.width = PANO_W + 'px'; L.im.style.height = PANO_H + 'px'; }
+    return L;
+  }
+  function orderLayers(list){
+    list.forEach(L => { if (L && L.im.parentNode === zoomStage) zoomStage.appendChild(L.im); });
+  }
+  function only(active){
+    Object.values(layers).forEach(L => {
+      L.im.style.visibility = 'visible';
+      if (L !== active) L.im.style.opacity = '0';
     });
   }
-  function ensureFly(dir){
-    if (dir === 'fwd' ? fly.builtFwd : fly.builtRev) return;
-    if (dir === 'fwd') fly.builtFwd = true; else fly.builtRev = true;
-    const store = dir === 'fwd' ? fly.fwd : fly.rev;
-    ROOMS.forEach(r => {
-      const url = assetUrl('assets/' + (dir === 'fwd' ? 'fly-' : 'back-') + r.id + '.mp4');
-      const poster = assetUrl(dir === 'fwd' ? 'assets/fly-' + r.id + '-poster.webp' : 'assets/room-' + r.id + '.webp');
-      const v = makeClip(url, poster);
-      v.dataset.room = r.id;
-      flyStage.appendChild(v);
-      bindClip(v);
-      store[r.id] = v;
+  /* canonical plate px → screen:  screen = rect.center + (canonical − c) × k,  k = screen px per canonical px */
+  function placePlate(L, cam){
+    const b = L.box, k = cam.k;
+    const sx = cam.rect.left + cam.rect.w / 2 + (b[0] - cam.cx) * k;
+    const sy = cam.rect.top + cam.rect.h / 2 + (b[1] - cam.cy) * k;
+    L.im.style.transform = 'translate3d(' + sx.toFixed(2) + 'px,' + sy.toFixed(2) + 'px,0) scale3d(' + k.toFixed(5) + ',' + k.toFixed(5) + ',1)';
+  }
+  function placePano(L, g){
+    const vw = window.innerWidth, vh = window.innerHeight;
+    L.im.style.width = PANO_W + 'px'; L.im.style.height = PANO_H + 'px';
+    L.im.style.transform = 'translate3d(' + ((vw - PANO_W * g) / 2).toFixed(2) + 'px,' + ((vh - PANO_H * g) / 2).toFixed(2) + 'px,0) scale3d(' + g.toFixed(5) + ',' + g.toFixed(5) + ',1)';
+  }
+  function panoCover(){
+    const r = $('#pano').getBoundingClientRect();
+    const vw = Math.max(1, Math.round(r.width) || window.innerWidth);
+    const vh = Math.max(1, Math.round(r.height) || window.innerHeight);
+    return Math.max(vw / PANO_W, vh / PANO_H);   // same cover scale Pano.layout() uses → exact hand-off at yaw 0°
+  }
+  /* camera path identical to v4's baked fly clips: log-eased zoom (k0 → k1) + smooth centre travel to the pin (clamped in the plate).
+     t = forward progress. The centre lands on the pin exactly at t = upin (k = kFit), the zoom at which the mid tile covers
+     the whole visible window — so the tile never exposes an uncovered edge while it is opaque. */
+  function camSet(cam, a, b, t, k0, k1, upin){
+    const k = k0 * Math.exp(Math.log(k1 / k0) * smoother(t));
+    const ep = smoother(Math.min(1, t / upin));
+    const hx = Math.min(window.innerWidth / (2 * k), PLATE_W / 2);
+    const hy = Math.min(window.innerHeight / (2 * k), PLATE_H / 2);
+    cam.cx = clampN(a.x + (b.x - a.x) * ep, hx, PLATE_W - hx);
+    cam.cy = clampN(a.y + (b.y - a.y) * ep, hy, PLATE_H - hy);
+    cam.k = k;
+    return k;
+  }
+  function animate(token, dur, onFrame){
+    return new Promise(res => {
+      const t0 = performance.now();
+      const step = now => {
+        if (token !== fly.token || !fly.active){ res(false); return; }
+        const el = (now - t0) / 1000, t = Math.min(1, el / dur);
+        onFrame(t, el);
+        if (t >= 1){ fly.raf = 0; res(true); return; }
+        fly.raf = requestAnimationFrame(step);
+      };
+      fly.raf = requestAnimationFrame(step);
     });
   }
-  function pauseFlyVideos(){
-    [...Object.values(fly.fwd), ...Object.values(fly.rev), ...Object.values(fly.tower)].forEach(v => {
-      try { v.pause(); } catch(e){}
-      v.classList.remove('is-active');
-    });
-  }
-
-  function placeStage(){
+  function planRect(){
     const w = planFrame.offsetWidth || 1280, h = planFrame.offsetHeight || 720;
-    const left = (window.innerWidth - w) / 2, top = (window.innerHeight - h) / 2;
-    fly.geom = { w, h };
-    flyStage.style.transition = 'none';
-    flyStage.style.transform = 'none';
-    flyStage.style.transformOrigin = '';
-    flyStage.style.left = left + 'px';
-    flyStage.style.top = top + 'px';
-    flyStage.style.width = w + 'px';
-    flyStage.style.height = h + 'px';
-    return Math.max(window.innerWidth / w, window.innerHeight / h);
+    return { left: (window.innerWidth - w) / 2, top: (window.innerHeight - h) / 2, w, h };
   }
+  async function readyPlates(list, ms){
+    await Promise.race([Promise.all(list.map(L => L.ready)), delay(ms || 9000)]);
+  }
+  const hasPixels = L => !!(L && L.loaded && L.im.naturalWidth > 0);
 
+  function resetLayers(){
+    Object.values(layers).forEach(L => { L.im.style.opacity = '0'; L.im.style.visibility = 'visible'; });
+  }
   function stopFlight(){
     fly.token++;
     fly.active = false;
     clearTimeout(fly.safety); fly.safety = 0;
     cancelAnimationFrame(fly.raf); fly.raf = 0;
     hideFlyLoad();
-    pauseFlyVideos();
-    flyLayer.classList.remove('is-on');
-    flyLayer.style.opacity = '';
-    flyLayer.style.transition = '';
-    flyStage.style.transition = 'none';
-    flyStage.style.transform = 'none';
-    flyStage.style.transformOrigin = '';
+    zoomLayer.classList.remove('is-on');
+    resetLayers();
     body.classList.remove('flying', 'touchdown', 'is-landing');
   }
   function resetFly(token){
     if (token !== undefined && token !== fly.token) return;
-    flyLayer.classList.remove('is-on');
-    flyLayer.style.opacity = '';
-    flyLayer.style.transition = '';
-    flyStage.style.transition = 'none';
-    flyStage.style.transform = 'none';
-    flyStage.style.transformOrigin = '';
     hideFlyLoad();
-    pauseFlyVideos();
+    zoomLayer.classList.remove('is-on');
+    resetLayers();
     body.classList.remove('flying', 'touchdown', 'is-landing');
   }
 
@@ -1152,142 +1149,135 @@ body.flying .plan-drift,body.flying .plan-light,body.flying .room-light,body.fly
     roomViewEl.setAttribute('aria-hidden', 'false');
   }
 
-  /* ---------- fly in: floorplan → room ---------- */
-  function flyIn(room){
+  /* ---------- zoom in: floorplan → room (Stage 1 overview → Stage 2 mid tile → Stage 3 room pano 0°) ---------- */
+  async function flyIn(room){
     const token = ++fly.token;
-    ensureFly('fwd');
-    const v = fly.fwd[room.id];
     fly.active = true; fly.dir = 'fwd'; fly.room = room.id; fly.leaving = null;
-    placeStage();
     resetTilt();
+    const rect = planRect();
+    const L1 = layer('plan', assetUrl('assets/floorplan.webp'), [0, 0, PLATE_W, PLATE_H]);
+    const L2 = layer('mid-' + room.id, assetUrl('assets/mid-' + room.id + '.webp'), MID_BOX[room.id]);
+    const L3 = layer('pano-' + room.id, assetUrl('assets/room-' + room.id + '-pano.webp'), null);
+    orderLayers([L1, L2, L3]);
+    const panoS = panoCover();
+    const k0 = rect.w / PLATE_W;                              // overview fit (the plan frame)
+    const k1 = panoS * PANO_K;                                // hand-off scale: the pano at cover == 240 canonical px window
+    const kFit = Math.max(window.innerWidth / MID_W, window.innerHeight / MID_H);
+    const f2a = kFit * 0.985, f2b = kFit * 1.30;
+    const upin = clampN(inverseSmoother(Math.log(kFit / k0) / Math.log(k1 / k0)), 0.05, 0.98);
+    const cam = { rect, cx: PLATE_W / 2, cy: PLATE_H / 2, k: k0 };
+
+    only(L1);
+    L1.im.style.opacity = '1';
+    placePlate(L1, cam); placePlate(L2, cam); placePano(L3, panoS);
+    L2.im.style.opacity = '0'; L3.im.style.opacity = '0';
+
     body.classList.add('flying');
-    Object.values(fly.fwd).forEach(x => x.classList.toggle('is-active', x === v));
-    flyLayer.classList.add('is-on');
-    flyLayer.style.opacity = '';
-    flyLayer.style.transition = '';
-
-    let settled = false;
-    const dur = () => (isFinite(v.duration) && v.duration > 0 ? v.duration : 3.2);
-    const settle = () => { if (settled || token !== fly.token) return; settled = true; landRoomFromFly(room, token); };
-    const fail = () => { if (settled || token !== fly.token) return; settled = true; fallbackIntoRoom(room, token); };
-
-    let zoomed = false;
-    const beginZoom = () => {          // the clip's dissolve starts at (duration − TAIL_ROOM): push in through it, landing on cover scale
-      if (zoomed || token !== fly.token) return;
-      zoomed = true;
-      const cover = Math.max(window.innerWidth / fly.geom.w, window.innerHeight / fly.geom.h);
-      const left = Math.max(0.2, dur() - v.currentTime + 0.02);
-      flyStage.style.transition = 'transform ' + left.toFixed(2) + 's cubic-bezier(.33,.06,.2,1)';
-      flyStage.style.transform = 'scale(' + cover.toFixed(4) + ')';
-    };
-    const tick = () => {
-      if (token !== fly.token) return;
-      if (!zoomed && v.currentTime >= dur() - TAIL_ROOM) beginZoom();
-      if (v.ended || v.currentTime >= dur() - 0.005){ settle(); return; }
-      fly.raf = requestAnimationFrame(tick);
-    };
-
+    zoomLayer.classList.add('is-on');
     clearTimeout(fly.safety);
-    fly.safety = setTimeout(() => { if (token === fly.token && fly.active && !settled) fail(); }, 30000);
+    fly.safety = setTimeout(() => { if (token === fly.token && fly.active) fallbackIntoRoom(room, token); }, 30000);
 
-    showFlyLoad('LOADING ROOM', v.dataset.src);
-    const panoReady = Pano.ensure(room.id);      // landing plate (21:9 pano) must be decoded before the clip rolls
-    whenClipAttached(v, () => {
-      if (token !== fly.token || !fly.active) return;
-      const startClip = () => {
-        if (token !== fly.token || !fly.active) return;
-        try { v.pause(); } catch(e){}
-        try { v.currentTime = 0; } catch(e){}
-        const started = () => {
-          if (token !== fly.token) return;
-          hideFlyLoad();
-          if (!fly.raf && !settled) fly.raf = requestAnimationFrame(tick);
-        };
-        v.addEventListener('playing', started, { once: true });
-        v.addEventListener('ended', () => { if (token === fly.token) settle(); }, { once: true });
-        v.addEventListener('error', () => { if (token === fly.token) fail(); }, { once: true });
-        const p = v.play();
-        if (p && p.then) p.then(started).catch(() => { if (token === fly.token && fly.active && !settled) fail(); });
-        if (v.readyState >= 3 && !v.paused) started();
-      };
-      if (Pano.isReady(room.id)) startClip(); else panoReady.then(startClip);
+    showLoad('ZOOMING IN');
+    await readyPlates([L1, L2, L3]);
+    if (token !== fly.token || !fly.active) return;
+    hideFlyLoad();
+    const has2 = hasPixels(L2), has3 = hasPixels(L3);
+
+    const from = { x: PLATE_W / 2, y: PLATE_H / 2 };
+    const to = { x: room.x / 100 * PLATE_W, y: room.y / 100 * PLATE_H };
+    const ok1 = await animate(token, T_ROOM, u => {
+      const k = camSet(cam, from, to, u, k0, k1, upin);
+      placePlate(L1, cam); placePlate(L2, cam);
+      const f = has2 ? smooth01((k - f2a) / (f2b - f2a)) : 0;
+      L2.im.style.opacity = f.toFixed(3);
+      L1.im.style.visibility = (has2 && f >= 1) ? 'hidden' : 'visible';
     });
+    if (!ok1) return;
+
+    if (has3){
+      const ok2 = await animate(token, T_DISS, u => {     // dissolve into the room panorama, easing 5% → exact cover
+        L3.im.style.opacity = smooth01(u).toFixed(3);
+        placePano(L3, panoS * (1 + 0.05 * (1 - u) * (1 - u)));
+      });
+      if (!ok2) return;
+    }
+    await delay(T_HOLD * 1000);
+    if (token !== fly.token || !fly.active) return;
+    landRoomFromZoom(room, token);
   }
-  function landRoomFromFly(room, token){
+  function landRoomFromZoom(room, token){
+    if (token !== fly.token) return;
     cancelAnimationFrame(fly.raf); fly.raf = 0;
     clearTimeout(fly.safety); fly.safety = 0;
     hideFlyLoad();
     fly.active = false;
     markRoomState(room, true, { instant:true, manualAuto:true });
     body.classList.remove('flying');
-    body.classList.add('view-room', 'is-landing');   // room view snaps on beneath the stage, which already shows the identical pano-at-0° at cover scale
+    body.classList.add('view-room', 'is-landing', 'touchdown');   // live pano 0° appears instantly under the identical stage-3 frame
     roomViewEl.setAttribute('aria-hidden', 'false');
     requestAnimationFrame(() => requestAnimationFrame(() => {
       if (token !== fly.token) return;
-      flyLayer.classList.remove('is-on');            // .fly opacity → 0 over the identical pano at yaw 0°
+      zoomLayer.classList.remove('is-on');
       setTimeout(() => { if (token === fly.token && !fly.active) resetFly(token); }, 300);
     }));
-    Pano.landed();                                    // gentle model-house auto-pan starts 0.5s after landing
+    Pano.landed();
   }
   function fallbackIntoRoom(room, token){
-    cancelAnimationFrame(fly.raf); fly.raf = 0;
-    clearTimeout(fly.safety); fly.safety = 0;
-    hideFlyLoad();
+    if (token !== fly.token) return;
     stopFlight();
     markRoomState(room, true, { instant:true });
     cssZoomInto(room);
     Pano.landed();
   }
 
-  /* ---------- fly out: room → floorplan (exact reverse of fly-*.mp4) ---------- */
-  function flyOut(roomId){
+  /* ---------- zoom out: room → floorplan (exact reverse: pano 0° → mid tile → overview) ---------- */
+  async function flyOut(roomId){
     const token = ++fly.token;
-    ensureFly('rev');
-    const v = fly.rev[roomId];
     fly.active = true; fly.dir = 'rev'; fly.room = null; fly.leaving = roomId;
-    const cover = placeStage();
-    flyStage.style.transition = 'none';
-    flyStage.style.transform = 'scale(' + cover.toFixed(4) + ')';
-    void flyStage.offsetWidth;
+    const room = roomById(roomId);
+    const rect = planRect();
+    const L1 = layer('plan', assetUrl('assets/floorplan.webp'), [0, 0, PLATE_W, PLATE_H]);
+    const L2 = layer('mid-' + room.id, assetUrl('assets/mid-' + room.id + '.webp'), MID_BOX[room.id]);
+    const L3 = layer('pano-' + room.id, assetUrl('assets/room-' + room.id + '-pano.webp'), null);
+    orderLayers([L1, L2, L3]);
+    const panoS = panoCover();
+    const k0 = rect.w / PLATE_W;
+    const k1 = panoS * PANO_K;
+    const kFit = Math.max(window.innerWidth / MID_W, window.innerHeight / MID_H);
+    const f2a = kFit * 0.985, f2b = kFit * 1.30;
+    const upin = clampN(inverseSmoother(Math.log(kFit / k0) / Math.log(k1 / k0)), 0.05, 0.98);
+    const pin = { x: room.x / 100 * PLATE_W, y: room.y / 100 * PLATE_H };
+    const home = { x: PLATE_W / 2, y: PLATE_H / 2 };
+    const cam = { rect, cx: pin.x, cy: pin.y, k: k1 };
+    camSet(cam, home, pin, 1, k0, k1, upin);
+
+    only(L3);
+    L3.im.style.opacity = '1'; L1.im.style.opacity = '1';
+    placePano(L3, panoS);
+    placePlate(L1, cam); placePlate(L2, cam);
+
     body.classList.add('flying');
     body.classList.remove('view-room', 'is-landing');
     roomViewEl.setAttribute('aria-hidden', 'true');
-    Object.values(fly.rev).forEach(x => x.classList.toggle('is-active', x === v));
-    flyLayer.classList.add('is-on');
-    flyLayer.style.opacity = '';
-    flyLayer.style.transition = '';
-    flyStage.style.transition = 'transform .60s cubic-bezier(.33,.06,.2,1)';
-    flyStage.style.transform = 'scale(1)';          // pull back from cover to the floorplan frame while the clip starts on the exact still
-
-    let settled = false;
-    const dur = () => (isFinite(v.duration) && v.duration > 0 ? v.duration : 3.0);
-    const settle = () => { if (settled || token !== fly.token) return; settled = true; flyTouchdown(token); };
-    const tick = () => {
-      if (token !== fly.token) return;
-      if (v.ended || v.currentTime >= dur() - 0.02){ settle(); return; }
-      fly.raf = requestAnimationFrame(tick);
-    };
-
+    zoomLayer.classList.add('is-on');
     clearTimeout(fly.safety);
-    fly.safety = setTimeout(() => { if (token === fly.token && fly.active && !settled) settle(); }, 30000);
+    fly.safety = setTimeout(() => { if (token === fly.token && fly.active) flyTouchdown(token); }, 30000);
 
-    showFlyLoad('RETURNING TO FLOOR PLAN', v.dataset.src);
-    whenClipAttached(v, () => {
-      if (token !== fly.token || !fly.active) return;
-      try { v.pause(); } catch(e){}
-      try { v.currentTime = 0; } catch(e){}
-      const started = () => {
-        if (token !== fly.token) return;
-        hideFlyLoad();
-        if (!fly.raf && !settled) fly.raf = requestAnimationFrame(tick);
-      };
-      v.addEventListener('playing', started, { once: true });
-      v.addEventListener('ended', () => { if (token === fly.token) settle(); }, { once: true });
-      v.addEventListener('error', () => { if (token === fly.token) settle(); }, { once: true });
-      const p = v.play();
-      if (p && p.then) p.then(started).catch(() => { if (token === fly.token && fly.active && !settled) settle(); });
-      if (v.readyState >= 3 && !v.paused) started();
+    await readyPlates([L1, L2, L3]);
+    if (token !== fly.token || !fly.active) return;
+    const has2 = hasPixels(L2), has3 = hasPixels(L3);
+    if (!has3) L3.im.style.opacity = '0';
+
+    const ok = await animate(token, T_ROOM, (u, el) => {
+      if (has3) L3.im.style.opacity = (1 - smooth01(el / T_DISS)).toFixed(3);
+      const k = camSet(cam, home, pin, 1 - u, k0, k1, upin);
+      placePlate(L1, cam); placePlate(L2, cam);
+      const f = has2 ? smooth01((k - f2a) / (f2b - f2a)) : 0;
+      L2.im.style.opacity = f.toFixed(3);
+      L1.im.style.visibility = (has2 && f >= 1) ? 'hidden' : 'visible';
     });
+    if (!ok) return;
+    flyTouchdown(token);
   }
   function flyTouchdown(token){
     if (token !== fly.token || !fly.active) return;
@@ -1295,9 +1285,8 @@ body.flying .plan-drift,body.flying .plan-light,body.flying .room-light,body.fly
     cancelAnimationFrame(fly.raf); fly.raf = 0;
     hideFlyLoad();
     fly.active = false;
-    body.classList.add('touchdown');           // plan view appears instantly under the exact last frame (floorplan still)
-    flyLayer.style.transition = 'opacity .30s ease';
-    flyLayer.style.opacity = '0';
+    body.classList.add('touchdown');           // plan view appears instantly under the identical overview frame
+    zoomLayer.classList.remove('is-on');
     setTimeout(() => { if (token === fly.token && !fly.active) resetFly(token); }, 320);
   }
 
@@ -1308,151 +1297,116 @@ body.flying .plan-drift,body.flying .plan-light,body.flying .room-light,body.fly
     if (vw / vh > 16 / 9){ w = vw; h = w * 9 / 16; } else { h = vh; w = h * 16 / 9; }
     return { w, h, left: (vw - w) / 2, top: (vh - h) / 2 + vh * 0.024 };
   }
-  function setStageRect(r){
-    flyStage.style.transition = 'none';
-    flyStage.style.transform = 'none';
-    flyStage.style.transformOrigin = '';
-    flyStage.style.left = r.left + 'px';
-    flyStage.style.top = r.top + 'px';
-    flyStage.style.width = r.w + 'px';
-    flyStage.style.height = r.h + 'px';
-    fly.geom = { w: r.w, h: r.h };
-  }
-  function endTowerFlight(token){
+  function towerLand(token, to){
     if (token !== fly.token || !fly.active) return;
     clearTimeout(fly.safety); fly.safety = 0;
     cancelAnimationFrame(fly.raf); fly.raf = 0;
     hideFlyLoad();
     fly.active = false;
-    body.classList.add('touchdown');
-    flyLayer.style.transition = 'opacity .30s ease';
-    flyLayer.style.opacity = '0';
+    state.mode = to; state.room = null;
+    updateSwitcher(null);
+    document.title = baseTitle;
+    body.classList.remove('view-tower', 'view-room', 'view-plan');
+    body.classList.add('view-' + to);
+    roomViewEl.setAttribute('aria-hidden', 'true');
+    updateNav();
+    body.classList.add('touchdown');           // landing view appears instantly under the identical stage-3 frame
+    zoomLayer.classList.remove('is-on');
     setTimeout(() => { if (token === fly.token && !fly.active) resetFly(token); }, 330);
   }
-  function flyTowerIn(){
+  async function flyTowerIn(){          // tower exterior → floorplan
     const token = ++fly.token;
-    ensureTower();
-    const v = fly.tower.fwd;
     fly.active = true; fly.dir = 'tower-in'; fly.room = null; fly.leaving = null;
-    const g = towerCover();
-    setStageRect(g);
     resetTilt();
+    const rect = towerCover();
+    const L1 = layer('tower', assetUrl('assets/tower-exterior.webp'), [0, 0, PLATE_W, PLATE_H]);
+    const L2 = layer('tower-mid', assetUrl('assets/tower-mid.webp'), TOWER_MID_BOX);
+    const L3 = layer('plan', assetUrl('assets/floorplan.webp'), [0, 0, PLATE_W, PLATE_H]);
+    orderLayers([L1, L2, L3]);
+    const k0 = rect.w / PLATE_W, k1 = k0 * Z_TOWER;
+    const kFit = Math.max(window.innerWidth / TOWER_MID_W, window.innerHeight / TOWER_MID_H);
+    const f2a = kFit * 0.985, f2b = kFit * 1.30;
+    const upin = clampN(inverseSmoother(Math.log(Math.min(kFit, k1) / k0) / Math.log(k1 / k0)), 0.05, 0.98);
+    const cam = { rect, cx: PLATE_W / 2, cy: PLATE_H / 2, k: k0 };
+    const landCam = { rect: planRect(), cx: PLATE_W / 2, cy: PLATE_H / 2, k: 0 };
+    landCam.k = landCam.rect.w / PLATE_W;
+
+    only(L1);
+    L1.im.style.opacity = '1';
+    placePlate(L1, cam); placePlate(L2, cam); placePlate(L3, landCam);
+    L2.im.style.opacity = '0'; L3.im.style.opacity = '0';
+
     body.classList.add('flying');
-    Object.values(fly.tower).forEach(x => x.classList.toggle('is-active', x === v));
-    flyLayer.classList.add('is-on');
-    flyLayer.style.opacity = '';
-    flyLayer.style.transition = '';
-
-    let morphed = false, settled = false;
-    const dur = () => (isFinite(v.duration) && v.duration > 0 ? v.duration : 4.25);
-    const land = () => {
-      state.mode = 'plan'; state.room = null;
-      updateSwitcher(null);
-      document.title = baseTitle;
-      body.classList.remove('view-tower', 'view-room');
-      body.classList.add('view-plan');
-      roomViewEl.setAttribute('aria-hidden', 'true');
-      updateNav();
-    };
-    const settle = () => { if (settled || token !== fly.token) return; settled = true; land(); endTowerFlight(token); };
-    const morph = () => {            // 14F slab pushes out → stage shrinks onto the floorplan frame as the clip dissolves to the plan still
-      if (morphed || token !== fly.token) return;
-      morphed = true;
-      const pr = planFrame.getBoundingClientRect();
-      if (!pr.width) return;
-      const s = pr.width / g.w;
-      const dx = (pr.left + pr.width / 2) - (g.left + g.w / 2);
-      const dy = (pr.top + pr.height / 2) - (g.top + g.h / 2);
-      flyStage.style.transition = 'transform .88s cubic-bezier(.33,.06,.2,1)';
-      flyStage.style.transform = 'translate(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px) scale(' + s.toFixed(5) + ')';
-    };
-    const tick = () => {
-      if (token !== fly.token) return;
-      if (!morphed && v.currentTime >= dur() - TAIL_TOWER - 0.12) morph();
-      if (v.ended || v.currentTime >= dur() - 0.005){ settle(); return; }
-      fly.raf = requestAnimationFrame(tick);
-    };
-
+    zoomLayer.classList.add('is-on');
     clearTimeout(fly.safety);
-    fly.safety = setTimeout(() => { if (token === fly.token && fly.active && !settled) settle(); }, 30000);
+    fly.safety = setTimeout(() => { if (token === fly.token && fly.active) towerLand(token, 'plan'); }, 30000);
 
-    showFlyLoad('ENTERING 14F', v.dataset.src);
-    whenClipAttached(v, () => {
-      if (token !== fly.token || !fly.active) return;
-      try { v.pause(); } catch(e){}
-      try { v.currentTime = 0; } catch(e){}
-      const started = () => {
-        if (token !== fly.token) return;
-        hideFlyLoad();
-        if (!fly.raf && !settled) fly.raf = requestAnimationFrame(tick);
-      };
-      v.addEventListener('playing', started, { once: true });
-      v.addEventListener('ended', () => { if (token === fly.token) settle(); }, { once: true });
-      v.addEventListener('error', () => { if (token === fly.token) settle(); }, { once: true });
-      const p = v.play();
-      if (p && p.then) p.then(started).catch(() => { if (token === fly.token && fly.active && !settled) settle(); });
-      if (v.readyState >= 3 && !v.paused) started();
+    showLoad('ENTERING 14F');
+    await readyPlates([L1, L2, L3]);
+    if (token !== fly.token || !fly.active) return;
+    hideFlyLoad();
+    const has2 = hasPixels(L2);
+    const from = { x: PLATE_W / 2, y: PLATE_H / 2 };
+    const to = { x: TOWER_PIN.x, y: TOWER_PIN.y };
+    const ok1 = await animate(token, T_TOWER, u => {
+      const k = camSet(cam, from, to, u, k0, k1, upin);
+      placePlate(L1, cam); placePlate(L2, cam);
+      const f = has2 ? smooth01((k - f2a) / (f2b - f2a)) : 0;
+      L2.im.style.opacity = f.toFixed(3);
+      L1.im.style.visibility = (has2 && f >= 1) ? 'hidden' : 'visible';
     });
+    if (!ok1) return;
+    const ok2 = await animate(token, T_DISS, u => { L3.im.style.opacity = smooth01(u).toFixed(3); });
+    if (!ok2) return;
+    await delay(T_HOLD * 1000);
+    if (token !== fly.token || !fly.active) return;
+    towerLand(token, 'plan');
   }
-  function flyTowerOut(){
+  async function flyTowerOut(){         // floorplan → tower exterior
     const token = ++fly.token;
-    ensureTower();
-    const v = fly.tower.rev;
     fly.active = true; fly.dir = 'tower-out'; fly.room = null; fly.leaving = null;
+    const rect = towerCover();
+    const L1 = layer('tower', assetUrl('assets/tower-exterior.webp'), [0, 0, PLATE_W, PLATE_H]);
+    const L2 = layer('tower-mid', assetUrl('assets/tower-mid.webp'), TOWER_MID_BOX);
+    const L3 = layer('plan', assetUrl('assets/floorplan.webp'), [0, 0, PLATE_W, PLATE_H]);
+    orderLayers([L1, L2, L3]);
+
+    body.classList.add('flying');             // stops the plan drift animation so the measured frame is the rest box
     const pr = planFrame.getBoundingClientRect();
-    const g = towerCover();
-    const r0 = { left: pr.left, top: pr.top, w: pr.width || g.w, h: pr.height || g.h };
-    setStageRect(r0);
-    body.classList.add('flying');
-    Object.values(fly.tower).forEach(x => x.classList.toggle('is-active', x === v));
-    flyLayer.classList.add('is-on');
-    flyLayer.style.opacity = '';
-    flyLayer.style.transition = '';
+    const landCam = { rect: { left: pr.left, top: pr.top, w: pr.width || 1280, h: pr.height || 720 }, cx: PLATE_W / 2, cy: PLATE_H / 2, k: 0 };
+    landCam.k = landCam.rect.w / PLATE_W;
+    const k0 = rect.w / PLATE_W, k1 = k0 * Z_TOWER;
+    const kFit = Math.max(window.innerWidth / TOWER_MID_W, window.innerHeight / TOWER_MID_H);
+    const f2a = kFit * 0.985, f2b = kFit * 1.30;
+    const upin = clampN(inverseSmoother(Math.log(Math.min(kFit, k1) / k0) / Math.log(k1 / k0)), 0.05, 0.98);
+    const cam = { rect, cx: TOWER_PIN.x, cy: TOWER_PIN.y, k: k1 };
+    const pin = { x: TOWER_PIN.x, y: TOWER_PIN.y };
+    const home = { x: PLATE_W / 2, y: PLATE_H / 2 };
+    camSet(cam, home, pin, 1, k0, k1, upin);
 
-    let settled = false;
-    const dur = () => (isFinite(v.duration) && v.duration > 0 ? v.duration : 4.1);
-    const land = () => {
-      state.mode = 'tower'; state.room = null;
-      updateSwitcher(null);
-      document.title = baseTitle;
-      body.classList.remove('view-plan', 'view-room');
-      body.classList.add('view-tower');
-      roomViewEl.setAttribute('aria-hidden', 'true');
-      updateNav();
-    };
-    const settle = () => { if (settled || token !== fly.token) return; settled = true; land(); endTowerFlight(token); };
-    const tick = () => {
-      if (token !== fly.token) return;
-      if (v.ended || v.currentTime >= dur() - 0.02){ settle(); return; }
-      fly.raf = requestAnimationFrame(tick);
-    };
-    const s = g.w / r0.w;
-    const dx = (g.left + g.w / 2) - (r0.left + r0.w / 2);
-    const dy = (g.top + g.h / 2) - (r0.top + r0.h / 2);
-    void flyStage.offsetWidth;
-    flyStage.style.transition = 'transform .84s cubic-bezier(.33,.06,.2,1)';
-    flyStage.style.transform = 'translate(' + dx.toFixed(2) + 'px,' + dy.toFixed(2) + 'px) scale(' + s.toFixed(5) + ')';
-
+    only(L3);
+    L3.im.style.opacity = '1'; L1.im.style.opacity = '1';
+    placePlate(L3, landCam); placePlate(L1, cam); placePlate(L2, cam);
+    zoomLayer.classList.add('is-on');
     clearTimeout(fly.safety);
-    fly.safety = setTimeout(() => { if (token === fly.token && fly.active && !settled) settle(); }, 30000);
+    fly.safety = setTimeout(() => { if (token === fly.token && fly.active) towerLand(token, 'tower'); }, 30000);
 
-    showFlyLoad('EXITING TO TOWER', v.dataset.src);
-    whenClipAttached(v, () => {
-      if (token !== fly.token || !fly.active) return;
-      try { v.pause(); } catch(e){}
-      try { v.currentTime = 0; } catch(e){}
-      const started = () => {
-        if (token !== fly.token) return;
-        hideFlyLoad();
-        if (!fly.raf && !settled) fly.raf = requestAnimationFrame(tick);
-      };
-      v.addEventListener('playing', started, { once: true });
-      v.addEventListener('ended', () => { if (token === fly.token) settle(); }, { once: true });
-      v.addEventListener('error', () => { if (token === fly.token) settle(); }, { once: true });
-      const p = v.play();
-      if (p && p.then) p.then(started).catch(() => { if (token === fly.token && fly.active && !settled) settle(); });
-      if (v.readyState >= 3 && !v.paused) started();
+    showLoad('EXITING TO TOWER');
+    await readyPlates([L1, L2, L3]);
+    if (token !== fly.token || !fly.active) return;
+    hideFlyLoad();
+    const has2 = hasPixels(L2), has3 = hasPixels(L3);
+    if (!has3) L3.im.style.opacity = '0';
+    const ok = await animate(token, T_TOWER, (u, el) => {
+      if (has3) L3.im.style.opacity = (1 - smooth01(el / T_DISS)).toFixed(3);
+      const k = camSet(cam, home, pin, 1 - u, k0, k1, upin);
+      placePlate(L1, cam); placePlate(L2, cam);
+      const f = has2 ? smooth01((k - f2a) / (f2b - f2a)) : 0;
+      L2.im.style.opacity = f.toFixed(3);
+      L1.im.style.visibility = (has2 && f >= 1) ? 'hidden' : 'visible';
     });
+    if (!ok) return;
+    towerLand(token, 'tower');
   }
 
   /* ---------- view transitions ---------- */
@@ -1790,26 +1744,22 @@ body.flying .plan-drift,body.flying .plan-light,body.flying .room-light,body.fly
   window.addEventListener('keydown', e => { if (tour.on && e.key !== 'Tab') stopTour(); }, true);
   window.addEventListener('hashchange', () => { if (tour.on) stopTour(); });
 
-  /* ---------- preload queue: entry clip first (already started in <head>), then the rest one at a time ---------- */
+  /* ---------- preload queue: decode every zoom plate in the background so flights never wait ---------- */
   async function warmMedia(){
     const conn = navigator.connection || {};
     const lite = conn.saveData === true || /(^|-)2g$/.test(conn.effectiveType || '');
-    if (lite) return;                      // data saver: every clip loads on demand behind the progress bar
-    const ids = ['ceo', 'render', 'commerce', 'war'];
-    ensureFly('fwd');
-    for (const id of ids){ if ((await MEDIA.get(assetUrl('assets/fly-' + id + '.mp4')).promise).failed) return; }
-    ensureFly('rev');
-    if (document.visibilityState === 'hidden') return;
-    for (const id of ids){ await MEDIA.get(assetUrl('assets/back-' + id + '.mp4')).promise; }
-    for (const id of ids) Pano.ensure(id);      // 21:9 room panoramas for the model-house viewer
+    if (lite) return;                      // data saver: plates load on demand behind the loading bar
+    const urls = [assetUrl('assets/floorplan.webp'), assetUrl('assets/tower-mid.webp')];
+    ROOMS.forEach(r => { urls.push(assetUrl('assets/mid-' + r.id + '.webp')); });
+    for (const u of urls){
+      if (document.visibilityState === 'hidden') return;
+      await IMG.get(u).promise;
+    }
+    for (const r of ROOMS) await Pano.ensure(r.id);   // 21:9 room panoramas for the model-house viewer
   }
 
   /* ---------- boot ---------- */
-  ensureTower();                           // opening <video> elements exist from the start; tower-to-floor fetch was kicked off in <head>
-  MEDIA.get(assetUrl('assets/tower-to-floor.mp4')).promise.then(() => {
-    MEDIA.get(assetUrl('assets/floor-to-tower.mp4'));   // queued behind the entry clip so a slow link never starves it
-    warmMedia();
-  });
+  warmMedia();
   syncFromHash({ noFly:true });
   updateNav();
   requestAnimationFrame(() => requestAnimationFrame(() => body.classList.add('ready')));
