@@ -749,18 +749,18 @@ body.flying .plan-drift,body.flying .plan-light,body.flying .room-light,body.fly
   const PLATE_W = 1344, PLATE_H = 756;
   const PANO_W = 2940, PANO_H = 1260;
   const PANO_K = 2240 / (PLATE_W / Z_ROOM);        // pano native px per canonical px at the v4 cut zoom (≈9.333)
-  const MID_W = 611, MID_H = 344;                  // canonical size of every mid-zoom tile (= camera window at Z 2.2)
-  const TOWER_MID_W = 707, TOWER_MID_H = 398;      // canonical size of the tower-mid tile (= 14F window at Z 1.9)
+  const MID_W = 720, MID_H = 450;                  // canonical size of every mid-zoom tile (= camera window at Z 2.17, clamped)
+  const TOWER_MID_W = 720, TOWER_MID_H = 450;      // canonical size of the tower-mid tile (= 14F window at Z 1.68)
   const TOWER_PIN = { x: 0.499 * PLATE_W, y: 0.456 * PLATE_H };
 
   // canonical crop boxes (floorplan px) that the AI mid tiles cover — ECC aligned to the overview plate
   const MID_BOX = {
-    ceo:      [24, 244, 635, 588],
-    render:   [272, 176, 883, 520],
-    commerce: [512, 165, 1123, 508],
-    war:      [703, 146, 1313, 489]
+    ceo:      [0, 191, 720, 641],
+    render:   [218, 123, 938, 573],
+    commerce: [457, 111, 1177, 561],
+    war:      [624, 92, 1344, 542]
   };
-  const TOWER_MID_BOX = [317, 146, 1024, 544];
+  const TOWER_MID_BOX = [311, 120, 1031, 570];
 
   const zoomLayer = $('#zoomLayer'), zoomStage = $('#zoomStage');
   const fly = { active:false, dir:null, room:null, leaving:null, token:0, raf:0, safety:0 };
@@ -1163,7 +1163,7 @@ body.flying .plan-drift,body.flying .plan-light,body.flying .room-light,body.fly
     const k0 = rect.w / PLATE_W;                              // overview fit (the plan frame)
     const k1 = panoS * PANO_K;                                // hand-off scale: the pano at cover == 240 canonical px window
     const kFit = Math.max(window.innerWidth / MID_W, window.innerHeight / MID_H);
-    const f2a = kFit * 0.985, f2b = kFit * 1.30;
+    const f2a = kFit, f2b = kFit * 1.30;
     const upin = clampN(inverseSmoother(Math.log(kFit / k0) / Math.log(k1 / k0)), 0.05, 0.98);
     const cam = { rect, cx: PLATE_W / 2, cy: PLATE_H / 2, k: k0 };
 
@@ -1244,7 +1244,7 @@ body.flying .plan-drift,body.flying .plan-light,body.flying .room-light,body.fly
     const k0 = rect.w / PLATE_W;
     const k1 = panoS * PANO_K;
     const kFit = Math.max(window.innerWidth / MID_W, window.innerHeight / MID_H);
-    const f2a = kFit * 0.985, f2b = kFit * 1.30;
+    const f2a = kFit, f2b = kFit * 1.30;
     const upin = clampN(inverseSmoother(Math.log(kFit / k0) / Math.log(k1 / k0)), 0.05, 0.98);
     const pin = { x: room.x / 100 * PLATE_W, y: room.y / 100 * PLATE_H };
     const home = { x: PLATE_W / 2, y: PLATE_H / 2 };
@@ -1325,7 +1325,7 @@ body.flying .plan-drift,body.flying .plan-light,body.flying .room-light,body.fly
     orderLayers([L1, L2, L3]);
     const k0 = rect.w / PLATE_W, k1 = k0 * Z_TOWER;
     const kFit = Math.max(window.innerWidth / TOWER_MID_W, window.innerHeight / TOWER_MID_H);
-    const f2a = kFit * 0.985, f2b = kFit * 1.30;
+    const f2a = kFit, f2b = kFit * 1.30;
     const upin = clampN(inverseSmoother(Math.log(Math.min(kFit, k1) / k0) / Math.log(k1 / k0)), 0.05, 0.98);
     const cam = { rect, cx: PLATE_W / 2, cy: PLATE_H / 2, k: k0 };
     const landCam = { rect: planRect(), cx: PLATE_W / 2, cy: PLATE_H / 2, k: 0 };
@@ -1377,7 +1377,7 @@ body.flying .plan-drift,body.flying .plan-light,body.flying .room-light,body.fly
     landCam.k = landCam.rect.w / PLATE_W;
     const k0 = rect.w / PLATE_W, k1 = k0 * Z_TOWER;
     const kFit = Math.max(window.innerWidth / TOWER_MID_W, window.innerHeight / TOWER_MID_H);
-    const f2a = kFit * 0.985, f2b = kFit * 1.30;
+    const f2a = kFit, f2b = kFit * 1.30;
     const upin = clampN(inverseSmoother(Math.log(Math.min(kFit, k1) / k0) / Math.log(k1 / k0)), 0.05, 0.98);
     const cam = { rect, cx: TOWER_PIN.x, cy: TOWER_PIN.y, k: k1 };
     const pin = { x: TOWER_PIN.x, y: TOWER_PIN.y };
