@@ -1735,5 +1735,30 @@
       nodes.forEach(function (n) { observer.observe(n); });
     })();
   </script>
+<!-- free-click-tracker: abacus.jasoncameron.dev · neutral ns · no cookie/storage -->
+<script>
+(function(){
+  var A='https://abacus.jasoncameron.dev/hit/aimb-free-20261225/', P='dreamteam_';
+  function hit(e){try{var u=A+P+e,f=window.fetch;if(f){f(u,{method:'GET',mode:'no-cors',keepalive:true,cache:'no-store'}).catch(function(){});}else{(new Image()).src=u;}}catch(_){}}
+  try{hit('pv');}catch(_){}
+  document.addEventListener('click',function(e){
+    try{
+      var t=e.target;if(!t||!t.closest)return;
+      var a=t.closest('a[href]');
+      if(a){var h=a.getAttribute('href')||'';
+        if(h.indexOf('pickle.com/i/')>-1)return hit('pickle_click');
+        if(h.indexOf('muse.ai/join')>-1)return hit('muse_click');
+        if(h.indexOf('pickle.com/s/')>-1||h.indexOf('japan/')>-1)return hit('store_click');
+      }
+      var b=t.closest('button');
+      if(b){var s=(b.getAttribute('onclick')||'')+' '+(b.getAttribute('aria-label')||'');
+        if(s.indexOf('7WNWB4FYHPS4')>-1||s.indexOf('피클 초대 코드')>-1)return hit('pickle_copy');
+        if(s.indexOf('ZIWLXS')>-1||s.indexOf('뮤즈 초대 코드')>-1)return hit('muse_copy');
+      }
+    }catch(_){}
+  },true);
+})();
+</script>
+
 </body>
 </html>
