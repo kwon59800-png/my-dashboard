@@ -932,6 +932,18 @@
 
     .cheat-note strong { color: var(--ink); font-weight: 800; }
 
+    .cheat-note code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fbf8f2;
+      padding: 1px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(29, 36, 56, 0.08);
+      overflow-wrap: anywhere;
+    }
+
     /* Follow banner */
     .follow-node {
       text-align: center;
@@ -1608,12 +1620,12 @@
           <div class="cheat-label"><span>🖥️ 노트북에서 바로 연결</span><span class="cheat-pill teal">Finder ⌘K</span></div>
           <div class="code-card">
             <div class="code-head">
-              <span class="code-tag">Finder → 이동 → 서버에 연결(⌘K)에 붙여넣기</span>
+              <span class="code-tag">Finder ⌘K · 서버에 연결</span>
               <button class="copy-pill-btn" type="button" data-copy="cmdVnc" data-done="복사됐어요!">복사</button>
             </div>
             <pre><code id="cmdVnc">vnc://맥미니IP</code></pre>
           </div>
-          <p class="cheat-note"><strong>맥미니IP</strong> 자리에 실제 IP 주소를 넣으세요. 예: <code>vnc://192.168.0.12</code></p>
+          <p class="cheat-note"><strong>Finder → 이동 → 서버에 연결(⌘K)</strong>에 붙여넣고, <strong>맥미니IP</strong> 자리에 실제 IP 주소를 넣으세요. 예: <code>vnc://192.168.0.12</code></p>
         </div>
 
         <div class="cheat-item">
