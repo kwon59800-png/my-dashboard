@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>모니터 없이 맥미니 쓰는 법 · 4단계 세팅 가이드 | @ai.money.brief</title>
+  <meta name="description" content="새 모니터 없이 남는 노트북으로 맥미니 화면을 보는 4단계 세팅 가이드. 화면 공유 켜기부터 노트북 연결(고성능·동적 해상도), FileVault 재시동 잠금 대비 SSH·authrestart 명령어까지 원클릭 복사로. @ai.money.brief 무료 가이드.">
+  <meta property="og:title" content="모니터 없이 맥미니 쓰는 법 · 4단계 세팅 가이드">
+  <meta property="og:description" content="처음 한 번만 설정하면, 남는 노트북이 맥미니 화면이 됩니다 · 4단계 체크리스트 + FileVault 잠금 대비 명령어 · 댓글 '맥미니' 무료 자료">
+  <meta name="theme-color" content="#fbf8f2">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #fbf8f2;
+      --ink: #1d2438;
+      --ink-sub: #525d76;
+      --ink-muted: #8490a8;
+      --node-bg: rgba(255, 255, 255, 0.80);
+      --node-border: rgba(255, 255, 255, 0.85);
+      --node-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 1px 2px rgba(29, 36, 56, 0.05), 0 18px 40px -18px rgba(29, 36, 56, 0.20);
+      --inner-bg: rgba(255, 255, 255, 0.88);
+      --inner-shadow: 0 2px 10px -2px rgba(29, 36, 56, 0.06), 0 0 0 1px rgba(29, 36, 56, 0.05);
+
+      --teal: #0d9488;
+      --teal-bg: #e6f7f4;
+      --blue: #2563eb;
+      --blue-bg: #edf5ff;
+      --amber: #d98a0b;
+      --amber-bg: #fff6e3;
+      --rose: #e11d48;
+      --rose-bg: #fff1f3;
+      --violet: #7c3aed;
+      --violet-bg: #f4f1ff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+    }
+
+    body {
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Emoji', system-ui, sans-serif;
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(55% 38% at 0% 0%, #f8cfe1, transparent 70%),
+        radial-gradient(55% 40% at 100% 15%, #cfe0f8, transparent 70%),
+        radial-gradient(60% 40% at 20% 55%, #fbe6d2, transparent 70%),
+        radial-gradient(55% 40% at 95% 80%, #d9f2e6, transparent 70%),
+        radial-gradient(rgba(29, 36, 56, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+      background-attachment: fixed;
+      padding: 14px 14px 56px;
+    }
+
+    .canvas {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* Floating Top Pill Bar */
+    .top-pill-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px 8px 14px;
+      margin-bottom: 18px;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 999px;
+      box-shadow: 0 10px 28px -12px rgba(29, 36, 56, 0.18), 0 1px 2px rgba(29, 36, 56, 0.05);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(220, 39, 67, 0.25);
+    }
+
+    .brand-meta { min-width: 0; }
+
+    .brand-handle {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-desc {
+      font-size: 11px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .follow-pill-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 55%, #fcb045 100%);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 6px 16px -4px rgba(253, 29, 29, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .follow-pill-btn:active { transform: scale(0.95); }
+
+    /* Node Card (PromptWhat Style) */
+    .node {
+      background: var(--node-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--node-border);
+      border-radius: 26px;
+      box-shadow: var(--node-shadow);
+      padding: 20px 18px;
+      position: relative;
+    }
+
+    /* Dashed Node Connector */
+    .connector {
+      height: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .conn-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2.5px solid #ec4899;
+      z-index: 2;
+      box-shadow: 0 2px 5px rgba(236, 72, 153, 0.25);
+      animation: connPulse 2.4s ease-in-out infinite;
+    }
+
+    .conn-dot.blue { border-color: #3b82f6; box-shadow: 0 2px 5px rgba(59, 130, 246, 0.25); }
+    .conn-dot.amber { border-color: #f59e0b; box-shadow: 0 2px 5px rgba(245, 158, 11, 0.25); }
+    .conn-dot.emerald { border-color: #10b981; box-shadow: 0 2px 5px rgba(16, 185, 129, 0.25); }
+    .conn-dot.violet { border-color: #8b5cf6; box-shadow: 0 2px 5px rgba(139, 92, 246, 0.25); }
+
+    .conn-line {
+      width: 0;
+      height: 14px;
+      border-left: 2px dashed rgba(132, 144, 168, 0.45);
+    }
+
+    /* Node Header */
+    .node-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .node-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px -4px rgba(29, 36, 56, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .badge-pink { background: linear-gradient(135deg, #f472b6, #db2777); }
+    .badge-blue { background: linear-gradient(135deg, #60a5fa, #2563eb); }
+    .badge-amber { background: linear-gradient(135deg, #fbbf24, #d97706); }
+    .badge-emerald { background: linear-gradient(135deg, #34d399, #059669); }
+    .badge-violet { background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+    .badge-teal { background: linear-gradient(135deg, #2dd4bf, #0d9488); }
+    .badge-rose { background: linear-gradient(135deg, #fb7185, #e11d48); }
+
+    .node-title-wrap { flex: 1; min-width: 0; }
+
+    .node-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      line-height: 1.25;
+      word-break: keep-all;
+    }
+
+    .node-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      word-break: keep-all;
+    }
+
+    /* Hero */
+    .hero-node { overflow: hidden; padding-top: 22px; }
+
+    .hero-badge-row { margin-bottom: 14px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px 6px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(13, 148, 136, 0.10), rgba(59, 130, 246, 0.10));
+      border: 1px solid rgba(13, 148, 136, 0.24);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #0d6b5c;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #34d399, #10a37f);
+      box-shadow: 0 0 0 3px rgba(16, 163, 127, 0.16);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      font-size: clamp(23px, 6.4vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .title-accent {
+      background: linear-gradient(transparent 58%, #ffe3a3 58%, #ffd166 92%);
+      padding: 0 2px;
+      border-radius: 4px;
+    }
+
+    .hero-desc {
+      font-size: 13.5px;
+      color: var(--ink-sub);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .hero-desc strong { color: var(--ink); font-weight: 800; }
+
+    /* One-line summary card */
+    .one-line-card {
+      background: var(--inner-bg);
+      border-radius: 20px;
+      padding: 13px 14px;
+      box-shadow: var(--inner-shadow);
+      margin-bottom: 16px;
+    }
+
+    .one-line-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #0d6b5c;
+      background: #e6f7f4;
+      border: 1px solid rgba(13, 148, 136, 0.22);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 7px;
+    }
+
+    .one-line-text {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .mini-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .mini-chip {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .mini-chip.teal { background: var(--teal-bg); color: #0b6b63; border-color: rgba(13, 148, 136, 0.2); }
+    .mini-chip.blue { background: var(--blue-bg); color: #1d4ed8; border-color: rgba(37, 99, 235, 0.2); }
+    .mini-chip.amber { background: var(--amber-bg); color: #9a5a05; border-color: rgba(245, 158, 11, 0.22); }
+    .mini-chip.rose { background: var(--rose-bg); color: #be123c; border-color: rgba(244, 63, 94, 0.2); }
+    .mini-chip.violet { background: var(--violet-bg); color: #5b21b6; border-color: rgba(124, 58, 237, 0.2); }
+
+    .mini-arrow {
+      font-size: 10px;
+      color: var(--ink-muted);
+      font-weight: 800;
+    }
+
+    /* Hero CTA */
+    .hero-cta {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 15px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #12a37f 0%, #0d6b5c 55%, #0a4f44 100%);
+      color: #fff;
+      font-size: clamp(13.5px, 4.1vw, 15px);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+      text-align: center;
+      text-decoration: none;
+      word-break: keep-all;
+      box-shadow: 0 14px 26px -10px rgba(13, 107, 92, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.15s ease;
+    }
+
+    .hero-cta:active { transform: scale(0.97); }
+
+    .hero-cta::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: translateX(-120%) skewX(-18deg);
+      animation: shimmerSweep 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .cta-play {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    .hero-cta-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 9px;
+      font-weight: 600;
+    }
+
+    #prep, #steps, #filevault, #cheat, #follow, .step-card { scroll-margin-top: 78px; }
+
+    /* Prep list */
+    .prep-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .prep-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 16px;
+      background: #fbf8f2;
+      border: 1px solid rgba(29, 36, 56, 0.06);
+    }
+
+    .prep-ico { font-size: 18px; flex-shrink: 0; line-height: 1.3; }
+
+    .prep-txt {
+      flex: 1;
+      min-width: 0;
+      font-size: 12.3px;
+      line-height: 1.55;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .prep-txt strong { color: var(--ink); font-weight: 800; }
+
+    /* Progress bar */
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 12px 13px;
+      border-radius: 18px;
+      background: var(--inner-bg);
+      box-shadow: var(--inner-shadow);
+      margin-bottom: 14px;
+    }
+
+    .progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .progress-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink-sub);
+      letter-spacing: -0.01em;
+    }
+
+    .progress-text {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 800;
+      color: #0b6b63;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(29, 36, 56, 0.07);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #34d399 0%, #14b8a6 45%, #3b82f6 100%);
+      box-shadow: 0 0 10px rgba(20, 184, 166, 0.38);
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Setup guide steps */
+    .setup-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-card {
+      background: var(--inner-bg);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: var(--inner-shadow);
+      transition: box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .step-card.is-done {
+      background: linear-gradient(180deg, rgba(236, 253, 245, 0.92) 0%, rgba(255, 255, 255, 0.9) 70%);
+      box-shadow: var(--inner-shadow), inset 0 0 0 1.5px rgba(16, 185, 129, 0.30);
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #34d399, #0d9488);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px -4px rgba(13, 148, 136, 0.45);
+      white-space: nowrap;
+    }
+
+    .step-num.blue { background: linear-gradient(135deg, #60a5fa, #2563eb); box-shadow: 0 4px 10px -4px rgba(37, 99, 235, 0.4); }
+    .step-num.amber { background: linear-gradient(135deg, #fbbf24, #d97706); box-shadow: 0 4px 10px -4px rgba(217, 119, 6, 0.4); }
+    .step-num.rose { background: linear-gradient(135deg, #fb7185, #e11d48); box-shadow: 0 4px 10px -4px rgba(225, 29, 72, 0.4); }
+    .step-num.violet { background: linear-gradient(135deg, #a78bfa, #7c3aed); box-shadow: 0 4px 10px -4px rgba(124, 58, 237, 0.4); }
+
+    .step-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+
+    .step-desc {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .step-desc strong { color: var(--ink); font-weight: 800; }
+
+    .step-desc + .step-desc { margin-top: -2px; }
+
+    /* macOS UI path chips */
+    .ui-path {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin: 0 0 10px;
+    }
+
+    .path-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #fbf8f2;
+      border: 1px solid rgba(29, 36, 56, 0.08);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .path-chip.hot {
+      background: var(--teal-bg);
+      border-color: rgba(13, 148, 136, 0.24);
+      color: #0b6b63;
+    }
+
+    .path-arrow {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--ink-muted);
+    }
+
+    /* Checklist */
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 11px;
+      border-radius: 14px;
+      background: #fbf8f2;
+      border: 1px solid rgba(29, 36, 56, 0.07);
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+      -webkit-user-select: none;
+      user-select: none;
+      margin-top: 10px;
+    }
+
+    .check-item:active { background: #f4f1e8; }
+
+    .check-item input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .check-box {
+      width: 21px;
+      height: 21px;
+      border-radius: 7px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      border: 1.6px solid rgba(132, 144, 168, 0.55);
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .check-box::after {
+      content: '';
+      width: 10px;
+      height: 5px;
+      border-left: 2px solid #fff;
+      border-bottom: 2px solid #fff;
+      transform: rotate(-45deg) translate(0.5px, -1px) scale(0);
+      transition: transform 0.18s ease;
+    }
+
+    .check-item input:checked + .check-box {
+      background: linear-gradient(145deg, #34d399, #0d9488);
+      border-color: #0d9488;
+      transform: scale(1.04);
+    }
+
+    .check-item input:checked + .check-box::after { transform: rotate(-45deg) translate(0.5px, -1px) scale(1); }
+
+    .check-item input:focus-visible + .check-box { outline: 2px solid #0d9488; outline-offset: 2px; }
+
+    .check-text {
+      flex: 1;
+      min-width: 0;
+      font-size: 12.3px;
+      line-height: 1.5;
+      color: var(--ink-sub);
+      word-break: keep-all;
+      transition: color 0.2s ease;
+    }
+
+    .check-text b { color: var(--ink); font-weight: 800; }
+
+    .check-item input:checked ~ .check-text {
+      color: var(--ink-muted);
+      text-decoration: line-through;
+      text-decoration-color: rgba(132, 144, 168, 0.5);
+    }
+
+    .check-item:has(input:checked) {
+      background: #ecfdf5;
+      border-color: rgba(16, 185, 129, 0.28);
+    }
+
+    /* Code / command card */
+    .code-card {
+      border-radius: 18px;
+      background: #1d2438;
+      color: #e2e8f0;
+      overflow: hidden;
+      margin-top: 9px;
+      box-shadow: 0 10px 22px -12px rgba(29, 36, 56, 0.45);
+    }
+
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px 9px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .code-tag {
+      font-size: 10px;
+      font-weight: 800;
+      color: #93c5fd;
+      letter-spacing: 0.01em;
+      line-height: 1.35;
+      min-width: 0;
+    }
+
+    .copy-pill-btn {
+      flex-shrink: 0;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .copy-pill-btn:active { transform: scale(0.95); }
+    .copy-pill-btn.copied { background: #10b981; }
+
+    .code-card pre {
+      margin: 0;
+      padding: 12px 14px 14px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .code-card code {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+      font-size: 12px;
+      line-height: 1.65;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      margin: 0;
+    }
+
+    .notify-pill {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(29, 36, 56, 0.035);
+      font-size: 11.5px;
+      color: var(--ink-sub);
+      word-break: keep-all;
+      margin-top: 10px;
+      line-height: 1.55;
+    }
+
+    .notify-pill strong { color: var(--ink); font-weight: 800; }
+    .notify-ico { flex-shrink: 0; }
+
+    .notify-pill.warn {
+      background: #fff7e6;
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      color: #8a5a0b;
+    }
+
+    .notify-pill.warn strong { color: #7a4a00; }
+
+    .notify-pill.good {
+      background: #ecfdf5;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      color: #0f6b55;
+    }
+
+    .notify-pill.good strong { color: #065f46; }
+
+    .key-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+
+    .key-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #fbf8f2;
+      border: 1px solid rgba(29, 36, 56, 0.08);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .key-chip strong { color: var(--ink); font-weight: 800; }
+
+    /* FileVault tip blocks */
+    .fv-tip {
+      margin-top: 14px;
+      padding: 14px 13px;
+      border-radius: 20px;
+      background: var(--inner-bg);
+      box-shadow: var(--inner-shadow);
+    }
+
+    .fv-tip.warn-tip {
+      background: linear-gradient(180deg, #fffaf0 0%, rgba(255, 255, 255, 0.92) 60%);
+      box-shadow: var(--inner-shadow), inset 0 0 0 1px rgba(245, 158, 11, 0.20);
+    }
+
+    .fv-tip-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.35;
+      margin-bottom: 7px;
+      word-break: keep-all;
+    }
+
+    .fv-tip-no {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      box-shadow: 0 4px 10px -4px rgba(217, 119, 6, 0.45);
+    }
+
+    .fv-tip-no.rose {
+      background: linear-gradient(135deg, #fb7185, #e11d48);
+      box-shadow: 0 4px 10px -4px rgba(225, 29, 72, 0.45);
+    }
+
+    .fv-tip p {
+      font-size: 12.3px;
+      color: var(--ink-sub);
+      line-height: 1.6;
+      word-break: keep-all;
+      margin-bottom: 8px;
+    }
+
+    .fv-tip p strong { color: var(--ink); font-weight: 800; }
+
+    .caution-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .caution-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 14px;
+      background: #fff7e6;
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #8a5a0b;
+      word-break: keep-all;
+    }
+
+    .caution-list li strong { color: #7a4a00; font-weight: 800; }
+    .caution-ico { flex-shrink: 0; }
+
+    /* Cheat sheet */
+    .cheat-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cheat-item {
+      padding: 13px 13px 12px;
+      border-radius: 20px;
+      background: var(--inner-bg);
+      box-shadow: var(--inner-shadow);
+    }
+
+    .cheat-item .code-card { margin-top: 0; }
+
+    .cheat-label {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.35;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .cheat-pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--violet-bg);
+      border: 1px solid rgba(124, 58, 237, 0.2);
+      color: #5b21b6;
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .cheat-pill.teal { background: var(--teal-bg); border-color: rgba(13, 148, 136, 0.22); color: #0b6b63; }
+    .cheat-pill.amber { background: var(--amber-bg); border-color: rgba(245, 158, 11, 0.24); color: #8a5a0b; }
+    .cheat-pill.rose { background: var(--rose-bg); border-color: rgba(244, 63, 94, 0.22); color: #be123c; }
+
+    .cheat-note {
+      margin-top: 8px;
+      font-size: 11.3px;
+      line-height: 1.55;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .cheat-note strong { color: var(--ink); font-weight: 800; }
+
+    /* Follow banner */
+    .follow-node {
+      text-align: center;
+      padding: 26px 18px 22px;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 246, 250, 0.86) 55%, rgba(239, 250, 245, 0.86) 100%);
+    }
+
+    .follow-emoji {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 12px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #fff1f3, #ffe4e6);
+      border: 1px solid rgba(244, 63, 94, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 27px;
+      box-shadow: 0 10px 20px -10px rgba(244, 63, 94, 0.35);
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    .follow-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.32;
+      color: var(--ink);
+      word-break: keep-all;
+      margin-bottom: 8px;
+    }
+
+    .follow-desc {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .dm-keyword-pill {
+      display: inline-block;
+      padding: 9px 15px;
+      border-radius: 16px;
+      background: rgba(29, 36, 56, 0.045);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--ink-sub);
+      margin-bottom: 14px;
+      word-break: keep-all;
+      max-width: 100%;
+    }
+
+    .dm-keyword-pill strong { color: var(--ink); font-weight: 800; }
+
+    .bottom-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 55%, #fcb045 100%);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 10px 22px -6px rgba(253, 29, 29, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .bottom-cta-btn:active { transform: scale(0.97); }
+
+    .secondary-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: 9px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(29, 36, 56, 0.1);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 2px 8px -2px rgba(29, 36, 56, 0.08);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .secondary-link-btn:active { transform: scale(0.97); }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 20px;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #1d2438;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      white-space: nowrap;
+      max-width: calc(100vw - 28px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Motion */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-18deg); }
+      100% { transform: translateX(220%) skewX(-18deg); }
+    }
+
+    @keyframes connPulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.35); opacity: 1; }
+    }
+
+    .reveal-node {
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-node.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-node { opacity: 1; transform: none; transition: none; }
+      .hero-cta::after, .conn-dot, .follow-emoji { animation: none; }
+      html { scroll-behavior: auto; }
+      .progress-fill { transition: none; }
+    }
+  </style>
+<style>
+    /* Invite Cards (Pickle · Meta Muse) */
+    .invite-node { scroll-margin-top: 82px; }
+    .invite-node .node-sub { word-break: keep-all; }
+    .invite-node .node-badge {
+      background: linear-gradient(135deg, #f472b6, #db2777);
+      color: #fff;
+      box-shadow: 0 6px 14px -4px rgba(29, 36, 56, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .invite-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .invite-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+      padding: 14px;
+      border-radius: 22px;
+      background: var(--inner-bg);
+      box-shadow: var(--inner-shadow);
+      text-align: left;
+    }
+
+    .invite-card.pickle {
+      background: linear-gradient(180deg, #fff3f5 0%, rgba(255, 255, 255, 0.92) 58%);
+      box-shadow: var(--inner-shadow), inset 0 0 0 1px rgba(244, 63, 94, 0.16);
+    }
+
+    .invite-card.muse {
+      background: linear-gradient(180deg, #eff6ff 0%, rgba(255, 255, 255, 0.92) 58%);
+      box-shadow: var(--inner-shadow), inset 0 0 0 1px rgba(0, 129, 251, 0.16);
+    }
+
+    .invite-top {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .invite-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: #fff;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: 0 4px 10px -2px rgba(29, 36, 56, 0.10);
+    }
+
+    .invite-ico img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .invite-ico.pickle-wrap { padding: 0; }
+    .invite-ico.pickle-wrap img { object-fit: cover; border-radius: 12px; }
+
+    .invite-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.25;
+      min-width: 0;
+    }
+
+    .invite-name span {
+      display: block;
+      margin-top: 2px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: -0.01em;
+    }
+
+    .invite-one {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .invite-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: auto;
+      padding: 11px 12px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      transition: transform 0.15s ease;
+    }
+
+    .invite-btn:active { transform: scale(0.97); }
+
+    .invite-btn.pickle {
+      background: linear-gradient(135deg, #fb7185 0%, #f43f5e 55%, #e11d48 100%);
+      box-shadow: 0 8px 18px -6px rgba(225, 29, 72, 0.42);
+    }
+
+    .invite-btn.muse {
+      background: linear-gradient(135deg, #60a5fa 0%, #0081fb 60%, #1d4ed8 100%);
+      box-shadow: 0 8px 18px -6px rgba(0, 129, 251, 0.40);
+    }
+
+    .invite-code-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 6px 5px 11px;
+      border-radius: 999px;
+      background: #1d2438;
+      color: #fff;
+    }
+
+    .invite-code-row .code-label {
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 700;
+      color: #93c5fd;
+    }
+
+    .invite-code-row code {
+      flex: 1;
+      min-width: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .invite-copy-btn {
+      flex-shrink: 0;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .invite-copy-btn.copied { background: #10b981; }
+
+    .invite-tip {
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--ink-sub);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .invite-tip strong {
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .invite-tip .hl-muse {
+      display: inline;
+      padding: 1px 5px;
+      border-radius: 6px;
+      background: rgba(0, 129, 251, 0.10);
+      color: #1d4ed8;
+      font-weight: 800;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .invite-tip .step-arrow { color: var(--ink-muted); font-weight: 800; }
+
+    .invite-disclosure {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(132, 144, 168, 0.35);
+      font-size: 10.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      text-align: left;
+      word-break: keep-all;
+    }
+
+    @media (max-width: 480px) {
+      .invite-grid { grid-template-columns: 1fr; }
+    }
+</style>
+</head>
+
+<body>
+  <div class="canvas">
+
+    <!-- Floating Top Pill Bar -->
+    <div class="top-pill-bar">
+      <div class="brand-left">
+        <div class="brand-avatar">AI</div>
+        <div class="brand-meta">
+          <div class="brand-handle">@ai.money.brief</div>
+          <div class="brand-desc">매일 아침 1분 AI 뉴스 · 무료 자료실</div>
+        </div>
+      </div>
+      <a class="follow-pill-btn" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener">팔로우하기</a>
+    </div>
+
+    <!-- ① Hero -->
+    <section class="node hero-node reveal-node is-visible" id="top">
+      <div class="hero-badge-row">
+        <span class="hero-badge"><span class="badge-dot"></span>무료 세팅 가이드 · 4단계</span>
+      </div>
+      <h1 class="hero-title">모니터 없이<br><span class="title-accent">맥미니</span> 쓰는 법</h1>
+      <p class="hero-desc">처음 한 번만 설정하면, <strong>남는 노트북이 맥미니 화면이 됩니다.</strong> macOS에 이미 들어 있는 화면 공유를 켜고 노트북에서 접속하면 끝 — 영상 속 4단계를 순서대로 따라 해 보세요.</p>
+
+      <div class="one-line-card">
+        <span class="one-line-tag">🗺️ 영상 속 4단계 한 줄 요약</span>
+        <p class="one-line-text">"공유 설정 → 화면 공유 켜기 → 선 뽑기 → 노트북에서 연결"</p>
+        <div class="mini-flow" aria-label="맥미니 모니터 없이 쓰기 4단계 순서">
+          <span class="mini-chip teal">1 공유 설정</span>
+          <span class="mini-arrow">→</span>
+          <span class="mini-chip blue">2 화면 공유</span>
+          <span class="mini-arrow">→</span>
+          <span class="mini-chip amber">3 선 뽑기</span>
+          <span class="mini-arrow">→</span>
+          <span class="mini-chip violet">4 노트북 연결</span>
+        </div>
+      </div>
+
+      <a class="hero-cta" href="#steps">
+        <span class="cta-play" aria-hidden="true">↓</span>
+        <span>4단계 체크리스트 바로 따라하기</span>
+      </a>
+      <p class="hero-cta-note">체크한 단계는 자동 저장 · 명령어는 복사 버튼 한 번으로</p>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot blue"></div>
+    </div>
+
+    <!-- ② 준비물 -->
+    <section class="node reveal-node" id="prep">
+      <div class="node-head">
+        <div class="node-badge badge-teal">🧰</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">준비물 — 새로 살 건 0원</h2>
+          <p class="node-sub">이미 있는 것만으로 시작해요</p>
+        </div>
+      </div>
+      <div class="prep-list">
+        <div class="prep-row">
+          <span class="prep-ico" aria-hidden="true">🖥️</span>
+          <div class="prep-txt"><strong>맥미니 1대</strong> — 전원을 꽂고 켜 둔 상태</div>
+        </div>
+        <div class="prep-row">
+          <span class="prep-ico" aria-hidden="true">💻</span>
+          <div class="prep-txt"><strong>맥북(노트북) 1대</strong> — 같은 Wi‑Fi에 연결된, 화면·키보드·마우스가 달린 것</div>
+        </div>
+        <div class="prep-row">
+          <span class="prep-ico" aria-hidden="true">🔑</span>
+          <div class="prep-txt"><strong>맥미니 계정의 사용자 이름·암호</strong> — 2단계에서 메모해 두고 노트북에서 그대로 입력해요</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot blue"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot amber"></div>
+    </div>
+
+    <!-- ③ 4단계 체크리스트 -->
+    <section class="node reveal-node" id="steps">
+      <div class="node-head">
+        <div class="node-badge badge-amber">🛠️</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">4단계 체크리스트</h2>
+          <p class="node-sub">순서대로 따라 하고, 끝난 단계는 체크해 두세요</p>
+        </div>
+      </div>
+
+      <div class="progress-wrap" aria-live="polite">
+        <div class="progress-head">
+          <span class="progress-label">세팅 진행률</span>
+          <span class="progress-text" id="progressText">0 / 4 완료</span>
+        </div>
+        <div class="progress-track" id="progressTrack" role="progressbar" aria-label="세팅 진행률" aria-valuemin="0" aria-valuemax="4" aria-valuenow="0" aria-hidden="true">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+
+      <div class="setup-stack">
+
+        <!-- STEP 1 -->
+        <div class="step-card" id="step1">
+          <div class="step-top">
+            <span class="step-num">STEP 1</span>
+            <div class="step-title">공유 설정 열기</div>
+          </div>
+          <p class="step-desc">맥미니 쪽에서 <strong>시스템 설정 → 일반 → 공유</strong>로 들어갑니다. macOS에 원래 들어 있는 기능이라 <strong>따로 설치할 앱은 없어요.</strong></p>
+          <div class="ui-path" aria-label="시스템 설정 → 일반 → 공유">
+            <span class="path-chip">⚙️ 시스템 설정</span>
+            <span class="path-arrow">→</span>
+            <span class="path-chip">일반</span>
+            <span class="path-arrow">→</span>
+            <span class="path-chip hot">공유</span>
+          </div>
+          <label class="check-item">
+            <input type="checkbox" data-check="step1">
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text">맥미니에서 <b>시스템 설정 → 일반 → 공유</b> 화면을 열었다</span>
+          </label>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="step-card" id="step2">
+          <div class="step-top">
+            <span class="step-num blue">STEP 2</span>
+            <div class="step-title">화면 공유 켜기</div>
+          </div>
+          <p class="step-desc">공유 목록에서 <strong>화면 공유</strong>를 ON으로 켜고, 오른쪽 <strong>i(정보)</strong>를 눌러 <strong>접근 허용</strong>을 확인합니다. 여기서 정한 <strong>사용자 이름과 암호를 메모</strong>해 두세요 — 노트북에서 접속할 때 그대로 입력해요.</p>
+          <div class="ui-path" aria-label="화면 공유 켜기 → 정보 → 접근 허용 확인 → 이름·암호 메모">
+            <span class="path-chip hot">🖥️ 화면 공유 ON</span>
+            <span class="path-arrow">→</span>
+            <span class="path-chip">ⓘ 정보</span>
+            <span class="path-arrow">→</span>
+            <span class="path-chip">접근 허용 확인</span>
+            <span class="path-arrow">→</span>
+            <span class="path-chip">📝 이름·암호 메모</span>
+          </div>
+          <div class="notify-pill warn">
+            <span class="notify-ico">💡</span>
+            <span><strong>접근 허용:</strong> '모든 사용자'는 같은 네트워크의 누구나 접속할 수 있어요. 우리 집처럼 아는 사람만 쓰는 곳이면 편하지만, 잠깐이라도 다른 사람이 같은 Wi‑Fi를 쓴다면 <strong>'지정 사용자'</strong>로 접속할 계정만 허용하세요.</span>
+          </div>
+          <label class="check-item">
+            <input type="checkbox" data-check="step2">
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text">화면 공유를 켜고 <b>접근 허용</b>과 <b>사용자 이름·암호</b>를 확인했다</span>
+          </label>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="step-card" id="step3">
+          <div class="step-top">
+            <span class="step-num amber">STEP 3</span>
+            <div class="step-title">선 뽑기</div>
+          </div>
+          <p class="step-desc">처음 한 번 설정이 끝났다면 이제 <strong>모니터·키보드·마우스 케이블을 뽑아도</strong> 됩니다. 맥미니는 <strong>전원만</strong> 꽂아 책상 한쪽에 두세요. 이제 노트북이 맥미니의 화면이 됩니다.</p>
+          <div class="key-row">
+            <span class="key-chip">🔌 <strong>전원은 유지</strong></span>
+            <span class="key-chip">🖥️ 모니터 뽑기</span>
+            <span class="key-chip">⌨️ 키보드 뽑기</span>
+            <span class="key-chip">🖱️ 마우스 뽑기</span>
+          </div>
+          <div class="notify-pill">
+            <span class="notify-ico">📦</span>
+            <span>나중에 설정을 바꾸거나 문제가 생겼을 때를 대비해 <strong>뽑은 케이블은 한 곳에 모아 두세요.</strong> 잠자기에 들어가면 연결이 끊길 수 있으니 <strong>시스템 설정 → 에너지</strong>의 '잠자기 방지' 옵션을 켜 두면 편해요.</span>
+          </div>
+          <label class="check-item">
+            <input type="checkbox" data-check="step3">
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text">모니터·키보드·마우스 케이블을 뽑고 <b>전원만</b> 남겼다</span>
+          </label>
+        </div>
+
+        <!-- STEP 4 -->
+        <div class="step-card" id="step4">
+          <div class="step-top">
+            <span class="step-num violet">STEP 4</span>
+            <div class="step-title">노트북에서 연결</div>
+          </div>
+          <p class="step-desc">이제 맥북(노트북)에서 맥미니 화면을 띄웁니다. Finder에서 <strong>이동 → 서버에 연결(⌘K)</strong>을 열고 <strong>vnc://맥미니IP</strong>를 입력하거나, <strong>네트워크 → 맥미니 → 화면 공유</strong>를 누르세요. 사용자 이름과 암호는 2단계에서 메모한 그대로예요.</p>
+          <div class="ui-path" aria-label="Finder → 이동 → 서버에 연결(⌘K) → vnc://맥미니IP">
+            <span class="path-chip">🔍 Finder</span>
+            <span class="path-arrow">→</span>
+            <span class="path-chip">이동</span>
+            <span class="path-arrow">→</span>
+            <span class="path-chip hot">서버에 연결 (⌘K)</span>
+            <span class="path-arrow">또는</span>
+            <span class="path-chip">네트워크 → 맥미니 → 화면 공유</span>
+          </div>
+          <p class="step-desc">연결됐다면 <strong>고성능(High Performance)</strong>을 고르고, 화면 공유 창에서 <strong>동적 해상도(Dynamic Resolution)</strong>를 켜세요. 노트북 화면 크기에 맞춰 선명하게 꽉 채워집니다.</p>
+          <div class="key-row">
+            <span class="key-chip">⚡ <strong>고성능 (High Performance)</strong></span>
+            <span class="key-chip">🪟 <strong>동적 해상도 (Dynamic Resolution)</strong></span>
+          </div>
+          <div class="notify-pill warn">
+            <span class="notify-ico">📶</span>
+            <span><strong>고성능 화면 공유 조건:</strong> 양쪽 맥 모두 <strong>Apple Silicon + macOS 14(Sonoma) 이상</strong>, 같은 네트워크, UDP 포트 5900~5902, <strong>유선 연결 권장</strong>(4K 한 화면에 75Mbps). 동적 해상도는 고성능 연결에서 가상 디스플레이를 1개로 둘 때 켤 수 있어요.</span>
+          </div>
+          <div class="notify-pill">
+            <span class="notify-ico">🔎</span>
+            <span>Spotlight(<strong>⌘ + Space</strong>)에 “화면 공유”를 입력해 앱을 열고 맥미니를 고르는 방법도 똑같이 연결돼요. 접속용 <strong>vnc://맥미니IP</strong>는 아래 복사 치트시트에 있어요.</span>
+          </div>
+          <label class="check-item">
+            <input type="checkbox" data-check="step4">
+            <span class="check-box" aria-hidden="true"></span>
+            <span class="check-text">노트북 Finder에서 맥미니에 연결하고 <b>고성능 · 동적 해상도</b>까지 켰다</span>
+          </label>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot amber"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot rose"></div>
+    </div>
+
+    <!-- ④ FileVault 함정 카드 -->
+    <section class="node reveal-node" id="filevault">
+      <div class="node-head">
+        <div class="node-badge badge-rose">⚠️</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">마지막 함정: FileVault + 재시동 잠금</h2>
+          <p class="node-sub">재시동하면 로그인이 풀리기 전까지 화면 공유가 열리지 않아요</p>
+        </div>
+      </div>
+
+      <div class="notify-pill warn">
+        <span class="notify-ico">🔒</span>
+        <span><strong>FileVault가 켜진 맥미니는 재시동하면 로그인 화면 전까지 화면 공유가 열리지 않아요.</strong> 모니터를 뽑아 둔 상태라면 맥미니 앞에서 암호를 넣을 수도 없죠. 그래서 아래 두 가지를 미리 준비해 둡니다.</span>
+      </div>
+
+      <div class="fv-tip warn-tip">
+        <div class="fv-tip-title"><span class="fv-tip-no">1</span>원격 로그인(SSH) 미리 켜 두기 — 가장 확실한 대비</div>
+        <div class="ui-path" aria-label="시스템 설정 → 일반 → 공유 → 원격 로그인 켬">
+          <span class="path-chip">⚙️ 시스템 설정</span>
+          <span class="path-arrow">→</span>
+          <span class="path-chip">일반</span>
+          <span class="path-arrow">→</span>
+          <span class="path-chip">공유</span>
+          <span class="path-arrow">→</span>
+          <span class="path-chip hot">🔑 원격 로그인 켬</span>
+        </div>
+        <p><strong>macOS 26(Tahoe) 이상</strong>이면 재시동 후 로그인 화면에서도 <strong>SSH로 접속해 맥미니 계정 암호로 FileVault 잠금을 풀 수 있어요.</strong> 잠금이 풀리면 화면 공유를 다시 연결하면 끝!</p>
+        <div class="code-card">
+          <div class="code-head">
+            <span class="code-tag">맥북 터미널 · 원격 로그인(SSH) 접속</span>
+            <button class="copy-pill-btn" type="button" data-copy="cmdSsh" data-done="복사됐어요!">복사</button>
+          </div>
+          <pre><code id="cmdSsh">ssh 사용자이름@맥미니IP</code></pre>
+        </div>
+        <div class="notify-pill">
+          <span class="notify-ico">🗝️</span>
+          <span>첫 접속에서 “This system is locked…” 안내가 나오면 <strong>맥미니의 로컬 계정 이름과 암호</strong>를 입력하세요. “System successfully unlocked”가 나오면 잠금 해제 완료 — 다시 SSH로 접속하거나 화면 공유를 열면 됩니다. macOS 26 초기 버전은 Wi‑Fi로 안 되는 사례가 있어 <strong>유선 랜</strong>을 꽂아 두면 확실해요. <strong>macOS 26 미만</strong>이라면 이 방법은 안 되니 ②의 명령이나 모니터 잠깐 연결을 쓰세요.</span>
+        </div>
+      </div>
+
+      <div class="fv-tip">
+        <div class="fv-tip-title"><span class="fv-tip-no rose">2</span>재시동이 꼭 필요할 땐: sudo fdesetup authrestart</div>
+        <p>맥미니의 터미널(또는 SSH)에서 실행하면 <strong>이번 한 번만</strong> FileVault 잠금을 건너뛰고 재시동해요. 관리자 암호를 물어봅니다.</p>
+        <div class="code-card">
+          <div class="code-head">
+            <span class="code-tag">맥미니 터미널 · 잠금 해제 상태로 한 번만 재시동</span>
+            <button class="copy-pill-btn" type="button" data-copy="cmdAuth" data-done="복사됐어요!">복사</button>
+          </div>
+          <pre><code id="cmdAuth">sudo fdesetup authrestart</code></pre>
+        </div>
+        <ul class="caution-list">
+          <li><span class="caution-ico">🔂</span><span><strong>딱 한 번의 재부팅에만</strong> 작동해요. 다음 재시동부터는 다시 잠깁니다.</span></li>
+          <li><span class="caution-ico">🚨</span><span>재시동 중 <strong>전원이 끊기거나 강제 종료하면 무효</strong> — 맥미니 앞에서 암호를 넣어야 해요.</span></li>
+          <li><span class="caution-ico">🔌</span><span>재시동하면 화면 공유 세션도 끊겨요. 1~2분 기다렸다가 다시 연결하세요.</span></li>
+          <li><span class="caution-ico">💡</span><span>시스템 업데이트처럼 재시동 때 관리자 암호를 묻는다면 같은 방식으로 잠금이 풀린 상태로 재시동돼요.</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot rose"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot violet"></div>
+    </div>
+
+    <!-- ⑤ 원클릭 복사 치트시트 -->
+    <section class="node reveal-node" id="cheat">
+      <div class="node-head">
+        <div class="node-badge badge-violet">📋</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">원클릭 복사 치트시트</h2>
+          <p class="node-sub">버튼을 누르면 바로 복사돼요 · 맥미니IP·사용자이름만 내 것으로 바꿔 쓰세요</p>
+        </div>
+      </div>
+
+      <div class="cheat-stack">
+        <div class="cheat-item">
+          <div class="cheat-label"><span>🖥️ 노트북에서 바로 연결</span><span class="cheat-pill teal">Finder ⌘K</span></div>
+          <div class="code-card">
+            <div class="code-head">
+              <span class="code-tag">Finder → 이동 → 서버에 연결(⌘K)에 붙여넣기</span>
+              <button class="copy-pill-btn" type="button" data-copy="cmdVnc" data-done="복사됐어요!">복사</button>
+            </div>
+            <pre><code id="cmdVnc">vnc://맥미니IP</code></pre>
+          </div>
+          <p class="cheat-note"><strong>맥미니IP</strong> 자리에 실제 IP 주소를 넣으세요. 예: <code>vnc://192.168.0.12</code></p>
+        </div>
+
+        <div class="cheat-item">
+          <div class="cheat-label"><span>🔑 재시동 후 잠금 해제</span><span class="cheat-pill amber">macOS 26 이상</span></div>
+          <div class="code-card">
+            <div class="code-head">
+              <span class="code-tag">맥북 터미널 · 맥미니 계정 암호 입력</span>
+              <button class="copy-pill-btn" type="button" data-copy="cmdSsh2" data-done="복사됐어요!">복사</button>
+            </div>
+            <pre><code id="cmdSsh2">ssh 사용자이름@맥미니IP</code></pre>
+          </div>
+          <p class="cheat-note"><strong>사용자이름</strong>은 맥미니 로컬 계정 이름이에요. 잠금이 풀리면 화면 공유를 다시 연결하세요.</p>
+        </div>
+
+        <div class="cheat-item">
+          <div class="cheat-label"><span>♻️ 잠금 해제 상태로 한 번만 재시동</span><span class="cheat-pill rose">관리자 암호 필요</span></div>
+          <div class="code-card">
+            <div class="code-head">
+              <span class="code-tag">맥미니 터미널(또는 SSH)에서 실행</span>
+              <button class="copy-pill-btn" type="button" data-copy="cmdAuth2" data-done="복사됐어요!">복사</button>
+            </div>
+            <pre><code id="cmdAuth2">sudo fdesetup authrestart</code></pre>
+          </div>
+          <p class="cheat-note">전원이 끊기면 무효 · <strong>그 재부팅 한 번만</strong> 작동해요.</p>
+        </div>
+      </div>
+
+      <div class="notify-pill good">
+        <span class="notify-ico">🧭</span>
+        <span><strong>맥미니IP 확인:</strong> 맥미니에서 <strong>시스템 설정 → Wi‑Fi</strong>(유선이면 <strong>네트워크</strong>) → 연결된 네트워크 → <strong>세부사항 → IP 주소</strong>. 처음에는 모니터·키보드를 잠깐 연결해 확인해 두세요.</span>
+      </div>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot violet"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot"></div>
+    </div>
+
+    <!-- ⑥ Follow banner -->
+    <section class="node follow-node reveal-node" id="follow">
+      <div class="follow-emoji" aria-hidden="true">💌</div>
+      <h2 class="follow-title">다음 맥미니·AI 세팅 팁도<br>받아 보세요</h2>
+      <p class="follow-desc">@ai.money.brief · 매일 아침 1분, 직장인을 위한 AI 뉴스와<br>바로 쓰는 세팅법을 올려요.</p>
+      <div class="dm-keyword-pill"><span>💬 영상에 댓글로 <strong>'맥미니'</strong> 남기면 이 가이드를 DM으로 보내드려요</span></div>
+      <a class="bottom-cta-btn" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener">
+        📸 @ai.money.brief 팔로우하기 →
+      </a>
+      <a class="secondary-link-btn" href="../jarvis/">
+        맥북 AI 비서 '자비스' 9단계 세팅 가이드 보기 →
+      </a>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot soft"></div>
+    </div>
+
+    <!-- Invite Cards (Pickle · Meta Muse) -->
+    <section class="node invite-node" id="invite" aria-label="피클 · 메타 뮤즈 카드">
+      <div class="node-head">
+        <div class="node-badge" aria-hidden="true">🎁</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">영상 속 AI 에이전트, 직접 써보고 싶다면?</h2>
+          <p class="node-sub">비교만 하고 끝내지 말고, 가볍게 먼저 시작해 보세요</p>
+        </div>
+      </div>
+
+      <div class="invite-grid">
+        <!-- Pickle -->
+        <div class="invite-card pickle">
+          <div class="invite-top">
+            <div class="invite-ico pickle-wrap"><img src="../agent/icons/pickle.png" alt="Pickle" loading="lazy"></div>
+            <div class="invite-name">피클 (Pickle)<span>무료 시작하기</span></div>
+          </div>
+          <p class="invite-one">내 일정·메일·웹 업무를 대신 챙기는 AI 비서</p>
+          <a class="invite-btn pickle" href="https://pickle.com/i/7WNWB4FYHPS4" target="_blank" rel="noopener">피클 시작하기 →</a>
+          <div class="invite-code-row">
+            <span class="code-label">초대 코드</span>
+            <code>7WNWB4FYHPS4</code>
+            <button type="button" class="invite-copy-btn" aria-label="피클 초대 코드 복사" onclick="pkCopyCode(this, '7WNWB4FYHPS4')">복사</button>
+          </div>
+          <p class="invite-tip">앱 먼저 설치 말고 <strong>링크부터 열기 <span class="step-arrow">→</span> 같은 번호 문자 인증 완료</strong> 시 양쪽 모두 하루 사용량 전체 초기화 티켓 1장 지급 (선착순 마감)</p>
+        </div>
+
+        <!-- Meta Muse -->
+        <div class="invite-card muse">
+          <div class="invite-top">
+            <div class="invite-ico"><img src="../agent/icons/meta.svg" alt="Meta Muse" loading="lazy"></div>
+            <div class="invite-name">Meta Muse<span>무료 시작하기</span></div>
+          </div>
+          <p class="invite-one">트렌드 스캔·SNS 운영에 강한 메타 AI 에이전트</p>
+          <a class="invite-btn muse" href="https://muse.ai/join" target="_blank" rel="noopener">뮤즈 시작하기 →</a>
+          <div class="invite-code-row">
+            <span class="code-label">초대 코드</span>
+            <code>ZIWLXS</code>
+            <button type="button" class="invite-copy-btn" aria-label="뮤즈 초대 코드 복사" onclick="pkCopyCode(this, 'ZIWLXS')">복사</button>
+          </div>
+          <p class="invite-tip">가입 후 <strong>48시간 내</strong> <span class="hl-muse">설정 &gt; 일반 &gt; 사용량 &gt; 초대 코드 사용</span>에 <strong>ZIWLXS</strong> 입력 시 양쪽 각 10억 토큰 지급</p>
+        </div>
+      </div>
+
+      <p class="invite-disclosure">※ 대가성 안내: 위 링크·코드로 가입이 완료되면 작성자에게도 동일 혜택이 지급됩니다. 피클·뮤즈는 무료로 시작할 수 있으며 비밀번호나 결제를 요구하면 사기입니다.</p>
+    </section>
+
+    <script>
+      function pkCopyCode(btn, code) {
+        var done = function () {
+          if (btn.classList.contains('copied')) return;
+          var old = btn.textContent;
+          btn.textContent = '복사됨 ✓';
+          btn.classList.add('copied');
+          setTimeout(function () { btn.textContent = old; btn.classList.remove('copied'); }, 1600);
+        };
+        var fallback = function () {
+          var ta = document.createElement('textarea');
+          ta.value = code;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '0';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(done).catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+    </script>
+
+    <div class="footer-note">
+      ※ 화면 공유·FileVault·SSH 기능과 메뉴 이름은 macOS 버전에 따라 조금씩 다를 수 있습니다. · © 2026 AI 머니브리프 (@ai.money.brief)
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">✓ 복사됐어요!</div>
+
+  <script>
+    var toastTimer = null;
+
+    function showToast(msg) {
+      var toast = document.getElementById('toast');
+      toast.textContent = '✓ ' + (msg || '복사됐어요!');
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+    }
+
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function copyFrom(targetId, btn, doneMsg) {
+      var el = document.getElementById(targetId);
+      if (!el) return;
+      var text = el.textContent.replace(/\r/g, '').trim();
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = '복사됨 ✓';
+        btn.classList.add('copied');
+        showToast(doneMsg);
+        setTimeout(function () {
+          btn.textContent = old;
+          btn.classList.remove('copied');
+        }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () {
+          fallbackCopy(text);
+          done();
+        });
+      } else {
+        fallbackCopy(text);
+        done();
+      }
+    }
+
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        copyFrom(btn.getAttribute('data-copy'), btn, btn.getAttribute('data-done') || '복사됐어요!');
+      });
+    });
+
+    // Checklist progress (localStorage)
+    (function () {
+      var KEY = 'free-macmini-checklist-v1';
+      var checks = Array.prototype.slice.call(document.querySelectorAll('input[data-check]'));
+      var fill = document.getElementById('progressFill');
+      var label = document.getElementById('progressText');
+      var track = document.getElementById('progressTrack');
+      var state = {};
+      try {
+        var raw = window.localStorage.getItem(KEY);
+        if (raw) state = JSON.parse(raw) || {};
+      } catch (e) {}
+
+      function render() {
+        var done = checks.filter(function (c) { return c.checked; }).length;
+        var total = checks.length || 4;
+        var pct = Math.round((done / total) * 100);
+        if (fill) fill.style.width = pct + '%';
+        if (label) label.textContent = (done === total && total > 0) ? done + ' / ' + total + ' 완료 🎉' : done + ' / ' + total + ' 완료';
+        if (track) track.setAttribute('aria-valuenow', String(done));
+        checks.forEach(function (c) {
+          var card = c.closest('.step-card');
+          if (card) card.classList.toggle('is-done', c.checked);
+        });
+      }
+
+      checks.forEach(function (c) {
+        var k = c.getAttribute('data-check');
+        if (state[k]) c.checked = true;
+        c.addEventListener('change', function () {
+          state[k] = c.checked;
+          try { window.localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+          render();
+        });
+      });
+
+      render();
+    })();
+
+    // Scroll reveal
+    (function () {
+      var nodes = document.querySelectorAll('.reveal-node');
+      if (!('IntersectionObserver' in window)) {
+        nodes.forEach(function (n) { n.classList.add('is-visible'); });
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      nodes.forEach(function (n) { observer.observe(n); });
+    })();
+  </script>
+<!-- free-click-tracker: abacus.jasoncameron.dev · neutral ns · no cookie/storage -->
+<script>
+(function(){
+  var A='https://abacus.jasoncameron.dev/hit/aimb-free-20261225/', P='macmini_';
+  function hit(e){try{var u=A+P+e,f=window.fetch;if(f){f(u,{method:'GET',mode:'no-cors',keepalive:true,cache:'no-store'}).catch(function(){});}else{(new Image()).src=u;}}catch(_){}}
+  try{hit('pv');}catch(_){}
+  document.addEventListener('click',function(e){
+    try{
+      var t=e.target;if(!t||!t.closest)return;
+      var a=t.closest('a[href]');
+      if(a){var h=a.getAttribute('href')||'';
+        if(h.indexOf('pickle.com/i/')>-1)return hit('pickle_click');
+        if(h.indexOf('muse.ai/join')>-1)return hit('muse_click');
+        if(h.indexOf('pickle.com/s/')>-1||h.indexOf('japan/')>-1)return hit('store_click');
+      }
+      var b=t.closest('button');
+      if(b){var s=(b.getAttribute('onclick')||'')+' '+(b.getAttribute('aria-label')||'');
+        if(s.indexOf('7WNWB4FYHPS4')>-1||s.indexOf('피클 초대 코드')>-1)return hit('pickle_copy');
+        if(s.indexOf('ZIWLXS')>-1||s.indexOf('뮤즈 초대 코드')>-1)return hit('muse_copy');
+      }
+    }catch(_){}
+  },true);
+})();
+</script>
+
+</body>
+</html>
