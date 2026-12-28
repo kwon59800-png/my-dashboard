@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>클로드 스킬 TOP 5 · 설치 한 줄 + 실전 프롬프트 | @ai.money.brief</title>
+  <meta name="description" content="클로드에 꼭 붙일 스킬 TOP 5 — find-skills·agent-browser·hyperframes·grill-me·frontend-design. skills.sh에서 검증한 설치 명령어와 복사용 한국어 프롬프트, 설치 전 보안 체크까지 한 페이지에. @ai.money.brief 무료 자료.">
+  <meta property="og:title" content="클로드 스킬 TOP 5 · 설치 한 줄 + 실전 프롬프트">
+  <meta property="og:description" content="검색·브라우저·영상·기획·디자인 — 설치 명령 한 줄과 복사용 프롬프트로 정리 · 댓글 '스킬' 무료 자료">
+  <meta name="theme-color" content="#fbf8f2">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #fbf8f2;
+      --ink: #1d2438;
+      --ink-sub: #525d76;
+      --ink-muted: #8490a8;
+      --node-bg: rgba(255, 255, 255, 0.80);
+      --node-border: rgba(255, 255, 255, 0.85);
+      --node-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 1px 2px rgba(29, 36, 56, 0.05), 0 18px 40px -18px rgba(29, 36, 56, 0.20);
+      --inner-bg: rgba(255, 255, 255, 0.88);
+      --inner-shadow: 0 2px 10px -2px rgba(29, 36, 56, 0.06), 0 0 0 1px rgba(29, 36, 56, 0.05);
+
+      --teal: #0d9488;
+      --teal-bg: #e6f7f4;
+      --blue: #2563eb;
+      --blue-bg: #edf5ff;
+      --amber: #d98a0b;
+      --amber-bg: #fff6e3;
+      --rose: #e11d48;
+      --rose-bg: #fff1f3;
+      --violet: #7c3aed;
+      --violet-bg: #f4f1ff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+    }
+
+    body {
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Emoji', system-ui, sans-serif;
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(55% 38% at 0% 0%, #f8cfe1, transparent 70%),
+        radial-gradient(55% 40% at 100% 15%, #cfe0f8, transparent 70%),
+        radial-gradient(60% 40% at 20% 55%, #fbe6d2, transparent 70%),
+        radial-gradient(55% 40% at 95% 80%, #d9f2e6, transparent 70%),
+        radial-gradient(rgba(29, 36, 56, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+      background-attachment: fixed;
+      padding: 14px 14px 56px;
+    }
+
+    .canvas {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* Floating Top Pill Bar */
+    .top-pill-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px 8px 14px;
+      margin-bottom: 18px;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 999px;
+      box-shadow: 0 10px 28px -12px rgba(29, 36, 56, 0.18), 0 1px 2px rgba(29, 36, 56, 0.05);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(220, 39, 67, 0.25);
+    }
+
+    .brand-meta { min-width: 0; }
+
+    .brand-handle {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-desc {
+      font-size: 11px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .follow-pill-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 55%, #fcb045 100%);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 6px 16px -4px rgba(253, 29, 29, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .follow-pill-btn:active { transform: scale(0.95); }
+
+    /* Node Card (PromptWhat Style) */
+    .node {
+      background: var(--node-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--node-border);
+      border-radius: 26px;
+      box-shadow: var(--node-shadow);
+      padding: 20px 18px;
+      position: relative;
+    }
+
+    /* Dashed Node Connector */
+    .connector {
+      height: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .conn-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2.5px solid #ec4899;
+      z-index: 2;
+      box-shadow: 0 2px 5px rgba(236, 72, 153, 0.25);
+      animation: connPulse 2.4s ease-in-out infinite;
+    }
+
+    .conn-dot.blue { border-color: #3b82f6; box-shadow: 0 2px 5px rgba(59, 130, 246, 0.25); }
+    .conn-dot.amber { border-color: #f59e0b; box-shadow: 0 2px 5px rgba(245, 158, 11, 0.25); }
+    .conn-dot.emerald { border-color: #10b981; box-shadow: 0 2px 5px rgba(16, 185, 129, 0.25); }
+    .conn-dot.violet { border-color: #8b5cf6; box-shadow: 0 2px 5px rgba(139, 92, 246, 0.25); }
+
+    .conn-line {
+      width: 0;
+      height: 14px;
+      border-left: 2px dashed rgba(132, 144, 168, 0.45);
+    }
+
+    /* Node Header */
+    .node-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .node-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px -4px rgba(29, 36, 56, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .badge-pink { background: linear-gradient(135deg, #f472b6, #db2777); }
+    .badge-blue { background: linear-gradient(135deg, #60a5fa, #2563eb); }
+    .badge-amber { background: linear-gradient(135deg, #fbbf24, #d97706); }
+    .badge-emerald { background: linear-gradient(135deg, #34d399, #059669); }
+    .badge-violet { background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+    .badge-teal { background: linear-gradient(135deg, #2dd4bf, #0d9488); }
+    .badge-rose { background: linear-gradient(135deg, #fb7185, #e11d48); }
+
+    .node-title-wrap { flex: 1; min-width: 0; }
+
+    .node-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      line-height: 1.25;
+      word-break: keep-all;
+    }
+
+    .node-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      word-break: keep-all;
+    }
+
+    /* Hero */
+    .hero-node { overflow: hidden; padding-top: 22px; }
+
+    .hero-badge-row { margin-bottom: 14px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px 6px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(13, 148, 136, 0.10), rgba(59, 130, 246, 0.10));
+      border: 1px solid rgba(13, 148, 136, 0.24);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #0d6b5c;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #34d399, #10a37f);
+      box-shadow: 0 0 0 3px rgba(16, 163, 127, 0.16);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      font-size: clamp(23px, 6.4vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .title-accent {
+      background: linear-gradient(transparent 58%, #ffe3a3 58%, #ffd166 92%);
+      padding: 0 2px;
+      border-radius: 4px;
+    }
+
+    .hero-desc {
+      font-size: 13.5px;
+      color: var(--ink-sub);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .hero-desc strong { color: var(--ink); font-weight: 800; }
+
+    /* One-line summary card */
+    .one-line-card {
+      background: var(--inner-bg);
+      border-radius: 20px;
+      padding: 13px 14px;
+      box-shadow: var(--inner-shadow);
+      margin-bottom: 16px;
+    }
+
+    .one-line-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #0d6b5c;
+      background: #e6f7f4;
+      border: 1px solid rgba(13, 148, 136, 0.22);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 7px;
+    }
+
+    .one-line-text {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .mini-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .mini-chip {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .mini-chip.teal { background: var(--teal-bg); color: #0b6b63; border-color: rgba(13, 148, 136, 0.2); }
+    .mini-chip.blue { background: var(--blue-bg); color: #1d4ed8; border-color: rgba(37, 99, 235, 0.2); }
+    .mini-chip.amber { background: var(--amber-bg); color: #9a5a05; border-color: rgba(245, 158, 11, 0.22); }
+    .mini-chip.rose { background: var(--rose-bg); color: #be123c; border-color: rgba(244, 63, 94, 0.2); }
+    .mini-chip.violet { background: var(--violet-bg); color: #5b21b6; border-color: rgba(124, 58, 237, 0.2); }
+
+    .mini-arrow {
+      font-size: 10px;
+      color: var(--ink-muted);
+      font-weight: 800;
+    }
+
+    /* Hero CTA */
+    .hero-cta {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 15px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #12a37f 0%, #0d6b5c 55%, #0a4f44 100%);
+      color: #fff;
+      font-size: clamp(13.5px, 4.1vw, 15px);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+      text-align: center;
+      text-decoration: none;
+      word-break: keep-all;
+      box-shadow: 0 14px 26px -10px rgba(13, 107, 92, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.15s ease;
+    }
+
+    .hero-cta:active { transform: scale(0.97); }
+
+    .hero-cta::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: translateX(-120%) skewX(-18deg);
+      animation: shimmerSweep 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .cta-play {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    .hero-cta-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 9px;
+      font-weight: 600;
+    }
+
+    #prep, #steps, #filevault, #cheat, #follow, .step-card { scroll-margin-top: 78px; }
+
+    /* Prep list */
+    .prep-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .prep-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 16px;
+      background: #fbf8f2;
+      border: 1px solid rgba(29, 36, 56, 0.06);
+    }
+
+    .prep-ico { font-size: 18px; flex-shrink: 0; line-height: 1.3; }
+
+    .prep-txt {
+      flex: 1;
+      min-width: 0;
+      font-size: 12.3px;
+      line-height: 1.55;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .prep-txt strong { color: var(--ink); font-weight: 800; }
+
+    /* Progress bar */
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 12px 13px;
+      border-radius: 18px;
+      background: var(--inner-bg);
+      box-shadow: var(--inner-shadow);
+      margin-bottom: 14px;
+    }
+
+    .progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .progress-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink-sub);
+      letter-spacing: -0.01em;
+    }
+
+    .progress-text {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 800;
+      color: #0b6b63;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(29, 36, 56, 0.07);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #34d399 0%, #14b8a6 45%, #3b82f6 100%);
+      box-shadow: 0 0 10px rgba(20, 184, 166, 0.38);
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Setup guide steps */
+    .setup-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-card {
+      background: var(--inner-bg);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: var(--inner-shadow);
+      transition: box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .step-card.is-done {
+      background: linear-gradient(180deg, rgba(236, 253, 245, 0.92) 0%, rgba(255, 255, 255, 0.9) 70%);
+      box-shadow: var(--inner-shadow), inset 0 0 0 1.5px rgba(16, 185, 129, 0.30);
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #34d399, #0d9488);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px -4px rgba(13, 148, 136, 0.45);
+      white-space: nowrap;
+    }
+
+    .step-num.blue { background: linear-gradient(135deg, #60a5fa, #2563eb); box-shadow: 0 4px 10px -4px rgba(37, 99, 235, 0.4); }
+    .step-num.amber { background: linear-gradient(135deg, #fbbf24, #d97706); box-shadow: 0 4px 10px -4px rgba(217, 119, 6, 0.4); }
+    .step-num.rose { background: linear-gradient(135deg, #fb7185, #e11d48); box-shadow: 0 4px 10px -4px rgba(225, 29, 72, 0.4); }
+    .step-num.violet { background: linear-gradient(135deg, #a78bfa, #7c3aed); box-shadow: 0 4px 10px -4px rgba(124, 58, 237, 0.4); }
+
+    .step-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+
+    .step-desc {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .step-desc strong { color: var(--ink); font-weight: 800; }
+
+    .step-desc + .step-desc { margin-top: -2px; }
+
+    /* macOS UI path chips */
+    .ui-path {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin: 0 0 10px;
+    }
+
+    .path-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #fbf8f2;
+      border: 1px solid rgba(29, 36, 56, 0.08);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .path-chip.hot {
+      background: var(--teal-bg);
+      border-color: rgba(13, 148, 136, 0.24);
+      color: #0b6b63;
+    }
+
+    .path-arrow {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--ink-muted);
+    }
+
+    /* Checklist */
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 11px;
+      border-radius: 14px;
+      background: #fbf8f2;
+      border: 1px solid rgba(29, 36, 56, 0.07);
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+      -webkit-user-select: none;
+      user-select: none;
+      margin-top: 10px;
+    }
+
+    .check-item:active { background: #f4f1e8; }
+
+    .check-item input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .check-box {
+      width: 21px;
+      height: 21px;
+      border-radius: 7px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      border: 1.6px solid rgba(132, 144, 168, 0.55);
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .check-box::after {
+      content: '';
+      width: 10px;
+      height: 5px;
+      border-left: 2px solid #fff;
+      border-bottom: 2px solid #fff;
+      transform: rotate(-45deg) translate(0.5px, -1px) scale(0);
+      transition: transform 0.18s ease;
+    }
+
+    .check-item input:checked + .check-box {
+      background: linear-gradient(145deg, #34d399, #0d9488);
+      border-color: #0d9488;
+      transform: scale(1.04);
+    }
+
+    .check-item input:checked + .check-box::after { transform: rotate(-45deg) translate(0.5px, -1px) scale(1); }
+
+    .check-item input:focus-visible + .check-box { outline: 2px solid #0d9488; outline-offset: 2px; }
+
+    .check-text {
+      flex: 1;
+      min-width: 0;
+      font-size: 12.3px;
+      line-height: 1.5;
+      color: var(--ink-sub);
+      word-break: keep-all;
+      transition: color 0.2s ease;
+    }
+
+    .check-text b { color: var(--ink); font-weight: 800; }
+
+    .check-item input:checked ~ .check-text {
+      color: var(--ink-muted);
+      text-decoration: line-through;
+      text-decoration-color: rgba(132, 144, 168, 0.5);
+    }
+
+    .check-item:has(input:checked) {
+      background: #ecfdf5;
+      border-color: rgba(16, 185, 129, 0.28);
+    }
+
+    /* Code / command card */
+    .code-card {
+      border-radius: 18px;
+      background: #1d2438;
+      color: #e2e8f0;
+      overflow: hidden;
+      margin-top: 9px;
+      box-shadow: 0 10px 22px -12px rgba(29, 36, 56, 0.45);
+    }
+
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px 9px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .code-tag {
+      font-size: 10px;
+      font-weight: 800;
+      color: #93c5fd;
+      letter-spacing: 0.01em;
+      line-height: 1.35;
+      min-width: 0;
+    }
+
+    .copy-pill-btn {
+      flex-shrink: 0;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .copy-pill-btn:active { transform: scale(0.95); }
+    .copy-pill-btn.copied { background: #10b981; }
+
+    .code-card pre {
+      margin: 0;
+      padding: 12px 14px 14px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .code-card code {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+      font-size: 12px;
+      line-height: 1.65;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      margin: 0;
+    }
+
+    .notify-pill {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(29, 36, 56, 0.035);
+      font-size: 11.5px;
+      color: var(--ink-sub);
+      word-break: keep-all;
+      margin-top: 10px;
+      line-height: 1.55;
+    }
+
+    .notify-pill strong { color: var(--ink); font-weight: 800; }
+    .notify-ico { flex-shrink: 0; }
+
+    .notify-pill.warn {
+      background: #fff7e6;
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      color: #8a5a0b;
+    }
+
+    .notify-pill.warn strong { color: #7a4a00; }
+
+    .notify-pill.good {
+      background: #ecfdf5;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      color: #0f6b55;
+    }
+
+    .notify-pill.good strong { color: #065f46; }
+
+    .key-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+
+    .key-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #fbf8f2;
+      border: 1px solid rgba(29, 36, 56, 0.08);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .key-chip strong { color: var(--ink); font-weight: 800; }
+
+    /* FileVault tip blocks */
+    .fv-tip {
+      margin-top: 14px;
+      padding: 14px 13px;
+      border-radius: 20px;
+      background: var(--inner-bg);
+      box-shadow: var(--inner-shadow);
+    }
+
+    .fv-tip.warn-tip {
+      background: linear-gradient(180deg, #fffaf0 0%, rgba(255, 255, 255, 0.92) 60%);
+      box-shadow: var(--inner-shadow), inset 0 0 0 1px rgba(245, 158, 11, 0.20);
+    }
+
+    .fv-tip-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.35;
+      margin-bottom: 7px;
+      word-break: keep-all;
+    }
+
+    .fv-tip-no {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      box-shadow: 0 4px 10px -4px rgba(217, 119, 6, 0.45);
+    }
+
+    .fv-tip-no.rose {
+      background: linear-gradient(135deg, #fb7185, #e11d48);
+      box-shadow: 0 4px 10px -4px rgba(225, 29, 72, 0.45);
+    }
+
+    .fv-tip p {
+      font-size: 12.3px;
+      color: var(--ink-sub);
+      line-height: 1.6;
+      word-break: keep-all;
+      margin-bottom: 8px;
+    }
+
+    .fv-tip p strong { color: var(--ink); font-weight: 800; }
+
+    .caution-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .caution-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 14px;
+      background: #fff7e6;
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #8a5a0b;
+      word-break: keep-all;
+    }
+
+    .caution-list li strong { color: #7a4a00; font-weight: 800; }
+    .caution-ico { flex-shrink: 0; }
+
+    /* Cheat sheet */
+    .cheat-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cheat-item {
+      padding: 13px 13px 12px;
+      border-radius: 20px;
+      background: var(--inner-bg);
+      box-shadow: var(--inner-shadow);
+    }
+
+    .cheat-item .code-card { margin-top: 0; }
+
+    .cheat-label {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.35;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .cheat-pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--violet-bg);
+      border: 1px solid rgba(124, 58, 237, 0.2);
+      color: #5b21b6;
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .cheat-pill.teal { background: var(--teal-bg); border-color: rgba(13, 148, 136, 0.22); color: #0b6b63; }
+    .cheat-pill.amber { background: var(--amber-bg); border-color: rgba(245, 158, 11, 0.24); color: #8a5a0b; }
+    .cheat-pill.rose { background: var(--rose-bg); border-color: rgba(244, 63, 94, 0.22); color: #be123c; }
+
+    .cheat-note {
+      margin-top: 8px;
+      font-size: 11.3px;
+      line-height: 1.55;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .cheat-note strong { color: var(--ink); font-weight: 800; }
+
+    .cheat-note code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fbf8f2;
+      padding: 1px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(29, 36, 56, 0.08);
+      overflow-wrap: anywhere;
+    }
+
+    /* Follow banner */
+    .follow-node {
+      text-align: center;
+      padding: 26px 18px 22px;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 246, 250, 0.86) 55%, rgba(239, 250, 245, 0.86) 100%);
+    }
+
+    .follow-emoji {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 12px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #fff1f3, #ffe4e6);
+      border: 1px solid rgba(244, 63, 94, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 27px;
+      box-shadow: 0 10px 20px -10px rgba(244, 63, 94, 0.35);
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    .follow-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.32;
+      color: var(--ink);
+      word-break: keep-all;
+      margin-bottom: 8px;
+    }
+
+    .follow-desc {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .dm-keyword-pill {
+      display: inline-block;
+      padding: 9px 15px;
+      border-radius: 16px;
+      background: rgba(29, 36, 56, 0.045);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--ink-sub);
+      margin-bottom: 14px;
+      word-break: keep-all;
+      max-width: 100%;
+    }
+
+    .dm-keyword-pill strong { color: var(--ink); font-weight: 800; }
+
+    .bottom-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 55%, #fcb045 100%);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 10px 22px -6px rgba(253, 29, 29, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .bottom-cta-btn:active { transform: scale(0.97); }
+
+    .secondary-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: 9px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(29, 36, 56, 0.1);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 2px 8px -2px rgba(29, 36, 56, 0.08);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .secondary-link-btn:active { transform: scale(0.97); }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 20px;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #1d2438;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      white-space: nowrap;
+      max-width: calc(100vw - 28px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Motion */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-18deg); }
+      100% { transform: translateX(220%) skewX(-18deg); }
+    }
+
+    @keyframes connPulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.35); opacity: 1; }
+    }
+
+    .reveal-node {
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-node.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-node { opacity: 1; transform: none; transition: none; }
+      .hero-cta::after, .conn-dot, .follow-emoji { animation: none; }
+      html { scroll-behavior: auto; }
+      .progress-fill { transition: none; }
+    }
+  </style>
+<style>
+    /* Invite Cards (Pickle · Meta Muse) */
+    .invite-node { scroll-margin-top: 82px; }
+    .invite-node .node-sub { word-break: keep-all; }
+    .invite-node .node-badge {
+      background: linear-gradient(135deg, #f472b6, #db2777);
+      color: #fff;
+      box-shadow: 0 6px 14px -4px rgba(29, 36, 56, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .invite-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .invite-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+      padding: 14px;
+      border-radius: 22px;
+      background: var(--inner-bg);
+      box-shadow: var(--inner-shadow);
+      text-align: left;
+    }
+
+    .invite-card.pickle {
+      background: linear-gradient(180deg, #fff3f5 0%, rgba(255, 255, 255, 0.92) 58%);
+      box-shadow: var(--inner-shadow), inset 0 0 0 1px rgba(244, 63, 94, 0.16);
+    }
+
+    .invite-card.muse {
+      background: linear-gradient(180deg, #eff6ff 0%, rgba(255, 255, 255, 0.92) 58%);
+      box-shadow: var(--inner-shadow), inset 0 0 0 1px rgba(0, 129, 251, 0.16);
+    }
+
+    .invite-top {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .invite-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: #fff;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: 0 4px 10px -2px rgba(29, 36, 56, 0.10);
+    }
+
+    .invite-ico img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .invite-ico.pickle-wrap { padding: 0; }
+    .invite-ico.pickle-wrap img { object-fit: cover; border-radius: 12px; }
+
+    .invite-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.25;
+      min-width: 0;
+    }
+
+    .invite-name span {
+      display: block;
+      margin-top: 2px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: -0.01em;
+    }
+
+    .invite-one {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .invite-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: auto;
+      padding: 11px 12px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      transition: transform 0.15s ease;
+    }
+
+    .invite-btn:active { transform: scale(0.97); }
+
+    .invite-btn.pickle {
+      background: linear-gradient(135deg, #fb7185 0%, #f43f5e 55%, #e11d48 100%);
+      box-shadow: 0 8px 18px -6px rgba(225, 29, 72, 0.42);
+    }
+
+    .invite-btn.muse {
+      background: linear-gradient(135deg, #60a5fa 0%, #0081fb 60%, #1d4ed8 100%);
+      box-shadow: 0 8px 18px -6px rgba(0, 129, 251, 0.40);
+    }
+
+    .invite-code-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 6px 5px 11px;
+      border-radius: 999px;
+      background: #1d2438;
+      color: #fff;
+    }
+
+    .invite-code-row .code-label {
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 700;
+      color: #93c5fd;
+    }
+
+    .invite-code-row code {
+      flex: 1;
+      min-width: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .invite-copy-btn {
+      flex-shrink: 0;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .invite-copy-btn.copied { background: #10b981; }
+
+    .invite-tip {
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--ink-sub);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .invite-tip strong {
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .invite-tip .hl-muse {
+      display: inline;
+      padding: 1px 5px;
+      border-radius: 6px;
+      background: rgba(0, 129, 251, 0.10);
+      color: #1d4ed8;
+      font-weight: 800;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .invite-tip .step-arrow { color: var(--ink-muted); font-weight: 800; }
+
+    .invite-disclosure {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(132, 144, 168, 0.35);
+      font-size: 10.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      text-align: left;
+      word-break: keep-all;
+    }
+
+    @media (max-width: 480px) {
+      .invite-grid { grid-template-columns: 1fr; }
+    }
+    /* Auto 리드마그넷 확장 */
+    #prep, #tools, #pitfalls, #cheat, #series, #follow, .step-card { scroll-margin-top: 78px; }
+
+    .step-desc code, .notify-pill code, .fv-tip code, .caution-list code, .prep-txt code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fbf8f2;
+      padding: 1px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(29, 36, 56, 0.08);
+      overflow-wrap: anywhere;
+    }
+
+    .path-chip.wrap { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
+
+    .inline-link {
+      color: #1d4ed8;
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      word-break: keep-all;
+    }
+
+    .series-stack { display: grid; gap: 10px; margin-top: 14px; }
+
+    .series-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #eef5ff 0%, #e3eeff 100%);
+      border: 1px solid rgba(37, 99, 235, 0.24);
+      color: #1d4ed8;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.35;
+      text-align: center;
+      text-decoration: none;
+      word-break: keep-all;
+      box-shadow: 0 10px 20px -12px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      transition: transform 0.15s ease;
+    }
+
+    .series-link.teal {
+      background: linear-gradient(135deg, #e9faf6 0%, #d9f5ee 100%);
+      border-color: rgba(13, 148, 136, 0.26);
+      color: #0b6b63;
+      box-shadow: 0 10px 20px -12px rgba(13, 148, 136, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .series-link:active { transform: scale(0.97); }
+
+    .footer-link {
+      color: var(--ink-sub);
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* 체크리스트 문장 안 코드 */
+    .check-text code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fbf8f2;
+      padding: 1px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(29, 36, 56, 0.08);
+      overflow-wrap: anywhere;
+    }
+
+    /* 상단 고정 배너 — 좁은 화면에선 두 줄로 */
+    @media (max-width: 460px) {
+      .top-pill-bar { flex-wrap: wrap; row-gap: 8px; border-radius: 24px; padding: 8px 10px; }
+      .top-pill-bar .brand-left { flex: 1 1 100%; }
+      .follow-pill-btn { flex: 1 1 100%; justify-content: center; padding: 9px 12px; font-size: 12.5px; line-height: 1.3; }
+      #prep, #tools, #pitfalls, #cheat, #series, #follow, .step-card { scroll-margin-top: 128px; }
+    }
+</style>
+
+<style>
+    /* ---- free/skills additions ---- */
+    #quickstart, #skills, #security, #follow, .skill-card { scroll-margin-top: 82px; }
+    .section-lead { font-size: 12.5px; color: var(--ink-sub); line-height: 1.6; word-break: keep-all; margin-bottom: 12px; }
+    .section-lead strong { color: var(--ink); font-weight: 800; }
+    .quick-code .code-card { margin-top: 0; }
+    .quick-code .code-card code { font-size: 11.2px; line-height: 1.75; }
+    .agent-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .agent-pill { padding: 5px 10px; border-radius: 999px; background: #fbf8f2; border: 1px solid rgba(29, 36, 56, 0.08); font-size: 11px; font-weight: 800; color: var(--ink-sub); white-space: nowrap; }
+    .agent-pill.hot { background: #e6f7f4; border-color: rgba(13, 148, 136, 0.22); color: #0b6b63; }
+    .skill-card { padding: 16px; }
+    .skill-top { display: flex; align-items: flex-start; gap: 11px; margin-bottom: 9px; }
+    .skill-rank { width: 42px; height: 42px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; font-weight: 800; line-height: 1; box-shadow: 0 6px 14px -4px rgba(29, 36, 56, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.45); }
+    .skill-rank small { font-size: 8.5px; font-weight: 800; opacity: 0.92; margin-bottom: 2px; }
+    .skill-rank b { font-size: 17px; letter-spacing: -0.02em; }
+    .skill-rank.r1 { background: linear-gradient(135deg, #fbbf24, #d97706); }
+    .skill-rank.r2 { background: linear-gradient(135deg, #60a5fa, #2563eb); }
+    .skill-rank.r3 { background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+    .skill-rank.r4 { background: linear-gradient(135deg, #34d399, #059669); }
+    .skill-rank.r5 { background: linear-gradient(135deg, #fb7185, #e11d48); }
+    .skill-head { flex: 1; min-width: 0; }
+    .skill-name { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); line-height: 1.25; overflow-wrap: anywhere; }
+    .skill-name code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px; background: none; padding: 0; border: none; color: var(--ink); }
+    .skill-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 6px; }
+    .meta-chip { padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+    .meta-chip.repo { background: #edf5ff; color: #1d4ed8; border: 1px solid rgba(37, 99, 235, 0.18); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; max-width: 100%; overflow-wrap: anywhere; }
+    .meta-chip.count { background: #fff6e3; color: #9a5a05; border: 1px solid rgba(245, 158, 11, 0.24); }
+    .meta-chip.safe { background: #ecfdf5; color: #065f46; border: 1px solid rgba(16, 185, 129, 0.2); }
+    .skill-desc { font-size: 12.6px; line-height: 1.6; color: var(--ink-sub); word-break: keep-all; margin-bottom: 2px; }
+    .skill-desc strong { color: var(--ink); font-weight: 800; }
+    .sub-label { display: block; font-size: 10.5px; font-weight: 800; color: var(--ink-muted); margin: 11px 0 0; letter-spacing: -0.01em; }
+    .prompt-card { margin-top: 8px; border-radius: 18px; background: #fbf8f2; border: 1px solid rgba(29, 36, 56, 0.07); padding: 10px 12px 12px; }
+    .prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .prompt-tag { font-size: 10.5px; font-weight: 800; color: #0b6b63; line-height: 1.35; }
+    .prompt-copy-btn { flex-shrink: 0; border: none; background: #1d2438; color: #fff; font-family: inherit; font-size: 10.5px; font-weight: 800; padding: 6px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: background 0.15s ease, transform 0.15s ease; }
+    .prompt-copy-btn:active { transform: scale(0.95); }
+    .prompt-copy-btn.copied { background: #10b981; }
+    .prompt-text { font-size: 12.2px; line-height: 1.65; color: var(--ink); word-break: keep-all; }
+    .audit-list { display: grid; gap: 8px; }
+    .audit-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 15px; background: #fbf8f2; border: 1px solid rgba(29, 36, 56, 0.06); }
+    .audit-name { font-size: 12.2px; font-weight: 800; color: var(--ink); min-width: 0; }
+    .audit-val { flex-shrink: 0; font-size: 11.3px; font-weight: 800; color: #065f46; white-space: nowrap; }
+    .audit-val.mid { color: #8a5a0b; }
+    .audit-link { display: block; text-align: center; margin-top: 11px; font-size: 12px; font-weight: 800; color: #0d6b5c; text-decoration: none; padding: 9px 10px; border-radius: 999px; background: rgba(13, 148, 136, 0.08); border: 1px solid rgba(13, 148, 136, 0.18); }
+    .audit-link:active { opacity: 0.7; }
+    .invite-node { scroll-margin-top: 82px; }
+    .invite-node .node-sub { word-break: keep-all; }
+    .invite-node .node-badge { background: linear-gradient(135deg, #f472b6, #db2777); color: #fff; }
+    .invite-grid { display: grid; grid-template-columns: 1fr; gap: 11px; margin-top: 12px; }
+    .invite-card { border-radius: 20px; padding: 14px; background: #fbf8f2; border: 1px solid rgba(29, 36, 56, 0.06); }
+    .invite-card.pickle { background: linear-gradient(180deg, rgba(236, 253, 245, 0.92), rgba(251, 248, 242, 0.9)); border-color: rgba(16, 185, 129, 0.18); }
+    .invite-card.muse { background: linear-gradient(180deg, rgba(244, 241, 255, 0.92), rgba(251, 248, 242, 0.9)); border-color: rgba(124, 58, 237, 0.16); }
+    .invite-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .invite-ico { width: 40px; height: 40px; border-radius: 12px; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; box-shadow: 0 3px 8px -2px rgba(29, 36, 56, 0.14); }
+    .invite-ico img { width: 30px; height: 30px; object-fit: contain; display: block; }
+    .invite-ico.pickle-wrap { padding: 0; }
+    .invite-ico.pickle-wrap img { object-fit: cover; border-radius: 12px; width: 40px; height: 40px; }
+    .invite-name { font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.3; letter-spacing: -0.02em; }
+    .invite-name span { display: block; font-size: 10.5px; font-weight: 800; color: var(--ink-muted); margin-top: 2px; letter-spacing: 0; }
+    .invite-one { font-size: 11.8px; color: var(--ink-sub); line-height: 1.55; margin-bottom: 9px; word-break: keep-all; }
+    .invite-btn { display: flex; align-items: center; justify-content: center; width: 100%; padding: 11px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; text-decoration: none; color: #fff; box-shadow: 0 10px 20px -10px rgba(29, 36, 56, 0.35); transition: transform 0.15s ease; }
+    .invite-btn:active { transform: scale(0.97); }
+    .invite-btn.pickle { background: linear-gradient(135deg, #10a37f, #0d6b5c); }
+    .invite-btn.muse { background: linear-gradient(135deg, #7c3aed, #4f46e5); }
+    .invite-code-row { display: flex; align-items: center; gap: 7px; margin-top: 9px; padding: 8px 9px 8px 11px; border-radius: 13px; background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(29, 36, 56, 0.06); }
+    .invite-code-row .code-label { font-size: 10.5px; font-weight: 800; color: var(--ink-muted); flex-shrink: 0; }
+    .invite-code-row code { flex: 1; min-width: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 800; color: var(--ink); letter-spacing: 0.01em; overflow-wrap: anywhere; }
+    .invite-copy-btn { flex-shrink: 0; border: none; background: #1d2438; color: #fff; font-family: inherit; font-size: 10.5px; font-weight: 800; padding: 6px 11px; border-radius: 999px; cursor: pointer; transition: background 0.15s ease; }
+    .invite-copy-btn.copied { background: #10b981; }
+    .invite-tip { font-size: 10.8px; line-height: 1.55; color: var(--ink-sub); margin-top: 9px; word-break: keep-all; }
+    .invite-tip strong { color: var(--ink); font-weight: 800; }
+    .invite-tip .hl-muse { color: #5b21b6; font-weight: 800; }
+    .invite-tip .step-arrow { color: var(--ink-muted); font-weight: 800; }
+    .invite-disclosure { font-size: 10.5px; line-height: 1.55; color: var(--ink-muted); margin-top: 12px; word-break: keep-all; }
+    @media (max-width: 460px) {
+      #quickstart, #skills, #security, #follow, .skill-card { scroll-margin-top: 132px; }
+    }
+    @media (max-width: 360px) {
+      .skill-name code { font-size: 14px; }
+      .meta-chip.repo { font-size: 9.5px; }
+      .audit-row { padding: 9px 10px; }
+      .audit-name { font-size: 11.5px; }
+      .audit-val { font-size: 10.8px; }
+    }
+</style>
+</head>
+
+<body>
+  <div class="canvas">
+
+    <!-- Floating Top Pill Bar -->
+    <div class="top-pill-bar">
+      <div class="brand-left">
+        <div class="brand-avatar">AI</div>
+        <div class="brand-meta">
+          <div class="brand-handle">@ai.money.brief</div>
+          <div class="brand-desc">매일 아침 1분 AI 뉴스 · 무료 자료실</div>
+        </div>
+      </div>
+      <a class="follow-pill-btn" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener">팔로우하고 다음 꿀팁도 받기 →</a>
+    </div>
+
+    <!-- ① Hero -->
+    <section class="node hero-node reveal-node is-visible" id="top">
+      <div class="hero-badge-row">
+        <span class="hero-badge"><span class="badge-dot"></span>무료 자료 · 클로드 스킬 TOP 5</span>
+      </div>
+      <h1 class="hero-title">클로드에 이 5개만 붙이면<br><span class="title-accent">알아서 일해요</span></h1>
+      <p class="hero-desc">검색·브라우저·영상·기획·디자인 — 영상에서 소개한 <strong>스킬 TOP 5</strong>를 설치 명령 한 줄과 복사용 프롬프트로 정리했어요.</p>
+
+      <div class="one-line-card">
+        <span class="one-line-tag">🧩 클로드 스킬 TOP 5 한눈에</span>
+        <p class="one-line-text">"스킬 검색·설치 → 브라우저 자동화 → 모션그래픽 영상 → 기획 질문 공세 → AI 티 없는 UI"</p>
+        <div class="mini-flow" aria-label="클로드 스킬 TOP 5 순서">
+          <span class="mini-chip amber">1 find-skills</span>
+          <span class="mini-arrow">→</span>
+          <span class="mini-chip blue">2 agent-browser</span>
+          <span class="mini-arrow">→</span>
+          <span class="mini-chip violet">3 hyperframes</span>
+          <span class="mini-arrow">→</span>
+          <span class="mini-chip teal">4 grill-me</span>
+          <span class="mini-arrow">→</span>
+          <span class="mini-chip rose">5 frontend-design</span>
+        </div>
+      </div>
+
+      <a class="hero-cta" href="#quickstart">
+        <span class="cta-play" aria-hidden="true">↓</span>
+        <span>5개 설치 명령어 한 번에 복사하기</span>
+      </a>
+      <p class="hero-cta-note">명령어·프롬프트 모두 복사 버튼 한 번으로 끝</p>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot blue"></div>
+    </div>
+
+    <!-- ② Quick start -->
+    <section class="node reveal-node" id="quickstart">
+      <div class="node-head">
+        <div class="node-badge badge-blue" aria-hidden="true">⚡</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">5개 한 번에 복사</h2>
+          <p class="node-sub">터미널 열고 붙여넣고 Enter · Node.js(npx)만 있으면 돼요</p>
+        </div>
+      </div>
+      <div class="quick-code">
+        <div class="code-card">
+          <div class="code-head">
+            <span class="code-tag">$ install all 5 skills</span>
+            <button class="copy-pill-btn" type="button" data-copy="cmdAll" data-done="설치 명령어 5개를 복사했어요!">5개 한 번에 복사</button>
+          </div>
+          <pre><code id="cmdAll">npx skills add https://github.com/vercel-labs/skills --skill find-skills
+npx skills add https://github.com/vercel-labs/agent-browser --skill agent-browser
+npx skills add https://github.com/heygen-com/hyperframes --skill hyperframes
+npx skills add https://github.com/mattpocock/skills --skill grill-me
+npx skills add https://github.com/anthropics/skills --skill frontend-design</code></pre>
+        </div>
+      </div>
+      <div class="notify-pill good">
+        <span class="notify-ico" aria-hidden="true">💡</span>
+        <span><strong>처음이면 하나씩</strong> 붙여넣는 걸 추천해요. 설치 중 어떤 에이전트에 넣을지(Claude Code·Cursor 등)와 프로젝트/전역 범위를 물어봐요.</span>
+      </div>
+      <p class="section-lead" style="margin-top:12px;margin-bottom:0"><strong>이런 에이전트에 그대로 설치돼요</strong></p>
+      <div class="agent-pills" aria-label="지원 에이전트">
+        <span class="agent-pill hot">Claude Code</span><span class="agent-pill">Cursor</span><span class="agent-pill">Codex</span><span class="agent-pill">Gemini CLI</span><span class="agent-pill">Windsurf</span><span class="agent-pill">GitHub Copilot</span><span class="agent-pill">Cline</span><span class="agent-pill">Antigravity</span><span class="agent-pill">OpenClaw</span>
+      </div>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot amber"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot"></div>
+    </div>
+
+    <!-- ③ Skills -->
+    <section class="node reveal-node" id="skills">
+      <div class="node-head">
+        <div class="node-badge badge-violet" aria-hidden="true">🧩</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">스킬 5개, 순서대로 붙여보세요</h2>
+          <p class="node-sub">skills.sh 누적 설치 순위 기준 · 설치 명령 + 실전 프롬프트</p>
+        </div>
+      </div>
+      <p class="section-lead">각 카드의 <strong>설치 명령어</strong>를 복사해 터미널에 붙여넣은 뒤, 아래 <strong>프롬프트 예시</strong>를 클로드에게 그대로 던져 보세요.</p>
+
+      <div class="setup-stack">
+
+        <div class="step-card skill-card" id="skill-1">
+          <div class="skill-top">
+            <div class="skill-rank r1" aria-label="skills.sh 1위"><small>TOP</small><b>1</b></div>
+            <div class="skill-head">
+              <div class="skill-name"><code>find-skills</code></div>
+              <div class="skill-meta">
+                <span class="meta-chip repo">vercel-labs/skills</span>
+                <span class="meta-chip count">⬇ 4.9M 설치</span>
+                <span class="meta-chip safe">Gen·Socket Safe</span>
+              </div>
+            </div>
+          </div>
+          <p class="skill-desc">필요한 스킬을 <strong>직접 검색하고 세션 안에서 바로 설치</strong>해 주는 메타 스킬. "이런 스킬 없나?" 하고 물으면 skills.sh 생태계를 뒤져 맞는 걸 찾아 깔아줘요.</p>
+          <span class="sub-label">설치 명령어 · 터미널에 붙여넣기</span>
+          <div class="code-card">
+            <div class="code-head">
+              <span class="code-tag">$ install</span>
+              <button class="copy-pill-btn" type="button" data-copy="cmd1" data-done="설치 명령어를 복사했어요!">복사</button>
+            </div>
+            <pre><code id="cmd1">npx skills add https://github.com/vercel-labs/skills --skill find-skills</code></pre>
+          </div>
+          <div class="prompt-card">
+            <div class="prompt-head">
+              <span class="prompt-tag">💬 실전 프롬프트 예시 · 한국어</span>
+              <button class="prompt-copy-btn" type="button" data-copy="p1" data-done="프롬프트를 복사했어요!">복사</button>
+            </div>
+            <p class="prompt-text" id="p1">내 프로젝트에 맞는 스킬을 skills.sh에서 찾아서 추천해 주고, 내가 고르면 지금 세션에 바로 설치해 줘. 설치 전에 어떤 저장소에서 뭘 설치하는지 먼저 보여줘.</p>
+          </div>
+        </div>
+        <div class="step-card skill-card" id="skill-2">
+          <div class="skill-top">
+            <div class="skill-rank r2" aria-label="skills.sh 2위"><small>TOP</small><b>2</b></div>
+            <div class="skill-head">
+              <div class="skill-name"><code>agent-browser</code></div>
+              <div class="skill-meta">
+                <span class="meta-chip repo">vercel-labs/agent-browser</span>
+                <span class="meta-chip count">⬇ 2.3M 설치</span>
+                <span class="meta-chip safe">Gen·Socket Safe</span>
+              </div>
+            </div>
+          </div>
+          <p class="skill-desc">클로드가 <strong>직접 브라우저를 열어</strong> 이동·클릭·폼 입력·스크린샷·데이터 수집까지 처리해요. "사이트 가서 이거 긁어와"를 눈으로 보고 해내요.</p>
+          <span class="sub-label">설치 명령어 · 터미널에 붙여넣기</span>
+          <div class="code-card">
+            <div class="code-head">
+              <span class="code-tag">$ install</span>
+              <button class="copy-pill-btn" type="button" data-copy="cmd2" data-done="설치 명령어를 복사했어요!">복사</button>
+            </div>
+            <pre><code id="cmd2">npx skills add https://github.com/vercel-labs/agent-browser --skill agent-browser</code></pre>
+          </div>
+          <div class="prompt-card">
+            <div class="prompt-head">
+              <span class="prompt-tag">💬 실전 프롬프트 예시 · 한국어</span>
+              <button class="prompt-copy-btn" type="button" data-copy="p2" data-done="프롬프트를 복사했어요!">복사</button>
+            </div>
+            <p class="prompt-text" id="p2">agent-browser로 이 페이지를 열어서 검색창에 "환불"을 입력하고, 결과 목록을 표로 정리해서 스크린샷과 함께 보여줘.</p>
+          </div>
+        </div>
+        <div class="step-card skill-card" id="skill-3">
+          <div class="skill-top">
+            <div class="skill-rank r3" aria-label="skills.sh 3위"><small>TOP</small><b>3</b></div>
+            <div class="skill-head">
+              <div class="skill-name"><code>hyperframes</code></div>
+              <div class="skill-meta">
+                <span class="meta-chip repo">heygen-com/hyperframes</span>
+                <span class="meta-chip count">⬇ 2.0M 설치</span>
+                <span class="meta-chip safe">Gen·Socket Safe</span>
+              </div>
+            </div>
+          </div>
+          <p class="skill-desc">코드 기반으로 <strong>모션 그래픽·완성 영상 파일</strong>을 자동 생성. 타이틀·전환·자막의 타이밍을 HTML/CSS로 잡고 mp4로 뽑아요.</p>
+          <span class="sub-label">설치 명령어 · 터미널에 붙여넣기</span>
+          <div class="code-card">
+            <div class="code-head">
+              <span class="code-tag">$ install</span>
+              <button class="copy-pill-btn" type="button" data-copy="cmd3" data-done="설치 명령어를 복사했어요!">복사</button>
+            </div>
+            <pre><code id="cmd3">npx skills add https://github.com/heygen-com/hyperframes --skill hyperframes</code></pre>
+          </div>
+          <div class="prompt-card">
+            <div class="prompt-head">
+              <span class="prompt-tag">💬 실전 프롬프트 예시 · 한국어</span>
+              <button class="prompt-copy-btn" type="button" data-copy="p3" data-done="프롬프트를 복사했어요!">복사</button>
+            </div>
+            <p class="prompt-text" id="p3">hyperframes로 "AI 뉴스 30초" 세로 영상을 만들어 줘. 타이틀 컷 3장, 0.3초 전환, 자막, 마지막에 팔로우 CTA까지 넣고 mp4로 렌더링해 줘.</p>
+          </div>
+        </div>
+        <div class="step-card skill-card" id="skill-4">
+          <div class="skill-top">
+            <div class="skill-rank r4" aria-label="skills.sh 4위"><small>TOP</small><b>4</b></div>
+            <div class="skill-head">
+              <div class="skill-name"><code>grill-me</code></div>
+              <div class="skill-meta">
+                <span class="meta-chip repo">mattpocock/skills</span>
+                <span class="meta-chip count">⬇ 1.8M 설치</span>
+                <span class="meta-chip safe">Gen·Socket Safe</span>
+              </div>
+            </div>
+          </div>
+          <p class="skill-desc">기획·아이디어를 말하면 <strong>빈틈이 없을 때까지 집요하게 질문</strong>해서 계획을 단단하게 다듬어 줘요. 혼자 세운 계획의 구멍을 먼저 찾아 줘요.</p>
+          <span class="sub-label">설치 명령어 · 터미널에 붙여넣기</span>
+          <div class="code-card">
+            <div class="code-head">
+              <span class="code-tag">$ install</span>
+              <button class="copy-pill-btn" type="button" data-copy="cmd4" data-done="설치 명령어를 복사했어요!">복사</button>
+            </div>
+            <pre><code id="cmd4">npx skills add https://github.com/mattpocock/skills --skill grill-me</code></pre>
+          </div>
+          <div class="prompt-card">
+            <div class="prompt-head">
+              <span class="prompt-tag">💬 실전 프롬프트 예시 · 한국어</span>
+              <button class="prompt-copy-btn" type="button" data-copy="p4" data-done="프롬프트를 복사했어요!">복사</button>
+            </div>
+            <p class="prompt-text" id="p4">내가 하려는 이 아이디어를 grill-me로 캐물어 줘. 한 번에 질문 하나씩 하고, 내 답에 빈틈이 없어질 때까지 계속한 다음 최종 실행 계획 한 장으로 정리해 줘.</p>
+          </div>
+        </div>
+        <div class="step-card skill-card" id="skill-5">
+          <div class="skill-top">
+            <div class="skill-rank r5" aria-label="skills.sh 5위"><small>TOP</small><b>5</b></div>
+            <div class="skill-head">
+              <div class="skill-name"><code>frontend-design</code></div>
+              <div class="skill-meta">
+                <span class="meta-chip repo">anthropics/skills</span>
+                <span class="meta-chip count">⬇ 1.3M 설치</span>
+                <span class="meta-chip safe">Gen·Socket Safe</span>
+              </div>
+            </div>
+          </div>
+          <p class="skill-desc">흔한 <strong>"AI 티" 나는 보라색·기본 템플릿</strong> 대신 감도 높은 프론트엔드 UI를 만들어 줘요. 타이포그래피·여백·인터랙션까지 실제 서비스처럼 잡아요.</p>
+          <span class="sub-label">설치 명령어 · 터미널에 붙여넣기</span>
+          <div class="code-card">
+            <div class="code-head">
+              <span class="code-tag">$ install</span>
+              <button class="copy-pill-btn" type="button" data-copy="cmd5" data-done="설치 명령어를 복사했어요!">복사</button>
+            </div>
+            <pre><code id="cmd5">npx skills add https://github.com/anthropics/skills --skill frontend-design</code></pre>
+          </div>
+          <div class="prompt-card">
+            <div class="prompt-head">
+              <span class="prompt-tag">💬 실전 프롬프트 예시 · 한국어</span>
+              <button class="prompt-copy-btn" type="button" data-copy="p5" data-done="프롬프트를 복사했어요!">복사</button>
+            </div>
+            <p class="prompt-text" id="p5">frontend-design으로 내 소개 페이지를 만들어 줘. 흔한 보라색 그라데이션과 기본 카드 레이아웃은 빼고, 타이포그래피와 여백, 모바일 320px까지 신경 쓴 실제 서비스 같은 감도로 해 줘.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot emerald"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot"></div>
+    </div>
+
+    <!-- ④ Security check -->
+    <section class="node reveal-node" id="security">
+      <div class="node-head">
+        <div class="node-badge badge-emerald" aria-hidden="true">🛡️</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">설치 전 10초 보안 체크</h2>
+          <p class="node-sub">skills.sh/audits 보안 감사 결과부터 확인하세요</p>
+        </div>
+      </div>
+      <div class="audit-list">
+        <div class="audit-row">
+          <span class="audit-name">Gen Agent Trust Hub</span>
+          <span class="audit-val">5종 모두 Safe ✓</span>
+        </div>
+        <div class="audit-row">
+          <span class="audit-name">Socket</span>
+          <span class="audit-val">5종 모두 0 alerts ✓</span>
+        </div>
+        <div class="audit-row">
+          <span class="audit-name">Snyk</span>
+          <span class="audit-val mid">스킬별 판정 상이 · 표에서 확인</span>
+        </div>
+      </div>
+      <div class="notify-pill warn">
+        <span class="notify-ico" aria-hidden="true">⚠️</span>
+        <span><strong>10초 체크:</strong> 스킬은 내 컴퓨터에서 셸 명령을 실행하고 원격 저장소에서 파일을 받을 권한이 필요해요. 설치 전 저장소 README에서 코드가 하는 일을 한 번 확인하고, 신뢰하는 저장소의 스킬만 설치하세요.</span>
+      </div>
+      <a class="audit-link" href="https://www.skills.sh/audits" target="_blank" rel="noopener">🔍 skills.sh 보안 감사표 직접 보기 →</a>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot"></div>
+    </div>
+
+    <!-- ⑤ Follow banner -->
+    <section class="node follow-node reveal-node" id="follow">
+      <div class="follow-emoji" aria-hidden="true">🧩</div>
+      <h2 class="follow-title">다음 AI 스킬·세팅 팁도<br>받아 보세요</h2>
+      <p class="follow-desc">@ai.money.brief · 매일 아침 1분, 직장인을 위한 AI 뉴스와<br>바로 쓰는 세팅법을 올려요.</p>
+      <div class="dm-keyword-pill"><span>💬 영상에 댓글로 <strong>'스킬'</strong> 남기면 이 가이드를 DM으로 보내드려요</span></div>
+      <a class="bottom-cta-btn" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener">
+        📸 @ai.money.brief 팔로우하기 →
+      </a>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot soft"></div>
+    </div>
+
+    <!-- ⑥ Invite Cards (Pickle · Meta Muse) -->
+    <section class="node invite-node" id="invite" aria-label="피클 · 메타 뮤즈 카드">
+      <div class="node-head">
+        <div class="node-badge" aria-hidden="true">🎁</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">이런 스킬, AI 비서에게 맡겨보고 싶다면?</h2>
+          <p class="node-sub">직접 세우지 말고, 가볍게 먼저 시작해 보세요</p>
+        </div>
+      </div>
+
+      <div class="invite-grid">
+        <!-- Pickle -->
+        <div class="invite-card pickle">
+          <div class="invite-top">
+            <div class="invite-ico pickle-wrap"><img src="../agent/icons/pickle.png" alt="Pickle" loading="lazy"></div>
+            <div class="invite-name">피클 (Pickle)<span>무료 시작하기</span></div>
+          </div>
+          <p class="invite-one">내 일정·메일·웹 업무를 대신 챙기는 AI 비서</p>
+          <a class="invite-btn pickle" href="https://pickle.com/i/7WNWB4FYHPS4" target="_blank" rel="noopener">피클 시작하기 →</a>
+          <div class="invite-code-row">
+            <span class="code-label">초대 코드</span>
+            <code>7WNWB4FYHPS4</code>
+            <button type="button" class="invite-copy-btn" aria-label="피클 초대 코드 복사" onclick="pkCopyCode(this, '7WNWB4FYHPS4')">복사</button>
+          </div>
+          <p class="invite-tip">앱 먼저 설치 말고 <strong>링크부터 열기 <span class="step-arrow">→</span> 같은 번호 문자 인증 완료</strong> 시 양쪽 모두 하루 사용량 전체 초기화 티켓 1장 지급 (선착순 마감)</p>
+        </div>
+
+        <!-- Meta Muse -->
+        <div class="invite-card muse">
+          <div class="invite-top">
+            <div class="invite-ico"><img src="../agent/icons/meta.svg" alt="Meta Muse" loading="lazy"></div>
+            <div class="invite-name">Meta Muse<span>무료 시작하기</span></div>
+          </div>
+          <p class="invite-one">트렌드 스캔·SNS 운영에 강한 메타 AI 에이전트</p>
+          <a class="invite-btn muse" href="https://muse.ai/join" target="_blank" rel="noopener">뮤즈 시작하기 →</a>
+          <div class="invite-code-row">
+            <span class="code-label">초대 코드</span>
+            <code>ZIWLXS</code>
+            <button type="button" class="invite-copy-btn" aria-label="뮤즈 초대 코드 복사" onclick="pkCopyCode(this, 'ZIWLXS')">복사</button>
+          </div>
+          <p class="invite-tip">가입 후 <strong>48시간 내</strong> <span class="hl-muse">설정 &gt; 일반 &gt; 사용량 &gt; 초대 코드 사용</span>에 <strong>ZIWLXS</strong> 입력 시 양쪽 각 10억 토큰 지급</p>
+        </div>
+      </div>
+
+      <p class="invite-disclosure">※ 대가성 안내: 위 링크·코드로 가입이 완료되면 작성자에게도 동일 혜택이 지급됩니다. 피클·뮤즈는 무료로 시작할 수 있으며 비밀번호나 결제를 요구하면 사기입니다.</p>
+    </section>
+
+    <script>
+      function pkCopyCode(btn, code) {
+        var done = function () {
+          if (btn.classList.contains('copied')) return;
+          var old = btn.textContent;
+          btn.textContent = '복사됨 ✓';
+          btn.classList.add('copied');
+          setTimeout(function () { btn.textContent = old; btn.classList.remove('copied'); }, 1600);
+        };
+        var fallback = function () {
+          var ta = document.createElement('textarea');
+          ta.value = code;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '0';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(done).catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+    </script>
+
+    <div class="footer-note">
+      설명용 안내 페이지입니다 · 공식 브랜드/운영사 무관<br>
+      ※ 설치 명령·스킬 사양·설치 수는 업데이트에 따라 달라질 수 있습니다. · © 2026 AI 머니브리프 <a class="footer-link" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener">@ai.money.brief</a>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">✓ 복사됐어요!</div>
+
+  <script>
+    var toastTimer = null;
+
+    function showToast(msg) {
+      var toast = document.getElementById('toast');
+      toast.textContent = '✓ ' + (msg || '복사됐어요!');
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+    }
+
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function copyFrom(targetId, btn, doneMsg) {
+      var el = document.getElementById(targetId);
+      if (!el) return;
+      var text = el.textContent.replace(/\r/g, '').trim();
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = '복사됨 ✓';
+        btn.classList.add('copied');
+        showToast(doneMsg);
+        setTimeout(function () {
+          btn.textContent = old;
+          btn.classList.remove('copied');
+        }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () {
+          fallbackCopy(text);
+          done();
+        });
+      } else {
+        fallbackCopy(text);
+        done();
+      }
+    }
+
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        copyFrom(btn.getAttribute('data-copy'), btn, btn.getAttribute('data-done') || '복사됐어요!');
+      });
+    });
+
+    // Scroll reveal
+    (function () {
+      var nodes = document.querySelectorAll('.reveal-node');
+      if (!('IntersectionObserver' in window)) {
+        nodes.forEach(function (n) { n.classList.add('is-visible'); });
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      nodes.forEach(function (n) { observer.observe(n); });
+    })();
+  </script>
+<!-- free-click-tracker: abacus.jasoncameron.dev · neutral ns · no cookie/storage -->
+<script>
+(function(){
+  var A='https://abacus.jasoncameron.dev/hit/aimb-free-20261225/', P='skills_';
+  function hit(e){try{var u=A+P+e,f=window.fetch;if(f){f(u,{method:'GET',mode:'no-cors',keepalive:true,cache:'no-store'}).catch(function(){});}else{(new Image()).src=u;}}catch(_){}}
+  try{hit('pv');}catch(_){}
+  document.addEventListener('click',function(e){
+    try{
+      var t=e.target;if(!t||!t.closest)return;
+      var a=t.closest('a[href]');
+      if(a){var h=a.getAttribute('href')||'';
+        if(h.indexOf('pickle.com/i/')>-1)return hit('pickle_click');
+        if(h.indexOf('muse.ai/join')>-1)return hit('muse_click');
+        if(h.indexOf('instagram.com/ai.money.brief')>-1)return hit('follow_click');
+        if(h.indexOf('skills.sh/audits')>-1)return hit('audit_click');
+      }
+      var b=t.closest('button');
+      if(b){
+        if(b.hasAttribute('data-copy'))return hit('copy');
+        var s=(b.getAttribute('onclick')||'')+' '+(b.getAttribute('aria-label')||'');
+        if(s.indexOf('7WNWB4FYHPS4')>-1||s.indexOf('피클 초대 코드')>-1)return hit('pickle_copy');
+        if(s.indexOf('ZIWLXS')>-1||s.indexOf('뮤즈 초대 코드')>-1)return hit('muse_copy');
+      }
+    }catch(_){}
+  },true);
+})();
+</script>
+
+</body>
+</html>
