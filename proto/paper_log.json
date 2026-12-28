@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "updated_at": "2026-12-28T08:25:00+09:00",
+ "updated_at": "2026-12-28T14:45:00+09:00",
  "entries": [
   {
    "id": "144-7723",
@@ -3819,8 +3819,12 @@
    "actual_bet": false,
    "stake": 0,
    "kickoff_kst": "2026-12-28T10:00:00+09:00",
-   "status": "pending",
-   "notes": "154회차 08:20 오픈 스캔. 역배 2.50배+ 수치 컷(EV -14.0% 이상) 통과 — Pinnacle 18.7% 기준 EV -5.4%(DK 396 기준 -1.96%). 다만 조합 전용(단폴 불가) + Siakam(personal)·Nesmith(발목)·Haliburton OUT·원정 백투백으로 근거 약해 진입 비권장 관찰. DEN 라인은 Siakam OUT 반영으로 -8.5→-12.5 급변."
+   "status": "settled",
+   "notes": "154회차 08:20 오픈 스캔. 역배 2.50배+ 수치 컷(EV -14.0% 이상) 통과 — Pinnacle 18.7% 기준 EV -5.4%(DK 396 기준 -1.96%). 다만 조합 전용(단폴 불가) + Siakam(personal)·Nesmith(발목)·Haliburton OUT·원정 백투백으로 근거 약해 진입 비권장 관찰. DEN 라인은 Siakam OUT 반영으로 -8.5→-12.5 급변.  | 2026-12-28T14:45 정산: NBA 공식 DEN 125-102 IND(1Q 38-23 · 2Q 20-19 · 3Q 30-29 · 4Q 37-31) → 인디애나 역배 미적중 L. 마감 DK IND +408(5.08) 대비 베트맨 5.06 미세 열위(CLV-).",
+   "result": "L",
+   "actual_score": "DEN 125-102 IND (덴버 23점차 승 · 인디애나 승 ML 미적중)",
+   "clv_positive": false,
+   "settled_at": "2026-12-28T14:45:00+09:00"
   },
   {
    "id": "154-441p",
@@ -3839,8 +3843,12 @@
    "actual_bet": false,
    "stake": 0,
    "kickoff_kst": "2026-12-28T10:00:00+09:00",
-   "status": "pending",
-   "notes": "154회차 08:20 오픈 스캔 — NBA 표준 최선. Pinnacle -12.0 대비 0.5점 유리(σ13.5 EV -6.1% · σ11.5 -5.7%)로 절대 패스선(-5.0%) 미달. Siakam OUT 반영 라인 -12.5(DK)."
+   "status": "settled",
+   "notes": "154회차 08:20 오픈 스캔 — NBA 표준 최선. Pinnacle -12.0 대비 0.5점 유리(σ13.5 EV -6.1% · σ11.5 -5.7%)로 절대 패스선(-5.0%) 미달. Siakam OUT 반영 라인 -12.5(DK).  | 2026-12-28T14:45 정산: NBA 공식 DEN 125-102 IND → DEN -11.5 여유 커버 W(+23점차). 마감 DK DEN -12.5(개장 -8.5 → -12.5) — 베트맨 -11.5는 마감 대비 1.0점 불리(CLV-).",
+   "result": "W",
+   "actual_score": "DEN 125-102 IND (덴버 23점차 승 · DEN -11.5 커버)",
+   "clv_positive": false,
+   "settled_at": "2026-12-28T14:45:00+09:00"
   },
   {
    "id": "154-437p",
@@ -3859,8 +3867,12 @@
    "actual_bet": false,
    "stake": 0,
    "kickoff_kst": "2026-12-28T09:00:00+09:00",
-   "status": "pending",
-   "notes": "154회차 08:20 오픈 스캔. 웸반야마 OUT 확정(12-27 1:54 PM)으로 SAS -6.5→-3.5 급변 — 베트맨 -3.5는 이미 Pinnacle(-4.0)·컨센서스(-3.5)와 정렬. DK 피드 -5.5 기준 표면 EV -3.8~-5.5%는 스테일 피드. Pass."
+   "status": "settled",
+   "notes": "154회차 08:20 오픈 스캔. 웸반야마 OUT 확정(12-27 1:54 PM)으로 SAS -6.5→-3.5 급변 — 베트맨 -3.5는 이미 Pinnacle(-4.0)·컨센서스(-3.5)와 정렬. DK 피드 -5.5 기준 표면 EV -3.8~-5.5%는 스테일 피드. Pass.  | 2026-12-28T14:45 정산: NBA 공식 SA 132-96 ATL → SAS -3.5 여유 커버 W(+36점차). 마감 DK SA -5.5(개장 -6.5 → -5.5) — 베트맨 -3.5는 마감 대비 2.0점 불리(CLV-)였으나 대승으로 적중.",
+   "result": "W",
+   "actual_score": "SA 132-96 ATL (샌안토니오 36점차 승 · SAS -3.5 커버)",
+   "clv_positive": false,
+   "settled_at": "2026-12-28T14:45:00+09:00"
   },
   {
    "id": "154-446p",
@@ -3879,8 +3891,13 @@
    "actual_bet": false,
    "stake": 0,
    "kickoff_kst": "2026-12-28T10:30:00+09:00",
-   "status": "pending",
-   "notes": "154회차 08:20 오픈 스캔. O/U 225.5→229.5 급등(에드워즈 OUT·커리 probable 등 반영). 베트맨 230.5가 1.0점 높아 언더 유리하나 EV -5.8%로 Tier A(-3.5%) 미달."
+   "status": "settled",
+   "notes": "154회차 08:20 오픈 스캔. O/U 225.5→229.5 급등(에드워즈 OUT·커리 probable 등 반영). 베트맨 230.5가 1.0점 높아 언더 유리하나 EV -5.8%로 Tier A(-3.5%) 미달.  | 2026-12-28T14:45 정산: NBA 공식 GS 105-104 MIN(총 209점) → 230.5 언더 21.5점 여유 적중 W. 마감 DK 229.5(변동 없음·covers 229.0) — 베트맨 230.5가 1.0점 높아 CLV+. actual-close=-20.5.",
+   "result": "W",
+   "actual_score": "GS 105-104 MIN (총 209점 · 230.5 언더 21.5점 여유)",
+   "clv_positive": true,
+   "settled_at": "2026-12-28T14:45:00+09:00",
+   "total_error": -20.5
   },
   {
    "id": "154-442p",
@@ -3899,8 +3916,13 @@
    "actual_bet": false,
    "stake": 0,
    "kickoff_kst": "2026-12-28T10:00:00+09:00",
-   "status": "pending",
-   "notes": "154회차 08:20 오픈 스캔 — EV -7.7%로 Pass."
+   "status": "settled",
+   "notes": "154회차 08:20 오픈 스캔 — EV -7.7%로 Pass.  | 2026-12-28T14:45 정산: NBA 공식 DEN 125-102 IND(총 227점) → 232.5 언더 5.5점 여유 적중 W. 마감 DK 231.5(변동 없음) — 베트맨 232.5가 1.0점 높아 CLV+. actual-close=-4.5.",
+   "result": "W",
+   "actual_score": "DEN 125-102 IND (총 227점 · 232.5 언더 5.5점 여유)",
+   "clv_positive": true,
+   "settled_at": "2026-12-28T14:45:00+09:00",
+   "total_error": -4.5
   },
   {
    "id": "154-450p",
@@ -3919,8 +3941,13 @@
    "actual_bet": false,
    "stake": 0,
    "kickoff_kst": "2026-12-28T11:00:00+09:00",
-   "status": "pending",
-   "notes": "154회차 08:20 오픈 스캔 — 엠비드 OUT·르브론 OUT(PHI) 반영. EV -7.7% Pass."
+   "status": "settled",
+   "notes": "154회차 08:20 오픈 스캔 — 엠비드 OUT·르브론 OUT(PHI) 반영. EV -7.7% Pass.  | 2026-12-28T14:45 정산: NBA 공식 PHI 119-117 LAC(총 236점) → 220.5 언더 15.5점 초과 미적중 L. 마감 DK 221.5(08:20 219.5 → 221.5) — 베트맨 220.5가 마감 대비 1.0점 낮아 언더 불리(CLV-). actual-close=+14.5.",
+   "result": "L",
+   "actual_score": "PHI 119-117 LAC (총 236점 · 220.5 언더 15.5점 초과)",
+   "clv_positive": false,
+   "settled_at": "2026-12-28T14:45:00+09:00",
+   "total_error": 14.5
   },
   {
    "id": "154-438p",
@@ -3939,8 +3966,13 @@
    "actual_bet": false,
    "stake": 0,
    "kickoff_kst": "2026-12-28T09:00:00+09:00",
-   "status": "pending",
-   "notes": "154회차 08:20 오픈 스캔. O/U 4.0점 급락 후에도 베트맨 218.5가 Pinnacle 217.5보다 1.0점 높아 언더 유리하나 EV -7.0%로 미달."
+   "status": "settled",
+   "notes": "154회차 08:20 오픈 스캔. O/U 4.0점 급락 후에도 베트맨 218.5가 Pinnacle 217.5보다 1.0점 높아 언더 유리하나 EV -7.0%로 미달.  | 2026-12-28T14:45 정산: NBA 공식 SA 132-96 ATL(총 228점) → 218.5 언더 9.5점 초과 미적중 L. 마감 DK 218.5(08:20 217.5 → 218.5) — 베트맨 218.5와 동일 라인·가격 1.79 vs 마감 언더 1.89 열위(CLV-). actual-close=+9.5.",
+   "result": "L",
+   "actual_score": "SA 132-96 ATL (총 228점 · 218.5 언더 9.5점 초과)",
+   "clv_positive": false,
+   "settled_at": "2026-12-28T14:45:00+09:00",
+   "total_error": 9.5
   },
   {
    "id": "154-444p",
@@ -3959,8 +3991,12 @@
    "actual_bet": false,
    "stake": 0,
    "kickoff_kst": "2026-12-28T10:30:00+09:00",
-   "status": "pending",
-   "notes": "154회차 08:20 오픈 스캔 — EV -7.8% Pass."
+   "status": "settled",
+   "notes": "154회차 08:20 오픈 스캔 — EV -7.8% Pass.  | 2026-12-28T14:45 정산: NBA 공식 GS 105-104 MIN(1Q 33-16 · 2Q 22-32 · 3Q 20-31 · 4Q 30-25 · OT 없음) → GSW 승 적중 W. 마감 DK GS -113(1.885, 08:20 MIN -1.5 → GS -1.5 뒤집힘) — 베트맨 1.87은 마감 대비 0.015 미세 열위(CLV-).",
+   "result": "W",
+   "actual_score": "GS 105-104 MIN (골든스테이트 1점차 승 · GSW 승 ML 적중)",
+   "clv_positive": false,
+   "settled_at": "2026-12-28T14:45:00+09:00"
   },
   {
    "id": "154-449p",
@@ -3979,8 +4015,12 @@
    "actual_bet": false,
    "stake": 0,
    "kickoff_kst": "2026-12-28T11:00:00+09:00",
-   "status": "pending",
-   "notes": "154회차 08:20 오픈 스캔. 엠비드·르브론 OUT에도 라인은 PHI -9.5로 확대 — 베트맨 -8.5가 1.0점 불리, EV -6.6% Pass."
+   "status": "settled",
+   "notes": "154회차 08:20 오픈 스캔. 엠비드·르브론 OUT에도 라인은 PHI -9.5로 확대 — 베트맨 -8.5가 1.0점 불리, EV -6.6% Pass.  | 2026-12-28T14:45 정산: NBA 공식 PHI 119-117 LAC(1Q 34-30 · 2Q 27-28 · 3Q 28-27 · 4Q 30-32) → 필라델피아 2점차 승으로 -8.5 미적중 L. 마감 DK PHI -11.5(08:20 -9.5 → -11.5) — 베트맨 -8.5는 마감 대비 3.0점 불리(CLV-).",
+   "result": "L",
+   "actual_score": "PHI 119-117 LAC (필라델피아 2점차 승 · PHI -8.5 미커버)",
+   "clv_positive": false,
+   "settled_at": "2026-12-28T14:45:00+09:00"
   },
   {
    "id": "154-436p",
@@ -3999,8 +4039,12 @@
    "actual_bet": false,
    "stake": 0,
    "kickoff_kst": "2026-12-28T09:00:00+09:00",
-   "status": "pending",
-   "notes": "154회차 08:20 오픈 스캔. 역배 2.00~2.49배 컷(-10.0%)에도 미달(-8.5%). ATL 백투백 + J.Johnson·McCollum·Wiggins·Gueye·Newell OUT."
+   "status": "settled",
+   "notes": "154회차 08:20 오픈 스캔. 역배 2.00~2.49배 컷(-10.0%)에도 미달(-8.5%). ATL 백투백 + J.Johnson·McCollum·Wiggins·Gueye·Newell OUT.  | 2026-12-28T14:45 정산: NBA 공식 SA 132-96 ATL(1Q 28-19 · 2Q 37-22 · 3Q 38-31 · 4Q 29-24) → 애틀랜타 승 미적중 L. 마감 DK ATL +160(2.60) 대비 베트맨 2.30 열위(CLV-).",
+   "result": "L",
+   "actual_score": "SA 132-96 ATL (샌안토니오 36점차 승 · ATL 승 ML 미적중)",
+   "clv_positive": false,
+   "settled_at": "2026-12-28T14:45:00+09:00"
   },
   {
    "id": "154-452p",
@@ -4019,8 +4063,12 @@
    "actual_bet": false,
    "stake": 0,
    "kickoff_kst": "2026-12-28T11:00:00+09:00",
-   "status": "pending",
-   "notes": "154회차 08:20 오픈 스캔 — 한경기 가능 경기. 돈치치 doubtful(08:15 KST 기준, 10:30 KST 최종 확정 전). EV -8.0% Pass."
+   "status": "settled",
+   "notes": "154회차 08:20 오픈 스캔 — 한경기 가능 경기. 돈치치 doubtful(08:15 KST 기준, 10:30 KST 최종 확정 전). EV -8.0% Pass.  | 2026-12-28T14:45 정산: NBA 공식 LAL 110-98 MEM(1Q 25-30 · 2Q 24-27 · 3Q 36-16 · 4Q 25-25 · 리브스 40점·돈치치 결장) → 멤피스 승 미적중 L. 마감 DK MEM +105(2.05, LAL -2.5 → -1.5) 대비 베트맨 1.96 열위(CLV-).",
+   "result": "L",
+   "actual_score": "LAL 110-98 MEM (레이커스 12점차 승 · MEM 승 ML 미적중)",
+   "clv_positive": false,
+   "settled_at": "2026-12-28T14:45:00+09:00"
   },
   {
    "id": "154-454p",
@@ -4039,8 +4087,13 @@
    "actual_bet": false,
    "stake": 0,
    "kickoff_kst": "2026-12-28T11:00:00+09:00",
-   "status": "pending",
-   "notes": "154회차 08:20 오픈 스캔 — 한경기 가능 경기. EV -7.8% Pass."
+   "status": "settled",
+   "notes": "154회차 08:20 오픈 스캔 — 한경기 가능 경기. EV -7.8% Pass.  | 2026-12-28T14:45 정산: NBA 공식 LAL 110-98 MEM(총 208점) → 222.5 오버 14.5점 미달 L. 마감 DK 223.5(08:20 222.5 → 223.5) — 베트맨 222.5 오버가 마감 대비 1.0점 낮아 유리(CLV+). actual-close=-15.5.",
+   "result": "L",
+   "actual_score": "LAL 110-98 MEM (총 208점 · 222.5 오버 14.5점 미달)",
+   "clv_positive": true,
+   "settled_at": "2026-12-28T14:45:00+09:00",
+   "total_error": -15.5
   },
   {
    "id": "154-433p",
@@ -4059,8 +4112,12 @@
    "actual_bet": false,
    "stake": 0,
    "kickoff_kst": "2026-12-28T09:00:00+09:00",
-   "status": "pending",
-   "notes": "154회차 08:20 오픈 스캔 — EV -8.7% Pass."
+   "status": "settled",
+   "notes": "154회차 08:20 오픈 스캔 — EV -8.7% Pass.  | 2026-12-28T14:45 정산: NBA 공식 DET 104-97 POR(1Q 34-14 · 2Q 31-26 · 3Q 22-25 · 4Q 17-32) → POR +1.5 미적중 L. 마감 DK DET -1.5(POR +1.5 -107=1.94)·총 219.5 — 베트맨 POR +1.5는 동일 라인에 가격 1.81로 열위(CLV-).",
+   "result": "L",
+   "actual_score": "DET 104-97 POR (디트로이트 7점차 승 · POR +1.5 미커버)",
+   "clv_positive": false,
+   "settled_at": "2026-12-28T14:45:00+09:00"
   },
   {
    "id": "154-456p",
@@ -4101,6 +4158,83 @@
    "kickoff_kst": "2026-12-30T04:30:00+09:00",
    "status": "pending",
    "notes": "154회차 08:20 오픈 스캔 — EPL(마감 12/29 23:00). EV -10.0% Pass. 511 리즈 승 1.70 -10.8% · 512 헐 +1.0 1.96 · 516 토트넘-브라이턴 EV -8.9~-14.8% · 567 에버턴-맨시티 EV -9.6~-22%."
+  },
+  {
+   "id": "154-445x453",
+   "round": 154,
+   "sport": "농구",
+   "league": "NBA",
+   "game_no": "445,453",
+   "match": "골든스테이트 워리어스 vs 미네소타 팀버울브스 (H +1.5 승, GSW +1.5) × LA 레이커스 vs 멤피스 그리즐리스 (H -1.5 패, MEM +1.5)",
+   "market": "PARLAY_2FOLD",
+   "side": "445 NBA 핸디캡 H +1.5 승(골든스테이트 워리어스 +1.5) 1.75 × 453 NBA 핸디캡 H -1.5 패(멤피스 그리즐리스 +1.5) 1.78",
+   "pick": "445 GSW +1.5(홈) 승 × 453 MEM +1.5(원정, 홈 LA -1.5) 패 — 조합 2폴더",
+   "betman_odds": 3.2,
+   "display_odds": 3.2,
+   "exact_product": 3.115,
+   "odds_legs": [
+    1.75,
+    1.78
+   ],
+   "stake": 20000,
+   "potential_return": 64000,
+   "expected_payout": 64000,
+   "ticket_no": "825C-6C1B-1811-D1F0",
+   "actual_bet": true,
+   "user_directed": true,
+   "tier": "USER_DIRECTED",
+   "status": "settled",
+   "kickoff_kst": "2026-12-28T10:30:00+09:00",
+   "placed_at": "2026-12-28T10:27:30+09:00",
+   "logged_at": "2026-12-28T10:36:00+09:00",
+   "note": "사용자 직접 승인(2026-12-28 10:23 KST, #150006 \"445 GSW +1.5 × 453 MEM +1.5 조합 20,000원이랑 453 MEM +1.5 단폴 30,000원 지금 바로 배팅해 줘\")으로 긴급 체결. 154회차 조합(2폴더) 20,000원. 결제 직전 실측: 445 골든스테이트 vs 미네소타 핸디캡 H +1.5 유지·승 1.75(가드 1.70 이상 ✓, 10:30 마감), 453 LA 레이커스 vs 멤피스 핸디캡 H -1.5 유지·패 1.78(가드 1.72 이상 ✓, 11:00 마감). 표시 예상배당률 3.2배(정확 곱 3.115)·예상적중금액 64,000원. 베트맨 구매완료 화면 결제일시 2026.12.28 10:27:30, 투표권번호 825C-6C1B-1811-D1F0. 결제 후 예치금 163,040→143,040원. 구매내역 표시 상태 '발매마감'(445가 10:30 마감 도과) — 발매 전 정상 구매된 유효 티켓. 154회차 실전 누적 20,000/100,000원. 스크린샷: browser/betman-154-2fold-confirm.png, browser/betman-154-history.png",
+   "notes": " | 2026-12-28T14:45 정산: NBA 공식 GS 105-104 MIN · LAL 110-98 MEM — 445 GSW +1.5(홈)는 1점차 승으로 커버(W), 453 MEM +1.5(원정)는 12점차 패로 미커버(L) → 2폴더 미적중 L. 회수 0원·손실 -20,000원(표시 3.2배 예상 64,000원). 마감 DK GS -1.5(08:20 MIN -1.5 → -1.5 뒤집힘)로 445 베트맨 GSW +1.5는 +3.0점 유리, 453 MEM +1.5는 마감 동일 라인·가격 1.78 vs 1.94 열위 → 1다리 CLV+.",
+   "result": "L",
+   "actual_score": "GS 105-104 MIN (GSW +1.5 W) / LAL 110-98 MEM (MEM +1.5 L · 레이커스 12점차 승)",
+   "clv_positive": true,
+   "settled_at": "2026-12-28T14:45:00+09:00",
+   "actual_payout": 0,
+   "payout": 0,
+   "return": 0,
+   "pnl": -20000,
+   "profit": -20000,
+   "net_profit": -20000
+  },
+  {
+   "id": "154-453-mem",
+   "round": 154,
+   "sport": "농구",
+   "league": "NBA",
+   "game_no": "453",
+   "match": "LA 레이커스 vs 멤피스 그리즐리스",
+   "kickoff_kst": "2026-12-28T11:00:00+09:00",
+   "market": "HANDICAP",
+   "side": "H -1.5 패(멤피스 그리즐리스 +1.5) 1.78",
+   "pick": "멤피스 그리즐리스 +1.5 (홈 LA 레이커스 -1.5) 패 단폴(한경기)",
+   "betman_odds": 1.78,
+   "odds": 1.78,
+   "stake": 30000,
+   "potential_return": 53400,
+   "expected_payout": 53400,
+   "ticket_no": "B25C-6D7B-F931-DF20",
+   "actual_bet": true,
+   "user_directed": true,
+   "tier": "USER_DIRECTED",
+   "status": "settled",
+   "placed_at": "2026-12-28T10:31:34+09:00",
+   "logged_at": "2026-12-28T10:36:00+09:00",
+   "note": "사용자 직접 승인(2026-12-28 10:23 KST, #150006) 한경기(단폴) 30,000원. 154회차 #453 LA 레이커스 vs 멤피스 그리즐리스 농구 핸디캡 H -1.5 유지·패(MEM +1.5) 1.78(가드 1.72 이상 ✓, 11:00 마감). 조합구분 한경기 전환 후 구매. 표시 예상배당률 1.78배·예상적중금액 53,400원. 베트맨 구매완료 화면 결제일시 2026.12.28 10:31:34, 투표권번호 B25C-6D7B-F931-DF20, 상태 발매중. 결제 후 예치금 143,040→113,040원. 154회차 실전 누적 20,000+30,000=50,000/100,000원(잔여 50,000원). 스크린샷: browser/betman-154-453-single-confirm.png, browser/betman-154-history.png",
+   "notes": " | 2026-12-28T14:45 정산: NBA 공식 LAL 110-98 MEM(1Q 25-30 · 2Q 24-27 · 3Q 36-16 · 4Q 25-25) → 멤피스 12점차 패로 +1.5 미적중 L. 회수 0원·손실 -30,000원(1.78배 예상 53,400원). 마감 DK LAL -1.5(08:20 -2.5 → -1.5) — 베트맨 MEM +1.5는 동일 라인·가격 1.78 vs 마감 -107(1.94) 열위(CLV-).",
+   "result": "L",
+   "actual_score": "LAL 110-98 MEM (레이커스 12점차 승 · MEM +1.5 미커버)",
+   "clv_positive": false,
+   "settled_at": "2026-12-28T14:45:00+09:00",
+   "actual_payout": 0,
+   "payout": 0,
+   "return": 0,
+   "pnl": -30000,
+   "profit": -30000,
+   "net_profit": -30000
   }
  ]
 }

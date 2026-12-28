@@ -3,7 +3,7 @@
   "round": "260154",
   "round_label": "프로토 승부식 154회차",
   "total_games_count": 48,
-  "generated_at": "2026-12-28T08:20:00+09:00",
+  "generated_at": "2026-12-28T14:45:00+09:00",
   "next_update_at": "2026-12-28T21:45:00+09:00",
   "update_schedule": [
    "08:10",
@@ -13,8 +13,8 @@
    "22:45",
    "경기종료"
   ],
-  "data_status": "scan_154_0820",
-  "data_source_note": "2026-12-28 08:12 KST 베트맨 154회차 구매투표지 실측 — 발매중 26경기(111항목) + 발매전 22경기(배당 미공개). 해외 기준선: Pinnacle 무마진(thecapper.io 08:00 KST) + DraftKings(ESPN core odds 08:20 KST) + Bleacher Report/Action Network/BetMGM/FanDuel. 08:13 KST 라인 급변: DET -3.5→-1.5(총 217.5→219.5) · ATL@SA 총 221.5→217.5·SA -6.5→-3.5(웸반야마 OUT 확정) · IND@DEN -9.5→-12.5(Siakam OUT) · MIN@GS 총 225.5→229.5 · PHI@LAC -9.5/219.5 · LAL@MEM -2.5/222.5(개장 220.5). v1.16 티어 컷 적용 — 충족 0건 관망(실매수 0건). 12-28 08:25 153회차 #353 정산(한국가스공사 75-63 삼성 · L -17,000원) — 실전 누적 48건 21승27패 +88,040원(ROI +11.1%). 예치금 163,040원(12-27 13:27 실측) · 154회차 한도 100,000원 전액 가용.",
+  "data_status": "settle_154_1445",
+  "data_source_note": "2026-12-28 08:12 KST 베트맨 154회차 구매투표지 실측 — 발매중 26경기(111항목) + 발매전 22경기(배당 미공개). 해외 기준선: Pinnacle 무마진(thecapper.io 08:00 KST) + DraftKings(ESPN core odds 08:20 KST) + Bleacher Report/Action Network/BetMGM/FanDuel. 08:13 KST 라인 급변: DET -3.5→-1.5(총 217.5→219.5) · ATL@SA 총 221.5→217.5·SA -6.5→-3.5(웸반야마 OUT 확정) · IND@DEN -9.5→-12.5(Siakam OUT) · MIN@GS 총 225.5→229.5 · PHI@LAC -9.5/219.5 · LAL@MEM -2.5/222.5(개장 220.5). v1.16 티어 컷 적용 — 충족 0건 관망(실매수 0건). 12-28 08:25 153회차 #353 정산(한국가스공사 75-63 삼성 · L -17,000원) — 실전 누적 48건 21승27패 +88,040원(ROI +11.1%). 예치금 163,040원(12-27 13:27 실측) · 154회차 한도 100,000원 전액 가용. | 2026-12-28 14:45 일일 채점 — 154회차 오전 NBA 6경기 공식 스코어(DET 104-97 POR · SA 132-96 ATL · DEN 125-102 IND · GS 105-104 MIN · PHI 119-117 LAC · LAL 110-98 MEM, ESPN/NBA.com, OT 없음) + DK 마감 라인(ESPN core odds)·covers.com 교차 확인. 관찰 13건 5W-8L · 실전 2건 L(-50,000원) → 실전 누적 50건 21승29패 +38,040원(ROI +4.5%) · 모델 v1.26→v1.27(Brier 0.2232 n=114 · Accuracy 55.4 · CLV+ 51.0% 52/102 · 총득점 편향 -4.26pt n=36 MAE 12.82 → 보정 -30.00).",
   "betting_deadline": "2026-12-29T23:00:00+09:00",
   "buy_window": "12/28(월) 08:00 ~ 12/29(화) 23:00 (회차마감 12/29 23:00)",
   "tier_rules": {
@@ -30,8 +30,8 @@
    "round_cap": "회차당 100,000원 (151회차 한도 100,000원 실측)"
   },
   "recommendation_state": "pass",
-  "no_pick_banner": "154회차 관망 — v1.16 기준 충족 0건 · 역배 440 인디애나 5.06 수치 통과(조합 전용·근거 약함) · NBA 최선 441 DEN -11.5 EV -5.5~-6.1% 절대 패스선 미달",
-  "no_pick_note": "2026-12-28 08:12 KST 베트맨 154회차 발매중 26경기 111항목 실측(한경기 가능 9경기) + Pinnacle(08:00 KST)·DK(08:20 KST) 대조 — v1.16 충족 0건. 08:13 라인 급변(웸반야마 OUT·Siakam OUT·O/U 4점 이동)으로 베트맨 08:00 오픈값과 시장이 대부분 정렬. Pinnacle 기준 최선 441 DEN -11.5 1.80 EV -5.7~-6.1%(절대 패스 -5.0% 미달) · 446 GSW-MIN 언더 230.5 -5.8% · 449 PHI -8.5 -6.6% · 438 SAS-ATL 언더 218.5 -7.0% · 442 DEN-IND 언더 232.5 -7.7% · 450 LAC-PHI 언더 220.5 -7.7% · 444 GSW 1.87 -7.8% · 454 LAL-MEM 오버 222.5 -7.8% · 452 MEM 1.96 -8.0% · 436 ATL 2.30 -8.5% · 433 POR +1.5 -8.7% · 437 SAS -3.5 -10.2%. 역배 440 IND 승 5.06: Pinnacle 18.7% → EV -5.4%(DK 396 기준 -1.96%) — 역배 2.50배+ 컷(-14%) 통과하나 조합 전용(단폴 불가) + Siakam·네스미스·할리버튼 OUT으로 근거 약해 관찰만. 축구 456 시드니 -9.8% · 514 헐-리즈 2.5 언더 -10.0% · 511 리즈 -10.8% · 516·567 전 항목 미달. KBL·WKBL 룰12 제외. 돈치치 doubtful(10:30 KST 확정) — 11:00 LAL-MEM 한경기 가능. 실매수 0건.",
+  "no_pick_banner": "154회차 오전 NBA 6경기 정산 — 관찰 13건 5W-8L · 실전 2건(445×453 20,000원 · 453 MEM +1.5 30,000원) 모두 L -50,000원 · 예치금 113,040원 · 모델 v1.27",
+  "no_pick_note": "2026-12-28 08:12 KST 베트맨 154회차 발매중 26경기 111항목 실측(한경기 가능 9경기) + Pinnacle(08:00 KST)·DK(08:20 KST) 대조 — v1.16 충족 0건. 08:13 라인 급변(웸반야마 OUT·Siakam OUT·O/U 4점 이동)으로 베트맨 08:00 오픈값과 시장이 대부분 정렬. Pinnacle 기준 최선 441 DEN -11.5 1.80 EV -5.7~-6.1%(절대 패스 -5.0% 미달) · 446 GSW-MIN 언더 230.5 -5.8% · 449 PHI -8.5 -6.6% · 438 SAS-ATL 언더 218.5 -7.0% · 442 DEN-IND 언더 232.5 -7.7% · 450 LAC-PHI 언더 220.5 -7.7% · 444 GSW 1.87 -7.8% · 454 LAL-MEM 오버 222.5 -7.8% · 452 MEM 1.96 -8.0% · 436 ATL 2.30 -8.5% · 433 POR +1.5 -8.7% · 437 SAS -3.5 -10.2%. 역배 440 IND 승 5.06: Pinnacle 18.7% → EV -5.4%(DK 396 기준 -1.96%) — 역배 2.50배+ 컷(-14%) 통과하나 조합 전용(단폴 불가) + Siakam·네스미스·할리버튼 OUT으로 근거 약해 관찰만. 축구 456 시드니 -9.8% · 514 헐-리즈 2.5 언더 -10.0% · 511 리즈 -10.8% · 516·567 전 항목 미달. KBL·WKBL 룰12 제외. 돈치치 doubtful(10:30 KST 확정) — 11:00 LAL-MEM 한경기 가능. 실매수 0건. | 12-28 14:45 정산: 154회차 오전 NBA 6경기 15건 — 관찰 13건 5W-8L(437 · 441 · 442 · 444 · 446 적중), CLV+ 4/15. 실전 2건: 445×453 2폴더 L(-20,000원 · 445 GSW +1.5 W · 453 MEM +1.5 L) · 453 MEM +1.5 단폴 L(-30,000원 · LAL 110-98 MEM) → 154회차 실전 누적 -50,000원. 예치금 113,040원 · 154회차 잔여 한도 50,000원 · 실전 누적 50건 21승29패 +38,040원(ROI +4.5%). 모델 v1.27(총득점 보정 -30.00). pending 2건(456p 17:00 A리그 · 514p 12-30 EPL).",
   "pundit_consensus": {
    "book_lines": "Pinnacle 08:00 KST(thecapper) — DET -1.0(219.5·O 51.6%) · SA -4.0(217.5·SA 50.2%) · DEN -12.0(232.0·DEN 50.7%) · GSW +1.0(229.5·GSW 50.5%) · PHI -9.5(219.5·50.2%) · LAL -2.0(222.5·MEM 50.5%/O 51.5%) | ML Pinnacle: ATL 39.8%/SA 60.2% · IND 18.7%/DEN 81.3% · MIN 50.7%/GSW 49.3% · PHI 76.2%/LAC 23.8% · MEM 46.9%/LAL 53.1% | DK 08:20(ESPN): DET -1.5/219.5 · SA -5.5/217.5 · DEN -12.5/231.5 · MIN -1.5/229.5 · PHI -9.5/219.5 · LAL -2.5/222.5 | 개장 → 현재: DET -3.5→-1.5 · SA -6.5→-3.5 · DEN -8.5→-12.5 · MIN -2.5→-1.5 · PHI -8.5→-9.5 · LAL -2.5/-2.5 · O/U 217.5→219.5 · 218.5→217.5 · 230.5→231.5 · 223.5→229.5 · 220.5→219.5 · 220.5→222.5",
    "injuries": "SAS 웸반야마 OUT(발목)·폭스·켈든 존슨·쿼인턴스 OUT · ATL J.Johnson·McCollum·Wiggins·Gueye·Newell OUT·Veesaar 시즌아웃(백투백) · IND Siakam OUT(personal)·Nesmith·Haliburton·Sheppard·Jackson OUT · DEN DeRozan OUT(personal)·하치무라 doubtful·브라질 OUT · LAL 돈치치 doubtful(quad)·카메론 카 Q · MEM GG잭슨·제롬·포스트·손더스·로페즈 OUT, 머레이·피펜 Q · PHI 엠비드 OUT(발목)·르브론 OUT(허리) · LAC 갈랜드·잉그램·빌 OUT · MIN 에드워즈 OUT(무릎)·디빈첸초 OUT·쿠밍가 Q · GSW 커리 probable(팔꿈치)·버틀러·무디·포르징기스·멜튼 OUT",
@@ -58,7 +58,7 @@
   },
   "ui_version": "v31",
   "analysis_verified_at": "2026-12-28T08:12:00+09:00",
-  "last_settlement_at": "2026-12-28T08:25:00+09:00",
+  "last_settlement_at": "2026-12-28T14:45:00+09:00",
   "recommendation_history": [
    {
     "id": "scan_154_0820",
@@ -93,34 +93,35 @@
     "void_reason": "v1.16 Tier A NBA 컷 -3.5% 미달(9504 -3.9~-5.0% · 9492 -3.9~-7.7% · 9464 -3.3~-7.2%) · 축구 1X2 필터(EV 0.0%) 미달. 역배 트랙 통과 2건(9494 -5.3% · 9478 -9.1%, 모두 조합 전용)."
    }
   ],
-  "updated_at": "2026-12-28T08:20:00+09:00",
-  "model_version": "v1.26",
+  "updated_at": "2026-12-28T14:45:00+09:00",
+  "model_version": "v1.27",
   "final_check_at": null
  },
  "bankroll": {
-  "balance": 163040,
-  "balance_source": "12-27 13:27 실측 — 153회차 #353 17,000원 결제 후 잔여 예치금(12-27 14:35 #353 낙첨 정산 환급 없음)",
-  "balance_checked_at": "2026-12-27T13:27:22+09:00",
+  "balance": 113040,
+  "balance_source": "12-28 10:31 실측 — 154회차 실전 2건(20,000+30,000원) 결제 후 잔여 예치금 · 14:45 정산 2건 모두 L(환급 0원) → 변동 없음",
+  "balance_checked_at": "2026-12-28T10:31:34+09:00",
   "system_limit": 100000,
-  "system_used": 0,
-  "system_remaining": 100000,
+  "system_used": 50000,
+  "system_remaining": 50000,
   "personal_target": 25000,
-  "personal_used": 0,
+  "personal_used": 50000,
   "personal_week_start": "2026-12-28",
   "personal_week_end": "2027-01-03",
-  "personal_used_count": 0,
-  "personal_used_source": "이번 주(12/28 월~1/3 일) 실매수 0원 — 154회차 오픈 스캔 관망(실매수 0건)",
-  "round_used": 0,
-  "round_remaining": 100000,
-  "today_settled_bet": 17000,
+  "personal_used_count": 2,
+  "personal_used_source": "이번 주(12/28 월~1/3 일) 실매수 50,000원 — 154회차 445×453 2폴더 20,000원(10:27) + 453 MEM +1.5 단폴 30,000원(10:31).",
+  "round_used": 50000,
+  "round_remaining": 50000,
+  "today_settled_bet": 50000,
   "today_settled_return": 0,
-  "today_net_profit": -17000,
-  "note": "예치금 163,040원(12-27 13:27 실측). 153회차 #353 삼성 +6.5 17,000원 L 정산(가스공사 75-63 삼성). 154회차 한도 100,000원 전액 가용. 154회차 08:20 오픈 스캔 v1.16 충족 0건 → 실매수 0건.",
+  "today_net_profit": -50000,
+  "note": "예치금 113,040원(12-28 10:31 실측, 154회차 실전 2건 결제 후 · 14:45 정산 2건 L로 환급 0원 → 변동 없음). 154회차 한도 100,000원 중 50,000원 사용(잔여 50,000원). 12-28 정산: 445×453 2폴더 L(-20,000원: 445 GSW +1.5 W · 453 MEM +1.5 L) · 453 MEM +1.5 단폴 L(-30,000원: LAL 110-98 MEM).",
   "todays": [
-   "153회차 #353 대구 한국가스공사 vs 서울 삼성 — 삼성 +6.5 (한경기) 17,000원 @1.70 — L (-17,000원)"
+   "154회차 445×453 2폴더 20,000원 — 445 GSW +1.5 W × 453 MEM +1.5 L — L (-20,000원)",
+   "154회차 453 MEM +1.5 단폴 30,000원 — L (-30,000원, LAL 110-98 MEM)"
   ],
-  "current": 163040,
-  "updated_at": "2026-12-28 08:25 KST"
+  "current": 113040,
+  "updated_at": "2026-12-28 14:45 KST"
  },
  "picks": [
   {
@@ -266,9 +267,10 @@
    "analysis": {
     "summary": "인디애나 승 5.06 — 수치상 역배 컷 통과하나 조합 전용·결장 다수, 관찰만."
    },
-   "result": null,
-   "actual_score": null,
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
+   "result": "L",
+   "actual_score": "DEN 125-102 IND (덴버 23점차 승 · 인디애나 승 ML 미적중)",
+   "price_checked_at": "2026-12-28T08:12:00+09:00",
+   "clv_positive": false
   },
   {
    "game_no": "441",
@@ -303,9 +305,10 @@
    "analysis": {
     "summary": "덴버 -11.5 1.80 — NBA 표준 최선이지만 EV -5.5% 내외, 패스."
    },
-   "result": null,
-   "actual_score": null,
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
+   "result": "W",
+   "actual_score": "DEN 125-102 IND (덴버 23점차 승 · DEN -11.5 커버)",
+   "price_checked_at": "2026-12-28T08:12:00+09:00",
+   "clv_positive": false
   },
   {
    "game_no": "437",
@@ -340,9 +343,10 @@
    "analysis": {
     "summary": "샌안토니오 -3.5 1.73 — 라인 급변으로 가치 소멸, 패스."
    },
-   "result": null,
-   "actual_score": null,
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
+   "result": "W",
+   "actual_score": "SA 132-96 ATL (샌안토니오 36점차 승 · SAS -3.5 커버)",
+   "price_checked_at": "2026-12-28T08:12:00+09:00",
+   "clv_positive": false
   },
   {
    "game_no": "446",
@@ -377,9 +381,10 @@
    "analysis": {
     "summary": "골스-미네소타 230.5 언더 1.80 — EV -5.8% 패스."
    },
-   "result": null,
-   "actual_score": null,
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
+   "result": "W",
+   "actual_score": "GS 105-104 MIN (총 209점 · 230.5 언더 21.5점 여유)",
+   "price_checked_at": "2026-12-28T08:12:00+09:00",
+   "clv_positive": true
   },
   {
    "game_no": "449",
@@ -414,9 +419,10 @@
    "analysis": {
     "summary": "필라델피아 -8.5 1.74 — 1.0점 불리, EV -6.6% 패스."
    },
-   "result": null,
-   "actual_score": null,
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
+   "result": "L",
+   "actual_score": "PHI 119-117 LAC (필라델피아 2점차 승 · PHI -8.5 미커버)",
+   "price_checked_at": "2026-12-28T08:12:00+09:00",
+   "clv_positive": false
   },
   {
    "game_no": "438",
@@ -451,9 +457,10 @@
    "analysis": {
     "summary": "샌안토니오-애틀랜타 218.5 언더 1.79 — EV -7.0% 패스."
    },
-   "result": null,
-   "actual_score": null,
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
+   "result": "L",
+   "actual_score": "SA 132-96 ATL (총 228점 · 218.5 언더 9.5점 초과)",
+   "price_checked_at": "2026-12-28T08:12:00+09:00",
+   "clv_positive": false
   },
   {
    "game_no": "442",
@@ -488,9 +495,10 @@
    "analysis": {
     "summary": "덴버-인디애나 232.5 언더 1.79 — EV -7.7% 패스."
    },
-   "result": null,
-   "actual_score": null,
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
+   "result": "W",
+   "actual_score": "DEN 125-102 IND (총 227점 · 232.5 언더 5.5점 여유)",
+   "price_checked_at": "2026-12-28T08:12:00+09:00",
+   "clv_positive": true
   },
   {
    "game_no": "450",
@@ -525,9 +533,10 @@
    "analysis": {
     "summary": "클리퍼스-필라델피아 220.5 언더 1.77 — EV -7.7% 패스."
    },
-   "result": null,
-   "actual_score": null,
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
+   "result": "L",
+   "actual_score": "PHI 119-117 LAC (총 236점 · 220.5 언더 15.5점 초과)",
+   "price_checked_at": "2026-12-28T08:12:00+09:00",
+   "clv_positive": false
   },
   {
    "game_no": "444",
@@ -561,9 +570,10 @@
    "analysis": {
     "summary": "골든스테이트 승 1.87 — EV -7.8% 패스."
    },
-   "result": null,
-   "actual_score": null,
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
+   "result": "W",
+   "actual_score": "GS 105-104 MIN (골든스테이트 1점차 승 · GSW 승 ML 적중)",
+   "price_checked_at": "2026-12-28T08:12:00+09:00",
+   "clv_positive": false
   },
   {
    "game_no": "436",
@@ -597,9 +607,10 @@
    "analysis": {
     "summary": "애틀랜타 승 2.30 — EV -8.5% 패스."
    },
-   "result": null,
-   "actual_score": null,
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
+   "result": "L",
+   "actual_score": "SA 132-96 ATL (샌안토니오 36점차 승 · ATL 승 ML 미적중)",
+   "price_checked_at": "2026-12-28T08:12:00+09:00",
+   "clv_positive": false
   },
   {
    "game_no": "452",
@@ -633,9 +644,10 @@
    "analysis": {
     "summary": "멤피스 승 1.96 — EV -8.0% 패스."
    },
-   "result": null,
-   "actual_score": null,
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
+   "result": "L",
+   "actual_score": "LAL 110-98 MEM (레이커스 12점차 승 · MEM 승 ML 미적중)",
+   "price_checked_at": "2026-12-28T08:12:00+09:00",
+   "clv_positive": false
   },
   {
    "game_no": "454",
@@ -670,9 +682,10 @@
    "analysis": {
     "summary": "레이커스-멤피스 222.5 오버 1.79 — EV -7.8% 패스."
    },
-   "result": null,
-   "actual_score": null,
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
+   "result": "L",
+   "actual_score": "LAL 110-98 MEM (총 208점 · 222.5 오버 14.5점 미달)",
+   "price_checked_at": "2026-12-28T08:12:00+09:00",
+   "clv_positive": true
   },
   {
    "game_no": "433",
@@ -707,9 +720,10 @@
    "analysis": {
     "summary": "포틀랜드 +1.5 1.81 — EV -8.7% 패스."
    },
-   "result": null,
-   "actual_score": null,
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
+   "result": "L",
+   "actual_score": "DET 104-97 POR (디트로이트 7점차 승 · POR +1.5 미커버)",
+   "price_checked_at": "2026-12-28T08:12:00+09:00",
+   "clv_positive": false
   },
   {
    "game_no": "456",
@@ -3062,83 +3076,123 @@
    "note": "사용자 직접 지시(삼성 플핸에 잔여한도 다 걸자) 17,000원. 12-28 08:25 정산 L(-17,000원): 한국가스공사 75-63 서울 삼성.",
    "net_profit": -17000,
    "settled_at": "2026-12-28T08:25:00+09:00"
+  },
+  {
+   "ticket_no": "825C-6C1B-1811-D1F0",
+   "purchased_at": "2026-12-28T10:27:30+09:00",
+   "summary": "154회차 #445 골든스테이트 워리어스 vs 미네소타 팀버울브스 핸디캡 H +1.5 승(골든스테이트 +1.5) 1.75 × #453 LA 레이커스 vs 멤피스 그리즐리스 핸디캡 H -1.5 패(멤피스 +1.5) 1.78 (2폴더)",
+   "odds": 3.2,
+   "site_odds": 3.2,
+   "stake": 20000,
+   "expected_payout": 64000,
+   "status": "적중안됨",
+   "kickoff": "2026-12-28T10:30:00+09:00",
+   "match_time": "12/28(월) 10:30 / 11:00",
+   "result": "L",
+   "payout": 0,
+   "return": 0,
+   "actual_score": "GS 105-104 MIN (GSW +1.5 W) / LAL 110-98 MEM (MEM +1.5 L · 레이커스 12점차 승)",
+   "note": "사용자 직접 지시(2026-12-28 10:23 KST) 2폴더 20,000원(표시 3.2배·정확곱 3.115·예상적중 64,000원). 12-28 14:45 정산 L(-20,000원): 445 GSW +1.5 적중 · 453 MEM +1.5 미적중(레이커스 12점차 승).",
+   "net_profit": -20000,
+   "settled_at": "2026-12-28T14:45:00+09:00"
+  },
+  {
+   "ticket_no": "B25C-6D7B-F931-DF20",
+   "purchased_at": "2026-12-28T10:31:34+09:00",
+   "summary": "154회차 #453 LA 레이커스 vs 멤피스 그리즐리스 — 핸디캡 H -1.5 패(멤피스 +1.5) 1.78 (한경기 단폴)",
+   "odds": 1.78,
+   "site_odds": 1.78,
+   "stake": 30000,
+   "expected_payout": 53400,
+   "status": "적중안됨",
+   "kickoff": "2026-12-28T11:00:00+09:00",
+   "match_time": "12/28(월) 11:00",
+   "result": "L",
+   "payout": 0,
+   "return": 0,
+   "actual_score": "LAL 110-98 MEM (레이커스 12점차 승 · MEM +1.5 미커버)",
+   "note": "사용자 직접 지시(2026-12-28 10:23 KST) 한경기 단폴 30,000원(1.78배·예상적중 53,400원). 12-28 14:45 정산 L(-30,000원).",
+   "net_profit": -30000,
+   "settled_at": "2026-12-28T14:45:00+09:00"
   }
  ],
  "stats": {
   "target_sample_per_segment": 20,
   "target_sample_total": 30,
   "live_summary": {
-   "bets": 48,
+   "bets": 50,
    "wins": 21,
-   "losses": 27,
-   "stake": 793100,
+   "losses": 29,
+   "stake": 843100,
    "return": 881140,
-   "profit": 88040,
-   "roi": 11.1,
-   "settled_count": 48,
-   "total_staked": 793100,
+   "profit": 38040,
+   "roi": 4.5,
+   "settled_count": 50,
+   "total_staked": 843100,
    "total_return": 881140,
-   "roi_pct": 11.1,
-   "hit_rate": 0.4375,
-   "previous_record": "38건 16승22패 · 564,500원 · 회수 679,570원 · +115,070원(ROI +20.4%) — 12-22 14:36 집계",
-   "recomputed_at": "2026-12-28T08:25:00+09:00",
-   "note": "151-8x17·7x16 + 152회차 4건 + 153회차 4건(191·216·332×335·353) 추가 반영 — 48건 21승27패 · 투입 793,100원 · 회수 881,140원 · +88,040원(ROI +11.1%)."
+   "roi_pct": 4.5,
+   "hit_rate": 0.42,
+   "previous_record": "48건 21승27패 · 793,100원 · 회수 881,140원 · +88,040원(ROI +11.1%) — 12-28 08:25 집계",
+   "recomputed_at": "2026-12-28T14:45:00+09:00",
+   "note": "154회차 실전 2건(445×453 2폴더 20,000원 L · 453 MEM +1.5 단폴 30,000원 L) 추가·정산 — 50건 21승29패 · 투입 843,100원 · 회수 881,140원 · +38,040원(ROI +4.5%)."
   },
   "paper_summary": {
-   "settled": 147,
-   "wins": 58,
-   "losses": 81,
+   "settled": 162,
+   "wins": 63,
+   "losses": 91,
    "void": 1,
-   "hit_rate": 0.417,
-   "pending_count": 15,
-   "entries_total": 162,
-   "note": "paper_log 162건 = settled 147건(W 58 · L 81 · 무효 1) + 154회차 신규 15건 pending(08:20 오픈 스캔). 12-28 08:25 정산: 153-353-samsung L(-17,000원, 한국가스공사 75-63 서울 삼성)."
+   "hit_rate": 0.409,
+   "pending_count": 2,
+   "entries_total": 164,
+   "tracked_count": 162,
+   "note": "paper_log 164건 = settled 162건(W 63 · L 91 · 무효 1 · 방향 관찰 7) + pending 2건(154-456p 17:00 A리그 · 154-514p 12-30 EPL). 12-28 14:45 154회차 오전 NBA 6경기 15건 정산(관찰 13건 5W-8L · 실전 2건 L -50,000원)."
   },
   "segments": [
    {
-    "label": "언더오버",
-    "n": 26,
-    "w": 14,
-    "l": 12,
-    "hit": 53.8,
-    "roi": -7.6,
-    "clv_plus": 62.5,
-    "samples": 26,
-    "wins": 14,
-    "losses": 12,
-    "hit_rate": 0.5384615384615384,
-    "clv_beat_rate": 0.625,
-    "roi_pct": -7.6
+    "label": "스프레드·핸디",
+    "n": 32,
+    "w": 13,
+    "l": 19,
+    "hit": 40.6,
+    "roi": -29.4,
+    "clv_plus": 53.8,
+    "samples": 32,
+    "wins": 13,
+    "losses": 19,
+    "hit_rate": 0.40625,
+    "clv_beat_rate": 0.5384615384615384,
+    "roi_pct": -29.4
    },
    {
-    "label": "스프레드·핸디",
-    "n": 23,
-    "w": 10,
-    "l": 13,
-    "hit": 43.5,
-    "roi": -28.2,
-    "clv_plus": 66.7,
-    "samples": 23,
-    "wins": 10,
-    "losses": 13,
-    "hit_rate": 0.43478260869565216,
-    "clv_beat_rate": 0.6666666666666666,
-    "roi_pct": -28.2
+    "label": "언더오버",
+    "n": 31,
+    "w": 16,
+    "l": 15,
+    "hit": 51.6,
+    "roi": -11.0,
+    "clv_plus": 65.5,
+    "samples": 31,
+    "wins": 16,
+    "losses": 15,
+    "hit_rate": 0.5161290322580645,
+    "clv_beat_rate": 0.6551724137931034,
+    "roi_pct": -11.0,
+    "observations": 1
    },
    {
     "label": "승부식 (ML)",
-    "n": 20,
-    "w": 6,
-    "l": 14,
-    "hit": 30.0,
-    "roi": -41.8,
+    "n": 29,
+    "w": 9,
+    "l": 20,
+    "hit": 31.0,
+    "roi": -38.1,
     "clv_plus": 25.0,
-    "samples": 20,
-    "wins": 6,
-    "losses": 14,
-    "hit_rate": 0.3,
+    "samples": 29,
+    "wins": 9,
+    "losses": 20,
+    "hit_rate": 0.3103448275862069,
     "clv_beat_rate": 0.25,
-    "roi_pct": -41.8
+    "roi_pct": -38.1
    },
    {
     "label": "승무패 (1X2)",
@@ -3158,18 +3212,18 @@
    },
    {
     "label": "2폴더 (누적)",
-    "n": 12,
-    "w": 3,
-    "l": 9,
-    "hit": 25.0,
-    "roi": -25.0,
-    "clv_plus": 83.3,
-    "samples": 12,
-    "wins": 3,
-    "losses": 9,
-    "hit_rate": 0.25,
-    "clv_beat_rate": 0.8333333333333334,
-    "roi_pct": -25.0
+    "n": 18,
+    "w": 5,
+    "l": 13,
+    "hit": 27.8,
+    "roi": -13.9,
+    "clv_plus": 87.5,
+    "samples": 18,
+    "wins": 5,
+    "losses": 13,
+    "hit_rate": 0.2777777777777778,
+    "clv_beat_rate": 0.875,
+    "roi_pct": -13.9
    },
    {
     "label": "3지선다 핸디 (AH)",
@@ -3188,18 +3242,33 @@
    },
    {
     "label": "오버",
-    "n": 5,
+    "n": 6,
     "w": 2,
-    "l": 3,
-    "hit": 40.0,
-    "roi": -28.2,
-    "clv_plus": 0.0,
-    "samples": 5,
+    "l": 4,
+    "hit": 33.3,
+    "roi": -40.2,
+    "clv_plus": 50.0,
+    "samples": 6,
     "wins": 2,
-    "losses": 3,
-    "hit_rate": 0.4,
-    "clv_beat_rate": 0.0,
-    "roi_pct": -28.2
+    "losses": 4,
+    "hit_rate": 0.3333333333333333,
+    "clv_beat_rate": 0.5,
+    "roi_pct": -40.2
+   },
+   {
+    "label": "HANDICAP3",
+    "n": 4,
+    "w": 2,
+    "l": 2,
+    "hit": 50.0,
+    "roi": -19.2,
+    "clv_plus": null,
+    "samples": 4,
+    "wins": 2,
+    "losses": 2,
+    "hit_rate": 0.5,
+    "clv_beat_rate": null,
+    "roi_pct": -19.2
    },
    {
     "label": "2폴더 (148회차 실전)",
@@ -3246,6 +3315,36 @@
     "clv_beat_rate": null,
     "roi_pct": 76.0,
     "observations": 6
+   },
+   {
+    "label": "UO",
+    "n": 1,
+    "w": 1,
+    "l": 0,
+    "hit": 100.0,
+    "roi": 78.0,
+    "clv_plus": 0.0,
+    "samples": 1,
+    "wins": 1,
+    "losses": 0,
+    "hit_rate": 1.0,
+    "clv_beat_rate": 0.0,
+    "roi_pct": 78.0
+   },
+   {
+    "label": "핸디캡 H -1.5",
+    "n": 1,
+    "w": 1,
+    "l": 0,
+    "hit": 100.0,
+    "roi": 0.0,
+    "clv_plus": null,
+    "samples": 1,
+    "wins": 1,
+    "losses": 0,
+    "hit_rate": 1.0,
+    "clv_beat_rate": null,
+    "roi_pct": 0.0
    }
   ],
   "weekly": {
@@ -3264,27 +3363,27 @@
    "clv_n": 27
   },
   "model": {
-   "brier": 0.2228,
+   "brier": 0.2232,
    "accuracy_index": 55.4,
-   "n": 101,
-   "clv_plus_pct": 55.2,
-   "clv_n": 87,
-   "total_bias": -4.42,
-   "total_mae": 12.81,
-   "total_n": 31,
-   "weights_version": "v1.26",
-   "total_bias_correction_pts": -19.5
+   "n": 114,
+   "clv_plus_pct": 51.0,
+   "clv_n": 102,
+   "total_bias": -4.26,
+   "total_mae": 12.82,
+   "total_n": 36,
+   "weights_version": "v1.27",
+   "total_bias_correction_pts": -30.0
   },
-  "settlement_note": "2026-12-27 14:35 — 153회차 2건 정산: 153-187p 골스 승 L(DEN 116-108 GSW), 153-332x335 2폴더 L -28,500원(DET 115-106 CHI U227.5 W / DAL 117-109 PHX PHX+3.5 L). 모델 v1.25 → v1.26: Brier 0.2228(n=101) · Accuracy 55.4/100 · CLV+ 55.2%(48/87) · 총득점 편향 -4.42pt(MAE 12.81, n=31) → total_bias_correction_pts -1.50 적용.",
+  "settlement_note": "2026-12-28 14:45 — 154회차 오전 NBA 6경기 15건 정산(관찰 13건 5W-8L · 실전 2건 L -50,000원). 공식 스코어: DET 104-97 POR · SA 132-96 ATL · DEN 125-102 IND · GS 105-104 MIN · PHI 119-117 LAC · LAL 110-98 MEM (OT 없음). 실전: 154-445x453(20,000원) 445 GSW +1.5 W × 453 MEM +1.5 L → 미적중 -20,000원 / 154-453-mem(30,000원) MEM +1.5 L → -30,000원. 모델 v1.26 → v1.27: Brier 0.2232(n=114) · Accuracy 55.4/100 · CLV+ 51.0%(52/102) · 총득점 편향 -4.26pt(MAE 12.82, n=36) → total_bias_correction_pts -1.50 적용(-28.50→-30.00).",
   "live_summary_note": "실전 누적(141~151회차) 38건 16승 22패 · 투입 564,500원 · 회수 679,570원 · +115,070원 (ROI +20.4%). 12-22 정산 1건 미적중: 151-9955×9971 2폴더 L(-16,700원, CLE 107-100 NYK W · MIN 113-119 PHX L).",
   "round_145_note": "145회차는 실전 2폴더 1건(BA1D) 적중으로 마감 — 17,700원 → 53,100원(+35,400원). 페이퍼 14건은 6승 8패.",
-  "segments_note": "세그먼트는 paper_log 정산 완료 항목 기준(실전·페이퍼 합산), 방향 픽 없는 라인 관찰 항목(총득점 6건)·VOID 1건은 적중률·ROI 분모에서 제외. 2026-12-21 14:40 151회차 10건 정산 후 재집계 · 모델 v1.19(total_bias_correction_pts -18.00). 표본 20건 미만 세그먼트는 방향 참고용.",
+  "segments_note": "세그먼트는 paper_log 정산 완료 항목 기준(실전·페이퍼 합산), 방향 픽 없는 라인 관찰 항목은 적중률·ROI 분모에서 제외. 2026-12-28 14:45 154회차 오전 NBA 15건 정산 후 재집계 · 모델 v1.27(total_bias_correction_pts -30.00). 표본 20건 미만 세그먼트는 방향 참고용.",
   "round_148_note": "148회차 오픈 스캔: 발매중 12경기 72선택지 최선 EV -8.92%(9077 SA-LAC 221.5 언더) — Tier S·A 0건 관망. 실전은 혁산님 지시로 4티켓 58,500원 집행(발매중, 14:30 정산 예정).",
   "round_147_note": "147회차는 마감 12/13 23:00 종료, 구매 0건. 유일한 실행 후보 8839 샬럿 +1.5 × 8843 올랜도 +2.5 (3.0배·10,000원)는 결제 직전까지 갔으나 볼트 비밀번호 미갱신으로 미체결 — 결과는 두 다리 모두 적중이었다(가상 +20,000원).",
   "round_149_note": "149회차(발매 12-16 08:00~12-17 23:00) 오픈 스캔 관망, 실전은 혁산님 지시 4티켓 65,000원: 9257 218.5 오버 × 9267 유타 승 30,000원 L · 9257 × 9264 샌안 +1.5 20,000원 W(60,000원) · 9302 SOOP-GS 오버 × 9294 모비스-DB 언더 10,000원 + 5,000원 L. 149회차 정산: 투입 65,000원 → 회수 60,000원 · 순손익 -5,000원(ROI -7.7%). 예치금 220,850원.",
   "round_150_note": "150회차(발매 12-18 08:00~12-20 23:00) 최종: 6티켓 94,000원 · 3승3패 +19,920원. 12-19: 9464×9492 L(-10,000) · 9498 레이커스 승 W(+18,000). 12-20: 9750 LAL-DEN U232.5 W(+15,600) · 9750×9755 L(-10,000) · 9776 SK +1.5 W(+16,320). 12-21: 9897×9901(유타×새크 2폴더) L(-10,000) — CLE 119-115 UTA · MIA 119-107 SAC.",
   "round_151_note": "151회차(발매 12-21 08:00~12-22 23:00) 08:15 오픈 스캔: 발매중 11경기 48항목 · 발매전 27경기. v1.16 충족 0건 — 최선 9906 ATL +1.5 1.73(EV -1.77%, DK 스프레드 단독 뒤집힘 → 보류) · 9917 밀워키 2.19(EV -10.60%, 역배 컷 -10.0%에 0.6%p 미달) · 9926 CCM +1.0 1.99(-4.36%) · 5 인테르-라치오 3.5 언더 1.47(-4.86%). 08:54 혁산님 직접 지시 9917 밀워키 승 15,000원(@2.72·A252-1E2A-B979-D9F0) · 09:49 지시 9918 밀워키 +7.5 승 19,000원(@1.80·824A-1CF7-9811-D4F0) 매수. 14:40 정산: 151회차 실전 3건(150-9897×9901 포함) 모두 L -44,000원. 페이퍼 7건 1승6패(9911p 언더 226.5 W · 9906p ATL +1.5 L · 9905p L · 9909p L · 9913p L · 9915p L · 9917p L). 151회차 사용 34,000원/100,000원 · 예치금 206,770원 · pending 9926p(17:00) 외 4건. | 12-22 08:27 혁산님 직접 지시 9955×9971 2폴더 16,700원 매수(9955 U/O 220.5 언더 @1.75 × 9971 U/O 223.5 언더 @1.73, 표시 3.1배·예상적중 51,770원, 티켓 CA5A-6A75-D859-DE20, 08:27:08 결제) — 잔여 예치금 190,070원, 151회차 50,700/100,000 사용(잔여 49,300원).",
-  "round_154_note": "154회차 08:20 오픈 스캔: 발매중 26경기 111항목 / 발매전 22경기. Pinnacle(08:00 KST)·DK(ESPN core 08:20) 대조 — v1.16 충족 0건(관망). 역배 440 인디애나 5.06만 수치 통과(조합 전용·근거 약함). 08:13 라인 급변: DET -3.5→-1.5 · ATL@SA 총 221.5→217.5 · DEN -9.5→-12.5(Siakam OUT) · MIN@GS 총 225.5→229.5 · 웸반야마 OUT 확정. 돈치치 doubtful(10:30 KST 확정 전)."
+  "round_154_note": "154회차 08:20 오픈 스캔: 발매중 26경기 111항목 / 발매전 22경기. Pinnacle(08:00 KST)·DK(ESPN core 08:20) 대조 — v1.16 충족 0건(관망). 역배 440 인디애나 5.06만 수치 통과(조합 전용·근거 약함). 08:13 라인 급변: DET -3.5→-1.5 · ATL@SA 총 221.5→217.5 · DEN -9.5→-12.5(Siakam OUT) · MIN@GS 총 225.5→229.5 · 웸반야마 OUT 확정. 돈치치 doubtful. 10:23 사용자 직접 지시로 실전 2건 체결(445×453 2폴더 20,000원 · 453 MEM +1.5 단폴 30,000원, 합 50,000원) → 14:45 정산 모두 L(-50,000원). 관찰 13건 5W-8L(적중: 437 SAS -3.5 · 441 DEN -11.5 · 442 U232.5 · 444 GSW 승 · 446 U230.5), CLV+ 4/15."
  },
  "calibration_history": [
   {
@@ -3514,6 +3613,18 @@
    "total_mae_pts": 13.16,
    "delta_pts": -1.5,
    "note": "자동 보정 n=31, 평균오차 -4.42pt → total_bias_correction_pts -27.00→-28.50."
+  },
+  {
+   "date": "2026-12-28",
+   "model_version": "v1.27",
+   "settled": 162,
+   "brier_score": 0.2232,
+   "accuracy_index": 55.4,
+   "clv_positive_rate": 0.51,
+   "total_bias_pts": -4.26,
+   "total_mae_pts": 12.82,
+   "delta_pts": -1.5,
+   "note": "154회차 오전 NBA 6경기 15건 정산(관찰 13건 5W-8L · 실전 2건 L -50,000원: 445×453 · 453 MEM +1.5). Brier 0.2232(n=114) · CLV+ 52/102 (51.0%) · 총득점 편향 -4.26pt(n=36, MAE 12.82). 자동 보정 total_bias_correction_pts -28.50→-30.00 (-1.50pt). pending 2건(456p 17:00 A리그 · 514p 12-30 EPL)."
   }
  ]
 }
