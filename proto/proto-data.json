@@ -1,10 +1,10 @@
 {
  "meta": {
-  "round": "260154",
-  "round_label": "프로토 승부식 154회차",
-  "total_games_count": 48,
-  "generated_at": "2026-12-29T14:45:00+09:00",
-  "next_update_at": "2026-12-28T21:45:00+09:00",
+  "round": "260155",
+  "round_label": "프로토 승부식 155회차",
+  "total_games_count": 32,
+  "generated_at": "2026-12-30T08:20:00+09:00",
+  "next_update_at": "2026-12-30T21:45:00+09:00",
   "update_schedule": [
    "08:10",
    "13:00",
@@ -13,10 +13,10 @@
    "22:45",
    "경기종료"
   ],
-  "data_status": "settle_154_456p_1445",
-  "data_source_note": "2026-12-28 08:12 KST 베트맨 154회차 구매투표지 실측 — 발매중 26경기(111항목) + 발매전 22경기(배당 미공개). 해외 기준선: Pinnacle 무마진(thecapper.io 08:00 KST) + DraftKings(ESPN core odds 08:20 KST) + Bleacher Report/Action Network/BetMGM/FanDuel. 08:13 KST 라인 급변: DET -3.5→-1.5(총 217.5→219.5) · ATL@SA 총 221.5→217.5·SA -6.5→-3.5(웸반야마 OUT 확정) · IND@DEN -9.5→-12.5(Siakam OUT) · MIN@GS 총 225.5→229.5 · PHI@LAC -9.5/219.5 · LAL@MEM -2.5/222.5(개장 220.5). v1.16 티어 컷 적용 — 충족 0건 관망(실매수 0건). 12-28 08:25 153회차 #353 정산(한국가스공사 75-63 삼성 · L -17,000원) — 실전 누적 48건 21승27패 +88,040원(ROI +11.1%). 예치금 163,040원(12-27 13:27 실측) · 154회차 한도 100,000원 전액 가용. | 2026-12-28 14:45 일일 채점 — 154회차 오전 NBA 6경기 공식 스코어(DET 104-97 POR · SA 132-96 ATL · DEN 125-102 IND · GS 105-104 MIN · PHI 119-117 LAC · LAL 110-98 MEM, ESPN/NBA.com, OT 없음) + DK 마감 라인(ESPN core odds)·covers.com 교차 확인. 관찰 13건 5W-8L · 실전 2건 L(-50,000원) → 실전 누적 50건 21승29패 +38,040원(ROI +4.5%) · 모델 v1.26→v1.27(Brier 0.2232 n=114 · Accuracy 55.4 · CLV+ 51.0% 52/102 · 총득점 편향 -4.26pt n=36 MAE 12.82 → 보정 -30.00). | 2026-12-29 14:45 일일 채점 — 154-456p 호주 A리그 시드니FC 1-1 맥아서FC(FT, Sydney FC 공식·A-Leagues·BBC·ESPN·FIFA·Macarthur FC 교차 확인). 마감 1X2: Pinnacle 1.89/3.74/4.22(OddStorm) · AgentBets 07:00 UTC SYD -114(1.877) · OddsPortal 1.86/3.80/4.10 → 베트맨 1.77 CLV-. 모델 v1.27→v1.28(Brier 0.2235 n=115 · Accuracy 55.3 · CLV+ 52/103 50.5% · 총득점 편향 -4.26pt n=36 MAE 12.82 → 보정 -31.50).",
-  "betting_deadline": "2026-12-29T23:00:00+09:00",
-  "buy_window": "12/28(월) 08:00 ~ 12/29(화) 23:00 (회차마감 12/29 23:00)",
+  "data_status": "scan_155_0820",
+  "data_source_note": "2026-12-30 08:13~08:18 KST 베트맨 155회차 구매투표지 실측 — 발매중 22경기(97항목) + 발매전 10경기(배당 미공개). 해외 기준선: Pinnacle 무마진(thecapper.io 08:00 KST) + DraftKings(ESPN core odds 08:14 KST) + ESPN 1X2/UO(EPL·A리그). 08:13 KST 라인 급변: IND -6.5→-9.5·O/U 224.5→220.5(Garland ankle) · HOU -3.5→-1.5·O/U 226.5→224.5(돈치치 Q 복귀 가능) · POR -6.5→-9.5·O/U 221.5→223.5(Lillard 복귀) · MIA@DAL O/U 233.5→230.5. 베트맨은 08:18까지 오픈값 유지(스테일) → 582 IND-LAC U224.5 EV +2.9~4.0% Tier S · 596 브루클린 승 3.94 EV -2.2~-1.9% Tier A · 606 LAL-HOU U226.5 -3.3% Tier A 경계. 12-30 08:25 154-514p 정산(헐 0-5 리즈 · L · CLV-) — 실전 누적 50건 21승29패 +38,040원(ROI +4.5%). 예치금 113,040원 · 155회차 한도 100,000원 전액 가용.",
+  "betting_deadline": "2026-12-31T23:00:00+09:00",
+  "buy_window": "12/30(수) 08:00 ~ 12/31(목) 23:00 (회차마감 12/31 23:00)",
   "tier_rules": {
    "model_version": "v1.16",
    "tier_s_plus": "Tier S+ (고비중): verified_ev >= +3.0%",
@@ -29,37 +29,46 @@
    "exclusions": "환급률 86% 미만·최소배당 1.21 미만·-9.5 이하 큰 마핸·해외 기준선 없는 국내 리그",
    "round_cap": "회차당 100,000원 (151회차 한도 100,000원 실측)"
   },
-  "recommendation_state": "pass",
-  "no_pick_banner": "154회차 오전 NBA 6경기 정산 — 관찰 13건 5W-8L · 실전 2건 L -50,000원 · 456 시드니-맥아서 1-1 무 L · 예치금 113,040원 · 모델 v1.28 · pending 1건(514p 12-30)",
-  "no_pick_note": "2026-12-28 08:12 KST 베트맨 154회차 발매중 26경기 111항목 실측(한경기 가능 9경기) + Pinnacle(08:00 KST)·DK(08:20 KST) 대조 — v1.16 충족 0건. 08:13 라인 급변(웸반야마 OUT·Siakam OUT·O/U 4점 이동)으로 베트맨 08:00 오픈값과 시장이 대부분 정렬. Pinnacle 기준 최선 441 DEN -11.5 1.80 EV -5.7~-6.1%(절대 패스 -5.0% 미달) · 446 GSW-MIN 언더 230.5 -5.8% · 449 PHI -8.5 -6.6% · 438 SAS-ATL 언더 218.5 -7.0% · 442 DEN-IND 언더 232.5 -7.7% · 450 LAC-PHI 언더 220.5 -7.7% · 444 GSW 1.87 -7.8% · 454 LAL-MEM 오버 222.5 -7.8% · 452 MEM 1.96 -8.0% · 436 ATL 2.30 -8.5% · 433 POR +1.5 -8.7% · 437 SAS -3.5 -10.2%. 역배 440 IND 승 5.06: Pinnacle 18.7% → EV -5.4%(DK 396 기준 -1.96%) — 역배 2.50배+ 컷(-14%) 통과하나 조합 전용(단폴 불가) + Siakam·네스미스·할리버튼 OUT으로 근거 약해 관찰만. 축구 456 시드니 -9.8% · 514 헐-리즈 2.5 언더 -10.0% · 511 리즈 -10.8% · 516·567 전 항목 미달. KBL·WKBL 룰12 제외. 돈치치 doubtful(10:30 KST 확정) — 11:00 LAL-MEM 한경기 가능. 실매수 0건. | 12-28 14:45 정산: 154회차 오전 NBA 6경기 15건 — 관찰 13건 5W-8L(437 · 441 · 442 · 444 · 446 적중), CLV+ 4/15. 실전 2건: 445×453 2폴더 L(-20,000원 · 445 GSW +1.5 W · 453 MEM +1.5 L) · 453 MEM +1.5 단폴 L(-30,000원 · LAL 110-98 MEM) → 154회차 실전 누적 -50,000원. 예치금 113,040원 · 154회차 잔여 한도 50,000원 · 실전 누적 50건 21승29패 +38,040원(ROI +4.5%). 모델 v1.27(총득점 보정 -30.00). pending 2건(456p 17:00 A리그 · 514p 12-30 EPL). | 12-29 14:45 정산: 154-456p 시드니FC 1-1 맥아서FC(FT · 무승부) → 시드니 승 1.77 L, CLV-(마감 Pinnacle 1.89 대비 6.3% 짧음). 관찰 픽(actual_bet false)이라 실적 변동 없음 — 실전 누적 50건 21승29패 +38,040원(ROI +4.5%) · 예치금 113,040원 유지. 모델 v1.28(총득점 보정 -31.50) · pending 1건(154-514p 헐 시티 vs 리즈, 12-30 04:30 KST).",
+  "recommendation_state": "pick",
+  "no_pick_banner": "155회차 오픈 스캔 — 08:13 급변 미반영 스테일 기준 Tier S 582 IND-LAC 224.5 언더 1.77(EV +2.9~4.0%) · Tier A 596 브루클린 승 3.94 · 2폴더 582×596 6.97배 · 실매수 0건 · 베트맨 갱신 시 엣지 소멸",
+  "no_pick_note": "2026-12-30 08:13~08:18 KST 베트맨 155회차 발매중 22경기 97항목 실측(한경기 가능 17경기 — NBA 4경기 584·588·596·600) + Pinnacle(08:00 KST fair)·DK(08:14 KST) 대조. 베트맨이 08:13 라인 급변을 반영하지 않아 스테일: 582 IND-LAC 224.5 언더 1.77 (시장 220.5 대비 4.0점 · DK +2.90% · PIN +4.00% · 조합 전용) · 596 브루클린 승 3.94 (DK -2.20% · PIN -1.89% · Tier A · 한경기 가능) · 606 LAL-HOU 226.5 언더 1.78 (-3.34%/-3.30% · Tier A 경계 · 조합 전용) · 586 DAL-MIA 232.5 언더 1.75 (-3.84%/-4.97% Pass) · 572 시카고 2.78 (-4.60%/-3.53% Pass). 축구 EPL 7·A리그 2 최선 647 풀럼-아스널 2.5 언더 1.98 -6.21% → 0.0% 필터 미달. KBL·WKBL·KOVO 룰12 제외. 추천: 2폴더 582×596 6.97배(합산 EV +0.64~+2.03%, 적중률 14.4%) · 2안 582×606 3.15배(31.6%). 실매수 0건.",
   "pundit_consensus": {
-   "book_lines": "Pinnacle 08:00 KST(thecapper) — DET -1.0(219.5·O 51.6%) · SA -4.0(217.5·SA 50.2%) · DEN -12.0(232.0·DEN 50.7%) · GSW +1.0(229.5·GSW 50.5%) · PHI -9.5(219.5·50.2%) · LAL -2.0(222.5·MEM 50.5%/O 51.5%) | ML Pinnacle: ATL 39.8%/SA 60.2% · IND 18.7%/DEN 81.3% · MIN 50.7%/GSW 49.3% · PHI 76.2%/LAC 23.8% · MEM 46.9%/LAL 53.1% | DK 08:20(ESPN): DET -1.5/219.5 · SA -5.5/217.5 · DEN -12.5/231.5 · MIN -1.5/229.5 · PHI -9.5/219.5 · LAL -2.5/222.5 | 개장 → 현재: DET -3.5→-1.5 · SA -6.5→-3.5 · DEN -8.5→-12.5 · MIN -2.5→-1.5 · PHI -8.5→-9.5 · LAL -2.5/-2.5 · O/U 217.5→219.5 · 218.5→217.5 · 230.5→231.5 · 223.5→229.5 · 220.5→219.5 · 220.5→222.5",
-   "injuries": "SAS 웸반야마 OUT(발목)·폭스·켈든 존슨·쿼인턴스 OUT · ATL J.Johnson·McCollum·Wiggins·Gueye·Newell OUT·Veesaar 시즌아웃(백투백) · IND Siakam OUT(personal)·Nesmith·Haliburton·Sheppard·Jackson OUT · DEN DeRozan OUT(personal)·하치무라 doubtful·브라질 OUT · LAL 돈치치 doubtful(quad)·카메론 카 Q · MEM GG잭슨·제롬·포스트·손더스·로페즈 OUT, 머레이·피펜 Q · PHI 엠비드 OUT(발목)·르브론 OUT(허리) · LAC 갈랜드·잉그램·빌 OUT · MIN 에드워즈 OUT(무릎)·디빈첸초 OUT·쿠밍가 Q · GSW 커리 probable(팔꿈치)·버틀러·무디·포르징기스·멜튼 OUT",
-   "korean": "154회차 발매중 국내: KBL 원주DB vs 수원KT [460~464] · WKBL 하나은행 vs 삼성생명 [465~469] — 해외 기준선 없어 룰12 판정 제외. 발매전: 12/29 NBA 4 · KBL 1 · KOVO 2 · EASL 1 · 12/30 NBA 9 · KBL·WKBL·KOVO 4 · EASL 1."
+   "book_lines": "Pinnacle 08:00 KST(thecapper fair) — ATL -5.5(ATL 50.5%) · CHA -1.0(CHA 49.8%) · IND -9.0(IND 51.8%) · DAL +2.0(DAL 48.8%) · MEM +3.5(MEM 48.8%) · OKC -12.5(50/50) · POR -9.0(POR 51.2%) · SAC +8.5(SAC 48.4%) · LAL +2.0(50/50) | Total fair — ATL-CHI 234.0(O 50.6) · CHA-ORL 203.5(O 51.9) · IND-LAC 220.5(O 49.8) · DAL-MIA 230.5(50/50) · MEM-SAS 218.5(O 49.3) · OKC-MIL 226.5(O 50.5) · POR-BKN 223.0(O 50.9) · SAC-PHI 226.5(O 51.4) · LAL-HOU 225.0(O 48.9) | DK 08:14(ESPN core): ATL -5.5(234.5) · CHA -1.5(204.5) · IND -9.5(220.5) · DAL +2.5(230.5) · MEM +3.5(218.5) · OKC -12.5(226.5) · POR -9.5(223.5) · SAC +8.5(227.5) · LAL +1.5(224.5) | 개장→현재: ATL -4.5→-5.5(총 231.5→234.5) · CHA +1.5→-1.5 · IND -6.5→-9.5(224.5→220.5) · HOU -3.5→-1.5(226.5→224.5) · POR -6.5→-9.5(221.5→223.5) · MIA@DAL 총 233.5→230.5 · LAL +1.5 유지(225.5→224.5)",
+   "injuries": "LAC Garland(왼 발목) doubtful→사실상 OUT·Beal OUT · IND Haliburton OUT, Siakam(personal)·Walker(illness) Q · ATL J.Johnson·Wiggins·Gueye·Newell OUT, McCollum·Kispert 복귀 · CHI Jalen Smith OUT, Claxton·Collins 복귀 · CHA Coby White·Knueppel OUT · ORL Banchero·Isaac·F.Wagner·Bitadze·Penda·Nelson OUT · DAL Irving·P.J. Washington·Lively II·Howard·Lawal OUT · MIA 신규 없음 · MEM Post·Jerome·GG Jackson·Lopez·Saunders OUT, Murray Q · SAS Wembanyama(왼 발목) Q·Fox·Keldon Johnson·Quaintance OUT · OKC Jalen Williams·Jaylin Williams·Mitchell·Wallace·Holmgren OUT · MIL Rollins·Jaquez·Kuzma·Turner OUT · POR Clingan Q, Lillard 복귀 · BKN Traore OUT · SAC K.Murray·Leaky Black·Simmons OUT · PHI Jaylen Brown OUT, Embiid·LeBron Q · LAL Doncic(quad) Q·Carr OUT · HOU Eason Q",
+   "korean": "155회차 발매중 국내: KBL 울산현대모비스 vs 대구한국가스공사 [612~616] · WKBL BNK 썸 vs 신한은행 [617~621] · KOVO 남 한국전력 vs OK저축은행 [622~625] · KOVO 여 IBK기업은행 vs 정관장 [626~629] — 해외 기준선 없어 룰12 판정 제외. 발매전: EASL 1(630~633) · 12/31 NBA 6(669~692) · KBL 1(697~701) · KOVO 2(702~709)."
   },
   "newly_opened": [
    {
-    "game_nos": "432~469, 486~489, 507~566, 567~571, 608~611",
-    "matchup": "154회차 발매중 26경기",
-    "start_time": "2026-12-28T09:00:00+09:00",
-    "note": "08:00 발매 개시 실측 — 12/28 NBA 6경기(432~455) · 호주 A리그(456~459) · KBL(460~464) · WKBL(465~469) · A리그(486~489) · 12/30 EPL 3경기(511~520, 567~571) · 챔피언십 12경기(507~510, 521~566) · A리그(608~611). 발매전 22경기(470~506, 572~633)는 배당 미공개."
+    "game_nos": "572~629, 634~668, 693~696",
+    "matchup": "155회차 발매중 22경기",
+    "start_time": "2026-12-30T09:00:00+09:00",
+    "note": "08:00 발매 개시 실측 — 12/30 NBA 9경기(572~607) · 호주 A리그(608~611) · KBL(612~616) · WKBL(617~621) · KOVO 남·여(622~629) · 12/31 EPL 7경기(634~668) · 호주 A리그(693~696). 발매전 10경기(630~633, 669~692, 697~709)는 배당 미공개."
    }
   ],
   "deadline_map": {
-   "2026-12-28T09:00:00+09:00": "NBA 2경기 — 디트로이트 vs 포틀랜드 [432~435] · 샌안토니오 vs 애틀랜타 [436~439]",
-   "2026-12-28T10:00:00+09:00": "NBA 덴버 vs 인디애나 [440~443]",
-   "2026-12-28T10:30:00+09:00": "NBA 골든스테이트 vs 미네소타 [444~447]",
-   "2026-12-28T11:00:00+09:00": "NBA LA 클리퍼스 vs 필라델피아 [448~451] · LA 레이커스 vs 멤피스 [452~455]",
-   "2026-12-28T17:00:00+09:00": "호주 A리그 시드니FC vs 맥아서FC [456~459]",
-   "2026-12-28T19:00:00+09:00": "KBL 원주DB vs 수원KT [460~464] · WKBL 하나은행 vs 삼성생명 [465~469]",
-   "2026-12-29T17:45:00+09:00": "호주 A리그 멜버른 빅토리 vs 웰링턴 피닉스 [486~489]",
-   "2026-12-29T23:00:00+09:00": "12/30 03:00~05:15 유럽 15경기 — 챔피언십 렉섬·브리스틀·번리·더비·미들즈브러·밀월·노리치·스완지·왓포드·웨스트브롬·버밍엄·사우샘프턴 [507~510, 521~566] · EPL 헐-리즈·토트넘-브라이턴·에버턴-맨시티 [511~520, 567~571]",
-   "2026-12-30T17:40:00+09:00": "호주 A리그 브리즈번 로어 vs 퍼스 글로리 [608~611]"
+   "2026-12-30T09:00:00+09:00": "NBA 3경기 — 애틀랜타 vs 시카고 [572~575] · 샬럿 vs 올랜도 [576~579] · 인디애나 vs LA클리퍼스 [580~583]",
+   "2026-12-30T10:00:00+09:00": "NBA 3경기 — 댈러스 vs 마이애미 [584~587] · 멤피스 vs 샌안토니오 [588~591] · 오클라호마시티 vs 밀워키 [592~595]",
+   "2026-12-30T12:00:00+09:00": "NBA 포틀랜드 vs 브루클린 [596~599] · 새크라멘토 vs 필라델피아 [600~603]",
+   "2026-12-30T12:30:00+09:00": "NBA LA 레이커스 vs 휴스턴 [604~607]",
+   "2026-12-30T17:40:00+09:00": "호주 A리그 브리즈번 로어 vs 퍼스 글로리 [608~611]",
+   "2026-12-30T19:00:00+09:00": "KBL 울산현대모비스 vs 대구한국가스공사 [612~616] · WKBL BNK 썸 vs 신한은행 [617~621] · KOVO 남 한국전력 vs OK저축은행 [622~625] · KOVO 여 IBK기업은행 vs 정관장 [626~629]",
+   "2026-12-30T20:10:00+09:00": "동아시아 슈퍼리그 타오위안 파우이안 vs 아브라 위버스 [630~633] (발매전)",
+   "2026-12-30T23:00:00+09:00": "12/31 04:30~05:15 EPL 7경기 일괄 마감 — 코번트리-브렌트퍼드 [634~638] · 크리스털팰리스-본머스 [639~643] · 풀럼-아스널 [644~648] · 맨유-선덜랜드 [649~653] · 뉴캐슬-노팅엄 [654~658] · 애스턴빌라-리버풀 [659~663] · 입스위치-첼시 [664~668]",
+   "2026-12-31T17:00:00+09:00": "호주 A리그 센트럴코스트 매리너스 vs 멜버른 시티 [693~696]",
+   "2026-12-31T23:00:00+09:00": "회차마감 — 12/31 발매전 10경기(630~633 · 669~692 · 697~709) 포함"
   },
   "ui_version": "v31",
-  "analysis_verified_at": "2026-12-28T08:12:00+09:00",
-  "last_settlement_at": "2026-12-29T14:45:00+09:00",
+  "analysis_verified_at": "2026-12-30T08:18:00+09:00",
+  "last_settlement_at": "2026-12-30T08:25:00+09:00",
   "recommendation_history": [
+   {
+    "id": "scan_155_0820",
+    "label": "12-30 08:20 155회차 오픈 스캔 — 08:13 라인 급변 미반영 스테일, 582 IND-LAC U224.5 Tier S · 596 브루클린 승 Tier A",
+    "summary": "발매중 22경기 97항목 실측 + Pinnacle(08:00 fair)·DK(08:14) 대조. 08:13 급변(IND -6.5→-9.5·224.5→220.5 Garland · HOU -3.5→-1.5·226.5→224.5 Doncic Q · POR -6.5→-9.5·221.5→223.5 Lillard · MIA@DAL 233.5→230.5)을 베트맨이 08:18까지 미반영. 582 IND-LAC 224.5 언더 1.77 DK +2.90%·PIN +4.00% (Tier S/S+·조합 전용) · 596 브루클린 승 3.94 -2.20%/-1.89% (Tier A·한경기) · 606 LAL-HOU 226.5 언더 1.78 -3.34%/-3.30% (Tier A 경계·조합 전용). 2폴더 1안 582×596 6.97배(EV +0.64~+2.03%, 14.4%) · 2안 582×606 3.15배(31.6%). 축구·국내 전 항목 미달.",
+    "combined_odds": 6.97,
+    "ev_at_12_20": 0.64,
+    "void_reason": "08:18 스테일 기준 · 실매수 0건 — 베트맨이 시장 라인(220.5/224.5)으로 갱신하면 582 엣지 소멸. 1안·2안 모두 라이브 확인 후에만 검토."
+   },
    {
     "id": "scan_154_0820",
     "label": "12-28 08:20 154회차 오픈 스캔 — 발매중 26경기 111항목 전수 대조, v1.16 충족 0건 관망",
@@ -83,1761 +92,988 @@
     "combined_odds": null,
     "ev_at_12_20": -6.4,
     "void_reason": "v1.16 축구 1X2·핸디·U/O 필터(EV 0.0% 이상 또는 라인 괴리 2.5점+ & 라인업 확정) 미달 — 전 항목 마이너스 EV, 실매수 없음."
-   },
-   {
-    "id": "scan_150_2205",
-    "label": "12-18 22:05 150회차 재스캔 — v1.16 주력 0건 · 이변·역배 후보 2건",
-    "summary": "발매중 87경기 285항목(NBA 12·축구 75) 실측 + DW 오즈 22:06 대조. 최선 9504 234.5 언더 1.77 EV -3.9~-5.0%.",
-    "combined_odds": null,
-    "ev_at_12_20": -3.88,
-    "void_reason": "v1.16 Tier A NBA 컷 -3.5% 미달(9504 -3.9~-5.0% · 9492 -3.9~-7.7% · 9464 -3.3~-7.2%) · 축구 1X2 필터(EV 0.0%) 미달. 역배 트랙 통과 2건(9494 -5.3% · 9478 -9.1%, 모두 조합 전용)."
    }
   ],
-  "updated_at": "2026-12-29T14:45:00+09:00",
-  "model_version": "v1.28",
+  "updated_at": "2026-12-30T08:20:00+09:00",
+  "model_version": "v1.29",
   "final_check_at": null
  },
  "bankroll": {
   "balance": 113040,
-  "balance_source": "12-28 10:31 실측 — 154회차 실전 2건(20,000+30,000원) 결제 후 잔여 예치금 · 14:45 정산 2건 모두 L(환급 0원) → 변동 없음",
+  "balance_source": "12-28 10:31 실측 — 154회차 실전 2건(20,000+30,000원) 결제 후 잔여 예치금 · 12-30 08:25 154-514p 관찰 픽 정산(환급 없음) → 변동 없음",
   "balance_checked_at": "2026-12-28T10:31:34+09:00",
   "system_limit": 100000,
-  "system_used": 50000,
-  "system_remaining": 50000,
+  "system_used": 0,
+  "system_remaining": 100000,
   "personal_target": 25000,
   "personal_used": 50000,
   "personal_week_start": "2026-12-28",
   "personal_week_end": "2027-01-03",
   "personal_used_count": 2,
-  "personal_used_source": "이번 주(12/28 월~1/3 일) 실매수 50,000원 — 154회차 445×453 2폴더 20,000원(10:27) + 453 MEM +1.5 단폴 30,000원(10:31).",
-  "round_used": 50000,
-  "round_remaining": 50000,
-  "today_settled_bet": 50000,
+  "personal_used_source": "이번 주(12/28 월~1/3 일) 실매수 50,000원 — 154회차 445×453 2폴더 20,000원(12-28 10:27) + 453 MEM +1.5 단폴 30,000원(12-28 10:31).",
+  "round_used": 0,
+  "round_remaining": 100000,
+  "today_settled_bet": 0,
   "today_settled_return": 0,
-  "today_net_profit": -50000,
-  "note": "예치금 113,040원(12-28 10:31 실측, 154회차 실전 2건 결제 후 · 14:45 정산 2건 L로 환급 0원 → 변동 없음). 154회차 한도 100,000원 중 50,000원 사용(잔여 50,000원). 12-28 정산: 445×453 2폴더 L(-20,000원: 445 GSW +1.5 W · 453 MEM +1.5 L) · 453 MEM +1.5 단폴 L(-30,000원: LAL 110-98 MEM).",
-  "todays": [
-   "154회차 445×453 2폴더 20,000원 — 445 GSW +1.5 W × 453 MEM +1.5 L — L (-20,000원)",
-   "154회차 453 MEM +1.5 단폴 30,000원 — L (-30,000원, LAL 110-98 MEM)"
-  ],
+  "today_net_profit": 0,
+  "note": "예치금 113,040원(12-28 10:31 실측, 이후 변동 없음). 155회차 한도 100,000원 전액 가용(사용 0). 12-30 08:25 154-514p 헐 시티 0-5 리즈 U2.5 L 정산(관찰 픽, 실적 변동 없음). 155회차 08:20 오픈 스캔: 스테일 라인 기준 Tier S 582 · Tier A 596 후보 — 실매수 0건.",
+  "todays": [],
   "current": 113040,
-  "updated_at": "2026-12-28 14:45 KST"
+  "updated_at": "2026-12-30 08:25 KST"
  },
  "picks": [
   {
-   "id": "154-pass",
-   "label": "154회차 관망 — v1.16 기준 충족 0건 · 역배 440 인디애나 5.06만 수치 통과(조합 전용·근거 약함) · NBA 최선 441 DEN -11.5 EV -5.5~-6.1%",
-   "combo_type": "단폴/조합 모두 해당 없음",
-   "selection_summary": "발매중 26경기 111항목 중 오전 NBA 6경기 36선택지 + A리그·EPL 대조 — Pinnacle 무마진 기준 최선 441 DEN -11.5 1.80 EV -5.7~-6.1%(절대 패스선 -5.0% 미달) · 446 GSW-MIN 언더 230.5 -5.8% · 449 PHI -8.5 -6.6% · 438 SAS-ATL 언더 218.5 -7.0% · 442 DEN-IND 언더 232.5 -7.7% · 450 LAC-PHI 언더 220.5 -7.7% · 440 IND 승 5.06 EV -5.4%(역배 2.50+ 컷 통과·조합 전용)",
-   "combined_odds": null,
-   "verified_ev": -5.46,
-   "fair_win_prob": 52.5,
-   "tier": "Pass",
+   "id": "155-pick-582x596",
+   "label": "1안 — 2폴더 (Tier S 스테일 고정축 + Tier A 짝꿍) · 6.97배 · 08:18 기준",
+   "combo_type": "2폴더",
+   "selection_summary": "582 인디애나 페이서스 vs LA 클리퍼스 U/O 224.5 언더 1.77 × 596 포틀랜드 트레일블레이저스 vs 브루클린 네츠 승패 패(브루클린 승) 3.94",
+   "combined_odds": 6.97,
+   "verified_ev": 0.64,
+   "fair_win_prob": 14.4,
+   "tier": "Tier S",
    "single_eligible": false,
    "games": [
-    "440",
-    "441",
-    "446",
-    "449",
-    "438",
-    "442",
-    "450",
-    "444",
-    "436",
-    "452",
-    "454",
-    "433",
-    "437",
-    "456"
+    "582",
+    "596"
    ],
-   "kickoff": "2026-12-28T09:00:00+09:00",
-   "match_time": "12/28(월) 09:00~11:00",
+   "kickoff": "2026-12-30T09:00:00+09:00",
+   "match_time": "12/30(수) 09:00 / 12:00",
    "analysis_detail": {
-    "injuries": "SAS 웸반야마 OUT(왼 발목·12-27 1:54PM 확정)·폭스 OUT·켈든 존슨 OUT·쿼인턴스 OUT / ATL J.Johnson·McCollum·Wiggins·Gueye·Newell OUT·Veesaar 시즌아웃(원정 백투백) / IND Siakam OUT(personal)·Nesmith OUT(발목)·Haliburton OUT·셰퍼드 OUT·잭슨 OUT, 맥코넬·퍼피 Q / DEN DeRozan OUT(personal)·하치무라 doubtful(병)·브라질 OUT / LAL 돈치치 doubtful(quad)·카메론 카 Q / MEM GG잭슨·제롬·포스트·손더스·로페즈 OUT, 머레이·피펜 Q / PHI 엠비드 OUT(발목)·르브론 OUT(허리)·험포티 시즌아웃 / LAC 갈랜드 OUT·잉그램 OUT·빌 OUT·잭슨 OUT / MIN 에드워즈 OUT(무릎)·디빈첸초·하일랜드·섀넌·클락·베링거 OUT, 쿠밍가 Q / GSW 커리 probable(팔꿈치)·버틀러·무디·포르징기스·멜튼 OUT / DET·POR 결장 확인 필요",
-    "overseas_trend": "08:13 KST 급변 — POR@DET 핸디 -3.5→-1.5·O/U 217.5→219.5 · ATL@SA O/U 221.5→217.5(-4.0)·SA -6.5→-3.5(웸반야마 OUT) · IND@DEN -9.5→-12.5(Siakam OUT) · MIN@GS O/U 225.5→229.5(+4.0) · PHI@LAC -9.5/219.5 · MEM@LAL -2.5/222.5(개장 220.5). Pinnacle(08:00 KST, thecapper): DET -1.0 · SA -4.0 · DEN -12.0 · GSW +1.0 · PHI -9.5 · LAL -2.0. DK(ESPN core 08:20): DET -1.5(219.5) · SA -5.5(217.5) · DEN -12.5(231.5) · MIN -1.5(229.5) · PHI -9.5(219.5) · LAL -2.5(222.5). 컨센서스: SA -3.5(BR -117/+100, ML -164/+138) · DEN -12.5(8북) · MIN -1.5 · PHI -9.5 · LAL -2.5.",
-    "recent_form": "DEN 17-12(홈 5-6, 3연승·홈 1-3 ATS DD fav) · IND 14-17(원정 8-9, 2연승 후 원정 백투백) · SA 27-6(홈) · ATL 18-12(원정 백투백) · GSW 15-16(홈 10-4, 3연패) · MIN 21-11(원정 11-3, 에드워즈 없이 18-10) · LAL 23-8(홈 10-5, 2연속 20점차 패) · MEM 22-11(원정 13-3, 3연승·백투백) · PHI 20-11 · LAC 6-24(백투백) · DET 18-13 · POR 17-14(3연패)"
+    "injuries": "LAC Darius Garland(왼 발목) doubtful→사실상 OUT·Bradley Beal OUT·Jordan Miller OUT / IND Haliburton OUT(햄스트링)·Sheppard·Jackson OUT, Siakam(personal)·Walker(illness) Q / BKN Traore OUT / POR Clingan(발목) Q·Sharpe·Krejci OUT, Lillard 복귀(cleared)",
+    "overseas_trend": "08:13 KST 급변 — LAC@IND IND -6.5→-9.5 · O/U 224.5→220.5 (Garland ankle) | BKN@POR POR -6.5→-9.5 · O/U 221.5→223.5 (Lillard 복귀). Pinnacle(thecapper 08:00 KST fair): IND -9.0(IND 51.8%) · 총 220.5(O 49.8/U 50.2) · POR -9.0(POR 51.2%) · 총 223.0(O 50.9/U 49.1) · ML POR 75.0/BKN 24.9. DK(ESPN 08:14): IND -9.5/220.5 · POR -9.5/223.5 · ML POR -360/BKN +287. 베트맨은 08:18까지 오픈값(IND -8.5/224.5 · POR -8.5/223.5 · ML POR 1.15/BKN 3.94) 유지.",
+    "recent_form": "IND 14-18 (홈 fav 4연속 커버, 원정 5연전 후 홈 복귀) · LAC 6-25 (원정 1-14, 최근 10경기 1-9, 4연속 원정 패, 직전 PHI전 117-119 패) · POR 17-15 (Lillard 출전 12-6 / 결장 5-9, 직전 DET 원정 97-104 패) · BKN 12-20 (원정 7-9, ATS 20-12, 12-21 POR전 112-95 승)"
    },
    "reasons": [
-    "v1.16 주력 컷(S+ +3.0% / S +1.0% / NBA Tier A -3.5% / 축구 1X2·U/O 0.0%) 충족 0건 — Pinnacle 무마진 기준 최선도 441 DEN -11.5 EV -5.7~-6.1%로 절대 패스선(-5.0%) 미달",
-    "440 인디애나 승 5.06: 역배 2.50배+ 컷(-14.0%) 통과(Pinnacle 18.7% → EV -5.4%)했으나 조합 전용(단폴 불가) + Siakam·네스미스·할리버튼 OUT·원정 백투백으로 근거 약함 → 진입 비권장 관찰(Watch)",
-    "437 SAS -3.5 1.73: 웸반야마 OUT 확정으로 라인 -6.5→-3.5 급변, 베트맨 -3.5는 Pinnacle(-4.0)·컨센서스(-3.5)와 정렬 — DK 피드 -5.5 기준 표면 EV(-3.8~-5.5%)는 스테일. Pinnacle 기준 EV -10.2%",
-    "446 GSW-MIN 언더 230.5 1.80(-5.8%) · 449 PHI -8.5 1.74(-6.6%) · 438 SAS-ATL 언더 218.5 1.79(-7.0%) · 442 DEN-IND 언더 232.5 1.79(-7.7%) · 450 LAC-PHI 언더 220.5 1.77(-7.7%) · 444 GSW 승 1.87(-7.8%) · 454 LAL-MEM 오버 222.5 1.79(-7.8%) · 452 MEM 승 1.96(-8.0%) · 436 ATL 승 2.30(-8.5%) · 433 POR +1.5 1.81(-8.7%) 전부 마이너스",
-    "축구 456 시드니 1.77(-9.8%) · 514 헐-리즈 2.5 언더 1.64(-10.0%) · 511 리즈 1.70(-10.8%) · 516 토트넘-브라이턴(-8.9~-14.8%) · 567 에버턴-맨시티(-9.6~-22%) — 전 항목 EV 0.0% 미달",
-    "KBL 460~464 · WKBL 465~469 12항목은 해외 기준선 없어 룰12 제외 · 최소배당 1.21 미만(440 DEN 1.08 · 441 IND? 5.06 등) 자동 제외"
+    "582 IND-LAC 224.5 언더 1.77 — DK EV +2.90% · Pinnacle +4.00% (Tier S / PIN 기준 S+). 시장이 Garland 결장 반영으로 총 224.5→220.5 급변했는데 베트맨은 08:18까지 224.5 유지 → 4.0점 괴리('해외 기준점 2.5점+ 괴리' 엣지)",
+    "596 POR-BKN 브루클린 승 3.94 — DK EV -2.20% · Pinnacle -1.89% (NBA Tier A 컷 -3.5% 통과). Lillard 복귀로 POR 쪽 급변했으나 베트맨 ML 3.94는 공정 4.00~4.03 대비 소폭 유리 — 두 후보 중 가장 덜 깎이는 짝꿍",
+    "합산 6.97배 · 합산 EV +0.64%(DK)~+2.03%(Pinnacle) · 적중확률 약 14.4% — 동일 경기 중복 축 없음 · 마핸 없음",
+    "582는 조합 전용(단폴 불가)이라 단독 단폴 불가 → 2폴더로만 받을 수 있음. 08:18 스테일 기준이며 베트맨이 220.5/224.5로 갱신하면 582의 엣지 소멸"
    ],
    "key_variables": [
-    "돈치치(quad, doubtful) 최종 상태 — 11:00 LAL-MEM 30분 전(10:30 KST) 확정. 출전 확정 시 LAL -2.5·총 222.5 재계산",
-    "09:00 DET-POR·SAS-ATL → 10:00 DEN-IND → 10:30 GSW-MIN → 11:00 LAC-PHI·LAL-MEM: 마감=경기 시작. 08:45 전후 라인 변동 재확인",
-    "커리(팔꿈치 probable) 출전 확정 · 쿠밍가 Q · 맥코넬·퍼피 Q",
-    "12/28 21:45·22:45 최종 체크 — 12/29 23:00 마감 EPL 3·챔피언십 12·A리그 2·KBL·KOVO·EASL"
+    "베트맨 라인 갱신 여부 — 과거 15~20분 내 시장 추종(12-14 교훈). 220.5로 바뀌면 582 EV 소멸",
+    "09:00 IND-LAC 경기 시작 마감 · 12:00 POR-BKN 마감",
+    "Garland 최종 상태(사실상 OUT) · Lillard 출전 확정",
+    "0.25 Kelly 산식 1,000원 미만 → 최소 단위 1,000원 수준 · 미집행(분석만)"
    ],
-   "note": "실전 구매 0건 · 154회차 한도 100,000원 전액 가용 · 예치금 163,040원(12-27 13:27 실측). 153회차 #353 L(-17,000원) 정산 완료 — 실전 누적 48건 21승 27패 +88,040원(ROI +11.1%)."
+   "note": "08:18 KST 스테일 기준 · 실매수 0건 · 155회차 한도 100,000원 전액 가용 · 예치금 113,040원. 베트맨 라인이 시장을 추종하면 엣지 소멸."
   },
   {
-   "id": "154-watch-440",
-   "label": "관찰 — 440 인디애나 승 5.06 (역배 2.50배+ 수치 통과 · 조합 전용 · 근거 약함)",
-   "combo_type": "조합 전용(단폴 불가)",
-   "selection_summary": "440 덴버 너게츠 vs 인디애나 페이서스 — 승패 패(인디애나 승) 5.06",
-   "combined_odds": 5.06,
-   "verified_ev": -5.4,
-   "fair_win_prob": 18.7,
-   "tier": "Watch",
+   "id": "155-pick-582x606",
+   "label": "2안 — 2폴더 (안정성 우선) · 3.15배 · 적중확률 31.6%",
+   "combo_type": "2폴더",
+   "selection_summary": "582 인디애나 페이서스 vs LA 클리퍼스 U/O 224.5 언더 1.77 × 606 LA 레이커스 vs 휴스턴 로케츠 U/O 226.5 언더 1.78",
+   "combined_odds": 3.15,
+   "verified_ev": -0.54,
+   "fair_win_prob": 31.6,
+   "tier": "Tier A",
    "single_eligible": false,
    "games": [
-    "440"
+    "582",
+    "606"
    ],
-   "kickoff": "2026-12-28T10:00:00+09:00",
-   "match_time": "12/28(월) 10:00",
+   "kickoff": "2026-12-30T09:00:00+09:00",
+   "match_time": "12/30(수) 09:00 / 12:30",
    "analysis_detail": {
-    "injuries": "IND Siakam OUT(personal)·Nesmith OUT(발목)·Haliburton OUT(햄스트링)·셰퍼드 OUT·잭슨 OUT, 맥코넬·퍼피 Q / DEN DeRozan OUT(personal)·하치무라 doubtful(병)·브라질 OUT·스펜서 존스 OUT",
-    "overseas_trend": "DEN -12.5(개장 -8.5 → -12.5, Siakam OUT 반영) · ML DK DEN -521/IND +396 · BetMGM -526/+425 · BetRivers +450 · Pinnacle DEN 81.3%/IND 18.7%",
-    "recent_form": "IND 14-17(원정 8-9, 2연승 후 원정 백투백) · DEN 17-12(홈 5-6, 3연승, 홈 1-3 ATS DD fav)"
+    "injuries": "LAC Garland(발목) 사실상 OUT·Beal OUT / IND Haliburton OUT, Siakam·Walker Q / LAL Luka Doncic(quad) Q — 2경기 결장 후 question로 업그레이드·Cameron Carr OUT / HOU Tari Eason(leg) Q",
+    "overseas_trend": "LAC@IND 총 224.5→220.5 (Garland) · HOU@LAL HOU -3.5→-1.5 · 총 226.5→224.5 (Doncic Q 복귀 가능). Pinnacle 총 225.0(O 48.9/U 51.1) · DK 224.5(-110/-110). 베트맨 606 226.5(1.78/1.78) 유지.",
+    "recent_form": "LAL 24-8 · HOU 22-9 (시즌 첫 맞대결 HOU 승) · IND 14-18 · LAC 6-25"
    },
    "reasons": [
-    "역배 2.50배+ 트랙 수치 컷(EV -14.0% 이상) 통과 — Pinnacle 18.7% × 5.06 = EV -5.4% (DK 396 기준 -1.96%)",
-    "조합 전용(단폴 불가) — 짝 지을 +EV 축 없음",
-    "핵심 결장(Siakam personal·Nesmith·Haliburton) + 원정 백투백으로 근거 약함 → 진입 비권장"
+    "582 IND-LAC 224.5 언더 — DK +2.90% · Pinnacle +4.00% (Tier S)",
+    "606 LAL-HOU 226.5 언더 — DK -3.34% · Pinnacle -3.30% (Tier A 컷 -3.5% 경계 통과, 시장 224.5 대비 2.0점 높음)",
+    "합산 3.15배 · 합산 EV -0.54%(DK)~+0.57%(Pinnacle) · 적중확률 약 31.6% — 1안보다 안정성 우선, 합산 EV는 소폭 음수~0"
    ],
    "key_variables": [
-    "10:00 마감 = 경기 시작",
-    "DEN 하치무라 상태"
+    "베트맨 라인 갱신 여부",
+    "09:00 · 12:30 마감",
+    "Doncic 최종 출전 여부(12:00경 30분 전)"
    ],
-   "note": "관찰 카드 — 진입 없음. 440은 조합 전용."
+   "note": "08:18 KST 스테일 기준 · 실매수 0건."
   },
   {
-   "id": "154-watch-441",
-   "label": "관찰 — 441 덴버 -11.5 1.80 (NBA 표준 최선 · EV -5.7~-6.1% 절대 패스선 미달)",
-   "combo_type": "조합 전용(단폴 불가)",
-   "selection_summary": "441 덴버 너게츠 vs 인디애나 페이서스 — 핸디캡 H -11.5 승(덴버 -11.5) 1.80",
-   "combined_odds": 1.8,
-   "verified_ev": -5.46,
-   "fair_win_prob": 52.52,
-   "tier": "Watch",
-   "single_eligible": false,
+   "id": "155-pick-596",
+   "label": "단독 Tier A — 596 브루클린 승 3.94 (한경기 가능 · 적중률 24.9%)",
+   "combo_type": "단폴(한경기)",
+   "selection_summary": "596 포틀랜드 트레일블레이저스 vs 브루클린 네츠 — 승패 패(브루클린 승) 3.94",
+   "combined_odds": 3.94,
+   "verified_ev": -2.2,
+   "fair_win_prob": 24.8,
+   "tier": "Tier A",
+   "single_eligible": true,
    "games": [
-    "441"
+    "596"
    ],
-   "kickoff": "2026-12-28T10:00:00+09:00",
-   "match_time": "12/28(월) 10:00",
+   "kickoff": "2026-12-30T12:00:00+09:00",
+   "match_time": "12/30(수) 12:00",
    "analysis_detail": {
-    "injuries": "IND Siakam OUT(personal)·Nesmith OUT(발목)·Haliburton OUT / DEN DeRozan OUT·하치무라 doubtful·브라질 OUT",
-    "overseas_trend": "DK DEN -12.5(-108) · Pinnacle -12.0 · 8북 컨센서스 -12.5 · 개장 -8.5 → -12.5 · 총 231.5~232.5",
-    "recent_form": "DEN 17-12(홈 5-6, 3연승) · IND 14-17(원정 8-9, 원정 백투백)"
+    "injuries": "BKN Traore OUT / POR Clingan(발목) Q·Sharpe·Krejci OUT, Lillard 복귀(cleared)",
+    "overseas_trend": "Pinnacle ML 75.0/24.9 · DK -360/+287 · POR -9.5(개장 -6.5 → -9.5, Lillard 복귀) · 총 223.5",
+    "recent_form": "POR 17-15 (Lillard 출전 12-6) · BKN 12-20 (원정 7-9, ATS 20-12, 12-21 112-95 승)"
    },
    "reasons": [
-    "Pinnacle -12.0 대비 0.5점 유리 — σ13.5 EV -6.1% · σ11.5 -5.7%로 절대 패스선(-5.0%) 미달",
-    "조합 전용(단폴 불가)"
+    "베트맨 3.94 vs DK 무마진 24.82%(EV -2.20%) · Pinnacle 24.90%(EV -1.89%) — NBA Tier A 컷 -3.5% 통과",
+    "한경기(단폴) 가능 · 2.50배+ 역배 트랙 수치(-14.0%)도 여유롭게 통과",
+    "단독 단폴 시 적중률 24.9%로 변동성 큼 — 소액 원칙"
    ],
    "key_variables": [
-    "10:00 마감"
+    "12:00 마감",
+    "Lillard 출전 확정",
+    "베트맨 라인 갱신 여부"
    ],
-   "note": "관찰 카드 — 진입 없음."
+   "note": "08:18 KST 기준 · 실매수 0건."
+  },
+  {
+   "id": "155-watch-582",
+   "label": "관찰 — 582 인디애나-클리퍼스 224.5 언더 1.77 (Tier S · 조합 전용 — 단폴 불가)",
+   "combo_type": "조합 전용(단폴 불가)",
+   "selection_summary": "582 인디애나 페이서스 vs LA 클리퍼스 — U/O 224.5 언더 1.77",
+   "combined_odds": 1.77,
+   "verified_ev": 2.9,
+   "fair_win_prob": 58.1,
+   "tier": "Tier S",
+   "single_eligible": false,
+   "games": [
+    "582"
+   ],
+   "kickoff": "2026-12-30T09:00:00+09:00",
+   "match_time": "12/30(수) 09:00",
+   "analysis_detail": {
+    "injuries": "LAC Garland(왼 발목) doubtful→사실상 OUT·Beal OUT / IND Haliburton OUT, Siakam(personal)·Walker(illness) Q",
+    "overseas_trend": "08:13 급변 — IND -6.5→-9.5 · O/U 224.5→220.5. Pinnacle 220.5(O 49.8/U 50.2) · DK 220.5(-112/-108). 베트맨 224.5 유지.",
+    "recent_form": "IND 14-18 · LAC 6-25(원정 1-14, 최근 10경기 1-9)"
+   },
+   "reasons": [
+    "DK EV +2.90% · Pinnacle +4.00% — 4.0점 스테일 라인",
+    "580~583은 조합 전용(단폴 불가) → 단독 단폴 불가, 2폴더(1안·2안)로만 받을 수 있음"
+   ],
+   "key_variables": [
+    "09:00 마감",
+    "베트맨 라인 갱신 여부(Garland OUT 반영 시 220.5로 이동)"
+   ],
+   "note": "관찰 카드 — 조합 전용 고정축."
   }
  ],
  "candidates": [
   {
-   "game_no": "440",
+   "game_no": "582",
    "sport": "농구",
    "league": "NBA",
-   "matchup": "인디애나 페이서스 vs 덴버 너게츠",
-   "start_time": "2026-12-28T10:00:00+09:00",
-   "deadline": "2026-12-28T10:00:00+09:00",
-   "single_eligible": false,
-   "market": "승패",
-   "pick": "패(인디애나 승) 5.06",
-   "betman_odds": {
-    "market": "승패",
-    "odds": 5.06,
-    "home": 1.08,
-    "away": 5.06,
-    "status": "발매중"
-   },
-   "overseas_odds": {
-    "source": "Pinnacle 18.7% / DK +396(19.4%) · 8북 +360~+450 · DEN -12.5(개장 -8.5)",
-    "line": -12.5,
-    "odds": "IND +396 / DEN -521",
-    "fair_prob_betman_side": 0.187
-   },
-   "line_diff": null,
-   "line_direction": "",
-   "verified_ev": -5.4,
-   "tier": "Watch",
-   "filter_reason": "역배 2.50배+ 수치 컷(EV -14.0% 이상) 통과 — Pinnacle 18.7% 기준 EV -5.4%(DK 396 기준 -1.96%). 그러나 조합 전용(단폴 불가) + Siakam(personal)·Nesmith(발목)·Haliburton OUT·원정 백투백으로 근거 약해 진입 비권장 관찰.",
-   "trend_note": "DK DEN -12.5(-108) · 개장 -8.5 → -12.5(Siakam OUT personal 반영, 08:13 급변) · 총 231.5 · Pinnacle DEN 81.3%/IND 18.7% · 최고가 BetRivers +450",
-   "analysis": {
-    "summary": "인디애나 승 5.06 — 수치상 역배 컷 통과하나 조합 전용·결장 다수, 관찰만."
-   },
-   "result": "L",
-   "actual_score": "DEN 125-102 IND (덴버 23점차 승 · 인디애나 승 ML 미적중)",
-   "price_checked_at": "2026-12-28T08:12:00+09:00",
-   "clv_positive": false
-  },
-  {
-   "game_no": "441",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "인디애나 페이서스 vs 덴버 너게츠",
-   "start_time": "2026-12-28T10:00:00+09:00",
-   "deadline": "2026-12-28T10:00:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "H -11.5 승(덴버 -11.5) 1.80",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.8,
-    "line": "-11.5",
-    "home": 1.8,
-    "away": 1.76,
-    "status": "발매중"
-   },
-   "overseas_odds": {
-    "source": "Pinnacle DEN -12.0 (DEN 50.7%/IND 49.3%) · DK -12.5(-108) · 개장 -8.5",
-    "line": -12.5,
-    "odds": "DEN -12.5 -108 / IND +12.5 -112",
-    "fair_prob_betman_side": 0.522
-   },
-   "line_diff": 1.0,
-   "line_direction": "베트맨 -11.5 vs Pinnacle -12.0 → 0.5점 불리",
-   "verified_ev": -6.1,
-   "tier": "Pass",
-   "filter_reason": "NBA Tier A 컷(-3.5%)·절대 패스선(-5.0%) 모두 미달(σ13.5 EV -6.1% · σ11.5 -5.7%).",
-   "trend_note": "8북 컨센서스 -12.5(DK·FD·BetMGM·Caesars·Fanatics·HardRock) · BetRivers/theScore -11.5 · Pinnacle -12.0 · 총 231.5~232.5",
-   "analysis": {
-    "summary": "덴버 -11.5 1.80 — NBA 표준 최선이지만 EV -5.5% 내외, 패스."
-   },
-   "result": "W",
-   "actual_score": "DEN 125-102 IND (덴버 23점차 승 · DEN -11.5 커버)",
-   "price_checked_at": "2026-12-28T08:12:00+09:00",
-   "clv_positive": false
-  },
-  {
-   "game_no": "437",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "샌안토니오 스퍼스 vs 애틀랜타 호크스",
-   "start_time": "2026-12-28T09:00:00+09:00",
-   "deadline": "2026-12-28T09:00:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "H -3.5 승(샌안토니오 -3.5) 1.73",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.73,
-    "line": "-3.5",
-    "home": 1.73,
-    "away": 1.83,
-    "status": "발매중"
-   },
-   "overseas_odds": {
-    "source": "Pinnacle SA -4.0 (SA 50.2%/ATL 49.8%) · DK -5.5(스테일) · 개장 -6.5 → -3.5",
-    "line": -4.0,
-    "odds": "SA -3.5 -117 / ATL +3.5 +100",
-    "fair_prob_betman_side": 0.519
-   },
-   "line_diff": 2.0,
-   "line_direction": "DK -5.5 피드 기준 괴리 +2.0점(스테일) · Pinnacle -4.0 기준 0.5점",
-   "verified_ev": -10.2,
-   "tier": "Pass",
-   "filter_reason": "웸반야마 OUT 확정(12-27 1:54 PM)으로 SAS -6.5→-3.5 급변 — 베트맨 -3.5는 Pinnacle(-4.0)·컨센서스(-3.5)와 정렬. DK 피드 -5.5 기준 표면 EV(-3.8~-5.5%)는 스테일 피드. Pinnacle 기준 EV -10.2% → Pass.",
-   "trend_note": "Bleacher Report SA -3.5(-120)/ATL +3.5(-102) · ML SA -164/ATL +138 · 총 217.5(221.5→217.5, -4.0) · SA ML Pinnacle 60.2%",
-   "analysis": {
-    "summary": "샌안토니오 -3.5 1.73 — 라인 급변으로 가치 소멸, 패스."
-   },
-   "result": "W",
-   "actual_score": "SA 132-96 ATL (샌안토니오 36점차 승 · SAS -3.5 커버)",
-   "price_checked_at": "2026-12-28T08:12:00+09:00",
-   "clv_positive": false
-  },
-  {
-   "game_no": "446",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "골든스테이트 워리어스 vs 미네소타 팀버울브스",
-   "start_time": "2026-12-28T10:30:00+09:00",
-   "deadline": "2026-12-28T10:30:00+09:00",
+   "matchup": "인디애나 페이서스 vs LA 클리퍼스",
+   "start_time": "2026-12-30T09:00:00+09:00",
+   "deadline": "2026-12-30T09:00:00+09:00",
    "single_eligible": false,
    "market": "언더오버",
-   "pick": "U/O 230.5 언더 1.80",
+   "pick": "U/O 224.5 언더 1.77",
+   "betman_odds": {
+    "market": "언더오버",
+    "odds": 1.77,
+    "line": "224.5",
+    "under": 1.77,
+    "over": 1.79,
+    "status": "발매중"
+   },
+   "overseas_odds": {
+    "source": "Pinnacle 220.5 (O 49.8%/U 50.2%) · DK 220.5 (-112/-108) · 개장 224.5 → 220.5 (-4.0, Garland ankle)",
+    "line": 220.5,
+    "odds": "O 220.5 -112 / U 220.5 -108",
+    "fair_prob_betman_side": 0.5814
+   },
+   "line_diff": 4.0,
+   "line_direction": "베트맨 224.5 vs DK·Pinnacle 220.5 → 4.0점 높아 언더 유리",
+   "verified_ev": 2.9,
+   "tier": "Tier S",
+   "filter_reason": "Tier S — DK 기준 EV +2.90%, Pinnacle 기준 +4.00%(Tier S+). 08:13 라인 급변(LAC Darius Garland ankle doubtful→사실상 OUT)을 베트맨이 08:18까지 반영하지 않아 총 224.5가 시장 220.5보다 4.0점 높음. 단 580~583은 조합 전용(단폴 불가).",
+   "trend_note": "08:13 급변 — IND -6.5→-9.5 · O/U 224.5→220.5 · Garland(doubtful→OUT)·Beal OUT · Haliburton OUT · Siakam(personal)/Walker(illness) Q · IND 14-18 · LAC 6-25(원정 1-14, 최근 10경기 1-9)",
+   "analysis": {
+    "summary": "인디애나-클리퍼스 224.5 언더 1.77 — 4.0점 스테일 라인, EV +2.9~4.0%. 조합 전용."
+   },
+   "result": null,
+   "actual_score": null,
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
+  },
+  {
+   "game_no": "596",
+   "sport": "농구",
+   "league": "NBA",
+   "matchup": "포틀랜드 트레일블레이저스 vs 브루클린 네츠",
+   "start_time": "2026-12-30T12:00:00+09:00",
+   "deadline": "2026-12-30T12:00:00+09:00",
+   "single_eligible": true,
+   "market": "승패",
+   "pick": "패(브루클린 승) 3.94",
+   "betman_odds": {
+    "market": "승패",
+    "odds": 3.94,
+    "home": 1.15,
+    "away": 3.94,
+    "status": "발매중"
+   },
+   "overseas_odds": {
+    "source": "Pinnacle ML 75.0/24.9 · DK -360/+287 · POR -9.5 (O 50.9/U 49.1 at 223.0) · 개장 -6.5 → -9.5 (Lillard 복귀)",
+    "line": -9.5,
+    "odds": "BKN +287 / POR -360",
+    "fair_prob_betman_side": 0.2482
+   },
+   "line_diff": null,
+   "line_direction": "ML — 시장 공정 4.00~4.03 대비 3.94 소폭 유리 · 스프레드 -8.5 vs 시장 -9.5 → 1.0점 불리",
+   "verified_ev": -2.2,
+   "tier": "Tier A",
+   "filter_reason": "NBA Tier A 컷(-3.5%) 통과 — DK 무마진 24.82% → EV -2.20% · Pinnacle 24.90% → -1.89%. 한경기(단폴) 가능. Lillard 복귀(cleared)로 시장이 POR 쪽으로 급변(POR -6.5→-9.5)했으나 베트맨 ML 3.94는 롱샷 가격이 덜 깎여 공정 4.00~4.03보다 소폭 유리(스프레드 -8.5는 시장 -9.5 대비 1.0점 불리).",
+   "trend_note": "08:13 급변 — POR -6.5→-9.5 · O/U 221.5→223.5 · Lillard 14경기 결장 후 cleared to return(POR 12-6/결장 5-9) · Clingan(발목) Q · BKN Traore OUT · POR 17-15 · BKN 12-20(ATS 20-12, 12-21 112-95 승)",
+   "analysis": {
+    "summary": "브루클린 승 3.94 — Tier A 경계(EV -1.9~-2.2%), 한경기 가능. 적중률 24.9%로 변동성 큼."
+   },
+   "result": null,
+   "actual_score": null,
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
+  },
+  {
+   "game_no": "606",
+   "sport": "농구",
+   "league": "NBA",
+   "matchup": "LA 레이커스 vs 휴스턴 로케츠",
+   "start_time": "2026-12-30T12:30:00+09:00",
+   "deadline": "2026-12-30T12:30:00+09:00",
+   "single_eligible": false,
+   "market": "언더오버",
+   "pick": "U/O 226.5 언더 1.78",
+   "betman_odds": {
+    "market": "언더오버",
+    "odds": 1.78,
+    "line": "226.5",
+    "under": 1.78,
+    "over": 1.78,
+    "status": "발매중"
+   },
+   "overseas_odds": {
+    "source": "Pinnacle 225.0 (O 48.9%/U 51.1%) · DK 224.5 (-110/-110) · 개장 225.5 → 224.5",
+    "line": 224.5,
+    "odds": "O 224.5 -110 / U 224.5 -110",
+    "fair_prob_betman_side": 0.543
+   },
+   "line_diff": 2.0,
+   "line_direction": "베트맨 226.5 vs DK 224.5(Pinnacle 225.0) → 2.0점 높아 언더 유리",
+   "verified_ev": -3.34,
+   "tier": "Tier A",
+   "filter_reason": "Tier A 컷(-3.5%) 경계 통과 — DK -3.34% · Pinnacle -3.30%. 조합 전용(604~607). 08:13 라인 급변(HOU -3.5→-1.5·O/U 226.5→224.5)으로 시장 총 224.5 vs 베트맨 226.5(2.0점).",
+   "trend_note": "08:13 급변 — HOU -3.5→-1.5 · O/U 226.5→224.5 · Luka Doncic(quad) 2경기 결장 후 questionable 복귀 가능(upgrade) · HOU Eason(leg) Q · LAL 24-8 · HOU 22-9",
+   "analysis": {
+    "summary": "레이커스-휴스턴 226.5 언더 1.78 — 2.0점 스테일, EV -3.3% 경계. 조합 전용."
+   },
+   "result": null,
+   "actual_score": null,
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
+  },
+  {
+   "game_no": "586",
+   "sport": "농구",
+   "league": "NBA",
+   "matchup": "댈러스 매버릭스 vs 마이애미 히트",
+   "start_time": "2026-12-30T10:00:00+09:00",
+   "deadline": "2026-12-30T10:00:00+09:00",
+   "single_eligible": true,
+   "market": "언더오버",
+   "pick": "U/O 232.5 언더 1.75",
+   "betman_odds": {
+    "market": "언더오버",
+    "odds": 1.75,
+    "line": "232.5",
+    "under": 1.75,
+    "over": 1.81,
+    "status": "발매중"
+   },
+   "overseas_odds": {
+    "source": "Pinnacle 230.5 (O 50.0%/U 50.0%) · DK 230.5 (-107/-113) · 개장 231.5 → 230.5",
+    "line": 230.5,
+    "odds": "O 230.5 -107 / U 230.5 -113",
+    "fair_prob_betman_side": 0.5495
+   },
+   "line_diff": 2.0,
+   "line_direction": "베트맨 232.5 vs DK·Pinnacle 230.5 → 2.0점 높아 언더 유리",
+   "verified_ev": -3.84,
+   "tier": "Pass",
+   "filter_reason": "Pass — DK EV -3.84%(Tier A -3.5% 미달) · Pinnacle -4.97%(절대 패스 -5.0% 턱걸이). 한경기 가능. 시장 총 233.5→230.5 급변했으나 베트맨 232.5는 2.0점 높음(개장 232.5 유지).",
+   "trend_note": "O/U 233.5→230.5(-3.0) · DAL Irving(knee)·P.J. Washington(finger)·Lively II(foot)·Howard OUT · MIA 20-12 · DAL 19-11(홈 11-5)",
+   "analysis": {
+    "summary": "댈러스-마이애미 232.5 언더 1.75 — EV -3.8~-5.0%, Pass."
+   },
+   "result": null,
+   "actual_score": null,
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
+  },
+  {
+   "game_no": "572",
+   "sport": "농구",
+   "league": "NBA",
+   "matchup": "애틀랜타 호크스 vs 시카고 불스",
+   "start_time": "2026-12-30T09:00:00+09:00",
+   "deadline": "2026-12-30T09:00:00+09:00",
+   "single_eligible": false,
+   "market": "승패",
+   "pick": "패(시카고 승) 2.78",
+   "betman_odds": {
+    "market": "승패",
+    "odds": 2.78,
+    "home": 1.31,
+    "away": 2.78,
+    "status": "발매중"
+   },
+   "overseas_odds": {
+    "source": "Pinnacle ML 65.3/34.7 · DK -216/+180 · ATL -5.5 (O 50.6/U 49.4 at 234.0) · 개장 -4.5 → -5.5",
+    "line": -5.5,
+    "odds": "CHI +180 / ATL -216",
+    "fair_prob_betman_side": 0.3432
+   },
+   "line_diff": null,
+   "line_direction": "ML — 시카고 34.7%(Pinnacle)",
+   "verified_ev": -4.6,
+   "tier": "Pass",
+   "filter_reason": "Pass — DK -4.60% · Pinnacle -3.53% (Tier A 경계 미달). 조합 전용.",
+   "trend_note": "ATL -4.5→-5.5 · O/U 231.5→234.5 · ATL J.Johnson·Wiggins·Gueye·Newell OUT, McCollum·Kispert 복귀 · CHI Jalen Smith OUT, Claxton·Collins 복귀 · ATL 18-13 · CHI 13-18",
+   "analysis": {
+    "summary": "시카고 승 2.78 — EV -3.5~-4.6% 경계, Pass."
+   },
+   "result": null,
+   "actual_score": null,
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
+  },
+  {
+   "game_no": "585",
+   "sport": "농구",
+   "league": "NBA",
+   "matchup": "댈러스 매버릭스 vs 마이애미 히트",
+   "start_time": "2026-12-30T10:00:00+09:00",
+   "deadline": "2026-12-30T10:00:00+09:00",
+   "single_eligible": true,
+   "market": "핸디캡",
+   "pick": "H +1.5 패(마이애미 -1.5) 1.78",
+   "betman_odds": {
+    "market": "핸디캡",
+    "odds": 1.78,
+    "line": "+1.5",
+    "home": 1.78,
+    "away": 1.78,
+    "status": "발매중"
+   },
+   "overseas_odds": {
+    "source": "Pinnacle DAL +2.0 (MIA 51.2%/DAL 48.8%) · DK DAL +2.5 (MIA -2.5, -108) · 개장 DAL +1.5",
+    "line": 2.5,
+    "odds": "MIA -2.5 -108 / DAL +2.5 -111",
+    "fair_prob_betman_side": 0.5263
+   },
+   "line_diff": -1.0,
+   "line_direction": "베트맨 DAL +1.5 vs DK +2.5 → 1.0점 불리(DAL 기준)",
+   "verified_ev": -6.33,
+   "tier": "Pass",
+   "filter_reason": "Pass — EV -6.33%. 한경기 가능.",
+   "trend_note": "MIA -2.5 · 개장 DAL +1.5 → 현재 +2.5 · 총 230.5 · MIA 20-12 · DAL 19-11",
+   "analysis": {
+    "summary": "마이애미 -1.5 1.78 — EV -6.3% 패스."
+   },
+   "result": null,
+   "actual_score": null,
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
+  },
+  {
+   "game_no": "590",
+   "sport": "농구",
+   "league": "NBA",
+   "matchup": "멤피스 그리즐리스 vs 샌안토니오 스퍼스",
+   "start_time": "2026-12-30T10:00:00+09:00",
+   "deadline": "2026-12-30T10:00:00+09:00",
+   "single_eligible": true,
+   "market": "언더오버",
+   "pick": "U/O 219.5 언더 1.78",
+   "betman_odds": {
+    "market": "언더오버",
+    "odds": 1.78,
+    "line": "219.5",
+    "under": 1.78,
+    "over": 1.78,
+    "status": "발매중"
+   },
+   "overseas_odds": {
+    "source": "Pinnacle 218.5 (O 49.3%/U 50.7%) · DK 218.5 (-108/-112) · 개장 217.5 → 218.5",
+    "line": 218.5,
+    "odds": "O 218.5 -108 / U 218.5 -112",
+    "fair_prob_betman_side": 0.5259
+   },
+   "line_diff": 1.0,
+   "line_direction": "베트맨 219.5 vs DK·Pinnacle 218.5 → 1.0점 높아 언더 유리",
+   "verified_ev": -6.39,
+   "tier": "Pass",
+   "filter_reason": "Pass — DK -6.39% · Pinnacle -5.92%. 한경기 가능.",
+   "trend_note": "총 217.5→218.5 · SAS Wembanyama(왼 발목) Q · Fox·Keldon Johnson OUT · MEM Post·Jerome·GG Jackson·Lopez·Saunders OUT, Murray Q · MEM 22-12 · SAS 28-6",
+   "analysis": {
+    "summary": "멤피스-샌안토니오 219.5 언더 1.78 — EV -6.4% 패스."
+   },
+   "result": null,
+   "actual_score": null,
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
+  },
+  {
+   "game_no": "578",
+   "sport": "농구",
+   "league": "NBA",
+   "matchup": "샬럿 호네츠 vs 올랜도 매직",
+   "start_time": "2026-12-30T09:00:00+09:00",
+   "deadline": "2026-12-30T09:00:00+09:00",
+   "single_eligible": false,
+   "market": "언더오버",
+   "pick": "U/O 205.5 언더 1.80",
    "betman_odds": {
     "market": "언더오버",
     "odds": 1.8,
-    "line": "230.5",
+    "line": "205.5",
     "under": 1.8,
     "over": 1.76,
     "status": "발매중"
    },
    "overseas_odds": {
-    "source": "Pinnacle 229.5 (O 49.8%/U 50.2%) · DK 229.5 · 개장 224.5 → 229.5(+5.0)",
-    "line": 229.5,
-    "odds": "O 229.5 -109 / U 229.5 -110",
-    "fair_prob_betman_side": 0.5235
+    "source": "Pinnacle 203.5 (O 51.9%/U 48.1%) · DK 204.5 (-113/-107) · 개장 205.5 → 204.5",
+    "line": 204.5,
+    "odds": "O 204.5 -113 / U 204.5 -107",
+    "fair_prob_betman_side": 0.5151
    },
    "line_diff": 1.0,
-   "line_direction": "베트맨 230.5 vs DK 229.5 → 1.0점 높아 언더 유리",
-   "verified_ev": -5.8,
+   "line_direction": "베트맨 205.5 vs DK 204.5(Pinnacle 203.5) → 1.0~2.0점 높아 언더 유리",
+   "verified_ev": -7.29,
    "tier": "Pass",
-   "filter_reason": "1.0점 라인 우위(230.5 vs 229.5)로 EV -5.8% — Tier A(-3.5%) 미달.",
-   "trend_note": "O/U 225.5→229.5 급등(08:13) · 에드워즈 OUT(무릎)·디빈첸초 OUT·쿠밍가 Q vs 커리 probable(팔꿈치)·버틀러/포르징기스/무디/멜튼 OUT · ML MIN -108/GSW -109",
+   "filter_reason": "Pass — DK -7.29% · Pinnacle -5.66%. 조합 전용.",
+   "trend_note": "ORL Banchero(발목)·Isaac(무릎)·F.Wagner OUT·Bitadze 시즌아웃 · CHA Coby White(groin)·Knueppel OUT · CHA 13-18 · ORL 17-14",
    "analysis": {
-    "summary": "골스-미네소타 230.5 언더 1.80 — EV -5.8% 패스."
+    "summary": "샬럿-올랜도 205.5 언더 1.80 — EV -7.3% 패스."
    },
-   "result": "W",
-   "actual_score": "GS 105-104 MIN (총 209점 · 230.5 언더 21.5점 여유)",
-   "price_checked_at": "2026-12-28T08:12:00+09:00",
-   "clv_positive": true
+   "result": null,
+   "actual_score": null,
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
   },
   {
-   "game_no": "449",
+   "game_no": "580",
    "sport": "농구",
    "league": "NBA",
-   "matchup": "LA 클리퍼스 vs 필라델피아 76s",
-   "start_time": "2026-12-28T11:00:00+09:00",
-   "deadline": "2026-12-28T11:00:00+09:00",
+   "matchup": "인디애나 페이서스 vs LA 클리퍼스",
+   "start_time": "2026-12-30T09:00:00+09:00",
+   "deadline": "2026-12-30T09:00:00+09:00",
+   "single_eligible": false,
+   "market": "승패",
+   "pick": "패(LAC 승) 3.82",
+   "betman_odds": {
+    "market": "승패",
+    "odds": 3.82,
+    "home": 1.16,
+    "away": 3.82,
+    "status": "발매중"
+   },
+   "overseas_odds": {
+    "source": "Pinnacle ML 75.8/24.2 · DK -373/+296 · IND -9.5 · 개장 -6.5 → -9.5",
+    "line": -9.5,
+    "odds": "LAC +296 / IND -373",
+    "fair_prob_betman_side": 0.2426
+   },
+   "line_diff": null,
+   "line_direction": "",
+   "verified_ev": -7.34,
+   "tier": "Pass",
+   "filter_reason": "Pass — EV -7.34%. 조합 전용.",
+   "trend_note": "IND -6.5→-9.5 · Garland(ankle) OUT · Beal OUT · Haliburton OUT · Siakam·Walker Q",
+   "analysis": {
+    "summary": "클리퍼스 승 3.82 — EV -7.3% 패스."
+   },
+   "result": null,
+   "actual_score": null,
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
+  },
+  {
+   "game_no": "600",
+   "sport": "농구",
+   "league": "NBA",
+   "matchup": "새크라멘토 킹스 vs 필라델피아 76s",
+   "start_time": "2026-12-30T12:00:00+09:00",
+   "deadline": "2026-12-30T12:00:00+09:00",
+   "single_eligible": true,
+   "market": "승패",
+   "pick": "승(새크라멘토 승) 3.72",
+   "betman_odds": {
+    "market": "승패",
+    "odds": 3.72,
+    "home": 3.72,
+    "away": 1.17,
+    "status": "발매중"
+   },
+   "overseas_odds": {
+    "source": "Pinnacle ML 24.8/75.2 · DK +286/-358 · PHI -8.5 · 개장 +9.5 → +8.5",
+    "line": 8.5,
+    "odds": "SAC +286 / PHI -358",
+    "fair_prob_betman_side": 0.2489
+   },
+   "line_diff": null,
+   "line_direction": "",
+   "verified_ev": -7.4,
+   "tier": "Pass",
+   "filter_reason": "Pass — EV -7.40%. 한경기 가능.",
+   "trend_note": "PHI Jaylen Brown(hamstring) OUT · Embiid(발목)·LeBron(허리) Q · SAC K.Murray·Leaky Black OUT · SAC 4-26 · PHI 21-11",
+   "analysis": {
+    "summary": "새크라멘토 승 3.72 — EV -7.4% 패스."
+   },
+   "result": null,
+   "actual_score": null,
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
+  },
+  {
+   "game_no": "605",
+   "sport": "농구",
+   "league": "NBA",
+   "matchup": "LA 레이커스 vs 휴스턴 로케츠",
+   "start_time": "2026-12-30T12:30:00+09:00",
+   "deadline": "2026-12-30T12:30:00+09:00",
    "single_eligible": false,
    "market": "핸디캡",
-   "pick": "H +8.5 패(필라델피아 -8.5) 1.74",
+   "pick": "H +1.5 승(LAL +1.5) 1.82",
    "betman_odds": {
     "market": "핸디캡",
-    "odds": 1.74,
-    "line": "+8.5",
+    "odds": 1.82,
+    "line": "+1.5",
     "home": 1.82,
     "away": 1.74,
     "status": "발매중"
    },
    "overseas_odds": {
-    "source": "Pinnacle PHI -9.5 (PHI 50.2%/LAC 49.8%) · DK -9.5 · 개장 +8.5 → +9.5",
-    "line": -9.5,
-    "odds": "PHI -9.5 -112 / LAC +9.5 -108",
-    "fair_prob_betman_side": 0.537
-   },
-   "line_diff": -1.0,
-   "line_direction": "베트맨 -8.5 vs DK -9.5 → 1.0점 불리",
-   "verified_ev": -6.6,
-   "tier": "Pass",
-   "filter_reason": "엠비드·르브론 OUT(PHI)에도 라인은 PHI -9.5로 확대 — 베트맨 -8.5가 1.0점 불리, EV -6.6% Pass.",
-   "trend_note": "사전조건 변경·긴급공지 표시(449·450) · ML PHI -384/LAC +304 · 총 219.5 · 엠비드 OUT(발목)·르브론 OUT(허리)·LAC 갈랜드 OUT·잉그램 OUT·빌 OUT",
-   "analysis": {
-    "summary": "필라델피아 -8.5 1.74 — 1.0점 불리, EV -6.6% 패스."
-   },
-   "result": "L",
-   "actual_score": "PHI 119-117 LAC (필라델피아 2점차 승 · PHI -8.5 미커버)",
-   "price_checked_at": "2026-12-28T08:12:00+09:00",
-   "clv_positive": false
-  },
-  {
-   "game_no": "438",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "샌안토니오 스퍼스 vs 애틀랜타 호크스",
-   "start_time": "2026-12-28T09:00:00+09:00",
-   "deadline": "2026-12-28T09:00:00+09:00",
-   "single_eligible": false,
-   "market": "언더오버",
-   "pick": "U/O 218.5 언더 1.79",
-   "betman_odds": {
-    "market": "언더오버",
-    "odds": 1.79,
-    "line": "218.5",
-    "under": 1.79,
-    "over": 1.77,
-    "status": "발매중"
-   },
-   "overseas_odds": {
-    "source": "Pinnacle 217.5 (O 50.2%/U 49.8%) · 개장 218.5 → 221.5 → 217.5(-4.0 급락)",
-    "line": 217.5,
-    "odds": "O 217.5 -110 / U 217.5 -110",
-    "fair_prob_betman_side": 0.5195
-   },
-   "line_diff": 1.0,
-   "line_direction": "베트맨 218.5 vs Pinnacle 217.5 → 1.0점 높아 언더 유리",
-   "verified_ev": -7.0,
-   "tier": "Pass",
-   "filter_reason": "O/U 4.0점 급락 후에도 베트맨 218.5가 Pinnacle 217.5보다 1.0점 높아 언더 유리하나 EV -7.0%로 미달.",
-   "trend_note": "웸반야마 OUT → 총득점 221.5→217.5 급락(08:13) · Pinnacle 217.5 · DK 217.5 · Pace 합 215.0",
-   "analysis": {
-    "summary": "샌안토니오-애틀랜타 218.5 언더 1.79 — EV -7.0% 패스."
-   },
-   "result": "L",
-   "actual_score": "SA 132-96 ATL (총 228점 · 218.5 언더 9.5점 초과)",
-   "price_checked_at": "2026-12-28T08:12:00+09:00",
-   "clv_positive": false
-  },
-  {
-   "game_no": "442",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "인디애나 페이서스 vs 덴버 너게츠",
-   "start_time": "2026-12-28T10:00:00+09:00",
-   "deadline": "2026-12-28T10:00:00+09:00",
-   "single_eligible": false,
-   "market": "언더오버",
-   "pick": "U/O 232.5 언더 1.79",
-   "betman_odds": {
-    "market": "언더오버",
-    "odds": 1.79,
-    "line": "232.5",
-    "under": 1.79,
-    "over": 1.77,
-    "status": "발매중"
-   },
-   "overseas_odds": {
-    "source": "Pinnacle 232.0 (O 49.5%/U 50.5%) · DK 231.5(O -113/U -107)",
-    "line": 232.0,
-    "odds": "O 231.5 -113 / U 231.5 -107",
-    "fair_prob_betman_side": 0.5158
-   },
-   "line_diff": 0.5,
-   "line_direction": "베트맨 232.5 vs Pinnacle 232.0 → 0.5점 높아 언더 유리",
-   "verified_ev": -7.7,
-   "tier": "Pass",
-   "filter_reason": "EV -7.7%로 Tier A 미달.",
-   "trend_note": "총 230.5→231.5~232.5 · Pace 226.2(마켓보다 -5.3)",
-   "analysis": {
-    "summary": "덴버-인디애나 232.5 언더 1.79 — EV -7.7% 패스."
-   },
-   "result": "W",
-   "actual_score": "DEN 125-102 IND (총 227점 · 232.5 언더 5.5점 여유)",
-   "price_checked_at": "2026-12-28T08:12:00+09:00",
-   "clv_positive": true
-  },
-  {
-   "game_no": "450",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "LA 클리퍼스 vs 필라델피아 76s",
-   "start_time": "2026-12-28T11:00:00+09:00",
-   "deadline": "2026-12-28T11:00:00+09:00",
-   "single_eligible": false,
-   "market": "언더오버",
-   "pick": "U/O 220.5 언더 1.77",
-   "betman_odds": {
-    "market": "언더오버",
-    "odds": 1.77,
-    "line": "220.5",
-    "under": 1.77,
-    "over": 1.79,
-    "status": "발매중"
-   },
-   "overseas_odds": {
-    "source": "Pinnacle 219.5 (O 50.0%/U 50.0%) · DK 219.5 · 개장 220.5 → 219.5",
-    "line": 219.5,
-    "odds": "O 219.5 -108 / U 219.5 -112",
-    "fair_prob_betman_side": 0.5215
-   },
-   "line_diff": 1.0,
-   "line_direction": "베트맨 220.5 vs DK 219.5 → 1.0점 높아 언더 유리",
-   "verified_ev": -7.7,
-   "tier": "Pass",
-   "filter_reason": "EV -7.7%로 Tier A 미달.",
-   "trend_note": "사전조건 변경 표시 · 총 219.5 · ML PHI 76.2%/LAC 23.8%",
-   "analysis": {
-    "summary": "클리퍼스-필라델피아 220.5 언더 1.77 — EV -7.7% 패스."
-   },
-   "result": "L",
-   "actual_score": "PHI 119-117 LAC (총 236점 · 220.5 언더 15.5점 초과)",
-   "price_checked_at": "2026-12-28T08:12:00+09:00",
-   "clv_positive": false
-  },
-  {
-   "game_no": "444",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "골든스테이트 워리어스 vs 미네소타 팀버울브스",
-   "start_time": "2026-12-28T10:30:00+09:00",
-   "deadline": "2026-12-28T10:30:00+09:00",
-   "single_eligible": false,
-   "market": "승패",
-   "pick": "승(골든스테이트 승) 1.87",
-   "betman_odds": {
-    "market": "승패",
-    "odds": 1.87,
-    "home": 1.87,
-    "away": 1.7,
-    "status": "발매중"
-   },
-   "overseas_odds": {
-    "source": "Pinnacle GSW 49.3% / MIN 50.7% · DK GSW -108/MIN -109",
-    "line": null,
-    "odds": "GSW -108 / MIN -109",
-    "fair_prob_betman_side": 0.493
-   },
-   "line_diff": null,
-   "line_direction": "ML 거의 픽엠",
-   "verified_ev": -7.8,
-   "tier": "Pass",
-   "filter_reason": "EV -7.8%로 Tier A 미달.",
-   "trend_note": "Pinnacle ML MIN 50.7%/GSW 49.3% · 커리 probable",
-   "analysis": {
-    "summary": "골든스테이트 승 1.87 — EV -7.8% 패스."
-   },
-   "result": "W",
-   "actual_score": "GS 105-104 MIN (골든스테이트 1점차 승 · GSW 승 ML 적중)",
-   "price_checked_at": "2026-12-28T08:12:00+09:00",
-   "clv_positive": false
-  },
-  {
-   "game_no": "436",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "샌안토니오 스퍼스 vs 애틀랜타 호크스",
-   "start_time": "2026-12-28T09:00:00+09:00",
-   "deadline": "2026-12-28T09:00:00+09:00",
-   "single_eligible": false,
-   "market": "승패",
-   "pick": "패(애틀랜타 승) 2.30",
-   "betman_odds": {
-    "market": "승패",
-    "odds": 2.3,
-    "home": 1.45,
-    "away": 2.3,
-    "status": "발매중"
-   },
-   "overseas_odds": {
-    "source": "Pinnacle ATL 39.8% / SA 60.2% · DK SA -191/ATL +160",
-    "line": -4.0,
-    "odds": "ATL +160 / SA -191",
-    "fair_prob_betman_side": 0.398
-   },
-   "line_diff": null,
-   "line_direction": "",
-   "verified_ev": -8.5,
-   "tier": "Pass",
-   "filter_reason": "역배 2.00~2.49배 컷(-10.0%)에도 미달(-8.5%).",
-   "trend_note": "ATL 원정 백투백 · J.Johnson·McCollum·Wiggins·Gueye·Newell OUT · 웸반야마 OUT(SA)",
-   "analysis": {
-    "summary": "애틀랜타 승 2.30 — EV -8.5% 패스."
-   },
-   "result": "L",
-   "actual_score": "SA 132-96 ATL (샌안토니오 36점차 승 · ATL 승 ML 미적중)",
-   "price_checked_at": "2026-12-28T08:12:00+09:00",
-   "clv_positive": false
-  },
-  {
-   "game_no": "452",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "LA 레이커스 vs 멤피스 그리즐리스",
-   "start_time": "2026-12-28T11:00:00+09:00",
-   "deadline": "2026-12-28T11:00:00+09:00",
-   "single_eligible": true,
-   "market": "승패",
-   "pick": "패(멤피스 승) 1.96",
-   "betman_odds": {
-    "market": "승패",
-    "odds": 1.96,
-    "home": 1.63,
-    "away": 1.96,
-    "status": "발매중"
-   },
-   "overseas_odds": {
-    "source": "Pinnacle MEM 46.9% / LAL 53.1% · DK LAL -131/MEM +111 · LAL -2.5 · 돈치치 doubtful",
-    "line": -2.5,
-    "odds": "MEM +111 / LAL -131",
-    "fair_prob_betman_side": 0.469
-   },
-   "line_diff": null,
-   "line_direction": "",
-   "verified_ev": -8.0,
-   "tier": "Pass",
-   "filter_reason": "한경기 가능 경기. EV -8.0% Pass. 돈치치 doubtful(08:15 KST 기준) — 10:30 KST 최종 확정 전 블라인드 진입 금지(룰9).",
-   "trend_note": "LAL -2.5 · 총 222.5(개장 220.5→+2.0) · 돈치치 GTD(quad)·카메론 카 Q · MEM 포스트 OUT·GG 잭슨 OUT·제롬 OUT·머레이·피펜 Q(백투백)",
-   "analysis": {
-    "summary": "멤피스 승 1.96 — EV -8.0% 패스."
-   },
-   "result": "L",
-   "actual_score": "LAL 110-98 MEM (레이커스 12점차 승 · MEM 승 ML 미적중)",
-   "price_checked_at": "2026-12-28T08:12:00+09:00",
-   "clv_positive": false
-  },
-  {
-   "game_no": "454",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "LA 레이커스 vs 멤피스 그리즐리스",
-   "start_time": "2026-12-28T11:00:00+09:00",
-   "deadline": "2026-12-28T11:00:00+09:00",
-   "single_eligible": true,
-   "market": "언더오버",
-   "pick": "U/O 222.5 오버 1.79",
-   "betman_odds": {
-    "market": "언더오버",
-    "odds": 1.79,
-    "line": "222.5",
-    "under": 1.77,
-    "over": 1.79,
-    "status": "발매중"
-   },
-   "overseas_odds": {
-    "source": "Pinnacle 222.5 (O 51.5%/U 48.5%) · DK 222.5(O -112/U -108) · 개장 220.5",
-    "line": 222.5,
-    "odds": "O 222.5 -112 / U 222.5 -108",
-    "fair_prob_betman_side": 0.515
+    "source": "Pinnacle LAL +2.0 (50.0/50.0) · DK LAL +1.5 (-114) · 개장 +1.5 (HOU -3.5 → -1.5)",
+    "line": 1.5,
+    "odds": "LAL +1.5 -114 / HOU -1.5 -106",
+    "fair_prob_betman_side": 0.5087
    },
    "line_diff": 0.0,
-   "line_direction": "베트맨 222.5 = DK 222.5",
-   "verified_ev": -7.8,
+   "line_direction": "베트맨 LAL +1.5 = DK +1.5 (Pinnacle +2.0)",
+   "verified_ev": -7.42,
    "tier": "Pass",
-   "filter_reason": "한경기 가능 경기. EV -7.8% Pass.",
-   "trend_note": "Pace 합 227.6(마켓 +5.1) · 개장 220.5→222.5",
+   "filter_reason": "Pass — DK -7.42% · Pinnacle -11.69%. 조합 전용.",
+   "trend_note": "HOU -3.5→-1.5 · O/U 226.5→224.5 · Doncic(quad) Q · LAL 24-8 · HOU 22-9",
    "analysis": {
-    "summary": "레이커스-멤피스 222.5 오버 1.79 — EV -7.8% 패스."
-   },
-   "result": "L",
-   "actual_score": "LAL 110-98 MEM (총 208점 · 222.5 오버 14.5점 미달)",
-   "price_checked_at": "2026-12-28T08:12:00+09:00",
-   "clv_positive": true
-  },
-  {
-   "game_no": "433",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "디트로이트 피스톤스 vs 포틀랜드 트레일블레이저스",
-   "start_time": "2026-12-28T09:00:00+09:00",
-   "deadline": "2026-12-28T09:00:00+09:00",
-   "single_eligible": false,
-   "market": "핸디캡",
-   "pick": "H -1.5 패(포틀랜드 +1.5) 1.81",
-   "betman_odds": {
-    "market": "핸디캡",
-    "odds": 1.81,
-    "line": "-1.5",
-    "home": 1.75,
-    "away": 1.81,
-    "status": "발매중"
-   },
-   "overseas_odds": {
-    "source": "Pinnacle DET -1.0 (DET 51.3%/POR 48.7%) · DK -1.5(-107/-113) · 개장 -3.5 → -1.5",
-    "line": -1.5,
-    "odds": "DET -1.5 -107 / POR +1.5 -113",
-    "fair_prob_betman_side": 0.504
-   },
-   "line_diff": 0.0,
-   "line_direction": "베트맨 -1.5 = DK -1.5",
-   "verified_ev": -8.7,
-   "tier": "Pass",
-   "filter_reason": "EV -8.7% Pass.",
-   "trend_note": "핸디 -3.5→-1.5 · 총 217.5→219.5 · ML DET -120/POR +101",
-   "analysis": {
-    "summary": "포틀랜드 +1.5 1.81 — EV -8.7% 패스."
-   },
-   "result": "L",
-   "actual_score": "DET 104-97 POR (디트로이트 7점차 승 · POR +1.5 미커버)",
-   "price_checked_at": "2026-12-28T08:12:00+09:00",
-   "clv_positive": false
-  },
-  {
-   "game_no": "456",
-   "sport": "축구",
-   "league": "호주 A리그",
-   "matchup": "시드니FC vs 맥아서FC",
-   "start_time": "2026-12-28T17:00:00+09:00",
-   "deadline": "2026-12-28T17:00:00+09:00",
-   "single_eligible": true,
-   "market": "승무패",
-   "pick": "승(시드니 승) 1.77",
-   "betman_odds": {
-    "market": "승무패",
-    "odds": 1.77,
-    "home": 1.77,
-    "draw": 3.55,
-    "away": 3.45,
-    "status": "발매중"
-   },
-   "overseas_odds": {
-    "source": "Pinnacle 1.89/3.83/4.03 (무마진 50.96/25.15/23.90) · 20북 1.83~1.91/3.60~3.83/3.75~4.10",
-    "line": null,
-    "odds": "SYD 1.89 / X 3.83 / MAC 4.03",
-    "fair_prob_betman_side": 0.5096
-   },
-   "line_diff": null,
-   "line_direction": "",
-   "verified_ev": -9.8,
-   "tier": "Pass",
-   "filter_reason": "축구 1X2 v1.16 필터(EV 0.0% 이상) 미달 — EV -9.8%.",
-   "trend_note": "무 3.55 -10.7% · 맥아서 3.45 -17.5% · U/O 2.5 오버 1.61 -12.2% · 핸디 -1.0 3.20/3.50/1.86",
-   "analysis": {
-    "summary": "시드니 승 1.77 — EV -9.8% 패스."
-   },
-   "result": "L",
-   "actual_score": "시드니FC 1-1 맥아서FC (FT · 무승부 · 시드니 승 미적중)",
-   "price_checked_at": "2026-12-28T08:12:00+09:00",
-   "clv_positive": false
-  },
-  {
-   "game_no": "514",
-   "sport": "축구",
-   "league": "잉글랜드 프리미어리그",
-   "matchup": "헐 시티 vs 리즈 유나이티드",
-   "start_time": "2026-12-30T04:30:00+09:00",
-   "deadline": "2026-12-30T04:30:00+09:00",
-   "single_eligible": true,
-   "market": "언더오버",
-   "pick": "U/O 2.5 언더 1.64",
-   "betman_odds": {
-    "market": "언더오버",
-    "odds": 1.64,
-    "line": "2.5",
-    "under": 1.64,
-    "over": 1.95,
-    "status": "발매중"
-   },
-   "overseas_odds": {
-    "source": "시장 1X2 4.60/3.50/1.80(무마진 20.5/27.0/52.5) · U2.5 1.72~1.73 / O2.5 2.10",
-    "line": 2.5,
-    "odds": "O 2.5 2.10 / U 2.5 1.72",
-    "fair_prob_betman_side": 0.549
-   },
-   "line_diff": 0.0,
-   "line_direction": "",
-   "verified_ev": -10.0,
-   "tier": "Pass",
-   "filter_reason": "축구 U/O·1X2 v1.16 필터 미달 — EV -10.0% Pass(마감 12/29 23:00, 라인업 미확정).",
-   "trend_note": "511 리즈 승 1.70 -10.8% · 512 헐 +1.0 1.96 · 513 +2.0 1.27 · 헐 홈 15경기 무패·맥버니 OUT · 리즈 오카포·애런슨 OUT",
-   "analysis": {
-    "summary": "헐-리즈 2.5 언더 1.64 — EV -10.0% 패스."
+    "summary": "레이커스 +1.5 1.82 — EV -7.4% 패스."
    },
    "result": null,
    "actual_score": null,
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
+  },
+  {
+   "game_no": "647",
+   "sport": "축구",
+   "league": "잉글랜드 프리미어리그",
+   "matchup": "풀럼 vs 아스널",
+   "start_time": "2026-12-31T04:30:00+09:00",
+   "deadline": "2026-12-31T04:30:00+09:00",
+   "single_eligible": true,
+   "market": "언더오버",
+   "pick": "U/O 2.5 언더 1.98",
+   "betman_odds": {
+    "market": "언더오버",
+    "odds": 1.98,
+    "line": "2.5",
+    "under": 1.98,
+    "over": 1.62,
+    "status": "발매중"
+   },
+   "overseas_odds": {
+    "source": "DK 2.5 O 1.80/U 2.00 (fair O 52.6%/U 47.4%) · 개장 O -135",
+    "line": 2.5,
+    "odds": "O 2.5 1.80 / U 2.5 2.00",
+    "fair_prob_betman_side": 0.474
+   },
+   "line_diff": 0.0,
+   "line_direction": "",
+   "verified_ev": -6.21,
+   "tier": "Pass",
+   "filter_reason": "축구 U/O 0.0% 필터 미달 — EV -6.21%. EPL 7경기 최선(마감 12/30 23:00).",
+   "trend_note": "EPL 7경기(634~668) 전 항목 0.0% 미달 — 647 -6.21% · 642 -8.34% · 644 아스널 1.44 -8.66% · 608 브리즈번 1.78 -8.56% · 693 멜버른시티 1.58 -8.93%",
+   "analysis": {
+    "summary": "풀럼-아스널 2.5 언더 1.98 — EV -6.2% 패스."
+   },
+   "result": null,
+   "actual_score": null,
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
+  },
+  {
+   "game_no": "608",
+   "sport": "축구",
+   "league": "호주 A리그",
+   "matchup": "브리즈번 로어 vs 퍼스 글로리",
+   "start_time": "2026-12-30T17:40:00+09:00",
+   "deadline": "2026-12-30T17:40:00+09:00",
+   "single_eligible": true,
+   "market": "승무패",
+   "pick": "승(브리즈번 로어 승) 1.78",
+   "betman_odds": {
+    "market": "승무패",
+    "odds": 1.78,
+    "home": 1.78,
+    "draw": 3.55,
+    "away": 3.4,
+    "status": "발매중"
+   },
+   "overseas_odds": {
+    "source": "DK 1X2 1.83/3.80/3.95 (fair 51.4/24.8/23.8) · 개장 1.87/3.65/3.65",
+    "line": null,
+    "odds": "BRI 1.83 / X 3.80 / PER 3.95",
+    "fair_prob_betman_side": 0.514
+   },
+   "line_diff": null,
+   "line_direction": "",
+   "verified_ev": -8.56,
+   "tier": "Pass",
+   "filter_reason": "축구 1X2 0.0% 필터 미달 — EV -8.56%. 중립경기장.",
+   "trend_note": "무 3.55 -12.0% · 원정 3.40 -18.9% · U/O 2.5 언더 1.98 -9.8% · 오버 1.62 -11.8%",
+   "analysis": {
+    "summary": "브리즈번 승 1.78 — EV -8.6% 패스."
+   },
+   "result": null,
+   "actual_score": null,
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
   }
  ],
  "games": [
   {
-   "game_no": "432",
-   "game_nos": "432~435",
+   "game_no": "572",
+   "game_nos": "572~575",
    "sport": "농구",
    "league": "NBA",
-   "matchup": "디트로이트 피스톤스 vs 포틀랜드 트레일블레이저스",
-   "start_time": "2026-12-28T09:00:00+09:00",
-   "kickoff": "2026-12-28T09:00:00+09:00",
-   "deadline": "2026-12-28T09:00:00+09:00",
-   "match_time": "12.28 09:00",
+   "matchup": "애틀랜타 호크스 vs 시카고 불스",
+   "start_time": "2026-12-30T09:00:00+09:00",
+   "kickoff": "2026-12-30T09:00:00+09:00",
+   "deadline": "2026-12-30T09:00:00+09:00",
+   "match_time": "12.30 09:00",
    "single_eligible": false,
    "market_count": 3,
    "markets": [
     {
-     "no": "432",
+     "no": "572",
      "type": "승패",
-     "home": 1.65,
-     "away": 1.93
+     "home": 1.31,
+     "away": 2.78
     },
     {
-     "no": "433",
+     "no": "573",
+     "type": "핸디캡",
+     "line": "-5.5",
+     "home": 1.74,
+     "away": 1.82
+    },
+    {
+     "no": "574",
+     "type": "언더오버",
+     "line": "233.5",
+     "under": 1.8,
+     "over": 1.76
+    }
+   ],
+   "odds_summary": "승패 1.31/2.78 · 핸디 -5.5 1.74/1.82 · U/O 233.5 1.8/1.76 (SUM 제외)",
+   "status": "발매중",
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
+  },
+  {
+   "game_no": "576",
+   "game_nos": "576~579",
+   "sport": "농구",
+   "league": "NBA",
+   "matchup": "샬럿 호네츠 vs 올랜도 매직",
+   "start_time": "2026-12-30T09:00:00+09:00",
+   "kickoff": "2026-12-30T09:00:00+09:00",
+   "deadline": "2026-12-30T09:00:00+09:00",
+   "match_time": "12.30 09:00",
+   "single_eligible": false,
+   "market_count": 3,
+   "markets": [
+    {
+     "no": "576",
+     "type": "승패",
+     "home": 1.69,
+     "away": 1.88
+    },
+    {
+     "no": "577",
      "type": "핸디캡",
      "line": "-1.5",
-     "home": 1.75,
-     "away": 1.81
-    },
-    {
-     "no": "434",
-     "type": "언더오버",
-     "line": "218.5",
-     "under": 1.78,
-     "over": 1.78
-    }
-   ],
-   "odds_summary": "승패 1.65/1.93 · 핸디 -1.5 1.75/1.81 · U/O 218.5 1.78/1.78 (SUM 제외)",
-   "status": "발매중",
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
-  },
-  {
-   "game_no": "436",
-   "game_nos": "436~439",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "샌안토니오 스퍼스 vs 애틀랜타 호크스",
-   "start_time": "2026-12-28T09:00:00+09:00",
-   "kickoff": "2026-12-28T09:00:00+09:00",
-   "deadline": "2026-12-28T09:00:00+09:00",
-   "match_time": "12.28 09:00",
-   "single_eligible": false,
-   "market_count": 3,
-   "markets": [
-    {
-     "no": "436",
-     "type": "승패",
-     "home": 1.45,
-     "away": 2.3
-    },
-    {
-     "no": "437",
-     "type": "핸디캡",
-     "line": "-3.5",
-     "home": 1.73,
-     "away": 1.83
-    },
-    {
-     "no": "438",
-     "type": "언더오버",
-     "line": "218.5",
-     "under": 1.79,
-     "over": 1.77
-    }
-   ],
-   "odds_summary": "승패 1.45/2.3 · 핸디 -3.5 1.73/1.83 · U/O 218.5 1.79/1.77 (SUM 제외)",
-   "status": "발매중",
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
-  },
-  {
-   "game_no": "440",
-   "game_nos": "440~443",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "덴버 너게츠 vs 인디애나 페이서스",
-   "start_time": "2026-12-28T10:00:00+09:00",
-   "kickoff": "2026-12-28T10:00:00+09:00",
-   "deadline": "2026-12-28T10:00:00+09:00",
-   "match_time": "12.28 10:00",
-   "single_eligible": false,
-   "market_count": 3,
-   "markets": [
-    {
-     "no": "440",
-     "type": "승패",
-     "home": 1.08,
-     "away": 5.06
-    },
-    {
-     "no": "441",
-     "type": "핸디캡",
-     "line": "-11.5",
      "home": 1.8,
      "away": 1.76
     },
     {
-     "no": "442",
+     "no": "578",
      "type": "언더오버",
-     "line": "232.5",
-     "under": 1.79,
-     "over": 1.77
-    }
-   ],
-   "odds_summary": "승패 1.08/5.06 · 핸디 -11.5 1.8/1.76 · U/O 232.5 1.79/1.77 (SUM 제외)",
-   "status": "발매중",
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
-  },
-  {
-   "game_no": "444",
-   "game_nos": "444~447",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "골든스테이트 워리어스 vs 미네소타 팀버울브스",
-   "start_time": "2026-12-28T10:30:00+09:00",
-   "kickoff": "2026-12-28T10:30:00+09:00",
-   "deadline": "2026-12-28T10:30:00+09:00",
-   "match_time": "12.28 10:30",
-   "single_eligible": false,
-   "market_count": 3,
-   "markets": [
-    {
-     "no": "444",
-     "type": "승패",
-     "home": 1.87,
-     "away": 1.7
-    },
-    {
-     "no": "445",
-     "type": "핸디캡",
-     "line": "+1.5",
-     "home": 1.75,
-     "away": 1.81
-    },
-    {
-     "no": "446",
-     "type": "언더오버",
-     "line": "230.5",
+     "line": "205.5",
      "under": 1.8,
      "over": 1.76
     }
    ],
-   "odds_summary": "승패 1.87/1.7 · 핸디 +1.5 1.75/1.81 · U/O 230.5 1.8/1.76 (SUM 제외)",
+   "odds_summary": "승패 1.69/1.88 · 핸디 -1.5 1.8/1.76 · U/O 205.5 1.8/1.76 (SUM 제외)",
    "status": "발매중",
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
   },
   {
-   "game_no": "448",
-   "game_nos": "448~451",
+   "game_no": "580",
+   "game_nos": "580~583",
    "sport": "농구",
    "league": "NBA",
-   "matchup": "LA 클리퍼스 vs 필라델피아 76s",
-   "start_time": "2026-12-28T11:00:00+09:00",
-   "kickoff": "2026-12-28T11:00:00+09:00",
-   "deadline": "2026-12-28T11:00:00+09:00",
-   "match_time": "12.28 11:00",
+   "matchup": "인디애나 페이서스 vs LA 클리퍼스",
+   "start_time": "2026-12-30T09:00:00+09:00",
+   "kickoff": "2026-12-30T09:00:00+09:00",
+   "deadline": "2026-12-30T09:00:00+09:00",
+   "match_time": "12.30 09:00",
    "single_eligible": false,
    "market_count": 3,
    "markets": [
     {
-     "no": "448",
+     "no": "580",
      "type": "승패",
-     "home": 3.44,
-     "away": 1.2
+     "home": 1.16,
+     "away": 3.82
     },
     {
-     "no": "449",
+     "no": "581",
      "type": "핸디캡",
-     "line": "+8.5",
-     "home": 1.82,
-     "away": 1.74
-    },
-    {
-     "no": "450",
-     "type": "언더오버",
-     "line": "220.5",
-     "under": 1.77,
-     "over": 1.79
-    }
-   ],
-   "odds_summary": "승패 3.44/1.2 · 핸디 +8.5 1.82/1.74 · U/O 220.5 1.77/1.79 (SUM 제외) · 449·450 사전조건 변경·긴급공지",
-   "status": "발매중",
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
-  },
-  {
-   "game_no": "452",
-   "game_nos": "452~455",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "LA 레이커스 vs 멤피스 그리즐리스",
-   "start_time": "2026-12-28T11:00:00+09:00",
-   "kickoff": "2026-12-28T11:00:00+09:00",
-   "deadline": "2026-12-28T11:00:00+09:00",
-   "match_time": "12.28 11:00",
-   "single_eligible": true,
-   "market_count": 3,
-   "markets": [
-    {
-     "no": "452",
-     "type": "승패",
-     "home": 1.63,
-     "away": 1.96
-    },
-    {
-     "no": "453",
-     "type": "핸디캡",
-     "line": "-2.5",
-     "home": 1.83,
-     "away": 1.73
-    },
-    {
-     "no": "454",
-     "type": "언더오버",
-     "line": "222.5",
-     "under": 1.77,
-     "over": 1.79
-    }
-   ],
-   "odds_summary": "승패 1.63/1.96 · 핸디 -2.5 1.83/1.73 · U/O 222.5 1.77/1.79 (SUM 제외)",
-   "status": "발매중",
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
-  },
-  {
-   "game_no": "456",
-   "game_nos": "456~459",
-   "sport": "축구",
-   "league": "호주 A리그",
-   "matchup": "시드니FC vs 맥아서FC",
-   "start_time": "2026-12-28T17:00:00+09:00",
-   "kickoff": "2026-12-28T17:00:00+09:00",
-   "deadline": "2026-12-28T17:00:00+09:00",
-   "match_time": "12.28 17:00",
-   "single_eligible": true,
-   "market_count": 3,
-   "markets": [
-    {
-     "no": "456",
-     "type": "승무패",
-     "home": 1.77,
-     "draw": 3.55,
-     "away": 3.45
-    },
-    {
-     "no": "457",
-     "type": "핸디캡",
-     "line": "-1.0",
-     "home": 3.2,
-     "draw": 3.5,
-     "away": 1.86
-    },
-    {
-     "no": "458",
-     "type": "언더오버",
-     "line": "2.5",
-     "under": 1.99,
-     "over": 1.61
-    }
-   ],
-   "odds_summary": "승무패 1.77/3.55/3.45 · 핸디 -1.0 3.2/3.5/1.86 · U/O 2.5 1.99/1.61 (SUM 제외)",
-   "status": "발매중",
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
-  },
-  {
-   "game_no": "460",
-   "game_nos": "460~464",
-   "sport": "농구",
-   "league": "KBL",
-   "matchup": "원주DB 프로미 vs 수원KT 소닉붐",
-   "start_time": "2026-12-28T19:00:00+09:00",
-   "kickoff": "2026-12-28T19:00:00+09:00",
-   "deadline": "2026-12-28T19:00:00+09:00",
-   "match_time": "12.28 19:00",
-   "single_eligible": true,
-   "market_count": 4,
-   "markets": [
-    {
-     "no": "460",
-     "type": "승패",
-     "home": 1.61,
-     "away": 1.99
-    },
-    {
-     "no": "461",
-     "type": "승5패",
-     "home": 2.21,
-     "draw": 2.9,
-     "away": 2.95
-    },
-    {
-     "no": "462",
-     "type": "핸디캡",
-     "line": "-2.5",
-     "home": 1.82,
-     "away": 1.74
-    },
-    {
-     "no": "463",
-     "type": "언더오버",
-     "line": "170.5",
-     "under": 1.8,
-     "over": 1.76
-    }
-   ],
-   "odds_summary": "승패 1.61/1.99 · 승5패 2.21/2.9/2.95 · 핸디 -2.5 1.82/1.74 · U/O 170.5 1.8/1.76 (SUM 제외)",
-   "status": "발매중",
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
-  },
-  {
-   "game_no": "465",
-   "game_nos": "465~469",
-   "sport": "농구",
-   "league": "WKBL",
-   "matchup": "하나은행 vs 삼성생명 블루밍스",
-   "start_time": "2026-12-28T19:00:00+09:00",
-   "kickoff": "2026-12-28T19:00:00+09:00",
-   "deadline": "2026-12-28T19:00:00+09:00",
-   "match_time": "12.28 19:00",
-   "single_eligible": true,
-   "market_count": 4,
-   "markets": [
-    {
-     "no": "465",
-     "type": "승패",
+     "line": "-8.5",
      "home": 1.77,
      "away": 1.79
     },
     {
-     "no": "466",
-     "type": "승5패",
-     "home": 2.65,
-     "draw": 2.57,
-     "away": 2.7
-    },
+     "no": "582",
+     "type": "언더오버",
+     "line": "224.5",
+     "under": 1.77,
+     "over": 1.79
+    }
+   ],
+   "odds_summary": "승패 1.16/3.82 · 핸디 -8.5 1.77/1.79 · U/O 224.5 1.77/1.79 (SUM 제외)",
+   "status": "발매중",
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
+  },
+  {
+   "game_no": "584",
+   "game_nos": "584~587",
+   "sport": "농구",
+   "league": "NBA",
+   "matchup": "댈러스 매버릭스 vs 마이애미 히트",
+   "start_time": "2026-12-30T10:00:00+09:00",
+   "kickoff": "2026-12-30T10:00:00+09:00",
+   "deadline": "2026-12-30T10:00:00+09:00",
+   "match_time": "12.30 10:00",
+   "single_eligible": true,
+   "market_count": 3,
+   "markets": [
     {
-     "no": "467",
-     "type": "핸디캡",
-     "line": "-1.5",
+     "no": "584",
+     "type": "승패",
      "home": 1.91,
      "away": 1.67
     },
     {
-     "no": "468",
+     "no": "585",
+     "type": "핸디캡",
+     "line": "+1.5",
+     "home": 1.78,
+     "away": 1.78
+    },
+    {
+     "no": "586",
      "type": "언더오버",
-     "line": "136.5",
+     "line": "232.5",
+     "under": 1.75,
+     "over": 1.81
+    }
+   ],
+   "odds_summary": "승패 1.91/1.67 · 핸디 +1.5 1.78/1.78 · U/O 232.5 1.75/1.81 (SUM 제외)",
+   "status": "발매중",
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
+  },
+  {
+   "game_no": "588",
+   "game_nos": "588~591",
+   "sport": "농구",
+   "league": "NBA",
+   "matchup": "멤피스 그리즐리스 vs 샌안토니오 스퍼스",
+   "start_time": "2026-12-30T10:00:00+09:00",
+   "kickoff": "2026-12-30T10:00:00+09:00",
+   "deadline": "2026-12-30T10:00:00+09:00",
+   "match_time": "12.30 10:00",
+   "single_eligible": true,
+   "market_count": 3,
+   "markets": [
+    {
+     "no": "588",
+     "type": "승패",
+     "home": 2.33,
+     "away": 1.44
+    },
+    {
+     "no": "589",
+     "type": "핸디캡",
+     "line": "+4.5",
+     "home": 1.74,
+     "away": 1.82
+    },
+    {
+     "no": "590",
+     "type": "언더오버",
+     "line": "219.5",
      "under": 1.78,
      "over": 1.78
     }
    ],
-   "odds_summary": "승패 1.77/1.79 · 승5패 2.65/2.57/2.7 · 핸디 -1.5 1.91/1.67 · U/O 136.5 1.78/1.78 (SUM 제외)",
+   "odds_summary": "승패 2.33/1.44 · 핸디 +4.5 1.74/1.82 · U/O 219.5 1.78/1.78 (SUM 제외)",
    "status": "발매중",
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
   },
   {
-   "game_no": "486",
-   "game_nos": "486~489",
-   "sport": "축구",
-   "league": "호주 A리그",
-   "matchup": "멜버른 빅토리 vs 웰링턴 피닉스",
-   "start_time": "2026-12-29T17:45:00+09:00",
-   "kickoff": "2026-12-29T17:45:00+09:00",
-   "deadline": "2026-12-29T17:45:00+09:00",
-   "match_time": "12.29 17:45",
+   "game_no": "592",
+   "game_nos": "592~595",
+   "sport": "농구",
+   "league": "NBA",
+   "matchup": "오클라호마시티 썬더 vs 밀워키 벅스",
+   "start_time": "2026-12-30T10:00:00+09:00",
+   "kickoff": "2026-12-30T10:00:00+09:00",
+   "deadline": "2026-12-30T10:00:00+09:00",
+   "match_time": "12.30 10:00",
+   "single_eligible": false,
+   "market_count": 3,
+   "markets": [
+    {
+     "no": "592",
+     "type": "승패",
+     "home": 1.07,
+     "away": 5.29
+    },
+    {
+     "no": "593",
+     "type": "핸디캡",
+     "line": "-12.5",
+     "home": 1.74,
+     "away": 1.82
+    },
+    {
+     "no": "594",
+     "type": "언더오버",
+     "line": "226.5",
+     "under": 1.8,
+     "over": 1.76
+    }
+   ],
+   "odds_summary": "승패 1.07/5.29 · 핸디 -12.5 1.74/1.82 · U/O 226.5 1.8/1.76 (SUM 제외)",
+   "status": "발매중",
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
+  },
+  {
+   "game_no": "596",
+   "game_nos": "596~599",
+   "sport": "농구",
+   "league": "NBA",
+   "matchup": "포틀랜드 트레일블레이저스 vs 브루클린 네츠",
+   "start_time": "2026-12-30T12:00:00+09:00",
+   "kickoff": "2026-12-30T12:00:00+09:00",
+   "deadline": "2026-12-30T12:00:00+09:00",
+   "match_time": "12.30 12:00",
    "single_eligible": true,
    "market_count": 3,
    "markets": [
     {
-     "no": "486",
-     "type": "승무패",
-     "home": 2.19,
-     "draw": 3.4,
-     "away": 2.6
+     "no": "596",
+     "type": "승패",
+     "home": 1.15,
+     "away": 3.94
     },
     {
-     "no": "487",
+     "no": "597",
      "type": "핸디캡",
-     "line": "-1.0",
-     "home": 4.4,
-     "draw": 3.8,
-     "away": 1.55
+     "line": "-8.5",
+     "home": 1.73,
+     "away": 1.83
     },
     {
-     "no": "488",
+     "no": "598",
      "type": "언더오버",
-     "line": "2.5",
-     "under": 1.92,
-     "over": 1.66
+     "line": "223.5",
+     "under": 1.78,
+     "over": 1.78
     }
    ],
-   "odds_summary": "승무패 2.19/3.4/2.6 · 핸디 -1.0 4.4/3.8/1.55 · U/O 2.5 1.92/1.66 (SUM 제외)",
+   "odds_summary": "승패 1.15/3.94 · 핸디 -8.5 1.73/1.83 · U/O 223.5 1.78/1.78 (SUM 제외)",
    "status": "발매중",
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
   },
   {
-   "game_no": "507",
-   "game_nos": "507~510",
-   "sport": "축구",
-   "league": "잉글랜드 챔피언십",
-   "matchup": "렉섬 vs 블랙번 로버스",
-   "start_time": "2026-12-30T03:00:00+09:00",
-   "kickoff": "2026-12-30T03:00:00+09:00",
-   "deadline": "2026-12-30T03:00:00+09:00",
-   "match_time": "12.30 03:00",
-   "single_eligible": false,
-   "market_count": 3,
-   "markets": [
-    {
-     "no": "507",
-     "type": "승무패",
-     "home": 1.66,
-     "draw": 3.4,
-     "away": 4.15
-    },
-    {
-     "no": "508",
-     "type": "핸디캡",
-     "line": "-1.0",
-     "home": 3.0,
-     "draw": 3.25,
-     "away": 2.02
-    },
-    {
-     "no": "509",
-     "type": "언더오버",
-     "line": "2.5",
-     "under": 1.7,
-     "over": 1.87
-    }
-   ],
-   "odds_summary": "승무패 1.66/3.4/4.15 · 핸디 -1.0 3.0/3.25/2.02 · U/O 2.5 1.7/1.87 (SUM 제외)",
-   "status": "발매중",
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
-  },
-  {
-   "game_no": "511",
-   "game_nos": "511~515",
-   "sport": "축구",
-   "league": "잉글랜드 프리미어리그",
-   "matchup": "헐 시티 vs 리즈 유나이티드",
-   "start_time": "2026-12-30T04:30:00+09:00",
-   "kickoff": "2026-12-30T04:30:00+09:00",
-   "deadline": "2026-12-30T04:30:00+09:00",
-   "match_time": "12.30 04:30",
+   "game_no": "600",
+   "game_nos": "600~603",
+   "sport": "농구",
+   "league": "NBA",
+   "matchup": "새크라멘토 킹스 vs 필라델피아 76s",
+   "start_time": "2026-12-30T12:00:00+09:00",
+   "kickoff": "2026-12-30T12:00:00+09:00",
+   "deadline": "2026-12-30T12:00:00+09:00",
+   "match_time": "12.30 12:00",
    "single_eligible": true,
-   "market_count": 4,
+   "market_count": 3,
    "markets": [
     {
-     "no": "511",
-     "type": "승무패",
-     "home": 4.0,
-     "draw": 3.35,
-     "away": 1.7
+     "no": "600",
+     "type": "승패",
+     "home": 3.72,
+     "away": 1.17
     },
     {
-     "no": "512",
+     "no": "601",
      "type": "핸디캡",
-     "line": "+1.0",
-     "home": 1.96,
-     "draw": 3.25,
-     "away": 3.15
+     "line": "+8.5",
+     "home": 1.78,
+     "away": 1.78
     },
     {
-     "no": "513",
-     "type": "핸디캡",
-     "line": "+2.0",
-     "home": 1.27,
-     "draw": 4.9,
-     "away": 6.9
-    },
-    {
-     "no": "514",
+     "no": "602",
      "type": "언더오버",
-     "line": "2.5",
-     "under": 1.64,
-     "over": 1.95
+     "line": "227.5",
+     "under": 1.76,
+     "over": 1.8
     }
    ],
-   "odds_summary": "승무패 4.0/3.35/1.7 · 핸디 +1.0 1.96/3.25/3.15 · 핸디 +2.0 1.27/4.9/6.9 · U/O 2.5 1.64/1.95 (SUM 제외)",
+   "odds_summary": "승패 3.72/1.17 · 핸디 +8.5 1.78/1.78 · U/O 227.5 1.76/1.8 (SUM 제외)",
    "status": "발매중",
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
   },
   {
-   "game_no": "516",
-   "game_nos": "516~520",
-   "sport": "축구",
-   "league": "잉글랜드 프리미어리그",
-   "matchup": "토트넘 홋스퍼 vs 브라이턴&호브 앨비언",
-   "start_time": "2026-12-30T04:30:00+09:00",
-   "kickoff": "2026-12-30T04:30:00+09:00",
-   "deadline": "2026-12-30T04:30:00+09:00",
-   "match_time": "12.30 04:30",
-   "single_eligible": true,
-   "market_count": 4,
-   "markets": [
-    {
-     "no": "516",
-     "type": "승무패",
-     "home": 2.55,
-     "draw": 3.4,
-     "away": 2.22
-    },
-    {
-     "no": "517",
-     "type": "핸디캡",
-     "line": "+1.0",
-     "home": 1.53,
-     "draw": 3.9,
-     "away": 4.4
-    },
-    {
-     "no": "518",
-     "type": "핸디캡",
-     "line": "+2.0",
-     "home": 1.12,
-     "draw": 6.7,
-     "away": 10.5
-    },
-    {
-     "no": "519",
-     "type": "언더오버",
-     "line": "2.5",
-     "under": 1.99,
-     "over": 1.61
-    }
-   ],
-   "odds_summary": "승무패 2.55/3.4/2.22 · 핸디 +1.0 1.53/3.9/4.4 · 핸디 +2.0 1.12/6.7/10.5 · U/O 2.5 1.99/1.61 (SUM 제외)",
-   "status": "발매중",
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
-  },
-  {
-   "game_no": "521",
-   "game_nos": "521~524",
-   "sport": "축구",
-   "league": "잉글랜드 챔피언십",
-   "matchup": "브리스틀 시티 vs 스토크 시티",
-   "start_time": "2026-12-30T04:45:00+09:00",
-   "kickoff": "2026-12-30T04:45:00+09:00",
-   "deadline": "2026-12-30T04:45:00+09:00",
-   "match_time": "12.30 04:45",
+   "game_no": "604",
+   "game_nos": "604~607",
+   "sport": "농구",
+   "league": "NBA",
+   "matchup": "LA 레이커스 vs 휴스턴 로케츠",
+   "start_time": "2026-12-30T12:30:00+09:00",
+   "kickoff": "2026-12-30T12:30:00+09:00",
+   "deadline": "2026-12-30T12:30:00+09:00",
+   "match_time": "12.30 12:30",
    "single_eligible": false,
    "market_count": 3,
    "markets": [
     {
-     "no": "521",
-     "type": "승무패",
-     "home": 2.8,
-     "draw": 3.15,
-     "away": 2.17
+     "no": "604",
+     "type": "승패",
+     "home": 1.93,
+     "away": 1.65
     },
     {
-     "no": "522",
+     "no": "605",
      "type": "핸디캡",
-     "line": "+1.0",
-     "home": 1.57,
-     "draw": 3.6,
-     "away": 4.5
-    },
-    {
-     "no": "523",
-     "type": "언더오버",
-     "line": "2.5",
-     "under": 1.66,
-     "over": 1.92
-    }
-   ],
-   "odds_summary": "승무패 2.8/3.15/2.17 · 핸디 +1.0 1.57/3.6/4.5 · U/O 2.5 1.66/1.92 (SUM 제외)",
-   "status": "발매중",
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
-  },
-  {
-   "game_no": "525",
-   "game_nos": "525~528",
-   "sport": "축구",
-   "league": "잉글랜드 챔피언십",
-   "matchup": "번리 vs 링컨 시티",
-   "start_time": "2026-12-30T04:45:00+09:00",
-   "kickoff": "2026-12-30T04:45:00+09:00",
-   "deadline": "2026-12-30T04:45:00+09:00",
-   "match_time": "12.30 04:45",
-   "single_eligible": false,
-   "market_count": 3,
-   "markets": [
-    {
-     "no": "525",
-     "type": "승무패",
-     "home": 2.1,
-     "draw": 3.3,
-     "away": 2.8
-    },
-    {
-     "no": "526",
-     "type": "핸디캡",
-     "line": "-1.0",
-     "home": 4.15,
-     "draw": 3.7,
-     "away": 1.6
-    },
-    {
-     "no": "527",
-     "type": "언더오버",
-     "line": "2.5",
-     "under": 1.81,
-     "over": 1.75
-    }
-   ],
-   "odds_summary": "승무패 2.1/3.3/2.8 · 핸디 -1.0 4.15/3.7/1.6 · U/O 2.5 1.81/1.75 (SUM 제외)",
-   "status": "발매중",
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
-  },
-  {
-   "game_no": "529",
-   "game_nos": "529~532",
-   "sport": "축구",
-   "league": "잉글랜드 챔피언십",
-   "matchup": "더비 카운티 vs 셰필드 유나이티드",
-   "start_time": "2026-12-30T04:45:00+09:00",
-   "kickoff": "2026-12-30T04:45:00+09:00",
-   "deadline": "2026-12-30T04:45:00+09:00",
-   "match_time": "12.30 04:45",
-   "single_eligible": false,
-   "market_count": 3,
-   "markets": [
-    {
-     "no": "529",
-     "type": "승무패",
-     "home": 2.9,
-     "draw": 3.25,
-     "away": 2.07
-    },
-    {
-     "no": "530",
-     "type": "핸디캡",
-     "line": "+1.0",
-     "home": 1.61,
-     "draw": 3.6,
-     "away": 4.2
-    },
-    {
-     "no": "531",
-     "type": "언더오버",
-     "line": "2.5",
-     "under": 1.73,
-     "over": 1.83
-    }
-   ],
-   "odds_summary": "승무패 2.9/3.25/2.07 · 핸디 +1.0 1.61/3.6/4.2 · U/O 2.5 1.73/1.83 (SUM 제외)",
-   "status": "발매중",
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
-  },
-  {
-   "game_no": "533",
-   "game_nos": "533~536",
-   "sport": "축구",
-   "league": "잉글랜드 챔피언십",
-   "matchup": "미들즈브러 vs 볼턴 원더러스",
-   "start_time": "2026-12-30T04:45:00+09:00",
-   "kickoff": "2026-12-30T04:45:00+09:00",
-   "deadline": "2026-12-30T04:45:00+09:00",
-   "match_time": "12.30 04:45",
-   "single_eligible": false,
-   "market_count": 3,
-   "markets": [
-    {
-     "no": "533",
-     "type": "승무패",
-     "home": 1.32,
-     "draw": 4.65,
-     "away": 6.1
-    },
-    {
-     "no": "534",
-     "type": "핸디캡",
-     "line": "-1.0",
-     "home": 1.95,
-     "draw": 3.6,
-     "away": 2.9
-    },
-    {
-     "no": "535",
-     "type": "언더오버",
-     "line": "3.5",
-     "under": 1.65,
-     "over": 1.93
-    }
-   ],
-   "odds_summary": "승무패 1.32/4.65/6.1 · 핸디 -1.0 1.95/3.6/2.9 · U/O 3.5 1.65/1.93 (SUM 제외)",
-   "status": "발매중",
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
-  },
-  {
-   "game_no": "537",
-   "game_nos": "537~540",
-   "sport": "축구",
-   "league": "잉글랜드 챔피언십",
-   "matchup": "밀월 vs 포츠머스",
-   "start_time": "2026-12-30T04:45:00+09:00",
-   "kickoff": "2026-12-30T04:45:00+09:00",
-   "deadline": "2026-12-30T04:45:00+09:00",
-   "match_time": "12.30 04:45",
-   "single_eligible": false,
-   "market_count": 3,
-   "markets": [
-    {
-     "no": "537",
-     "type": "승무패",
-     "home": 1.92,
-     "draw": 3.2,
-     "away": 3.3
-    },
-    {
-     "no": "538",
-     "type": "핸디캡",
-     "line": "-1.0",
-     "home": 3.75,
-     "draw": 3.4,
+     "line": "+1.5",
+     "home": 1.82,
      "away": 1.74
     },
     {
-     "no": "539",
+     "no": "606",
      "type": "언더오버",
-     "line": "2.5",
-     "under": 1.65,
-     "over": 1.93
+     "line": "226.5",
+     "under": 1.78,
+     "over": 1.78
     }
    ],
-   "odds_summary": "승무패 1.92/3.2/3.3 · 핸디 -1.0 3.75/3.4/1.74 · U/O 2.5 1.65/1.93 (SUM 제외)",
+   "odds_summary": "승패 1.93/1.65 · 핸디 +1.5 1.82/1.74 · U/O 226.5 1.78/1.78 (SUM 제외)",
    "status": "발매중",
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
-  },
-  {
-   "game_no": "541",
-   "game_nos": "541~544",
-   "sport": "축구",
-   "league": "잉글랜드 챔피언십",
-   "matchup": "노리치 시티 vs 찰턴 애슬레틱",
-   "start_time": "2026-12-30T04:45:00+09:00",
-   "kickoff": "2026-12-30T04:45:00+09:00",
-   "deadline": "2026-12-30T04:45:00+09:00",
-   "match_time": "12.30 04:45",
-   "single_eligible": false,
-   "market_count": 3,
-   "markets": [
-    {
-     "no": "541",
-     "type": "승무패",
-     "home": 1.43,
-     "draw": 4.15,
-     "away": 5.1
-    },
-    {
-     "no": "542",
-     "type": "핸디캡",
-     "line": "-1.0",
-     "home": 2.26,
-     "draw": 3.4,
-     "away": 2.5
-    },
-    {
-     "no": "543",
-     "type": "언더오버",
-     "line": "3.5",
-     "under": 1.48,
-     "over": 2.23
-    }
-   ],
-   "odds_summary": "승무패 1.43/4.15/5.1 · 핸디 -1.0 2.26/3.4/2.5 · U/O 3.5 1.48/2.23 (SUM 제외)",
-   "status": "발매중",
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
-  },
-  {
-   "game_no": "545",
-   "game_nos": "545~548",
-   "sport": "축구",
-   "league": "잉글랜드 챔피언십",
-   "matchup": "스완지 시티 vs 퀸즈파크 레인저스",
-   "start_time": "2026-12-30T04:45:00+09:00",
-   "kickoff": "2026-12-30T04:45:00+09:00",
-   "deadline": "2026-12-30T04:45:00+09:00",
-   "match_time": "12.30 04:45",
-   "single_eligible": false,
-   "market_count": 3,
-   "markets": [
-    {
-     "no": "545",
-     "type": "승무패",
-     "home": 2.07,
-     "draw": 3.45,
-     "away": 2.75
-    },
-    {
-     "no": "546",
-     "type": "핸디캡",
-     "line": "-1.0",
-     "home": 4.0,
-     "draw": 3.75,
-     "away": 1.61
-    },
-    {
-     "no": "547",
-     "type": "언더오버",
-     "line": "2.5",
-     "under": 2.02,
-     "over": 1.59
-    }
-   ],
-   "odds_summary": "승무패 2.07/3.45/2.75 · 핸디 -1.0 4.0/3.75/1.61 · U/O 2.5 2.02/1.59 (SUM 제외)",
-   "status": "발매중",
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
-  },
-  {
-   "game_no": "549",
-   "game_nos": "549~552",
-   "sport": "축구",
-   "league": "잉글랜드 챔피언십",
-   "matchup": "왓포드 vs 울버햄튼 원더러스",
-   "start_time": "2026-12-30T04:45:00+09:00",
-   "kickoff": "2026-12-30T04:45:00+09:00",
-   "deadline": "2026-12-30T04:45:00+09:00",
-   "match_time": "12.30 04:45",
-   "single_eligible": false,
-   "market_count": 3,
-   "markets": [
-    {
-     "no": "549",
-     "type": "승무패",
-     "home": 5.6,
-     "draw": 4.1,
-     "away": 1.4
-    },
-    {
-     "no": "550",
-     "type": "핸디캡",
-     "line": "+1.0",
-     "home": 2.6,
-     "draw": 3.3,
-     "away": 2.23
-    },
-    {
-     "no": "551",
-     "type": "언더오버",
-     "line": "2.5",
-     "under": 2.04,
-     "over": 1.58
-    }
-   ],
-   "odds_summary": "승무패 5.6/4.1/1.4 · 핸디 +1.0 2.6/3.3/2.23 · U/O 2.5 2.04/1.58 (SUM 제외)",
-   "status": "발매중",
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
-  },
-  {
-   "game_no": "553",
-   "game_nos": "553~558",
-   "sport": "축구",
-   "league": "잉글랜드 챔피언십",
-   "matchup": "웨스트브로미치 앨비언 vs 프레스턴 노스엔드",
-   "start_time": "2026-12-30T04:45:00+09:00",
-   "kickoff": "2026-12-30T04:45:00+09:00",
-   "deadline": "2026-12-30T04:45:00+09:00",
-   "match_time": "12.30 04:45",
-   "single_eligible": false,
-   "market_count": 5,
-   "markets": [
-    {
-     "no": "553",
-     "type": "승무패",
-     "home": 1.3,
-     "draw": 4.35,
-     "away": 7.3
-    },
-    {
-     "no": "554",
-     "type": "핸디캡",
-     "line": "-1.0",
-     "home": 1.98,
-     "draw": 3.3,
-     "away": 3.05
-    },
-    {
-     "no": "555",
-     "type": "핸디캡",
-     "line": "-2.0",
-     "home": 3.45,
-     "draw": 3.8,
-     "away": 1.71
-    },
-    {
-     "no": "556",
-     "type": "소수핸디캡",
-     "line": "-3.5",
-     "home": 6.55,
-     "away": 1.03
-    },
-    {
-     "no": "557",
-     "type": "언더오버",
-     "line": "2.5",
-     "under": 1.98,
-     "over": 1.62
-    }
-   ],
-   "odds_summary": "승무패 1.3/4.35/7.3 · 핸디 -1.0 1.98/3.3/3.05 · 핸디 -2.0 3.45/3.8/1.71 · 소수핸디 -3.5 6.55/1.03 · U/O 2.5 1.98/1.62 (SUM 제외)",
-   "status": "발매중",
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
-  },
-  {
-   "game_no": "559",
-   "game_nos": "559~562",
-   "sport": "축구",
-   "league": "잉글랜드 챔피언십",
-   "matchup": "버밍엄 시티 vs 카디프 시티",
-   "start_time": "2026-12-30T05:00:00+09:00",
-   "kickoff": "2026-12-30T05:00:00+09:00",
-   "deadline": "2026-12-30T05:00:00+09:00",
-   "match_time": "12.30 05:00",
-   "single_eligible": false,
-   "market_count": 3,
-   "markets": [
-    {
-     "no": "559",
-     "type": "승무패",
-     "home": 1.66,
-     "draw": 3.95,
-     "away": 3.55
-    },
-    {
-     "no": "560",
-     "type": "핸디캡",
-     "line": "-1.0",
-     "home": 2.75,
-     "draw": 3.65,
-     "away": 2.01
-    },
-    {
-     "no": "561",
-     "type": "언더오버",
-     "line": "3.5",
-     "under": 1.63,
-     "over": 1.96
-    }
-   ],
-   "odds_summary": "승무패 1.66/3.95/3.55 · 핸디 -1.0 2.75/3.65/2.01 · U/O 3.5 1.63/1.96 (SUM 제외)",
-   "status": "발매중",
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
-  },
-  {
-   "game_no": "563",
-   "game_nos": "563~566",
-   "sport": "축구",
-   "league": "잉글랜드 챔피언십",
-   "matchup": "사우샘프턴 vs 웨스트햄 유나이티드",
-   "start_time": "2026-12-30T05:15:00+09:00",
-   "kickoff": "2026-12-30T05:15:00+09:00",
-   "deadline": "2026-12-30T05:15:00+09:00",
-   "match_time": "12.30 05:15",
-   "single_eligible": false,
-   "market_count": 3,
-   "markets": [
-    {
-     "no": "563",
-     "type": "승무패",
-     "home": 2.45,
-     "draw": 3.55,
-     "away": 2.24
-    },
-    {
-     "no": "564",
-     "type": "핸디캡",
-     "line": "+1.0",
-     "home": 1.52,
-     "draw": 4.05,
-     "away": 4.3
-    },
-    {
-     "no": "565",
-     "type": "언더오버",
-     "line": "3.5",
-     "under": 1.48,
-     "over": 2.23
-    }
-   ],
-   "odds_summary": "승무패 2.45/3.55/2.24 · 핸디 +1.0 1.52/4.05/4.3 · U/O 3.5 1.48/2.23 (SUM 제외)",
-   "status": "발매중",
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
-  },
-  {
-   "game_no": "567",
-   "game_nos": "567~571",
-   "sport": "축구",
-   "league": "잉글랜드 프리미어리그",
-   "matchup": "에버턴 vs 맨체스터 시티",
-   "start_time": "2026-12-30T05:15:00+09:00",
-   "kickoff": "2026-12-30T05:15:00+09:00",
-   "deadline": "2026-12-30T05:15:00+09:00",
-   "match_time": "12.30 05:15",
-   "single_eligible": true,
-   "market_count": 4,
-   "markets": [
-    {
-     "no": "567",
-     "type": "승무패",
-     "home": 4.1,
-     "draw": 3.9,
-     "away": 1.57
-    },
-    {
-     "no": "568",
-     "type": "핸디캡",
-     "line": "+1.0",
-     "home": 2.15,
-     "draw": 3.5,
-     "away": 2.6
-    },
-    {
-     "no": "569",
-     "type": "핸디캡",
-     "line": "+2.0",
-     "home": 1.4,
-     "draw": 4.6,
-     "away": 4.9
-    },
-    {
-     "no": "570",
-     "type": "언더오버",
-     "line": "3.5",
-     "under": 1.48,
-     "over": 2.23
-    }
-   ],
-   "odds_summary": "승무패 4.1/3.9/1.57 · 핸디 +1.0 2.15/3.5/2.6 · 핸디 +2.0 1.4/4.6/4.9 · U/O 3.5 1.48/2.23 (SUM 제외)",
-   "status": "발매중",
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
   },
   {
    "game_no": "608",
@@ -1875,298 +1111,9 @@
      "over": 1.62
     }
    ],
-   "odds_summary": "승무패 1.78/3.55/3.4 · 핸디 -1.0 3.25/3.5/1.84 · U/O 2.5 1.98/1.62 (SUM 제외)",
+   "odds_summary": "승무패 1.78/3.55/3.4 · 핸디 -1.0 3.25/3.5/1.84 · U/O 2.5 1.98/1.62 (SUM 제외) · 중립경기장",
    "status": "발매중",
-   "price_checked_at": "2026-12-28T08:12:00+09:00"
-  },
-  {
-   "game_no": "470",
-   "game_nos": "470~473",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "토론토 랩터스 vs 뉴올리언스 펠리컨스",
-   "start_time": "2026-12-29T09:30:00+09:00",
-   "kickoff": "2026-12-29T09:30:00+09:00",
-   "deadline": "2026-12-29T09:30:00+09:00",
-   "match_time": "12.29 09:30",
-   "single_eligible": true,
-   "market_count": 0,
-   "markets": [],
-   "odds_summary": "발매전(배당 미공개)",
-   "status": "발매전",
-   "price_checked_at": null
-  },
-  {
-   "game_no": "474",
-   "game_nos": "474~477",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "보스턴 셀틱스 vs 클리블랜드 캐벌리어스",
-   "start_time": "2026-12-29T10:00:00+09:00",
-   "kickoff": "2026-12-29T10:00:00+09:00",
-   "deadline": "2026-12-29T10:00:00+09:00",
-   "match_time": "12.29 10:00",
-   "single_eligible": true,
-   "market_count": 0,
-   "markets": [],
-   "odds_summary": "발매전(배당 미공개)",
-   "status": "발매전",
-   "price_checked_at": null
-  },
-  {
-   "game_no": "478",
-   "game_nos": "478~481",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "피닉스 선즈 vs 골든스테이트 워리어스",
-   "start_time": "2026-12-29T11:00:00+09:00",
-   "kickoff": "2026-12-29T11:00:00+09:00",
-   "deadline": "2026-12-29T11:00:00+09:00",
-   "match_time": "12.29 11:00",
-   "single_eligible": true,
-   "market_count": 0,
-   "markets": [],
-   "odds_summary": "발매전(배당 미공개)",
-   "status": "발매전",
-   "price_checked_at": null
-  },
-  {
-   "game_no": "482",
-   "game_nos": "482~485",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "덴버 너게츠 vs 미네소타 팀버울브스",
-   "start_time": "2026-12-29T12:30:00+09:00",
-   "kickoff": "2026-12-29T12:30:00+09:00",
-   "deadline": "2026-12-29T12:30:00+09:00",
-   "match_time": "12.29 12:30",
-   "single_eligible": true,
-   "market_count": 0,
-   "markets": [],
-   "odds_summary": "발매전(배당 미공개)",
-   "status": "발매전",
-   "price_checked_at": null
-  },
-  {
-   "game_no": "490",
-   "game_nos": "490~494",
-   "sport": "농구",
-   "league": "KBL",
-   "matchup": "안양정관장 레드부스터스 vs 창원LG 세이커스",
-   "start_time": "2026-12-29T19:00:00+09:00",
-   "kickoff": "2026-12-29T19:00:00+09:00",
-   "deadline": "2026-12-29T19:00:00+09:00",
-   "match_time": "12.29 19:00",
-   "single_eligible": true,
-   "market_count": 0,
-   "markets": [],
-   "odds_summary": "발매전(배당 미공개)",
-   "status": "발매전",
-   "price_checked_at": null
-  },
-  {
-   "game_no": "495",
-   "game_nos": "495~498",
-   "sport": "배구",
-   "league": "KOVO 남자",
-   "matchup": "KB손해보험 스타즈 vs 대한항공 점보스",
-   "start_time": "2026-12-29T19:00:00+09:00",
-   "kickoff": "2026-12-29T19:00:00+09:00",
-   "deadline": "2026-12-29T19:00:00+09:00",
-   "match_time": "12.29 19:00",
-   "single_eligible": true,
-   "market_count": 0,
-   "markets": [],
-   "odds_summary": "발매전(배당 미공개·중립경기장)",
-   "status": "발매전",
-   "price_checked_at": null
-  },
-  {
-   "game_no": "499",
-   "game_nos": "499~502",
-   "sport": "배구",
-   "league": "KOVO 여자",
-   "matchup": "GS칼텍스 서울Kixx vs 흥국생명 핑크스파이더스",
-   "start_time": "2026-12-29T19:00:00+09:00",
-   "kickoff": "2026-12-29T19:00:00+09:00",
-   "deadline": "2026-12-29T19:00:00+09:00",
-   "match_time": "12.29 19:00",
-   "single_eligible": true,
-   "market_count": 0,
-   "markets": [],
-   "odds_summary": "발매전(배당 미공개)",
-   "status": "발매전",
-   "price_checked_at": null
-  },
-  {
-   "game_no": "503",
-   "game_nos": "503~506",
-   "sport": "농구",
-   "league": "동아시아 슈퍼리그",
-   "matchup": "마카오 호우촌 vs 부산KCC 이지스",
-   "start_time": "2026-12-29T21:10:00+09:00",
-   "kickoff": "2026-12-29T21:10:00+09:00",
-   "deadline": "2026-12-29T21:10:00+09:00",
-   "match_time": "12.29 21:10",
-   "single_eligible": false,
-   "market_count": 0,
-   "markets": [],
-   "odds_summary": "발매전(배당 미공개·중립경기장)",
-   "status": "발매전",
-   "price_checked_at": null
-  },
-  {
-   "game_no": "572",
-   "game_nos": "572~575",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "애틀랜타 호크스 vs 시카고 불스",
-   "start_time": "2026-12-30T09:00:00+09:00",
-   "kickoff": "2026-12-30T09:00:00+09:00",
-   "deadline": "2026-12-30T09:00:00+09:00",
-   "match_time": "12.30 09:00",
-   "single_eligible": false,
-   "market_count": 0,
-   "markets": [],
-   "odds_summary": "발매전(배당 미공개)",
-   "status": "발매전",
-   "price_checked_at": null
-  },
-  {
-   "game_no": "576",
-   "game_nos": "576~579",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "샬럿 호네츠 vs 올랜도 매직",
-   "start_time": "2026-12-30T09:00:00+09:00",
-   "kickoff": "2026-12-30T09:00:00+09:00",
-   "deadline": "2026-12-30T09:00:00+09:00",
-   "match_time": "12.30 09:00",
-   "single_eligible": false,
-   "market_count": 0,
-   "markets": [],
-   "odds_summary": "발매전(배당 미공개)",
-   "status": "발매전",
-   "price_checked_at": null
-  },
-  {
-   "game_no": "580",
-   "game_nos": "580~583",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "인디애나 페이서스 vs LA 클리퍼스",
-   "start_time": "2026-12-30T09:00:00+09:00",
-   "kickoff": "2026-12-30T09:00:00+09:00",
-   "deadline": "2026-12-30T09:00:00+09:00",
-   "match_time": "12.30 09:00",
-   "single_eligible": false,
-   "market_count": 0,
-   "markets": [],
-   "odds_summary": "발매전(배당 미공개)",
-   "status": "발매전",
-   "price_checked_at": null
-  },
-  {
-   "game_no": "584",
-   "game_nos": "584~587",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "댈러스 매버릭스 vs 마이애미 히트",
-   "start_time": "2026-12-30T10:00:00+09:00",
-   "kickoff": "2026-12-30T10:00:00+09:00",
-   "deadline": "2026-12-30T10:00:00+09:00",
-   "match_time": "12.30 10:00",
-   "single_eligible": true,
-   "market_count": 0,
-   "markets": [],
-   "odds_summary": "발매전(배당 미공개)",
-   "status": "발매전",
-   "price_checked_at": null
-  },
-  {
-   "game_no": "588",
-   "game_nos": "588~591",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "멤피스 그리즐리스 vs 샌안토니오 스퍼스",
-   "start_time": "2026-12-30T10:00:00+09:00",
-   "kickoff": "2026-12-30T10:00:00+09:00",
-   "deadline": "2026-12-30T10:00:00+09:00",
-   "match_time": "12.30 10:00",
-   "single_eligible": true,
-   "market_count": 0,
-   "markets": [],
-   "odds_summary": "발매전(배당 미공개)",
-   "status": "발매전",
-   "price_checked_at": null
-  },
-  {
-   "game_no": "592",
-   "game_nos": "592~595",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "오클라호마시티 썬더 vs 밀워키 벅스",
-   "start_time": "2026-12-30T10:00:00+09:00",
-   "kickoff": "2026-12-30T10:00:00+09:00",
-   "deadline": "2026-12-30T10:00:00+09:00",
-   "match_time": "12.30 10:00",
-   "single_eligible": false,
-   "market_count": 0,
-   "markets": [],
-   "odds_summary": "발매전(배당 미공개)",
-   "status": "발매전",
-   "price_checked_at": null
-  },
-  {
-   "game_no": "596",
-   "game_nos": "596~599",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "포틀랜드 트레일블레이저스 vs 브루클린 네츠",
-   "start_time": "2026-12-30T12:00:00+09:00",
-   "kickoff": "2026-12-30T12:00:00+09:00",
-   "deadline": "2026-12-30T12:00:00+09:00",
-   "match_time": "12.30 12:00",
-   "single_eligible": true,
-   "market_count": 0,
-   "markets": [],
-   "odds_summary": "발매전(배당 미공개)",
-   "status": "발매전",
-   "price_checked_at": null
-  },
-  {
-   "game_no": "600",
-   "game_nos": "600~603",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "새크라멘토 킹스 vs 필라델피아 76s",
-   "start_time": "2026-12-30T12:00:00+09:00",
-   "kickoff": "2026-12-30T12:00:00+09:00",
-   "deadline": "2026-12-30T12:00:00+09:00",
-   "match_time": "12.30 12:00",
-   "single_eligible": true,
-   "market_count": 0,
-   "markets": [],
-   "odds_summary": "발매전(배당 미공개)",
-   "status": "발매전",
-   "price_checked_at": null
-  },
-  {
-   "game_no": "604",
-   "game_nos": "604~607",
-   "sport": "농구",
-   "league": "NBA",
-   "matchup": "LA 레이커스 vs 휴스턴 로케츠",
-   "start_time": "2026-12-30T12:30:00+09:00",
-   "kickoff": "2026-12-30T12:30:00+09:00",
-   "deadline": "2026-12-30T12:30:00+09:00",
-   "match_time": "12.30 12:30",
-   "single_eligible": false,
-   "market_count": 0,
-   "markets": [],
-   "odds_summary": "발매전(배당 미공개)",
-   "status": "발매전",
-   "price_checked_at": null
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
   },
   {
    "game_no": "612",
@@ -2179,11 +1126,39 @@
    "deadline": "2026-12-30T19:00:00+09:00",
    "match_time": "12.30 19:00",
    "single_eligible": true,
-   "market_count": 0,
-   "markets": [],
-   "odds_summary": "발매전(배당 미공개)",
-   "status": "발매전",
-   "price_checked_at": null
+   "market_count": 4,
+   "markets": [
+    {
+     "no": "612",
+     "type": "승패",
+     "home": 2.28,
+     "away": 1.46
+    },
+    {
+     "no": "613",
+     "type": "승5패",
+     "home": 3.65,
+     "draw": 2.75,
+     "away": 2.01
+    },
+    {
+     "no": "614",
+     "type": "핸디캡",
+     "line": "+3.5",
+     "home": 1.8,
+     "away": 1.76
+    },
+    {
+     "no": "615",
+     "type": "언더오버",
+     "line": "165.5",
+     "under": 1.77,
+     "over": 1.79
+    }
+   ],
+   "odds_summary": "승패 2.28/1.46 · 승5패 3.65/2.75/2.01 · 핸디 +3.5 1.8/1.76 · U/O 165.5 1.77/1.79 (SUM 제외)",
+   "status": "발매중",
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
   },
   {
    "game_no": "617",
@@ -2196,11 +1171,39 @@
    "deadline": "2026-12-30T19:00:00+09:00",
    "match_time": "12.30 19:00",
    "single_eligible": true,
-   "market_count": 0,
-   "markets": [],
-   "odds_summary": "발매전(배당 미공개)",
-   "status": "발매전",
-   "price_checked_at": null
+   "market_count": 4,
+   "markets": [
+    {
+     "no": "617",
+     "type": "승패",
+     "home": 1.79,
+     "away": 1.77
+    },
+    {
+     "no": "618",
+     "type": "승5패",
+     "home": 2.7,
+     "draw": 2.57,
+     "away": 2.65
+    },
+    {
+     "no": "619",
+     "type": "핸디캡",
+     "line": "+1.5",
+     "home": 1.67,
+     "away": 1.91
+    },
+    {
+     "no": "620",
+     "type": "언더오버",
+     "line": "135.5",
+     "under": 1.79,
+     "over": 1.77
+    }
+   ],
+   "odds_summary": "승패 1.79/1.77 · 승5패 2.7/2.57/2.65 · 핸디 +1.5 1.67/1.91 · U/O 135.5 1.79/1.77 (SUM 제외)",
+   "status": "발매중",
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
   },
   {
    "game_no": "622",
@@ -2213,11 +1216,32 @@
    "deadline": "2026-12-30T19:00:00+09:00",
    "match_time": "12.30 19:00",
    "single_eligible": true,
-   "market_count": 0,
-   "markets": [],
-   "odds_summary": "발매전(배당 미공개)",
-   "status": "발매전",
-   "price_checked_at": null
+   "market_count": 3,
+   "markets": [
+    {
+     "no": "622",
+     "type": "승패",
+     "home": 1.27,
+     "away": 2.97
+    },
+    {
+     "no": "623",
+     "type": "세트핸디캡",
+     "line": "-1.5",
+     "home": 1.65,
+     "away": 1.93
+    },
+    {
+     "no": "624",
+     "type": "언더오버",
+     "line": "184.5",
+     "under": 1.78,
+     "over": 1.78
+    }
+   ],
+   "odds_summary": "승패 1.27/2.97 · 세트핸디 -1.5 1.65/1.93 · U/O 184.5 1.78/1.78 (SUM 제외)",
+   "status": "발매중",
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
   },
   {
    "game_no": "626",
@@ -2230,11 +1254,408 @@
    "deadline": "2026-12-30T19:00:00+09:00",
    "match_time": "12.30 19:00",
    "single_eligible": true,
-   "market_count": 0,
-   "markets": [],
-   "odds_summary": "발매전(배당 미공개)",
-   "status": "발매전",
-   "price_checked_at": null
+   "market_count": 3,
+   "markets": [
+    {
+     "no": "626",
+     "type": "승패",
+     "home": 1.34,
+     "away": 2.65
+    },
+    {
+     "no": "627",
+     "type": "세트핸디캡",
+     "line": "-1.5",
+     "home": 1.72,
+     "away": 1.84
+    },
+    {
+     "no": "628",
+     "type": "언더오버",
+     "line": "181.5",
+     "under": 1.78,
+     "over": 1.78
+    }
+   ],
+   "odds_summary": "승패 1.34/2.65 · 세트핸디 -1.5 1.72/1.84 · U/O 181.5 1.78/1.78 (SUM 제외)",
+   "status": "발매중",
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
+  },
+  {
+   "game_no": "634",
+   "game_nos": "634~638",
+   "sport": "축구",
+   "league": "잉글랜드 프리미어리그",
+   "matchup": "코번트리 시티 vs 브렌트퍼드",
+   "start_time": "2026-12-31T04:30:00+09:00",
+   "kickoff": "2026-12-31T04:30:00+09:00",
+   "deadline": "2026-12-31T04:30:00+09:00",
+   "match_time": "12.31 04:30",
+   "single_eligible": true,
+   "market_count": 4,
+   "markets": [
+    {
+     "no": "634",
+     "type": "승무패",
+     "home": 3.8,
+     "draw": 3.75,
+     "away": 1.65
+    },
+    {
+     "no": "635",
+     "type": "핸디캡",
+     "line": "+1.0",
+     "home": 2.03,
+     "draw": 3.5,
+     "away": 2.8
+    },
+    {
+     "no": "636",
+     "type": "핸디캡",
+     "line": "+2.0",
+     "home": 1.35,
+     "draw": 4.75,
+     "away": 5.4
+    },
+    {
+     "no": "637",
+     "type": "언더오버",
+     "line": "2.5",
+     "under": 2.19,
+     "over": 1.5
+    }
+   ],
+   "odds_summary": "승무패 3.8/3.75/1.65 · 핸디 +1.0 2.03/3.5/2.8 · 핸디 +2.0 1.35/4.75/5.4 · U/O 2.5 2.19/1.5 (SUM 제외)",
+   "status": "발매중",
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
+  },
+  {
+   "game_no": "639",
+   "game_nos": "639~643",
+   "sport": "축구",
+   "league": "잉글랜드 프리미어리그",
+   "matchup": "크리스털 팰리스 vs AFC본머스",
+   "start_time": "2026-12-31T04:30:00+09:00",
+   "kickoff": "2026-12-31T04:30:00+09:00",
+   "deadline": "2026-12-31T04:30:00+09:00",
+   "match_time": "12.31 04:30",
+   "single_eligible": true,
+   "market_count": 4,
+   "markets": [
+    {
+     "no": "639",
+     "type": "승무패",
+     "home": 3.15,
+     "draw": 3.55,
+     "away": 1.86
+    },
+    {
+     "no": "640",
+     "type": "핸디캡",
+     "line": "+1.0",
+     "home": 1.79,
+     "draw": 3.6,
+     "away": 3.35
+    },
+    {
+     "no": "641",
+     "type": "핸디캡",
+     "line": "+2.0",
+     "home": 1.23,
+     "draw": 5.5,
+     "away": 7.1
+    },
+    {
+     "no": "642",
+     "type": "언더오버",
+     "line": "2.5",
+     "under": 2.11,
+     "over": 1.54
+    }
+   ],
+   "odds_summary": "승무패 3.15/3.55/1.86 · 핸디 +1.0 1.79/3.6/3.35 · 핸디 +2.0 1.23/5.5/7.1 · U/O 2.5 2.11/1.54 (SUM 제외)",
+   "status": "발매중",
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
+  },
+  {
+   "game_no": "644",
+   "game_nos": "644~648",
+   "sport": "축구",
+   "league": "잉글랜드 프리미어리그",
+   "matchup": "풀럼 vs 아스널",
+   "start_time": "2026-12-31T04:30:00+09:00",
+   "kickoff": "2026-12-31T04:30:00+09:00",
+   "deadline": "2026-12-31T04:30:00+09:00",
+   "match_time": "12.31 04:30",
+   "single_eligible": true,
+   "market_count": 4,
+   "markets": [
+    {
+     "no": "644",
+     "type": "승무패",
+     "home": 5.3,
+     "draw": 3.95,
+     "away": 1.44
+    },
+    {
+     "no": "645",
+     "type": "핸디캡",
+     "line": "+1.0",
+     "home": 2.5,
+     "draw": 3.25,
+     "away": 2.33
+    },
+    {
+     "no": "646",
+     "type": "핸디캡",
+     "line": "+2.0",
+     "home": 1.5,
+     "draw": 4.2,
+     "away": 4.3
+    },
+    {
+     "no": "647",
+     "type": "언더오버",
+     "line": "2.5",
+     "under": 1.98,
+     "over": 1.62
+    }
+   ],
+   "odds_summary": "승무패 5.3/3.95/1.44 · 핸디 +1.0 2.5/3.25/2.33 · 핸디 +2.0 1.5/4.2/4.3 · U/O 2.5 1.98/1.62 (SUM 제외)",
+   "status": "발매중",
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
+  },
+  {
+   "game_no": "649",
+   "game_nos": "649~653",
+   "sport": "축구",
+   "league": "잉글랜드 프리미어리그",
+   "matchup": "맨체스터 유나이티드 vs 선덜랜드",
+   "start_time": "2026-12-31T04:30:00+09:00",
+   "kickoff": "2026-12-31T04:30:00+09:00",
+   "deadline": "2026-12-31T04:30:00+09:00",
+   "match_time": "12.31 04:30",
+   "single_eligible": true,
+   "market_count": 4,
+   "markets": [
+    {
+     "no": "649",
+     "type": "승무패",
+     "home": 1.5,
+     "draw": 3.9,
+     "away": 4.7
+    },
+    {
+     "no": "650",
+     "type": "핸디캡",
+     "line": "-1.0",
+     "home": 2.45,
+     "draw": 3.35,
+     "away": 2.33
+    },
+    {
+     "no": "651",
+     "type": "핸디캡",
+     "line": "-2.0",
+     "home": 4.5,
+     "draw": 4.35,
+     "away": 1.46
+    },
+    {
+     "no": "652",
+     "type": "언더오버",
+     "line": "2.5",
+     "under": 2.09,
+     "over": 1.55
+    }
+   ],
+   "odds_summary": "승무패 1.5/3.9/4.7 · 핸디 -1.0 2.45/3.35/2.33 · 핸디 -2.0 4.5/4.35/1.46 · U/O 2.5 2.09/1.55 (SUM 제외)",
+   "status": "발매중",
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
+  },
+  {
+   "game_no": "654",
+   "game_nos": "654~658",
+   "sport": "축구",
+   "league": "잉글랜드 프리미어리그",
+   "matchup": "뉴캐슬 유나이티드 vs 노팅엄 포리스트",
+   "start_time": "2026-12-31T04:30:00+09:00",
+   "kickoff": "2026-12-31T04:30:00+09:00",
+   "deadline": "2026-12-31T04:30:00+09:00",
+   "match_time": "12.31 04:30",
+   "single_eligible": true,
+   "market_count": 4,
+   "markets": [
+    {
+     "no": "654",
+     "type": "승무패",
+     "home": 1.94,
+     "draw": 3.4,
+     "away": 3.05
+    },
+    {
+     "no": "655",
+     "type": "핸디캡",
+     "line": "-1.0",
+     "home": 3.75,
+     "draw": 3.55,
+     "away": 1.7
+    },
+    {
+     "no": "656",
+     "type": "핸디캡",
+     "line": "-2.0",
+     "home": 8.3,
+     "draw": 5.7,
+     "away": 1.19
+    },
+    {
+     "no": "657",
+     "type": "언더오버",
+     "line": "2.5",
+     "under": 1.87,
+     "over": 1.7
+    }
+   ],
+   "odds_summary": "승무패 1.94/3.4/3.05 · 핸디 -1.0 3.75/3.55/1.7 · 핸디 -2.0 8.3/5.7/1.19 · U/O 2.5 1.87/1.7 (SUM 제외)",
+   "status": "발매중",
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
+  },
+  {
+   "game_no": "659",
+   "game_nos": "659~663",
+   "sport": "축구",
+   "league": "잉글랜드 프리미어리그",
+   "matchup": "애스턴 빌라 vs 리버풀",
+   "start_time": "2026-12-31T05:15:00+09:00",
+   "kickoff": "2026-12-31T05:15:00+09:00",
+   "deadline": "2026-12-31T05:15:00+09:00",
+   "match_time": "12.31 05:15",
+   "single_eligible": true,
+   "market_count": 4,
+   "markets": [
+    {
+     "no": "659",
+     "type": "승무패",
+     "home": 2.35,
+     "draw": 3.7,
+     "away": 2.27
+    },
+    {
+     "no": "660",
+     "type": "핸디캡",
+     "line": "+1.0",
+     "home": 1.51,
+     "draw": 4.2,
+     "away": 4.25
+    },
+    {
+     "no": "661",
+     "type": "핸디캡",
+     "line": "+2.0",
+     "home": 1.14,
+     "draw": 6.7,
+     "away": 9.1
+    },
+    {
+     "no": "662",
+     "type": "언더오버",
+     "line": "3.5",
+     "under": 1.63,
+     "over": 1.96
+    }
+   ],
+   "odds_summary": "승무패 2.35/3.7/2.27 · 핸디 +1.0 1.51/4.2/4.25 · 핸디 +2.0 1.14/6.7/9.1 · U/O 3.5 1.63/1.96 (SUM 제외)",
+   "status": "발매중",
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
+  },
+  {
+   "game_no": "664",
+   "game_nos": "664~668",
+   "sport": "축구",
+   "league": "잉글랜드 프리미어리그",
+   "matchup": "입스위치 타운 vs 첼시",
+   "start_time": "2026-12-31T05:15:00+09:00",
+   "kickoff": "2026-12-31T05:15:00+09:00",
+   "deadline": "2026-12-31T05:15:00+09:00",
+   "match_time": "12.31 05:15",
+   "single_eligible": true,
+   "market_count": 4,
+   "markets": [
+    {
+     "no": "664",
+     "type": "승무패",
+     "home": 4.4,
+     "draw": 3.9,
+     "away": 1.53
+    },
+    {
+     "no": "665",
+     "type": "핸디캡",
+     "line": "+1.0",
+     "home": 2.24,
+     "draw": 3.45,
+     "away": 2.5
+    },
+    {
+     "no": "666",
+     "type": "핸디캡",
+     "line": "+2.0",
+     "home": 1.43,
+     "draw": 4.5,
+     "away": 4.65
+    },
+    {
+     "no": "667",
+     "type": "언더오버",
+     "line": "2.5",
+     "under": 2.19,
+     "over": 1.5
+    }
+   ],
+   "odds_summary": "승무패 4.4/3.9/1.53 · 핸디 +1.0 2.24/3.45/2.5 · 핸디 +2.0 1.43/4.5/4.65 · U/O 2.5 2.19/1.5 (SUM 제외)",
+   "status": "발매중",
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
+  },
+  {
+   "game_no": "693",
+   "game_nos": "693~696",
+   "sport": "축구",
+   "league": "호주 A리그",
+   "matchup": "센트럴코스트 매리너스 vs 멜버른 시티",
+   "start_time": "2026-12-31T17:00:00+09:00",
+   "kickoff": "2026-12-31T17:00:00+09:00",
+   "deadline": "2026-12-31T17:00:00+09:00",
+   "match_time": "12.31 17:00",
+   "single_eligible": true,
+   "market_count": 3,
+   "markets": [
+    {
+     "no": "693",
+     "type": "승무패",
+     "home": 4.2,
+     "draw": 3.75,
+     "away": 1.58
+    },
+    {
+     "no": "694",
+     "type": "핸디캡",
+     "line": "+1.0",
+     "home": 2.15,
+     "draw": 3.4,
+     "away": 2.65
+    },
+    {
+     "no": "695",
+     "type": "언더오버",
+     "line": "2.5",
+     "under": 2.04,
+     "over": 1.58
+    }
+   ],
+   "odds_summary": "승무패 4.2/3.75/1.58 · 핸디 +1.0 2.15/3.4/2.65 · U/O 2.5 2.04/1.58 (SUM 제외)",
+   "status": "발매중",
+   "price_checked_at": "2026-12-30T08:18:00+09:00"
   },
   {
    "game_no": "630",
@@ -2249,7 +1670,160 @@
    "single_eligible": false,
    "market_count": 0,
    "markets": [],
-   "odds_summary": "발매전(배당 미공개·중립경기장)",
+   "odds_summary": "발매전(배당 미공개·긴급공지)",
+   "status": "발매전",
+   "price_checked_at": null
+  },
+  {
+   "game_no": "669",
+   "game_nos": "669~672",
+   "sport": "농구",
+   "league": "NBA",
+   "matchup": "디트로이트 피스톤스 vs 뉴올리언스 펠리컨스",
+   "start_time": "2026-12-31T09:00:00+09:00",
+   "kickoff": "2026-12-31T09:00:00+09:00",
+   "deadline": "2026-12-31T09:00:00+09:00",
+   "match_time": "12.31 09:00",
+   "single_eligible": false,
+   "market_count": 0,
+   "markets": [],
+   "odds_summary": "발매전(배당 미공개)",
+   "status": "발매전",
+   "price_checked_at": null
+  },
+  {
+   "game_no": "673",
+   "game_nos": "673~676",
+   "sport": "농구",
+   "league": "NBA",
+   "matchup": "토론토 랩터스 vs 워싱턴 위저즈",
+   "start_time": "2026-12-31T09:30:00+09:00",
+   "kickoff": "2026-12-31T09:30:00+09:00",
+   "deadline": "2026-12-31T09:30:00+09:00",
+   "match_time": "12.31 09:30",
+   "single_eligible": false,
+   "market_count": 0,
+   "markets": [],
+   "odds_summary": "발매전(배당 미공개)",
+   "status": "발매전",
+   "price_checked_at": null
+  },
+  {
+   "game_no": "677",
+   "game_nos": "677~680",
+   "sport": "농구",
+   "league": "NBA",
+   "matchup": "시카고 불스 vs 보스턴 셀틱스",
+   "start_time": "2026-12-31T10:00:00+09:00",
+   "kickoff": "2026-12-31T10:00:00+09:00",
+   "deadline": "2026-12-31T10:00:00+09:00",
+   "match_time": "12.31 10:00",
+   "single_eligible": true,
+   "market_count": 0,
+   "markets": [],
+   "odds_summary": "발매전(배당 미공개)",
+   "status": "발매전",
+   "price_checked_at": null
+  },
+  {
+   "game_no": "681",
+   "game_nos": "681~684",
+   "sport": "농구",
+   "league": "NBA",
+   "matchup": "피닉스 선즈 vs 필라델피아 76s",
+   "start_time": "2026-12-31T11:00:00+09:00",
+   "kickoff": "2026-12-31T11:00:00+09:00",
+   "deadline": "2026-12-31T11:00:00+09:00",
+   "match_time": "12.31 11:00",
+   "single_eligible": true,
+   "market_count": 0,
+   "markets": [],
+   "odds_summary": "발매전(배당 미공개)",
+   "status": "발매전",
+   "price_checked_at": null
+  },
+  {
+   "game_no": "685",
+   "game_nos": "685~688",
+   "sport": "농구",
+   "league": "NBA",
+   "matchup": "유타 재즈 vs 뉴욕 닉스",
+   "start_time": "2026-12-31T11:00:00+09:00",
+   "kickoff": "2026-12-31T11:00:00+09:00",
+   "deadline": "2026-12-31T11:00:00+09:00",
+   "match_time": "12.31 11:00",
+   "single_eligible": true,
+   "market_count": 0,
+   "markets": [],
+   "odds_summary": "발매전(배당 미공개)",
+   "status": "발매전",
+   "price_checked_at": null
+  },
+  {
+   "game_no": "689",
+   "game_nos": "689~692",
+   "sport": "농구",
+   "league": "NBA",
+   "matchup": "골든스테이트 워리어스 vs 휴스턴 로케츠",
+   "start_time": "2026-12-31T12:00:00+09:00",
+   "kickoff": "2026-12-31T12:00:00+09:00",
+   "deadline": "2026-12-31T12:00:00+09:00",
+   "match_time": "12.31 12:00",
+   "single_eligible": true,
+   "market_count": 0,
+   "markets": [],
+   "odds_summary": "발매전(배당 미공개)",
+   "status": "발매전",
+   "price_checked_at": null
+  },
+  {
+   "game_no": "697",
+   "game_nos": "697~701",
+   "sport": "농구",
+   "league": "KBL",
+   "matchup": "수원KT 소닉붐 vs 고양소노 스카이거너스",
+   "start_time": "2026-12-31T19:00:00+09:00",
+   "kickoff": "2026-12-31T19:00:00+09:00",
+   "deadline": "2026-12-31T19:00:00+09:00",
+   "match_time": "12.31 19:00",
+   "single_eligible": true,
+   "market_count": 0,
+   "markets": [],
+   "odds_summary": "발매전(배당 미공개)",
+   "status": "발매전",
+   "price_checked_at": null
+  },
+  {
+   "game_no": "702",
+   "game_nos": "702~705",
+   "sport": "배구",
+   "league": "KOVO 남자",
+   "matchup": "우리카드 우리WON vs 현대캐피탈 스카이워커스",
+   "start_time": "2026-12-31T19:00:00+09:00",
+   "kickoff": "2026-12-31T19:00:00+09:00",
+   "deadline": "2026-12-31T19:00:00+09:00",
+   "match_time": "12.31 19:00",
+   "single_eligible": true,
+   "market_count": 0,
+   "markets": [],
+   "odds_summary": "발매전(배당 미공개)",
+   "status": "발매전",
+   "price_checked_at": null
+  },
+  {
+   "game_no": "706",
+   "game_nos": "706~709",
+   "sport": "배구",
+   "league": "KOVO 여자",
+   "matchup": "현대건설 힐스테이트 vs 한국도로공사 하이패스",
+   "start_time": "2026-12-31T19:00:00+09:00",
+   "kickoff": "2026-12-31T19:00:00+09:00",
+   "deadline": "2026-12-31T19:00:00+09:00",
+   "match_time": "12.31 19:00",
+   "single_eligible": true,
+   "market_count": 0,
+   "markets": [],
+   "odds_summary": "발매전(배당 미공개)",
    "status": "발매전",
    "price_checked_at": null
   }
@@ -3134,21 +2708,21 @@
    "roi_pct": 4.5,
    "hit_rate": 0.42,
    "previous_record": "48건 21승27패 · 793,100원 · 회수 881,140원 · +88,040원(ROI +11.1%) — 12-28 08:25 집계",
-   "recomputed_at": "2026-12-28T14:45:00+09:00",
-   "note": "154회차 실전 2건(445×453 2폴더 20,000원 L · 453 MEM +1.5 단폴 30,000원 L) 추가·정산 — 50건 21승29패 · 투입 843,100원 · 회수 881,140원 · +38,040원(ROI +4.5%)."
+   "recomputed_at": "2026-12-30T08:25:00+09:00",
+   "note": "154회차 실전 2건(L -50,000원) 반영 후 변동 없음 — 50건 21승29패 · 투입 843,100원 · 회수 881,140원 · +38,040원(ROI +4.5%). 155회차 실매수 0건."
   },
   "paper_summary": {
-   "settled": 163,
+   "settled": 164,
    "wins": 63,
-   "losses": 92,
+   "losses": 93,
    "void": 1,
-   "hit_rate": 0.406,
-   "pending_count": 1,
-   "entries_total": 164,
-   "tracked_count": 163,
-   "previous_record": "162건 settled(W 63 · L 91 · 무효 1) · pending 2건 — 12-28 14:45 집계",
-   "recomputed_at": "2026-12-29T14:45:00+09:00",
-   "note": "paper_log 164건 = settled 163건(W 63 · L 92 · 무효 1 · 방향 관찰 7) + pending 1건(154-514p 12-30 04:30 EPL). 12-29 14:45 154-456p 시드니FC 1-1 맥아서FC 정산 L(관찰 픽, CLV-)."
+   "hit_rate": 0.404,
+   "pending_count": 13,
+   "entries_total": 177,
+   "tracked_count": 164,
+   "previous_record": "163건 settled(W 63 · L 92 · 무효 1) · pending 1건 — 12-29 14:45 집계",
+   "recomputed_at": "2026-12-30T08:25:00+09:00",
+   "note": "paper_log 177건 = settled 164건(W 63 · L 93 · 무효 1 · 방향 관찰 7) + pending 13건(155회차 08:20 오픈 스캔 관찰). 12-30 08:25 154-514p 헐 시티 0-5 리즈 정산 L(총 5골 · CLV-)."
   },
   "segments": [
    {
@@ -3386,7 +2960,8 @@
   "round_149_note": "149회차(발매 12-16 08:00~12-17 23:00) 오픈 스캔 관망, 실전은 혁산님 지시 4티켓 65,000원: 9257 218.5 오버 × 9267 유타 승 30,000원 L · 9257 × 9264 샌안 +1.5 20,000원 W(60,000원) · 9302 SOOP-GS 오버 × 9294 모비스-DB 언더 10,000원 + 5,000원 L. 149회차 정산: 투입 65,000원 → 회수 60,000원 · 순손익 -5,000원(ROI -7.7%). 예치금 220,850원.",
   "round_150_note": "150회차(발매 12-18 08:00~12-20 23:00) 최종: 6티켓 94,000원 · 3승3패 +19,920원. 12-19: 9464×9492 L(-10,000) · 9498 레이커스 승 W(+18,000). 12-20: 9750 LAL-DEN U232.5 W(+15,600) · 9750×9755 L(-10,000) · 9776 SK +1.5 W(+16,320). 12-21: 9897×9901(유타×새크 2폴더) L(-10,000) — CLE 119-115 UTA · MIA 119-107 SAC.",
   "round_151_note": "151회차(발매 12-21 08:00~12-22 23:00) 08:15 오픈 스캔: 발매중 11경기 48항목 · 발매전 27경기. v1.16 충족 0건 — 최선 9906 ATL +1.5 1.73(EV -1.77%, DK 스프레드 단독 뒤집힘 → 보류) · 9917 밀워키 2.19(EV -10.60%, 역배 컷 -10.0%에 0.6%p 미달) · 9926 CCM +1.0 1.99(-4.36%) · 5 인테르-라치오 3.5 언더 1.47(-4.86%). 08:54 혁산님 직접 지시 9917 밀워키 승 15,000원(@2.72·A252-1E2A-B979-D9F0) · 09:49 지시 9918 밀워키 +7.5 승 19,000원(@1.80·824A-1CF7-9811-D4F0) 매수. 14:40 정산: 151회차 실전 3건(150-9897×9901 포함) 모두 L -44,000원. 페이퍼 7건 1승6패(9911p 언더 226.5 W · 9906p ATL +1.5 L · 9905p L · 9909p L · 9913p L · 9915p L · 9917p L). 151회차 사용 34,000원/100,000원 · 예치금 206,770원 · pending 9926p(17:00) 외 4건. | 12-22 08:27 혁산님 직접 지시 9955×9971 2폴더 16,700원 매수(9955 U/O 220.5 언더 @1.75 × 9971 U/O 223.5 언더 @1.73, 표시 3.1배·예상적중 51,770원, 티켓 CA5A-6A75-D859-DE20, 08:27:08 결제) — 잔여 예치금 190,070원, 151회차 50,700/100,000 사용(잔여 49,300원).",
-  "round_154_note": "154회차 08:20 오픈 스캔: 발매중 26경기 111항목 / 발매전 22경기. Pinnacle(08:00 KST)·DK(ESPN core 08:20) 대조 — v1.16 충족 0건(관망). 역배 440 인디애나 5.06만 수치 통과(조합 전용·근거 약함). 08:13 라인 급변: DET -3.5→-1.5 · ATL@SA 총 221.5→217.5 · DEN -9.5→-12.5(Siakam OUT) · MIN@GS 총 225.5→229.5 · 웸반야마 OUT 확정. 돈치치 doubtful. 10:23 사용자 직접 지시로 실전 2건 체결(445×453 2폴더 20,000원 · 453 MEM +1.5 단폴 30,000원, 합 50,000원) → 14:45 정산 모두 L(-50,000원). 관찰 13건 5W-8L(적중: 437 SAS -3.5 · 441 DEN -11.5 · 442 U232.5 · 444 GSW 승 · 446 U230.5), CLV+ 4/15. 12-29 14:45: 456 시드니FC 1-1 맥아서FC(FT) → 시드니 승 1.77 L. 마감 Pinnacle 1.89/3.74/4.22 대비 1.77 열위(CLV-). 154회차 pending 잔여 1건(514p 헐 시티 vs 리즈 유나이티드, 12-30 04:30 KST)."
+  "round_154_note": "154회차 08:20 오픈 스캔: 발매중 26경기 111항목 / 발매전 22경기. Pinnacle(08:00 KST)·DK(ESPN core 08:20) 대조 — v1.16 충족 0건(관망). 역배 440 인디애나 5.06만 수치 통과(조합 전용·근거 약함). 08:13 라인 급변: DET -3.5→-1.5 · ATL@SA 총 221.5→217.5 · DEN -9.5→-12.5(Siakam OUT) · MIN@GS 총 225.5→229.5 · 웸반야마 OUT 확정. 돈치치 doubtful. 10:23 사용자 직접 지시로 실전 2건 체결(445×453 2폴더 20,000원 · 453 MEM +1.5 단폴 30,000원, 합 50,000원) → 14:45 정산 모두 L(-50,000원). 관찰 13건 5W-8L(적중: 437 SAS -3.5 · 441 DEN -11.5 · 442 U232.5 · 444 GSW 승 · 446 U230.5), CLV+ 4/15. 12-29 14:45: 456 시드니FC 1-1 맥아서FC(FT) → 시드니 승 1.77 L. 마감 Pinnacle 1.89/3.74/4.22 대비 1.77 열위(CLV-). 154회차 pending 잔여 1건(514p 헐 시티 vs 리즈 유나이티드, 12-30 04:30 KST).",
+  "round_155_note": "155회차 08:20 오픈 스캔: 발매중 22경기(97항목) / 발매전 10경기. 08:13 라인 급변 4건(IND -6.5→-9.5·O/U 224.5→220.5 Garland ankle · HOU -3.5→-1.5·O/U 226.5→224.5 Doncic Q 복귀 가능 · POR -6.5→-9.5·O/U 221.5→223.5 Lillard 복귀 · MIA@DAL O/U 233.5→230.5)을 베트맨이 08:18까지 반영하지 않아 스테일. 582 IND-LAC U224.5 1.77 → DK +2.90% · Pinnacle +4.00% (Tier S/S+, 조합 전용). 596 POR-BKN 브루클린 승 3.94 → DK -2.20% · Pinnacle -1.89% (Tier A, 한경기 가능). 606 LAL-HOU U226.5 1.78 → -3.34%/-3.30% (Tier A 경계, 조합 전용). 586 DAL-MIA U232.5 1.75 -3.84%/-4.97% Pass. 572 ATL-CHI 시카고 2.78 -4.60%/-3.53% Pass. 축구(EPL 7·A리그 2) 최선 647 풀럼-아스널 U2.5 -6.21% → 전 항목 0.0% 필터 미달. KBL·WKBL·KOVO 룰12 제외. 추천안: 2폴더 582×596 = 6.97배(합산 EV +0.64~+2.03%, 적중률 14.4%) · 2안 582×606 = 3.15배(-0.54~+0.57%, 31.6%). 실매수 0건."
  },
  "calibration_history": [
   {
@@ -3640,6 +3215,18 @@
    "total_mae_pts": 12.82,
    "delta_pts": -1.5,
    "note": "154-456p 시드니FC 1-1 맥아서FC(FT) 정산 L(관찰 픽 · 마감 Pinnacle 1.89 대비 1.77 CLV-). Brier 0.2235(n=115) · CLV+ 52/103 (50.5%) · 총득점 편향 -4.26pt(n=36, MAE 12.82). 자동 보정 total_bias_correction_pts -30.00→-31.50 (-1.50pt). pending 1건(154-514p 12-30 04:30 EPL)."
+  },
+  {
+   "date": "2026-12-30",
+   "model_version": "v1.29",
+   "settled": 164,
+   "brier_score": 0.2242,
+   "accuracy_index": 55.2,
+   "clv_positive_rate": 0.5,
+   "total_bias_pts": -4.08,
+   "total_mae_pts": 12.54,
+   "delta_pts": -1.5,
+   "note": "154-514p 헐 시티 0-5 리즈 유나이티드(FT) 정산 L(관찰 픽 · total_error +2.5 · 마감 Pinnacle U2.5 1.869 대비 1.64 CLV-). Brier 0.2242(n=116) · CLV+ 52/104 (50.0%) · 총득점 편향 -4.08pt(n=37, MAE 12.54). 자동 보정 total_bias_correction_pts -31.50→-33.00 (-1.50pt). pending 13건(155회차 오픈 스캔 관찰)."
   }
  ]
 }
