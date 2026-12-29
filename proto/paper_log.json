@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "updated_at": "2026-12-28T14:45:00+09:00",
+ "updated_at": "2026-12-29T14:45:00+09:00",
  "entries": [
   {
    "id": "144-7723",
@@ -4136,8 +4136,13 @@
    "actual_bet": false,
    "stake": 0,
    "kickoff_kst": "2026-12-28T17:00:00+09:00",
-   "status": "pending",
-   "notes": "154회차 08:20 오픈 스캔 — 호주 A리그 한경기 가능 경기. 축구 1X2 필터(EV 0.0%) 미달 — EV -9.8%. 무 3.55 -10.7% · 맥아서 3.45 -17.5% · U/O 2.5 오버 1.61 -12.2%."
+   "status": "settled",
+   "notes": "154회차 08:20 오픈 스캔 — 호주 A리그 한경기 가능 경기. 축구 1X2 필터(EV 0.0%) 미달 — EV -9.8%. 무 3.55 -10.7% · 맥아서 3.45 -17.5% · U/O 2.5 오버 1.61 -12.2%. | 2026-12-29T14:45 정산: 호주 A리그 공식 시드니FC 1-1 맥아서FC(FT · HT 0-1 · 44' Alexandar Popovic 자책골 · 54' Al Hassan Toure 동점골, Sydney FC 공식·A-Leagues·BBC Sport·ESPN·Macarthur FC 공식·FIFA 매치센터 교차 확인) → 시드니 승 1.77 미적중 L. 마감 Pinnacle 1.89/3.74/4.22(무마진 51.2/25.9/22.9, OddStorm) · AgentBets 07:00 UTC 마감 SYD -114(1.877)·무 +298 · OddsPortal 1.86/3.80/4.10 — 베트맨 1.77은 마감 1.89 대비 약 6.3% 짧아 열위(CLV-). 마감 공정확률 51.2% 기준 EV -9.4%.",
+   "result": "L",
+   "actual_score": "시드니FC 1-1 맥아서FC (FT · 무승부 · 시드니 승 미적중)",
+   "clv_positive": false,
+   "total_error": null,
+   "settled_at": "2026-12-29T14:45:00+09:00"
   },
   {
    "id": "154-514p",
