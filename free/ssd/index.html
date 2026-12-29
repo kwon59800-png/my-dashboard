@@ -1,0 +1,2579 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>맥미니 2TB 업그레이드, 170만 원 더 내지 마세요 · 30초 내 맥 진단 + AI 질문 프롬프트 | @ai.money.brief</title>
+  <meta name="description" content="맥미니 살 때 2TB 업그레이드로 170만 원 더 내지 마세요. 애플 공홈 +170만 원 vs 외장 SSD 2TB(영상 예시 88만 원)로 약 82만 원 절약, 맥미니 뒷면 Thunderbolt·USB4 포트 40Gb/s 속도 팁, 앱은 내부·대용량 파일만 외장으로 옮기는 배치 원칙까지. 30초 내 맥 진단 체크리스트 · 클로드·챗GPT에 붙여넣는 진단 질문 프롬프트 · 추천 외장 2TB 폴더 구조와 세팅 팁을 한 페이지에. 댓글 'SSD' 무료 자료.">
+  <meta property="og:title" content="맥미니 살 때 170만 원 더 내지 마세요 · 30초 내 맥 진단 + 외장 SSD 2TB 세팅 가이드">
+  <meta property="og:description" content="같은 2TB인데 약 82만 원 절약 · 맥미니 뒷면 포트 40Gb/s · 앱은 내부·파일만 외장 · 진단 체크리스트 + AI 질문 프롬프트 + 폴더 구조 · 댓글 'SSD' 무료 자료">
+  <meta name="theme-color" content="#fbf8f2">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #fbf8f2;
+      --ink: #1d2438;
+      --ink-sub: #525d76;
+      --ink-muted: #8490a8;
+      --node-bg: rgba(255, 255, 255, 0.80);
+      --node-border: rgba(255, 255, 255, 0.85);
+      --node-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 1px 2px rgba(29, 36, 56, 0.05), 0 18px 40px -18px rgba(29, 36, 56, 0.20);
+      --inner-bg: rgba(255, 255, 255, 0.88);
+      --inner-shadow: 0 2px 10px -2px rgba(29, 36, 56, 0.06), 0 0 0 1px rgba(29, 36, 56, 0.05);
+
+      --teal: #0d9488;
+      --teal-bg: #e6f7f4;
+      --blue: #2563eb;
+      --blue-bg: #edf5ff;
+      --amber: #d98a0b;
+      --amber-bg: #fff6e3;
+      --rose: #e11d48;
+      --rose-bg: #fff1f3;
+      --violet: #7c3aed;
+      --violet-bg: #f4f1ff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+    }
+
+    body {
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Emoji', system-ui, sans-serif;
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(55% 38% at 0% 0%, #f8cfe1, transparent 70%),
+        radial-gradient(55% 40% at 100% 15%, #cfe0f8, transparent 70%),
+        radial-gradient(60% 40% at 20% 55%, #fbe6d2, transparent 70%),
+        radial-gradient(55% 40% at 95% 80%, #d9f2e6, transparent 70%),
+        radial-gradient(rgba(29, 36, 56, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+      background-attachment: fixed;
+      padding: 14px 14px 56px;
+    }
+
+    .canvas {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* Floating Top Pill Bar */
+    .top-pill-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px 8px 14px;
+      margin-bottom: 18px;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 999px;
+      box-shadow: 0 10px 28px -12px rgba(29, 36, 56, 0.18), 0 1px 2px rgba(29, 36, 56, 0.05);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(220, 39, 67, 0.25);
+    }
+
+    .brand-meta { min-width: 0; }
+
+    .brand-handle {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-desc {
+      font-size: 11px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .follow-pill-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 55%, #fcb045 100%);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 6px 16px -4px rgba(253, 29, 29, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .follow-pill-btn:active { transform: scale(0.95); }
+
+    /* Node Card (PromptWhat Style) */
+    .node {
+      background: var(--node-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--node-border);
+      border-radius: 26px;
+      box-shadow: var(--node-shadow);
+      padding: 20px 18px;
+      position: relative;
+    }
+
+    /* Dashed Node Connector */
+    .connector {
+      height: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .conn-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2.5px solid #ec4899;
+      z-index: 2;
+      box-shadow: 0 2px 5px rgba(236, 72, 153, 0.25);
+      animation: connPulse 2.4s ease-in-out infinite;
+    }
+
+    .conn-dot.blue { border-color: #3b82f6; box-shadow: 0 2px 5px rgba(59, 130, 246, 0.25); }
+    .conn-dot.amber { border-color: #f59e0b; box-shadow: 0 2px 5px rgba(245, 158, 11, 0.25); }
+    .conn-dot.emerald { border-color: #10b981; box-shadow: 0 2px 5px rgba(16, 185, 129, 0.25); }
+    .conn-dot.violet { border-color: #8b5cf6; box-shadow: 0 2px 5px rgba(139, 92, 246, 0.25); }
+
+    .conn-line {
+      width: 0;
+      height: 14px;
+      border-left: 2px dashed rgba(132, 144, 168, 0.45);
+    }
+
+    /* Node Header */
+    .node-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .node-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px -4px rgba(29, 36, 56, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .badge-pink { background: linear-gradient(135deg, #f472b6, #db2777); }
+    .badge-blue { background: linear-gradient(135deg, #60a5fa, #2563eb); }
+    .badge-amber { background: linear-gradient(135deg, #fbbf24, #d97706); }
+    .badge-emerald { background: linear-gradient(135deg, #34d399, #059669); }
+    .badge-violet { background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+    .badge-teal { background: linear-gradient(135deg, #2dd4bf, #0d9488); }
+    .badge-rose { background: linear-gradient(135deg, #fb7185, #e11d48); }
+
+    .node-title-wrap { flex: 1; min-width: 0; }
+
+    .node-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      line-height: 1.25;
+      word-break: keep-all;
+    }
+
+    .node-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      word-break: keep-all;
+    }
+
+    /* Hero */
+    .hero-node { overflow: hidden; padding-top: 22px; }
+
+    .hero-badge-row { margin-bottom: 14px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px 6px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(13, 148, 136, 0.10), rgba(59, 130, 246, 0.10));
+      border: 1px solid rgba(13, 148, 136, 0.24);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #0d6b5c;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #34d399, #10a37f);
+      box-shadow: 0 0 0 3px rgba(16, 163, 127, 0.16);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      font-size: clamp(23px, 6.4vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .title-accent {
+      background: linear-gradient(transparent 58%, #ffe3a3 58%, #ffd166 92%);
+      padding: 0 2px;
+      border-radius: 4px;
+    }
+
+    .hero-desc {
+      font-size: 13.5px;
+      color: var(--ink-sub);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .hero-desc strong { color: var(--ink); font-weight: 800; }
+
+    /* One-line summary card */
+    .one-line-card {
+      background: var(--inner-bg);
+      border-radius: 20px;
+      padding: 13px 14px;
+      box-shadow: var(--inner-shadow);
+      margin-bottom: 16px;
+    }
+
+    .one-line-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #0d6b5c;
+      background: #e6f7f4;
+      border: 1px solid rgba(13, 148, 136, 0.22);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 7px;
+    }
+
+    .one-line-text {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .mini-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .mini-chip {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .mini-chip.teal { background: var(--teal-bg); color: #0b6b63; border-color: rgba(13, 148, 136, 0.2); }
+    .mini-chip.blue { background: var(--blue-bg); color: #1d4ed8; border-color: rgba(37, 99, 235, 0.2); }
+    .mini-chip.amber { background: var(--amber-bg); color: #9a5a05; border-color: rgba(245, 158, 11, 0.22); }
+    .mini-chip.rose { background: var(--rose-bg); color: #be123c; border-color: rgba(244, 63, 94, 0.2); }
+    .mini-chip.violet { background: var(--violet-bg); color: #5b21b6; border-color: rgba(124, 58, 237, 0.2); }
+
+    .mini-arrow {
+      font-size: 10px;
+      color: var(--ink-muted);
+      font-weight: 800;
+    }
+
+    /* Hero CTA */
+    .hero-cta {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 15px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #12a37f 0%, #0d6b5c 55%, #0a4f44 100%);
+      color: #fff;
+      font-size: clamp(13.5px, 4.1vw, 15px);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+      text-align: center;
+      text-decoration: none;
+      word-break: keep-all;
+      box-shadow: 0 14px 26px -10px rgba(13, 107, 92, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.15s ease;
+    }
+
+    .hero-cta:active { transform: scale(0.97); }
+
+    .hero-cta::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: translateX(-120%) skewX(-18deg);
+      animation: shimmerSweep 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .cta-play {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    .hero-cta-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 9px;
+      font-weight: 600;
+    }
+
+    #prep, #steps, #filevault, #cheat, #follow, .step-card { scroll-margin-top: 78px; }
+
+    /* Prep list */
+    .prep-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .prep-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 16px;
+      background: #fbf8f2;
+      border: 1px solid rgba(29, 36, 56, 0.06);
+    }
+
+    .prep-ico { font-size: 18px; flex-shrink: 0; line-height: 1.3; }
+
+    .prep-txt {
+      flex: 1;
+      min-width: 0;
+      font-size: 12.3px;
+      line-height: 1.55;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .prep-txt strong { color: var(--ink); font-weight: 800; }
+
+    /* Progress bar */
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 12px 13px;
+      border-radius: 18px;
+      background: var(--inner-bg);
+      box-shadow: var(--inner-shadow);
+      margin-bottom: 14px;
+    }
+
+    .progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .progress-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink-sub);
+      letter-spacing: -0.01em;
+    }
+
+    .progress-text {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 800;
+      color: #0b6b63;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(29, 36, 56, 0.07);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #34d399 0%, #14b8a6 45%, #3b82f6 100%);
+      box-shadow: 0 0 10px rgba(20, 184, 166, 0.38);
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Setup guide steps */
+    .setup-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-card {
+      background: var(--inner-bg);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: var(--inner-shadow);
+      transition: box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .step-card.is-done {
+      background: linear-gradient(180deg, rgba(236, 253, 245, 0.92) 0%, rgba(255, 255, 255, 0.9) 70%);
+      box-shadow: var(--inner-shadow), inset 0 0 0 1.5px rgba(16, 185, 129, 0.30);
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #34d399, #0d9488);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px -4px rgba(13, 148, 136, 0.45);
+      white-space: nowrap;
+    }
+
+    .step-num.blue { background: linear-gradient(135deg, #60a5fa, #2563eb); box-shadow: 0 4px 10px -4px rgba(37, 99, 235, 0.4); }
+    .step-num.amber { background: linear-gradient(135deg, #fbbf24, #d97706); box-shadow: 0 4px 10px -4px rgba(217, 119, 6, 0.4); }
+    .step-num.rose { background: linear-gradient(135deg, #fb7185, #e11d48); box-shadow: 0 4px 10px -4px rgba(225, 29, 72, 0.4); }
+    .step-num.violet { background: linear-gradient(135deg, #a78bfa, #7c3aed); box-shadow: 0 4px 10px -4px rgba(124, 58, 237, 0.4); }
+
+    .step-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+
+    .step-desc {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .step-desc strong { color: var(--ink); font-weight: 800; }
+
+    .step-desc + .step-desc { margin-top: -2px; }
+
+    /* macOS UI path chips */
+    .ui-path {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin: 0 0 10px;
+    }
+
+    .path-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #fbf8f2;
+      border: 1px solid rgba(29, 36, 56, 0.08);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .path-chip.hot {
+      background: var(--teal-bg);
+      border-color: rgba(13, 148, 136, 0.24);
+      color: #0b6b63;
+    }
+
+    .path-arrow {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--ink-muted);
+    }
+
+    /* Checklist */
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 11px;
+      border-radius: 14px;
+      background: #fbf8f2;
+      border: 1px solid rgba(29, 36, 56, 0.07);
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+      -webkit-user-select: none;
+      user-select: none;
+      margin-top: 10px;
+    }
+
+    .check-item:active { background: #f4f1e8; }
+
+    .check-item input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .check-box {
+      width: 21px;
+      height: 21px;
+      border-radius: 7px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      border: 1.6px solid rgba(132, 144, 168, 0.55);
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .check-box::after {
+      content: '';
+      width: 10px;
+      height: 5px;
+      border-left: 2px solid #fff;
+      border-bottom: 2px solid #fff;
+      transform: rotate(-45deg) translate(0.5px, -1px) scale(0);
+      transition: transform 0.18s ease;
+    }
+
+    .check-item input:checked + .check-box {
+      background: linear-gradient(145deg, #34d399, #0d9488);
+      border-color: #0d9488;
+      transform: scale(1.04);
+    }
+
+    .check-item input:checked + .check-box::after { transform: rotate(-45deg) translate(0.5px, -1px) scale(1); }
+
+    .check-item input:focus-visible + .check-box { outline: 2px solid #0d9488; outline-offset: 2px; }
+
+    .check-text {
+      flex: 1;
+      min-width: 0;
+      font-size: 12.3px;
+      line-height: 1.5;
+      color: var(--ink-sub);
+      word-break: keep-all;
+      transition: color 0.2s ease;
+    }
+
+    .check-text b { color: var(--ink); font-weight: 800; }
+
+    .check-item input:checked ~ .check-text {
+      color: var(--ink-muted);
+      text-decoration: line-through;
+      text-decoration-color: rgba(132, 144, 168, 0.5);
+    }
+
+    .check-item:has(input:checked) {
+      background: #ecfdf5;
+      border-color: rgba(16, 185, 129, 0.28);
+    }
+
+    /* Code / command card */
+    .code-card {
+      border-radius: 18px;
+      background: #1d2438;
+      color: #e2e8f0;
+      overflow: hidden;
+      margin-top: 9px;
+      box-shadow: 0 10px 22px -12px rgba(29, 36, 56, 0.45);
+    }
+
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px 9px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .code-tag {
+      font-size: 10px;
+      font-weight: 800;
+      color: #93c5fd;
+      letter-spacing: 0.01em;
+      line-height: 1.35;
+      min-width: 0;
+    }
+
+    .copy-pill-btn {
+      flex-shrink: 0;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .copy-pill-btn:active { transform: scale(0.95); }
+    .copy-pill-btn.copied { background: #10b981; }
+
+    .code-card pre {
+      margin: 0;
+      padding: 12px 14px 14px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .code-card code {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+      font-size: 12px;
+      line-height: 1.65;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      margin: 0;
+    }
+
+    .notify-pill {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(29, 36, 56, 0.035);
+      font-size: 11.5px;
+      color: var(--ink-sub);
+      word-break: keep-all;
+      margin-top: 10px;
+      line-height: 1.55;
+    }
+
+    .notify-pill strong { color: var(--ink); font-weight: 800; }
+    .notify-ico { flex-shrink: 0; }
+
+    .notify-pill.warn {
+      background: #fff7e6;
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      color: #8a5a0b;
+    }
+
+    .notify-pill.warn strong { color: #7a4a00; }
+
+    .notify-pill.good {
+      background: #ecfdf5;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      color: #0f6b55;
+    }
+
+    .notify-pill.good strong { color: #065f46; }
+
+    .key-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+
+    .key-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #fbf8f2;
+      border: 1px solid rgba(29, 36, 56, 0.08);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .key-chip strong { color: var(--ink); font-weight: 800; }
+
+    /* FileVault tip blocks */
+    .fv-tip {
+      margin-top: 14px;
+      padding: 14px 13px;
+      border-radius: 20px;
+      background: var(--inner-bg);
+      box-shadow: var(--inner-shadow);
+    }
+
+    .fv-tip.warn-tip {
+      background: linear-gradient(180deg, #fffaf0 0%, rgba(255, 255, 255, 0.92) 60%);
+      box-shadow: var(--inner-shadow), inset 0 0 0 1px rgba(245, 158, 11, 0.20);
+    }
+
+    .fv-tip-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.35;
+      margin-bottom: 7px;
+      word-break: keep-all;
+    }
+
+    .fv-tip-no {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      box-shadow: 0 4px 10px -4px rgba(217, 119, 6, 0.45);
+    }
+
+    .fv-tip-no.rose {
+      background: linear-gradient(135deg, #fb7185, #e11d48);
+      box-shadow: 0 4px 10px -4px rgba(225, 29, 72, 0.45);
+    }
+
+    .fv-tip p {
+      font-size: 12.3px;
+      color: var(--ink-sub);
+      line-height: 1.6;
+      word-break: keep-all;
+      margin-bottom: 8px;
+    }
+
+    .fv-tip p strong { color: var(--ink); font-weight: 800; }
+
+    .caution-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .caution-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 14px;
+      background: #fff7e6;
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #8a5a0b;
+      word-break: keep-all;
+    }
+
+    .caution-list li strong { color: #7a4a00; font-weight: 800; }
+    .caution-ico { flex-shrink: 0; }
+
+    /* Cheat sheet */
+    .cheat-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cheat-item {
+      padding: 13px 13px 12px;
+      border-radius: 20px;
+      background: var(--inner-bg);
+      box-shadow: var(--inner-shadow);
+    }
+
+    .cheat-item .code-card { margin-top: 0; }
+
+    .cheat-label {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.35;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .cheat-pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--violet-bg);
+      border: 1px solid rgba(124, 58, 237, 0.2);
+      color: #5b21b6;
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .cheat-pill.teal { background: var(--teal-bg); border-color: rgba(13, 148, 136, 0.22); color: #0b6b63; }
+    .cheat-pill.amber { background: var(--amber-bg); border-color: rgba(245, 158, 11, 0.24); color: #8a5a0b; }
+    .cheat-pill.rose { background: var(--rose-bg); border-color: rgba(244, 63, 94, 0.22); color: #be123c; }
+
+    .cheat-note {
+      margin-top: 8px;
+      font-size: 11.3px;
+      line-height: 1.55;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .cheat-note strong { color: var(--ink); font-weight: 800; }
+
+    .cheat-note code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fbf8f2;
+      padding: 1px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(29, 36, 56, 0.08);
+      overflow-wrap: anywhere;
+    }
+
+    /* Follow banner */
+    .follow-node {
+      text-align: center;
+      padding: 26px 18px 22px;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 246, 250, 0.86) 55%, rgba(239, 250, 245, 0.86) 100%);
+    }
+
+    .follow-emoji {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 12px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #fff1f3, #ffe4e6);
+      border: 1px solid rgba(244, 63, 94, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 27px;
+      box-shadow: 0 10px 20px -10px rgba(244, 63, 94, 0.35);
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    .follow-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.32;
+      color: var(--ink);
+      word-break: keep-all;
+      margin-bottom: 8px;
+    }
+
+    .follow-desc {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .dm-keyword-pill {
+      display: inline-block;
+      padding: 9px 15px;
+      border-radius: 16px;
+      background: rgba(29, 36, 56, 0.045);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--ink-sub);
+      margin-bottom: 14px;
+      word-break: keep-all;
+      max-width: 100%;
+    }
+
+    .dm-keyword-pill strong { color: var(--ink); font-weight: 800; }
+
+    .bottom-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 55%, #fcb045 100%);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 10px 22px -6px rgba(253, 29, 29, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .bottom-cta-btn:active { transform: scale(0.97); }
+
+    .secondary-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: 9px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(29, 36, 56, 0.1);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 2px 8px -2px rgba(29, 36, 56, 0.08);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .secondary-link-btn:active { transform: scale(0.97); }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 20px;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #1d2438;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      white-space: nowrap;
+      max-width: calc(100vw - 28px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Motion */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-18deg); }
+      100% { transform: translateX(220%) skewX(-18deg); }
+    }
+
+    @keyframes connPulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.35); opacity: 1; }
+    }
+
+    .reveal-node {
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-node.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-node { opacity: 1; transform: none; transition: none; }
+      .hero-cta::after, .conn-dot, .follow-emoji { animation: none; }
+      html { scroll-behavior: auto; }
+      .progress-fill { transition: none; }
+    }
+  </style>
+<style>
+    /* Invite Cards (Pickle · Meta Muse) */
+    .invite-node { scroll-margin-top: 82px; }
+    .invite-node .node-sub { word-break: keep-all; }
+    .invite-node .node-badge {
+      background: linear-gradient(135deg, #f472b6, #db2777);
+      color: #fff;
+      box-shadow: 0 6px 14px -4px rgba(29, 36, 56, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .invite-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .invite-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+      padding: 14px;
+      border-radius: 22px;
+      background: var(--inner-bg);
+      box-shadow: var(--inner-shadow);
+      text-align: left;
+    }
+
+    .invite-card.pickle {
+      background: linear-gradient(180deg, #fff3f5 0%, rgba(255, 255, 255, 0.92) 58%);
+      box-shadow: var(--inner-shadow), inset 0 0 0 1px rgba(244, 63, 94, 0.16);
+    }
+
+    .invite-card.muse {
+      background: linear-gradient(180deg, #eff6ff 0%, rgba(255, 255, 255, 0.92) 58%);
+      box-shadow: var(--inner-shadow), inset 0 0 0 1px rgba(0, 129, 251, 0.16);
+    }
+
+    .invite-top {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .invite-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: #fff;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: 0 4px 10px -2px rgba(29, 36, 56, 0.10);
+    }
+
+    .invite-ico img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .invite-ico.pickle-wrap { padding: 0; }
+    .invite-ico.pickle-wrap img { object-fit: cover; border-radius: 12px; }
+
+    .invite-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.25;
+      min-width: 0;
+    }
+
+    .invite-name span {
+      display: block;
+      margin-top: 2px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: -0.01em;
+    }
+
+    .invite-one {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .invite-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: auto;
+      padding: 11px 12px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      transition: transform 0.15s ease;
+    }
+
+    .invite-btn:active { transform: scale(0.97); }
+
+    .invite-btn.pickle {
+      background: linear-gradient(135deg, #fb7185 0%, #f43f5e 55%, #e11d48 100%);
+      box-shadow: 0 8px 18px -6px rgba(225, 29, 72, 0.42);
+    }
+
+    .invite-btn.muse {
+      background: linear-gradient(135deg, #60a5fa 0%, #0081fb 60%, #1d4ed8 100%);
+      box-shadow: 0 8px 18px -6px rgba(0, 129, 251, 0.40);
+    }
+
+    .invite-code-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 6px 5px 11px;
+      border-radius: 999px;
+      background: #1d2438;
+      color: #fff;
+    }
+
+    .invite-code-row .code-label {
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 700;
+      color: #93c5fd;
+    }
+
+    .invite-code-row code {
+      flex: 1;
+      min-width: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .invite-copy-btn {
+      flex-shrink: 0;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .invite-copy-btn.copied { background: #10b981; }
+
+    .invite-tip {
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--ink-sub);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .invite-tip strong {
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .invite-tip .hl-muse {
+      display: inline;
+      padding: 1px 5px;
+      border-radius: 6px;
+      background: rgba(0, 129, 251, 0.10);
+      color: #1d4ed8;
+      font-weight: 800;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .invite-tip .step-arrow { color: var(--ink-muted); font-weight: 800; }
+
+    .invite-disclosure {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(132, 144, 168, 0.35);
+      font-size: 10.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      text-align: left;
+      word-break: keep-all;
+    }
+
+    @media (max-width: 480px) {
+      .invite-grid { grid-template-columns: 1fr; }
+    }
+    /* Auto 리드마그넷 확장 */
+    #prep, #tools, #pitfalls, #cheat, #series, #follow, .step-card { scroll-margin-top: 78px; }
+
+    .step-desc code, .notify-pill code, .fv-tip code, .caution-list code, .prep-txt code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fbf8f2;
+      padding: 1px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(29, 36, 56, 0.08);
+      overflow-wrap: anywhere;
+    }
+
+    .path-chip.wrap { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
+
+    .inline-link {
+      color: #1d4ed8;
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      word-break: keep-all;
+    }
+
+    .series-stack { display: grid; gap: 10px; margin-top: 14px; }
+
+    .series-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #eef5ff 0%, #e3eeff 100%);
+      border: 1px solid rgba(37, 99, 235, 0.24);
+      color: #1d4ed8;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.35;
+      text-align: center;
+      text-decoration: none;
+      word-break: keep-all;
+      box-shadow: 0 10px 20px -12px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      transition: transform 0.15s ease;
+    }
+
+    .series-link.teal {
+      background: linear-gradient(135deg, #e9faf6 0%, #d9f5ee 100%);
+      border-color: rgba(13, 148, 136, 0.26);
+      color: #0b6b63;
+      box-shadow: 0 10px 20px -12px rgba(13, 148, 136, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .series-link:active { transform: scale(0.97); }
+
+    .footer-link {
+      color: var(--ink-sub);
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* 체크리스트 문장 안 코드 */
+    .check-text code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fbf8f2;
+      padding: 1px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(29, 36, 56, 0.08);
+      overflow-wrap: anywhere;
+    }
+
+    /* 상단 고정 배너 — 좁은 화면에선 두 줄로 */
+    @media (max-width: 460px) {
+      .top-pill-bar { flex-wrap: wrap; row-gap: 8px; border-radius: 24px; padding: 8px 10px; }
+      .top-pill-bar .brand-left { flex: 1 1 100%; }
+      .follow-pill-btn { flex: 1 1 100%; justify-content: center; padding: 9px 12px; font-size: 12.5px; line-height: 1.3; }
+      #prep, #tools, #pitfalls, #cheat, #series, #follow, .step-card { scroll-margin-top: 128px; }
+    }
+</style>
+
+<style>
+    /* ---- free/skills additions ---- */
+    #quickstart, #skills, #security, #follow, .skill-card { scroll-margin-top: 82px; }
+    .section-lead { font-size: 12.5px; color: var(--ink-sub); line-height: 1.6; word-break: keep-all; margin-bottom: 12px; }
+    .section-lead strong { color: var(--ink); font-weight: 800; }
+    .quick-code .code-card { margin-top: 0; }
+    .quick-code .code-card code { font-size: 11.2px; line-height: 1.75; }
+    .agent-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .agent-pill { padding: 5px 10px; border-radius: 999px; background: #fbf8f2; border: 1px solid rgba(29, 36, 56, 0.08); font-size: 11px; font-weight: 800; color: var(--ink-sub); white-space: nowrap; }
+    .agent-pill.hot { background: #e6f7f4; border-color: rgba(13, 148, 136, 0.22); color: #0b6b63; }
+    .skill-card { padding: 16px; }
+    .skill-top { display: flex; align-items: flex-start; gap: 11px; margin-bottom: 9px; }
+    .skill-rank { width: 42px; height: 42px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; font-weight: 800; line-height: 1; box-shadow: 0 6px 14px -4px rgba(29, 36, 56, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.45); }
+    .skill-rank small { font-size: 8.5px; font-weight: 800; opacity: 0.92; margin-bottom: 2px; }
+    .skill-rank b { font-size: 17px; letter-spacing: -0.02em; }
+    .skill-rank.r1 { background: linear-gradient(135deg, #fbbf24, #d97706); }
+    .skill-rank.r2 { background: linear-gradient(135deg, #60a5fa, #2563eb); }
+    .skill-rank.r3 { background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+    .skill-rank.r4 { background: linear-gradient(135deg, #34d399, #059669); }
+    .skill-rank.r5 { background: linear-gradient(135deg, #fb7185, #e11d48); }
+    .skill-head { flex: 1; min-width: 0; }
+    .skill-name { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); line-height: 1.25; overflow-wrap: anywhere; }
+    .skill-name code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px; background: none; padding: 0; border: none; color: var(--ink); }
+    .skill-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 6px; }
+    .meta-chip { padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+    .meta-chip.repo { background: #edf5ff; color: #1d4ed8; border: 1px solid rgba(37, 99, 235, 0.18); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; max-width: 100%; overflow-wrap: anywhere; }
+    .meta-chip.count { background: #fff6e3; color: #9a5a05; border: 1px solid rgba(245, 158, 11, 0.24); }
+    .meta-chip.safe { background: #ecfdf5; color: #065f46; border: 1px solid rgba(16, 185, 129, 0.2); }
+    .skill-desc { font-size: 12.6px; line-height: 1.6; color: var(--ink-sub); word-break: keep-all; margin-bottom: 2px; }
+    .skill-desc strong { color: var(--ink); font-weight: 800; }
+    .sub-label { display: block; font-size: 10.5px; font-weight: 800; color: var(--ink-muted); margin: 11px 0 0; letter-spacing: -0.01em; }
+    .prompt-card { margin-top: 8px; border-radius: 18px; background: #fbf8f2; border: 1px solid rgba(29, 36, 56, 0.07); padding: 10px 12px 12px; }
+    .prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .prompt-tag { font-size: 10.5px; font-weight: 800; color: #0b6b63; line-height: 1.35; }
+    .prompt-copy-btn { flex-shrink: 0; border: none; background: #1d2438; color: #fff; font-family: inherit; font-size: 10.5px; font-weight: 800; padding: 6px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: background 0.15s ease, transform 0.15s ease; }
+    .prompt-copy-btn:active { transform: scale(0.95); }
+    .prompt-copy-btn.copied { background: #10b981; }
+    .prompt-text { font-size: 12.2px; line-height: 1.65; color: var(--ink); word-break: keep-all; }
+    .audit-list { display: grid; gap: 8px; }
+    .audit-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 15px; background: #fbf8f2; border: 1px solid rgba(29, 36, 56, 0.06); }
+    .audit-name { font-size: 12.2px; font-weight: 800; color: var(--ink); min-width: 0; }
+    .audit-val { flex-shrink: 0; font-size: 11.3px; font-weight: 800; color: #065f46; white-space: nowrap; }
+    .audit-val.mid { color: #8a5a0b; }
+    .audit-link { display: block; text-align: center; margin-top: 11px; font-size: 12px; font-weight: 800; color: #0d6b5c; text-decoration: none; padding: 9px 10px; border-radius: 999px; background: rgba(13, 148, 136, 0.08); border: 1px solid rgba(13, 148, 136, 0.18); }
+    .audit-link:active { opacity: 0.7; }
+    .invite-node { scroll-margin-top: 82px; }
+    .invite-node .node-sub { word-break: keep-all; }
+    .invite-node .node-badge { background: linear-gradient(135deg, #f472b6, #db2777); color: #fff; }
+    .invite-grid { display: grid; grid-template-columns: 1fr; gap: 11px; margin-top: 12px; }
+    .invite-card { border-radius: 20px; padding: 14px; background: #fbf8f2; border: 1px solid rgba(29, 36, 56, 0.06); }
+    .invite-card.pickle { background: linear-gradient(180deg, rgba(236, 253, 245, 0.92), rgba(251, 248, 242, 0.9)); border-color: rgba(16, 185, 129, 0.18); }
+    .invite-card.muse { background: linear-gradient(180deg, rgba(244, 241, 255, 0.92), rgba(251, 248, 242, 0.9)); border-color: rgba(124, 58, 237, 0.16); }
+    .invite-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .invite-ico { width: 40px; height: 40px; border-radius: 12px; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; box-shadow: 0 3px 8px -2px rgba(29, 36, 56, 0.14); }
+    .invite-ico img { width: 30px; height: 30px; object-fit: contain; display: block; }
+    .invite-ico.pickle-wrap { padding: 0; }
+    .invite-ico.pickle-wrap img { object-fit: cover; border-radius: 12px; width: 40px; height: 40px; }
+    .invite-name { font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.3; letter-spacing: -0.02em; }
+    .invite-name span { display: block; font-size: 10.5px; font-weight: 800; color: var(--ink-muted); margin-top: 2px; letter-spacing: 0; }
+    .invite-one { font-size: 11.8px; color: var(--ink-sub); line-height: 1.55; margin-bottom: 9px; word-break: keep-all; }
+    .invite-btn { display: flex; align-items: center; justify-content: center; width: 100%; padding: 11px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; text-decoration: none; color: #fff; box-shadow: 0 10px 20px -10px rgba(29, 36, 56, 0.35); transition: transform 0.15s ease; }
+    .invite-btn:active { transform: scale(0.97); }
+    .invite-btn.pickle { background: linear-gradient(135deg, #10a37f, #0d6b5c); }
+    .invite-btn.muse { background: linear-gradient(135deg, #7c3aed, #4f46e5); }
+    .invite-code-row { display: flex; align-items: center; gap: 7px; margin-top: 9px; padding: 8px 9px 8px 11px; border-radius: 13px; background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(29, 36, 56, 0.06); }
+    .invite-code-row .code-label { font-size: 10.5px; font-weight: 800; color: var(--ink-muted); flex-shrink: 0; }
+    .invite-code-row code { flex: 1; min-width: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 800; color: var(--ink); letter-spacing: 0.01em; overflow-wrap: anywhere; }
+    .invite-copy-btn { flex-shrink: 0; border: none; background: #1d2438; color: #fff; font-family: inherit; font-size: 10.5px; font-weight: 800; padding: 6px 11px; border-radius: 999px; cursor: pointer; transition: background 0.15s ease; }
+    .invite-copy-btn.copied { background: #10b981; }
+    .invite-tip { font-size: 10.8px; line-height: 1.55; color: var(--ink-sub); margin-top: 9px; word-break: keep-all; }
+    .invite-tip strong { color: var(--ink); font-weight: 800; }
+    .invite-tip .hl-muse { color: #5b21b6; font-weight: 800; }
+    .invite-tip .step-arrow { color: var(--ink-muted); font-weight: 800; }
+    .invite-disclosure { font-size: 10.5px; line-height: 1.55; color: var(--ink-muted); margin-top: 12px; word-break: keep-all; }
+    @media (max-width: 460px) {
+      #quickstart, #skills, #security, #follow, .skill-card { scroll-margin-top: 132px; }
+    }
+    @media (max-width: 360px) {
+      .skill-name code { font-size: 14px; }
+      .meta-chip.repo { font-size: 9.5px; }
+      .audit-row { padding: 9px 10px; }
+      .audit-name { font-size: 11.5px; }
+      .audit-val { font-size: 10.8px; }
+    }
+</style>
+<style>
+    /* ===== free/ssd additions — 맥미니 2TB 외장 SSD 진단 키트 ===== */
+    #cost, #port, #place, #diagnose, #prompt, #folder, #tips, #series, #follow, #invite, .dx-result { scroll-margin-top: 82px; }
+    .ssd-lead { font-size: 12.8px; color: var(--ink-sub); line-height: 1.62; word-break: keep-all; margin-bottom: 12px; }
+    .ssd-lead strong { color: var(--ink); font-weight: 800; }
+
+    .notify-pill code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 10.8px; font-weight: 700; background: rgba(29, 36, 56, 0.06); padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere; }
+
+    /* ---- 비용 비교 ---- */
+    .cost-stack { display: flex; flex-direction: column; gap: 8px; }
+    .cost-card { border-radius: 20px; padding: 14px 15px; border: 1px solid rgba(29, 36, 56, 0.07); background: var(--inner-bg); box-shadow: var(--inner-shadow); }
+    .cost-card.apple { background: linear-gradient(180deg, #fff7ef 0%, rgba(255, 255, 255, 0.92) 70%); border-color: rgba(245, 158, 11, 0.22); }
+    .cost-card.ssd { background: linear-gradient(180deg, #ecfdf5 0%, rgba(255, 255, 255, 0.92) 70%); border-color: rgba(16, 185, 129, 0.24); }
+    .cost-top { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 8px; margin-bottom: 4px; }
+    .cost-name { font-size: 13.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; word-break: keep-all; }
+    .cost-flag { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+    .cost-card.apple .cost-flag { background: #fff1d6; color: #8a5a05; border: 1px solid rgba(245, 158, 11, 0.25); }
+    .cost-card.ssd .cost-flag { background: #d9f5ee; color: #0b6b63; border: 1px solid rgba(13, 148, 136, 0.22); }
+    .cost-price { font-size: clamp(22px, 6.6vw, 28px); font-weight: 800; letter-spacing: -0.03em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+    .cost-card.apple .cost-price { color: #b45309; }
+    .cost-card.ssd .cost-price { color: #0b6b63; }
+    .cost-price small { font-size: 11px; font-weight: 700; color: var(--ink-muted); letter-spacing: -0.01em; margin-left: 4px; }
+    .cost-note { font-size: 11.8px; color: var(--ink-sub); line-height: 1.55; margin-top: 4px; word-break: keep-all; }
+    .cost-vs { align-self: center; font-size: 10.5px; font-weight: 800; color: var(--ink-muted); letter-spacing: 0.08em; padding: 1px 10px; border-radius: 999px; background: rgba(29, 36, 56, 0.05); }
+    .saving-band { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 12px; padding: 13px 15px; border-radius: 20px; background: linear-gradient(135deg, #0d9488 0%, #0f766e 60%, #115e59 100%); color: #fff; box-shadow: 0 14px 26px -14px rgba(13, 107, 92, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.22); }
+    .saving-band span { font-size: 12px; font-weight: 800; opacity: 0.95; word-break: keep-all; }
+    .saving-band b { font-size: clamp(19px, 5.6vw, 24px); font-weight: 800; letter-spacing: -0.03em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+    /* ---- 포트 속도 ---- */
+    .port-card { border-radius: 20px; padding: 14px 14px 12px; background: var(--inner-bg); box-shadow: var(--inner-shadow); }
+    .port-row + .port-row { margin-top: 11px; }
+    .port-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+    .port-name { font-size: 12.3px; font-weight: 800; color: var(--ink); word-break: keep-all; }
+    .port-val { font-size: 12px; font-weight: 800; color: var(--ink-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .port-val.hot { color: #0b6b63; }
+    .port-track { height: 14px; border-radius: 999px; background: rgba(29, 36, 56, 0.06); overflow: hidden; }
+    .port-bar { height: 100%; border-radius: 999px; }
+    .port-bar.front { width: 25%; background: linear-gradient(90deg, #fda4af, #fb7185); }
+    .port-bar.back { width: 100%; background: linear-gradient(90deg, #34d399, #14b8a6 55%, #0d9488); box-shadow: 0 0 10px rgba(20, 184, 166, 0.35); }
+    .port-foot { text-align: center; margin-top: 11px; font-size: 12.3px; color: var(--ink-sub); word-break: keep-all; }
+    .port-foot strong { color: #0b6b63; font-weight: 800; }
+    .port-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .port-tag { padding: 5px 10px; border-radius: 999px; background: #fbf8f2; border: 1px solid rgba(29, 36, 56, 0.08); font-size: 11px; font-weight: 800; color: var(--ink-sub); white-space: nowrap; }
+    .port-tag.hot { background: #e6f7f4; border-color: rgba(13, 148, 136, 0.24); color: #0b6b63; }
+
+    /* ---- 배치 원칙 ---- */
+    .place-stack { display: flex; flex-direction: column; gap: 10px; }
+    .place-card { border-radius: 20px; padding: 13px 14px; border: 1px solid rgba(29, 36, 56, 0.06); background: #fbf8f2; }
+    .place-card.keep { background: linear-gradient(180deg, #eff6ff 0%, #fbf8f2 80%); border-color: rgba(37, 99, 235, 0.18); }
+    .place-card.move { background: linear-gradient(180deg, #ecfdf5 0%, #fbf8f2 80%); border-color: rgba(16, 185, 129, 0.22); }
+    .place-head { display: flex; align-items: center; gap: 9px; margin-bottom: 9px; }
+    .place-ico { width: 34px; height: 34px; border-radius: 12px; background: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0; box-shadow: 0 3px 8px -2px rgba(29, 36, 56, 0.12); }
+    .place-head b { display: block; font-size: 14px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; line-height: 1.3; }
+    .place-head .sub { display: block; font-size: 10.8px; font-weight: 700; color: var(--ink-muted); margin-top: 1px; word-break: keep-all; }
+    .place-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .place-list li { display: flex; align-items: flex-start; gap: 7px; padding: 8px 10px; border-radius: 12px; background: rgba(255, 255, 255, 0.75); border: 1px solid rgba(29, 36, 56, 0.05); font-size: 12.2px; font-weight: 700; color: var(--ink); line-height: 1.5; word-break: keep-all; }
+    .place-list li .pl-emo { flex-shrink: 0; }
+    .place-list li small { display: block; font-size: 10.8px; font-weight: 600; color: var(--ink-muted); margin-top: 1px; }
+
+    /* ---- 진단 체크리스트 ---- */
+    .dx-progress { margin-bottom: 14px; }
+    .dx-q { padding: 13px 13px 12px; border-radius: 20px; background: var(--inner-bg); box-shadow: var(--inner-shadow); }
+    .dx-q + .dx-q { margin-top: 10px; }
+    .dx-q-title { display: flex; align-items: flex-start; gap: 7px; font-size: 13.3px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; line-height: 1.4; margin-bottom: 9px; word-break: keep-all; }
+    .dx-q-num { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; padding: 2px 8px; border-radius: 999px; background: linear-gradient(135deg, #34d399, #0d9488); color: #fff; font-size: 10.5px; font-weight: 800; margin-top: 1px; }
+    .dx-opts { display: flex; flex-wrap: wrap; gap: 7px; }
+    .dx-opt { border: 1px solid rgba(29, 36, 56, 0.10); background: #fbf8f2; color: var(--ink); font-family: inherit; font-size: 12.2px; font-weight: 800; line-height: 1.35; padding: 8px 12px; border-radius: 999px; cursor: pointer; word-break: keep-all; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease; text-align: left; }
+    .dx-opt:active { transform: scale(0.96); }
+    .dx-opt:focus-visible { outline: 2px solid #0d9488; outline-offset: 2px; }
+    .dx-opt[aria-checked="true"] { background: linear-gradient(135deg, #12a37f 0%, #0d6b5c 100%); border-color: #0d6b5c; color: #fff; box-shadow: 0 6px 14px -6px rgba(13, 107, 92, 0.55); }
+    .dx-empty { margin-top: 12px; padding: 14px 12px; border-radius: 18px; border: 1.5px dashed rgba(132, 144, 168, 0.45); text-align: center; font-size: 12.3px; color: var(--ink-muted); word-break: keep-all; }
+    .dx-empty b { color: var(--ink-sub); font-weight: 800; }
+    .dx-empty.is-off { display: none; }
+    .dx-result { display: none; margin-top: 12px; }
+    .dx-result.is-on { display: block; }
+    .dx-verdict { border-radius: 22px; padding: 14px 14px 13px; background: linear-gradient(160deg, #ecfdf5 0%, #f0fdfa 55%, #eff6ff 100%); border: 1px solid rgba(13, 148, 136, 0.22); box-shadow: 0 12px 24px -16px rgba(13, 107, 92, 0.45); }
+    .dx-verdict-tag { display: inline-block; font-size: 10px; font-weight: 800; color: #fff; background: #0d9488; padding: 3px 9px; border-radius: 999px; margin-bottom: 6px; }
+    .dx-verdict-title { font-size: 16.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.025em; line-height: 1.35; word-break: keep-all; }
+    .dx-summary { font-size: 12.3px; color: var(--ink-sub); line-height: 1.6; margin-top: 6px; word-break: keep-all; }
+    .dx-col { margin-top: 10px; padding: 12px 12px 11px; border-radius: 20px; background: var(--inner-bg); box-shadow: var(--inner-shadow); }
+    .dx-col.move { border-left: 4px solid #10b981; }
+    .dx-col.keep { border-left: 4px solid #3b82f6; }
+    .dx-col-tag { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 12.5px; font-weight: 800; color: var(--ink); letter-spacing: -0.01em; margin-bottom: 8px; word-break: keep-all; }
+    .dx-col-tag small { font-size: 10px; font-weight: 800; color: var(--ink-muted); white-space: nowrap; flex-shrink: 0; }
+    .dx-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .dx-list.move { counter-reset: dxmove; }
+    .dx-list li { position: relative; padding: 9px 10px 9px 34px; border-radius: 13px; background: #fbf8f2; border: 1px solid rgba(29, 36, 56, 0.06); font-size: 12.2px; line-height: 1.5; word-break: keep-all; }
+    .dx-list.move li::before { counter-increment: dxmove; content: counter(dxmove); position: absolute; left: 9px; top: 9px; width: 18px; height: 18px; border-radius: 50%; background: linear-gradient(135deg, #34d399, #0d9488); color: #fff; font-size: 10px; font-weight: 800; display: flex; align-items: center; justify-content: center; }
+    .dx-list li b { display: block; color: var(--ink); font-weight: 800; }
+    .dx-list li span { display: block; color: var(--ink-sub); font-size: 11.4px; margin-top: 1px; }
+    .dx-list.keep li { padding: 8px 10px 8px 28px; }
+    .dx-list.keep li::before { content: "✓"; position: absolute; left: 10px; top: 7px; color: #2563eb; font-size: 11px; font-weight: 800; }
+    .dx-gain { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; margin-top: 10px; padding: 11px 13px; border-radius: 16px; background: #fff7e6; border: 1px solid rgba(245, 158, 11, 0.24); }
+    .dx-gain span { flex-shrink: 0; font-size: 11.5px; font-weight: 800; color: #8a5a05; }
+    .dx-gain b { font-size: 12px; font-weight: 800; color: #7a4a00; text-align: right; line-height: 1.45; word-break: keep-all; }
+    .dx-tip { margin-top: 8px; padding: 11px 13px; border-radius: 16px; background: rgba(29, 36, 56, 0.04); }
+    .dx-tip span { display: block; font-size: 11px; font-weight: 800; color: var(--ink-muted); margin-bottom: 3px; }
+    .dx-tip p { font-size: 12px; color: var(--ink-sub); line-height: 1.6; word-break: keep-all; }
+    .dx-copy-btn { display: flex; align-items: center; justify-content: center; width: 100%; margin-top: 12px; padding: 13px 14px; border: none; border-radius: 999px; background: #1d2438; color: #fff; font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer; box-shadow: 0 10px 20px -12px rgba(29, 36, 56, 0.55); transition: transform 0.15s ease, background 0.15s ease; }
+    .dx-copy-btn:active { transform: scale(0.97); }
+    .dx-copy-btn.copied { background: #10b981; }
+    .dx-note { font-size: 10.8px; color: var(--ink-muted); line-height: 1.55; margin-top: 10px; word-break: keep-all; }
+
+    /* ---- AI 진단 질문 ---- */
+    .howto-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .howto-row { display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px; border-radius: 15px; background: #fbf8f2; border: 1px solid rgba(29, 36, 56, 0.06); }
+    .howto-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 8px; background: linear-gradient(135deg, #a78bfa, #7c3aed); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 800; }
+    .howto-txt { flex: 1; min-width: 0; font-size: 12.2px; line-height: 1.55; color: var(--ink-sub); word-break: keep-all; }
+    .howto-txt b { display: block; color: var(--ink); font-weight: 800; font-size: 12.5px; margin-bottom: 1px; }
+    .inline-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; font-weight: 700; color: var(--ink); background: #fbf8f2; padding: 1px 6px; border-radius: 6px; border: 1px solid rgba(29, 36, 56, 0.08); overflow-wrap: anywhere; }
+    .aiq-card { border-radius: 20px; background: #fbf8f2; border: 1px solid rgba(29, 36, 56, 0.07); padding: 12px 12px 13px; margin-top: 10px; }
+    .aiq-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+    .aiq-tag { font-size: 11px; font-weight: 800; color: #5b21b6; line-height: 1.35; word-break: keep-all; min-width: 0; }
+    .aiq-text { font-size: 12px; line-height: 1.68; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+    .copy-pill-btn.dark { background: #1d2438; }
+    .copy-pill-btn.dark.copied { background: #10b981; }
+
+    /* ---- 폴더 구조 ---- */
+    .tree-card { border-radius: 20px; background: #1d2438; color: #e2e8f0; overflow: hidden; box-shadow: 0 10px 22px -12px rgba(29, 36, 56, 0.45); }
+    .tree-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 10px 10px 14px; background: rgba(255, 255, 255, 0.06); border-bottom: 1px solid rgba(255, 255, 255, 0.07); }
+    .tree-root { font-size: 12px; font-weight: 800; color: #93c5fd; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; overflow-wrap: anywhere; min-width: 0; }
+    .tree-body { padding: 11px 12px 13px 14px; display: flex; flex-direction: column; gap: 8px; }
+    .tree-note { font-size: 10.5px; color: #94a3b8; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; padding-bottom: 8px; border-bottom: 1px dashed rgba(148, 163, 184, 0.25); }
+    .tree-row { display: flex; align-items: flex-start; gap: 6px; }
+    .tree-branch { color: #64748b; flex-shrink: 0; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; line-height: 1.5; }
+    .tree-row-main { flex: 1; min-width: 0; }
+    .tree-name { color: #7dd3fc; font-weight: 800; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11.5px; line-height: 1.5; }
+    .tree-desc { color: #cbd5e1; font-size: 11px; display: block; margin-top: 1px; word-break: keep-all; line-height: 1.45; }
+
+    /* ---- 팁 ---- */
+    .tip-more { font-size: 11.6px; line-height: 1.6; color: var(--ink-sub); word-break: keep-all; margin-top: 8px; }
+    .tip-more strong { color: var(--ink); font-weight: 800; }
+
+    @media (max-width: 460px) {
+      #cost, #port, #place, #diagnose, #prompt, #folder, #tips, #series, #follow, #invite, .dx-result { scroll-margin-top: 132px; }
+    }
+    @media (max-width: 360px) {
+      .dx-opt { font-size: 11.6px; padding: 7px 10px; }
+      .saving-band { padding: 12px; }
+      .cost-price { font-size: 21px; }
+      .cost-price small { display: block; margin-left: 0; }
+    }
+</style>
+</head>
+
+<body>
+  <div class="canvas">
+
+    <!-- Floating Top Pill Bar -->
+    <div class="top-pill-bar">
+      <div class="brand-left">
+        <div class="brand-avatar">AI</div>
+        <div class="brand-meta">
+          <div class="brand-handle">@ai.money.brief</div>
+          <div class="brand-desc">매일 아침 1분 AI 뉴스 · 무료 자료실</div>
+        </div>
+      </div>
+      <a class="follow-pill-btn" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener">팔로우하고 다음 꿀팁도 받기 →</a>
+    </div>
+
+    <!-- ① Hero -->
+    <section class="node hero-node reveal-node is-visible" id="top">
+      <div class="hero-badge-row">
+        <span class="hero-badge"><span class="badge-dot"></span>무료 진단 키트 · 맥미니 외장 SSD 2TB</span>
+      </div>
+      <h1 class="hero-title">맥미니 살 때<br><span class="title-accent">170만 원</span> 더 내지 마세요</h1>
+      <p class="hero-desc">같은 2TB인데 — 애플 공홈 업그레이드는 <strong>+170만 원</strong>, 외장 SSD 2TB는 영상 예시 기준 <strong>약 88만 원</strong>. 약 <strong>82만 원</strong>을 아끼고, 내 맥에서 뭘 옮기고 뭘 남길지까지 30초 만에 정리해 드려요.</p>
+
+      <div class="one-line-card">
+        <span class="one-line-tag">💾 3줄 요약 · 맥미니 2TB 똑똑하게 쓰는 법</span>
+        <p class="one-line-text">"앱·시스템은 맥 안에 그대로 → 영상·사진·AI 모델만 외장 SSD 2TB로 → 꽂는 곳은 맥미니 뒷면 포트"</p>
+        <div class="mini-flow" aria-label="맥미니 외장 SSD 3줄 요약 순서">
+          <span class="mini-chip teal">1 앱은 내부에</span>
+          <span class="mini-arrow">→</span>
+          <span class="mini-chip blue">2 파일만 외장으로</span>
+          <span class="mini-arrow">→</span>
+          <span class="mini-chip amber">3 뒷면 포트에</span>
+        </div>
+      </div>
+
+      <a class="hero-cta" href="#diagnose">
+        <span class="cta-play" aria-hidden="true">↓</span>
+        <span>30초 내 맥 진단 체크리스트 시작하기</span>
+      </a>
+      <p class="hero-cta-note">3가지만 고르면 옮길 폴더 자동 추천 · 명령어·프롬프트는 복사 버튼 한 번으로</p>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot amber"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot"></div>
+    </div>
+
+    <!-- ② 비용 비교 -->
+    <section class="node reveal-node" id="cost">
+      <div class="node-head">
+        <div class="node-badge badge-amber" aria-hidden="true">💰</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">같은 2TB인데, 왜 170만 원을 더 내죠?</h2>
+          <p class="node-sub">애플 공홈 업그레이드 vs 외장 SSD 2TB — 영상 속 비교</p>
+        </div>
+      </div>
+
+      <div class="cost-stack">
+        <div class="cost-card apple">
+          <div class="cost-top">
+            <span class="cost-name">🍎 맥미니 2TB 업그레이드</span>
+            <span class="cost-flag">애플 공홈 추가 옵션</span>
+          </div>
+          <div class="cost-price">+1,700,000원</div>
+          <p class="cost-note">살 때 같이 골라야 하고, 나중에 따로 늘릴 수 없어요.</p>
+        </div>
+        <div class="cost-vs">VS</div>
+        <div class="cost-card ssd">
+          <div class="cost-top">
+            <span class="cost-name">💾 외장 SSD 2TB</span>
+            <span class="cost-flag">맥미니 뒷면 포트에 연결</span>
+          </div>
+          <div class="cost-price">약 880,000원 <small>영상 예시 기준</small></div>
+          <p class="cost-note">나중에 따로 사서 다른 맥에도 그대로 쓸 수 있어요.</p>
+        </div>
+      </div>
+
+      <div class="saving-band">
+        <span>같은 2TB인데<br>이만큼 아껴요</span>
+        <b>약 82만 원 절약</b>
+      </div>
+
+      <div class="notify-pill warn">
+        <span class="notify-ico" aria-hidden="true">⚠️</span>
+        <span><strong>실제 SSD 가격은 제품·속도·시기별 할인에 따라 달라져요.</strong> 88만 원은 영상에서 비교한 예시 가격이에요. 살 때 현재 시세와 <strong>40Gb/s 지원 여부</strong>를 꼭 확인하세요. 같은 2TB라도 외장은 내장보다 최대 속도가 느리다는 점도 기억해 두세요.</span>
+      </div>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot emerald"></div>
+    </div>
+
+    <!-- ③ 뒷면 포트 속도 -->
+    <section class="node reveal-node" id="port">
+      <div class="node-head">
+        <div class="node-badge badge-teal" aria-hidden="true">⚡</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">같은 SSD도 꽂는 곳에 따라 최대 4배 차이</h2>
+          <p class="node-sub">맥미니 뒷면 포트에 꽂으세요</p>
+        </div>
+      </div>
+
+      <div class="port-card" aria-label="맥미니 앞면과 뒷면 포트 속도 비교">
+        <div class="port-row">
+          <div class="port-head">
+            <span class="port-name">앞면 USB-C</span>
+            <span class="port-val">10Gb/s</span>
+          </div>
+          <div class="port-track"><div class="port-bar front"></div></div>
+        </div>
+        <div class="port-row">
+          <div class="port-head">
+            <span class="port-name">뒷면 Thunderbolt · USB4</span>
+            <span class="port-val hot">최대 40Gb/s</span>
+          </div>
+          <div class="port-track"><div class="port-bar back"></div></div>
+        </div>
+        <p class="port-foot">앞면보다 뒷면이 <strong>최대 4배</strong> 빨라요</p>
+        <div class="port-tags">
+          <span class="port-tag hot">뒷면 포트 = Thunderbolt 4 · USB4 (USB-C 모양)</span>
+          <span class="port-tag">앞면 = 충전·가벼운 연결용</span>
+        </div>
+      </div>
+
+      <p class="ssd-lead" style="margin-top:12px;margin-bottom:0">맥미니 앞면 포트는 10Gb/s, 뒷면 Thunderbolt · USB4 포트는 최대 40Gb/s까지 나와요. 아까워서 사 둔 외장 SSD를 앞면에 꽂으면 <strong>속도의 1/4만 쓰는 셈</strong>이에요.</p>
+
+      <div class="notify-pill warn">
+        <span class="notify-ico" aria-hidden="true">⚠️</span>
+        <span><strong>40Gb/s는 SSD와 케이블이 둘 다 지원해야 나와요.</strong> 제품에 딸린 케이블을 쓰고, 40Gb/s는 이론상 최대 속도라 실제 속도는 SSD·케이블·작업 종류에 따라 달라져요.</span>
+      </div>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot blue"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot"></div>
+    </div>
+
+    <!-- ④ 배치 원칙 -->
+    <section class="node reveal-node" id="place">
+      <div class="node-head">
+        <div class="node-badge badge-blue" aria-hidden="true">🗂️</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">앱은 그대로, 파일만 옮기기</h2>
+          <p class="node-sub">앱·시스템(OS)은 맥 내부 SSD에 그대로 두고, 대용량만 외장으로</p>
+        </div>
+      </div>
+
+      <div class="place-stack">
+        <div class="place-card keep">
+          <div class="place-head">
+            <span class="place-ico" aria-hidden="true">📌</span>
+            <div>
+              <b>맥 안에 남길 것</b>
+              <span class="sub">내부 SSD · 빠른 속도가 꼭 필요한 것</span>
+            </div>
+          </div>
+          <ul class="place-list">
+            <li><span class="pl-emo" aria-hidden="true">💻</span><span>macOS · 시스템(OS)</span></li>
+            <li><span class="pl-emo" aria-hidden="true">🧩</span><span>앱·프로그램 (설치한 앱 모두)</span></li>
+            <li><span class="pl-emo" aria-hidden="true">📝</span><span>지금 작업 중인 문서·작은 파일</span></li>
+          </ul>
+        </div>
+
+        <div class="place-card move">
+          <div class="place-head">
+            <span class="place-ico" aria-hidden="true">➡️</span>
+            <div>
+              <b>외장 SSD로 옮길 것</b>
+              <span class="sub">대용량 파일 · 크게 읽고 쓰는 덩어리</span>
+            </div>
+          </div>
+          <ul class="place-list">
+            <li><span class="pl-emo" aria-hidden="true">🎬</span><span>영상<small>촬영 원본 · 편집 프로젝트 · 완성본</small></span></li>
+            <li><span class="pl-emo" aria-hidden="true">📷</span><span>사진<small>사진 보관함 · 원본 사진 · 아이폰 내보내기</small></span></li>
+            <li><span class="pl-emo" aria-hidden="true">🤖</span><span>AI 모델<small>로컬 LLM · 이미지 생성 모델 · 데이터셋</small></span></li>
+            <li><span class="pl-emo" aria-hidden="true">⬇️</span><span>다운로드<small>설치 파일(.dmg) · 압축 · 임시 파일</small></span></li>
+            <li><span class="pl-emo" aria-hidden="true">🧹</span><span>캐시<small>다시 만들어지는 렌더 · 앱 캐시 · 임시 파일</small></span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="notify-pill good">
+        <span class="notify-ico" aria-hidden="true">💡</span>
+        <span><strong>왜 이렇게 나눌까요?</strong> macOS와 앱은 내부 SSD의 빠른 랜덤 읽기·쓰기가 꼭 필요해요. 반대로 영상·사진·AI 모델은 크게 읽고 쓰는 덩어리라 외장 40Gb/s로도 충분해요.</span>
+      </div>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot emerald"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot"></div>
+    </div>
+
+    <!-- ⑤ 30초 내 맥 진단 체크리스트 -->
+    <section class="node reveal-node" id="diagnose">
+      <div class="node-head">
+        <div class="node-badge badge-emerald" aria-hidden="true">🩺</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">30초 내 맥 진단 체크리스트</h2>
+          <p class="node-sub">3가지만 고르면 — 옮길 폴더·남길 폴더를 자동 추천</p>
+        </div>
+      </div>
+
+      <div class="progress-wrap dx-progress" aria-live="polite">
+        <div class="progress-head">
+          <span class="progress-label">내 답변 진행률</span>
+          <span class="progress-text" id="dxProgressText">0 / 3 답변</span>
+        </div>
+        <div class="progress-track" id="dxProgressTrack" role="progressbar" aria-label="맥 진단 답변 진행률" aria-valuemin="0" aria-valuemax="3" aria-valuenow="0">
+          <div class="progress-fill" id="dxProgressFill"></div>
+        </div>
+      </div>
+
+      <div class="dx-q" data-q="cap">
+        <p class="dx-q-title"><span class="dx-q-num">Q1</span><span>맥의 저장공간(SSD)은 몇 GB인가요?</span></p>
+        <div class="dx-opts" role="radiogroup" aria-label="맥 내부 SSD 용량">
+          <button type="button" class="dx-opt" role="radio" aria-checked="false" data-q="cap" data-val="256">256GB</button>
+          <button type="button" class="dx-opt" role="radio" aria-checked="false" data-q="cap" data-val="512">512GB</button>
+          <button type="button" class="dx-opt" role="radio" aria-checked="false" data-q="cap" data-val="1024">1TB</button>
+          <button type="button" class="dx-opt" role="radio" aria-checked="false" data-q="cap" data-val="2048">2TB 이상</button>
+        </div>
+      </div>
+
+      <div class="dx-q" data-q="use">
+        <p class="dx-q-title"><span class="dx-q-num">Q2</span><span>맥으로 제일 많이 하는 일은?</span></p>
+        <div class="dx-opts" role="radiogroup" aria-label="맥 주 용도">
+          <button type="button" class="dx-opt" role="radio" aria-checked="false" data-q="use" data-val="video">🎬 영상 편집·촬영 원본</button>
+          <button type="button" class="dx-opt" role="radio" aria-checked="false" data-q="use" data-val="photo">📷 사진·아이폰 사진 정리</button>
+          <button type="button" class="dx-opt" role="radio" aria-checked="false" data-q="use" data-val="ai">🤖 AI 로컬 모델(올라마·이미지 생성)</button>
+          <button type="button" class="dx-opt" role="radio" aria-checked="false" data-q="use" data-val="download">⬇️ 다운로드·게임·압축 파일</button>
+          <button type="button" class="dx-opt" role="radio" aria-checked="false" data-q="use" data-val="office">💼 사무·문서·웹 위주</button>
+        </div>
+      </div>
+
+      <div class="dx-q" data-q="free">
+        <p class="dx-q-title"><span class="dx-q-num">Q3</span><span>지금 맥 내부의 남은 공간은?</span></p>
+        <div class="dx-opts" role="radiogroup" aria-label="맥 내부 남은 공간">
+          <button type="button" class="dx-opt" role="radio" aria-checked="false" data-q="free" data-val="low">50GB 미만</button>
+          <button type="button" class="dx-opt" role="radio" aria-checked="false" data-q="free" data-val="mid">50~150GB</button>
+          <button type="button" class="dx-opt" role="radio" aria-checked="false" data-q="free" data-val="high">150GB 이상</button>
+          <button type="button" class="dx-opt" role="radio" aria-checked="false" data-q="free" data-val="unknown">잘 모르겠어요</button>
+        </div>
+      </div>
+
+      <div class="dx-empty" id="dxEmpty">👆 위 질문에 답하면 여기에 <b>내 맥 맞춤 추천</b>이 나와요.</div>
+
+      <div class="dx-result" id="dxResult" aria-live="polite">
+        <div class="dx-verdict">
+          <span class="dx-verdict-tag">진단 결과</span>
+          <h3 class="dx-verdict-title" id="dxVerdict"></h3>
+          <p class="dx-summary" id="dxSummary"></p>
+        </div>
+
+        <div class="dx-col move">
+          <div class="dx-col-tag"><span>➡️ 외장 SSD로 옮길 폴더</span><small>추천 순서</small></div>
+          <ul class="dx-list move" id="dxMoveList"></ul>
+        </div>
+
+        <div class="dx-col keep">
+          <div class="dx-col-tag"><span>📌 맥 안에 남길 폴더</span></div>
+          <ul class="dx-list keep" id="dxKeepList"></ul>
+        </div>
+
+        <div class="dx-gain">
+          <span>💾 예상 확보 공간</span>
+          <b id="dxGain"></b>
+        </div>
+        <div class="dx-tip">
+          <span>💡 한 줄 팁</span>
+          <p id="dxTip"></p>
+        </div>
+
+        <button type="button" class="dx-copy-btn" data-copy="diagnoseResult" data-done="내 진단 결과를 복사했어요!">📋 내 진단 결과 복사</button>
+        <pre id="diagnoseResult" style="display:none"></pre>
+      </div>
+
+      <p class="dx-note">※ 답변은 서버에 저장하지 않아요. 이 화면을 닫으면 사라져요.</p>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot violet"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot"></div>
+    </div>
+
+    <!-- ⑥ AI 진단 질문 프롬프트 -->
+    <section class="node reveal-node" id="prompt">
+      <div class="node-head">
+        <div class="node-badge badge-violet" aria-hidden="true">🤖</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">AI에게 물어보는 내 맥 진단 질문</h2>
+          <p class="node-sub">클로드·챗GPT에 그대로 붙여넣기 — 복사 버튼 한 번</p>
+        </div>
+      </div>
+
+      <div class="howto-list">
+        <div class="howto-row">
+          <span class="howto-num">1</span>
+          <div class="howto-txt"><b>터미널 열기</b>Spotlight(⌘ + Space) → “터미널” 검색 → Enter</div>
+        </div>
+        <div class="howto-row">
+          <span class="howto-num">2</span>
+          <div class="howto-txt"><b>아래 명령어 복사 → 터미널에 붙여넣고 Enter</b>용량 큰 폴더 TOP 20을 보여줘요. 읽기만 하는 <code class="inline-code">du</code> 명령이라 아무것도 지우지 않아요.</div>
+        </div>
+        <div class="howto-row">
+          <span class="howto-num">3</span>
+          <div class="howto-txt"><b>터미널 결과를 복사 → 아래 질문에 붙여넣기</b>질문 프롬프트의 <code class="inline-code">(여기에 붙여넣기)</code> 부분을 결과로 바꿔서 AI에게 보내면 끝!</div>
+        </div>
+      </div>
+
+      <div class="code-card">
+        <div class="code-head">
+          <span class="code-tag">$ terminal · 읽기 전용 TOP 20</span>
+          <button class="copy-pill-btn" type="button" data-copy="diagCmd" data-done="진단 명령어를 복사했어요!">명령어 복사</button>
+        </div>
+        <pre><code id="diagCmd">df -h / &amp;&amp; echo "===== HOME TOP 20 =====" &amp;&amp; du -xh -d 2 "$HOME" 2&gt;/dev/null | sort -rh | head -20</code></pre>
+      </div>
+
+      <div class="notify-pill good">
+        <span class="notify-ico" aria-hidden="true">🛡️</span>
+        <span><strong>안전해요:</strong> 이 명령은 <strong>읽기 전용</strong>이에요. <code>du</code>가 폴더 크기만 세고 아무것도 지우거나 바꾸지 않아요. <code>2&gt;/dev/null</code>은 권한 없는 폴더의 에러를 숨기고, <code>-x</code>는 외장 디스크까지 넘어가지 않게 막아요. 결과가 나오기까지 몇 초~몇 분 걸릴 수 있어요.</span>
+      </div>
+
+      <div class="aiq-card">
+        <div class="aiq-head">
+          <span class="aiq-tag">💬 클로드 · 챗GPT에 붙여넣는 진단 질문</span>
+          <button class="copy-pill-btn dark" type="button" data-copy="mainPrompt" data-done="진단 질문을 복사했어요!">질문 복사</button>
+        </div>
+        <div class="aiq-text" id="mainPrompt">당신은 macOS 저장공간 정리 전문가입니다. 아래는 내 맥의 디스크 현황과 용량이 큰 폴더 TOP 20 목록입니다.
+
+[내 맥]
+- 칩/모델: [예: Apple Silicon 맥미니]
+- 내부 SSD: [예: 256GB]
+- 주 용도: [예: 영상 편집, 사진 정리, AI 로컬 모델]
+- 외장 SSD: 2TB 1개 (맥미니 뒷면 Thunderbolt·USB4 포트에 연결)
+
+[터미널 조회 결과]
+※ 아래에 터미널에서 복사한 결과를 그대로 붙여넣기
+(여기에 붙여넣기)
+
+[부탁할 것]
+1. 위 목록에서 내부 SSD를 많이 먹는 원인을 5가지로 요약해줘.
+2. 각 항목을 '외장 SSD로 옮길 것'과 '맥 내부에 남길 것'으로 나눠줘. 앱·프로그램과 시스템(OS)은 내부에 둡니다.
+3. 외장 SSD 2TB 폴더 구조(01_영상 · 02_사진 · 03_AI모델 · 04_다운로드 · 05_캐시)로 어디에 옮기면 좋을지 하나씩 매핑해줘.
+4. 옮기는 순서는 Finder에서 복사 → 크기 확인 → 원본 정리 순서로, 내가 직접 실행할 수 있는 안전한 단계별 절차로 알려줘.
+5. 삭제 명령(rm, sudo rm 등)은 제안하지 마. 무엇을 지워도 되는지는 질문으로만 알려줘.
+6. 내부 SSD에 꼭 남겨야 하는 것과 외장으로 옮기면 안 되는 것도 짚어줘.</div>
+      </div>
+
+      <p class="tip-more">※ <strong>[ ]</strong> 안의 내 맥 정보를 바꾸고, 터미널 결과를 <strong>(여기에 붙여넣기)</strong>에 넣은 뒤 보내세요. 답변이 길면 “1번부터 차근차근 단계별로 다시 설명해줘”라고 이어서 물어보면 돼요.</p>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot teal"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot"></div>
+    </div>
+
+    <!-- ⑦ 추천 폴더 구조 -->
+    <section class="node reveal-node" id="folder">
+      <div class="node-head">
+        <div class="node-badge badge-teal" aria-hidden="true">📁</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">추천 외장 2TB 폴더 구조</h2>
+          <p class="node-sub">이름만 그대로 만들어 두면 — 파일이 어디로 갈지 고민이 없어요</p>
+        </div>
+      </div>
+
+      <div class="tree-card">
+        <div class="tree-head">
+          <span class="tree-root">📁 맥미니_SSD_2TB/</span>
+          <button class="copy-pill-btn" type="button" data-copy="folderTree" data-done="폴더 구조를 복사했어요!">폴더 구조 복사</button>
+        </div>
+        <div class="tree-body">
+          <div class="tree-note">APFS · 단일 볼륨 (파티션 나누지 않기)</div>
+          <div class="tree-row"><span class="tree-branch">├──</span><div class="tree-row-main"><span class="tree-name">01_영상/</span><span class="tree-desc">촬영 원본 · 편집 프로젝트 · 완성본</span></div></div>
+          <div class="tree-row"><span class="tree-branch">├──</span><div class="tree-row-main"><span class="tree-name">02_사진/</span><span class="tree-desc">사진 보관함 · 아이폰 사진 내보내기</span></div></div>
+          <div class="tree-row"><span class="tree-branch">├──</span><div class="tree-row-main"><span class="tree-name">03_AI모델/</span><span class="tree-desc">로컬 LLM · 이미지 생성 모델 · 데이터셋</span></div></div>
+          <div class="tree-row"><span class="tree-branch">├──</span><div class="tree-row-main"><span class="tree-name">04_다운로드/</span><span class="tree-desc">설치 파일(.dmg) · 압축 · 임시 파일</span></div></div>
+          <div class="tree-row"><span class="tree-branch">└──</span><div class="tree-row-main"><span class="tree-name">05_캐시/</span><span class="tree-desc">렌더 · 앱 캐시 (지워도 다시 생기는 것)</span></div></div>
+        </div>
+      </div>
+
+      <p class="ssd-lead" style="margin-top:14px"><strong>지금 맥의 이 폴더 → 외장의 이 폴더로</strong></p>
+      <div class="prep-list">
+        <div class="prep-row"><span class="prep-ico" aria-hidden="true">🎬</span><div class="prep-txt"><strong>~/Movies</strong> → 외장 <strong>01_영상/</strong></div></div>
+        <div class="prep-row"><span class="prep-ico" aria-hidden="true">📷</span><div class="prep-txt"><strong>~/Pictures</strong>의 사진 보관함 → 외장 <strong>02_사진/</strong></div></div>
+        <div class="prep-row"><span class="prep-ico" aria-hidden="true">🤖</span><div class="prep-txt"><strong>~/.ollama/models</strong> 등 AI 모델 → 외장 <strong>03_AI모델/</strong></div></div>
+        <div class="prep-row"><span class="prep-ico" aria-hidden="true">⬇️</span><div class="prep-txt"><strong>~/Downloads</strong> → 외장 <strong>04_다운로드/</strong></div></div>
+        <div class="prep-row"><span class="prep-ico" aria-hidden="true">🧹</span><div class="prep-txt">오래된 <strong>렌더·앱 캐시</strong> → 외장 <strong>05_캐시/</strong></div></div>
+      </div>
+
+      <div class="notify-pill good">
+        <span class="notify-ico" aria-hidden="true">💡</span>
+        <span><strong>01~05 번호를 붙이면</strong> Finder에서 정렬 순서가 항상 같아서 헷갈리지 않아요. 맥 안에서는 원래 폴더 이름을 그대로 두고, 외장으로 옮길 때만 이 이름으로 넣어 주세요.</span>
+      </div>
+
+      <pre id="folderTree" style="display:none">맥미니_SSD_2TB/  (APFS · 단일 볼륨)
+├── 01_영상/        촬영 원본 · 편집 프로젝트 · 완성본
+├── 02_사진/        사진 보관함 · 아이폰 사진 내보내기
+├── 03_AI모델/      로컬 LLM · 이미지 생성 모델 · 데이터셋
+├── 04_다운로드/    설치 파일(.dmg) · 압축 · 임시 파일
+└── 05_캐시/        렌더 · 앱 캐시 (지워도 다시 생기는 것)</pre>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot amber"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot"></div>
+    </div>
+
+    <!-- ⑧ 세팅 팁 -->
+    <section class="node reveal-node" id="tips">
+      <div class="node-head">
+        <div class="node-badge badge-amber" aria-hidden="true">⚙️</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">외장 SSD 세팅 팁 6가지</h2>
+          <p class="node-sub">처음 한 번만 해두면 끝 — 순서대로 따라 해 보세요</p>
+        </div>
+      </div>
+
+      <div class="setup-stack">
+
+        <div class="step-card">
+          <div class="step-top">
+            <span class="step-num">1</span>
+            <span class="step-title">APFS 단일 볼륨으로 포맷</span>
+          </div>
+          <div class="ui-path" aria-label="APFS 포맷 경로">
+            <span class="path-chip">디스크 유틸리티</span>
+            <span class="path-arrow">→</span>
+            <span class="path-chip">외장 SSD 선택</span>
+            <span class="path-arrow">→</span>
+            <span class="path-chip hot">지우기</span>
+            <span class="path-arrow">→</span>
+            <span class="path-chip">포맷: APFS</span>
+          </div>
+          <p class="step-desc">파티션은 쪼개지 말고 <strong>한 볼륨</strong>으로 쓰세요. APFS는 볼륨끼리 공간을 함께 쓰기 때문에 한쪽만 용량이 모자라는 일이 없어요. 맥 전용이면 APFS가 가장 안정적이고 빨라요.</p>
+          <div class="notify-pill warn">
+            <span class="notify-ico" aria-hidden="true">⚠️</span>
+            <span><strong>'지우기'를 누르면 안에 있던 데이터가 모두 사라져요.</strong> 이미 파일이 있는 SSD라면 먼저 다른 곳에 백업해 두세요.</span>
+          </div>
+        </div>
+
+        <div class="step-card">
+          <div class="step-top">
+            <span class="step-num blue">2</span>
+            <span class="step-title">Spotlight 색인에서 제외하기</span>
+          </div>
+          <div class="ui-path" aria-label="Spotlight 제외 경로">
+            <span class="path-chip">시스템 설정</span>
+            <span class="path-arrow">→</span>
+            <span class="path-chip">Spotlight</span>
+            <span class="path-arrow">→</span>
+            <span class="path-chip hot">검색 개인정보 보호</span>
+            <span class="path-arrow">→</span>
+            <span class="path-chip">+ 외장 SSD 추가</span>
+          </div>
+          <p class="step-desc">외장 SSD를 Spotlight가 일일이 색인하지 않게 빼두면 조용하고 빠르고, 외장을 뽑았을 때 경고도 줄어요. 대신 외장 안 파일은 Spotlight 검색에 안 나와요.</p>
+          <p class="tip-more">터미널로 한 줄: <code class="inline-code">sudo mdutil -i off "/Volumes/볼륨이름"</code></p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-top">
+            <span class="step-num amber">3</span>
+            <span class="step-title">잠자기 방지 — 복사·렌더가 밤새 끊기지 않게</span>
+          </div>
+          <p class="step-desc">대용량 복사·렌더 도중 맥이 잠들면 작업이 멈춰요. 잠깐만 막을 땐 <strong>caffeinate</strong>, 계속 유지하려면 <strong>pmset</strong>을 써요.</p>
+          <div class="code-card">
+            <div class="code-head">
+              <span class="code-tag">$ 2시간 동안 잠자기 방지</span>
+              <button class="copy-pill-btn" type="button" data-copy="sleepCmd" data-done="잠자기 방지 명령어를 복사했어요!">명령어 복사</button>
+            </div>
+            <pre><code id="sleepCmd">caffeinate -i -t 7200</code></pre>
+          </div>
+          <p class="tip-more"><strong>계속 켜두려면</strong> <code class="inline-code">sudo pmset -a disablesleep 1</code> → 끝나면 <code class="inline-code">sudo pmset -a disablesleep 0</code>으로 원래대로. 현재 설정은 <code class="inline-code">pmset -g</code>로 확인해요. (caffeinate는 창을 닫으면 원래대로 돌아와요.)</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-top">
+            <span class="step-num violet">4</span>
+            <span class="step-title">케이블도 40Gb/s용인지 확인</span>
+          </div>
+          <p class="step-desc">SSD가 40Gb/s를 지원해도 케이블이 10Gb/s·USB 2.0이면 느려져요. 제품에 딸린 케이블을 그대로 쓰고, 따로 살 땐 <strong>USB4 · Thunderbolt 40Gbps</strong> 표기를 확인하세요.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-top">
+            <span class="step-num rose">5</span>
+            <span class="step-title">사진 보관함은 통째로 옮기기</span>
+          </div>
+          <div class="ui-path" aria-label="사진 보관함 이동 경로">
+            <span class="path-chip">사진 앱 종료</span>
+            <span class="path-arrow">→</span>
+            <span class="path-chip">Finder에서 보관함 통째로 복사</span>
+            <span class="path-arrow">→</span>
+            <span class="path-chip hot">사진 → 설정 → 일반</span>
+            <span class="path-arrow">→</span>
+            <span class="path-chip">시스템 사진 보관함으로 사용</span>
+          </div>
+          <p class="step-desc">사진 보관함(<strong>.photoslibrary</strong>) 파일을 통째로 외장 <strong>02_사진/</strong>으로 복사한 뒤, 외장 보관함을 열어 확인하세요. iCloud 사진을 쓴다면 <strong>사진 → 설정 → 일반 → '시스템 사진 보관함으로 사용'</strong>을 선택하고, 내부 사본은 며칠 확인한 뒤 정리하세요.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-top">
+            <span class="step-num">6</span>
+            <span class="step-title">옮길 때는 복사 → 확인 → 정리 순서로</span>
+          </div>
+          <p class="step-desc">Finder에서 복사하고, 외장과 내부 폴더의 크기를 비교해 확인한 뒤 원본을 정리하세요. 타임머신 백업은 <strong>별도 디스크</strong>에 — 외장 SSD를 타임머신용으로 같이 쓰면 사진 보관함 권한과 충돌할 수 있어요.</p>
+          <div class="notify-pill warn">
+            <span class="notify-ico" aria-hidden="true">⚠️</span>
+            <span><strong>삭제는 되돌릴 수 없어요.</strong> 복사가 끝나고 파일이 정상적으로 열리는지 확인하기 전엔 원본을 지우지 마세요.</span>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot blue"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot"></div>
+    </div>
+
+    <!-- ⑨ 맥미니 시리즈 -->
+    <section class="node reveal-node" id="series">
+      <div class="node-head">
+        <div class="node-badge badge-blue" aria-hidden="true">🎬</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">맥미니 시리즈, 앞 편도 보세요</h2>
+          <p class="node-sub">1편 · 2편과 이어서 보면 세팅이 더 쉬워요</p>
+        </div>
+      </div>
+      <div class="series-stack">
+        <a class="series-link" href="../macmini/">
+          <span>1편 · 모니터 없이 맥미니 초기 세팅 4단계 보기 →</span>
+        </a>
+        <a class="series-link teal" href="../remote/">
+          <span>2편 · 밖에서도 집 맥미니 그대로 쓰기 (Tailscale) 보기 →</span>
+        </a>
+      </div>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot"></div>
+    </div>
+
+    <!-- ⑩ Follow banner -->
+    <section class="node follow-node reveal-node" id="follow">
+      <div class="follow-emoji" aria-hidden="true">💾</div>
+      <h2 class="follow-title">다음 맥미니·AI 세팅 팁도<br>받아 보세요</h2>
+      <p class="follow-desc">@ai.money.brief · 매일 아침 1분, 직장인을 위한 AI 뉴스와<br>바로 쓰는 세팅법을 올려요.</p>
+      <div class="dm-keyword-pill"><span>💬 영상에 댓글로 <strong>'SSD'</strong> 남기면 이 진단 키트를 DM으로 보내드려요</span></div>
+      <a class="bottom-cta-btn" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener">
+        📸 @ai.money.brief 팔로우하기 →
+      </a>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot soft"></div>
+    </div>
+
+    <!-- ⑪ Invite Cards (Pickle · Meta Muse) -->
+    <section class="node invite-node" id="invite" aria-label="피클 · 메타 뮤즈 카드">
+      <div class="node-head">
+        <div class="node-badge" aria-hidden="true">🎁</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">이런 세팅, AI 비서에게 맡겨보고 싶다면?</h2>
+          <p class="node-sub">직접 하기 귀찮으면 가볍게 먼저 시작해 보세요</p>
+        </div>
+      </div>
+
+      <div class="invite-grid">
+        <!-- Pickle -->
+        <div class="invite-card pickle">
+          <div class="invite-top">
+            <div class="invite-ico pickle-wrap"><img src="../agent/icons/pickle.png" alt="Pickle" loading="lazy"></div>
+            <div class="invite-name">피클 (Pickle)<span>무료 시작하기</span></div>
+          </div>
+          <p class="invite-one">내 일정·메일·웹 업무를 대신 챙기는 AI 비서</p>
+          <a class="invite-btn pickle" href="https://pickle.com/i/7WNWB4FYHPS4" target="_blank" rel="noopener">피클 시작하기 →</a>
+          <div class="invite-code-row">
+            <span class="code-label">초대 코드</span>
+            <code>7WNWB4FYHPS4</code>
+            <button type="button" class="invite-copy-btn" aria-label="피클 초대 코드 복사" onclick="pkCopyCode(this, '7WNWB4FYHPS4')">복사</button>
+          </div>
+          <p class="invite-tip">앱 먼저 설치 말고 <strong>링크부터 열기 <span class="step-arrow">→</span> 같은 번호 문자 인증 완료</strong> 시 양쪽 모두 하루 사용량 전체 초기화 티켓 1장 지급 (선착순 마감)</p>
+        </div>
+
+        <!-- Meta Muse -->
+        <div class="invite-card muse">
+          <div class="invite-top">
+            <div class="invite-ico"><img src="../agent/icons/meta.svg" alt="Meta Muse" loading="lazy"></div>
+            <div class="invite-name">Meta Muse<span>무료 시작하기</span></div>
+          </div>
+          <p class="invite-one">트렌드 스캔·SNS 운영에 강한 메타 AI 에이전트</p>
+          <a class="invite-btn muse" href="https://muse.ai/join" target="_blank" rel="noopener">뮤즈 시작하기 →</a>
+          <div class="invite-code-row">
+            <span class="code-label">초대 코드</span>
+            <code>ZIWLXS</code>
+            <button type="button" class="invite-copy-btn" aria-label="뮤즈 초대 코드 복사" onclick="pkCopyCode(this, 'ZIWLXS')">복사</button>
+          </div>
+          <p class="invite-tip">가입 후 <strong>48시간 내</strong> <span class="hl-muse">설정 &gt; 일반 &gt; 사용량 &gt; 초대 코드 사용</span>에 <strong>ZIWLXS</strong> 입력 시 양쪽 각 10억 토큰 지급</p>
+        </div>
+      </div>
+
+      <p class="invite-disclosure">※ 대가성 안내: 위 링크·코드로 가입이 완료되면 작성자에게도 동일 혜택이 지급됩니다. 피클·뮤즈는 무료로 시작할 수 있으며 비밀번호나 결제를 요구하면 사기입니다.</p>
+    </section>
+
+    <script>
+      function pkCopyCode(btn, code) {
+        var done = function () {
+          if (btn.classList.contains('copied')) return;
+          var old = btn.textContent;
+          btn.textContent = '복사됨 ✓';
+          btn.classList.add('copied');
+          setTimeout(function () { btn.textContent = old; btn.classList.remove('copied'); }, 1600);
+        };
+        var fallback = function () {
+          var ta = document.createElement('textarea');
+          ta.value = code;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '0';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(done).catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+    </script>
+
+    <div class="footer-note">
+      설명용 안내 페이지입니다 · 공식 브랜드/운영사 무관<br>
+      ※ 외장 SSD·맥 하드웨어 가격과 사양은 시기·모델·판매처에 따라 달라질 수 있습니다. · © 2026 AI 머니브리프 <a class="footer-link" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener">@ai.money.brief</a>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">✓ 복사됐어요!</div>
+
+  <script>
+    var toastTimer = null;
+
+    function showToast(msg) {
+      var toast = document.getElementById('toast');
+      toast.textContent = '✓ ' + (msg || '복사됐어요!');
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+    }
+
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function copyFrom(targetId, btn, doneMsg) {
+      var el = document.getElementById(targetId);
+      if (!el) return;
+      var text = el.textContent.replace(/\r/g, '').trim();
+      if (!text) return;
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = '복사됨 ✓';
+        btn.classList.add('copied');
+        showToast(doneMsg);
+        setTimeout(function () {
+          btn.textContent = old;
+          btn.classList.remove('copied');
+        }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () {
+          fallbackCopy(text);
+          done();
+        });
+      } else {
+        fallbackCopy(text);
+        done();
+      }
+    }
+
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        copyFrom(btn.getAttribute('data-copy'), btn, btn.getAttribute('data-done') || '복사됐어요!');
+      });
+    });
+
+    // Scroll reveal
+    (function () {
+      var nodes = document.querySelectorAll('.reveal-node');
+      if (!('IntersectionObserver' in window)) {
+        nodes.forEach(function (n) { n.classList.add('is-visible'); });
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      nodes.forEach(function (n) { observer.observe(n); });
+    })();
+
+    // ===== 30초 내 맥 진단 체크리스트 =====
+    (function () {
+      var DX_CAP = {
+        '256': { label: '256GB', gb: 256 },
+        '512': { label: '512GB', gb: 512 },
+        '1024': { label: '1TB', gb: 1024 },
+        '2048': { label: '2TB 이상', gb: 2048 }
+      };
+      var DX_FREE = {
+        low: { label: '50GB 미만', summary: '지금 남은 공간이 50GB 미만이면 macOS 업데이트·앱 실행이 느려질 수 있어요. 내부 여유가 가장 먼저예요 — 아래 순서대로 큰 폴더부터 오늘 바로 옮겨보세요.' },
+        mid: { label: '50~150GB', summary: '남은 공간이 50~150GB 정도라면 큰 폴더 하나만 옮겨도 숨통이 트여요. 아래 추천 순서대로 하나씩 해보세요.' },
+        high: { label: '150GB 이상', summary: '남은 공간이 150GB 이상이라 당장은 급하지 않아요. 그래도 원본·모델·캐시는 외장으로 보내 두면 1년 뒤가 편해요.' },
+        unknown: { label: '잘 모르겠어요', summary: '남은 공간이 확실치 않으면 아래 ‘내 맥 용량 진단’ 명령어로 먼저 확인해 보세요. 그래도 아래 폴더들은 옮겨두면 이득이에요.' }
+      };
+      var DX_USE = {
+        video: {
+          label: '영상 편집·촬영 원본',
+          moves: [
+            ['🎬 ~/Movies', '촬영 원본 · 편집 프로젝트 · 완성본 → 외장 01_영상/'],
+            ['⬇️ ~/Downloads', '프록시 · 내려받은 소스 · 압축 원본 → 04_다운로드/'],
+            ['🧹 편집 앱 캐시 · 렌더 파일', '오래된 프로젝트 캐시 → 05_캐시/ (다시 만들어지는 것만)']
+          ],
+          keeps: ['macOS · 시스템', '설치한 앱 · 편집 앱', '지금 편집 중인 프로젝트 (작업 중 파일)'],
+          gain: '수십~수백 GB (촬영 원본·프로젝트 양에 따라)',
+          tip: '편집 중인 프로젝트는 외장에 두고, 작업할 땐 외장이 꽂혀 있는지 먼저 확인하세요. 완성본은 따로 백업해 두면 안전해요.'
+        },
+        photo: {
+          label: '사진·아이폰 사진 정리',
+          moves: [
+            ['📷 ~/Pictures (사진 보관함)', '사진 보관함(.photoslibrary)을 통째로 → 외장 02_사진/'],
+            ['⬇️ ~/Downloads', '아이폰에서 내보낸 원본 · 편집용 사진 → 04_다운로드/'],
+            ['🎬 ~/Movies', '정리 안 한 영상 · 라이브 포토 백업 → 01_영상/']
+          ],
+          keeps: ['macOS · 시스템', '설치한 앱 · 사진 앱', '최근에 찍은 사진 (사진 앱이 자주 여는 것)'],
+          gain: '사진 보관함 크기만큼 — 보통 수십~수백 GB',
+          tip: '사진 앱을 끈 상태에서 보관함을 통째로 복사한 뒤, 외장 보관함을 열고 사진 → 설정 → 일반 → ‘시스템 사진 보관함으로 사용’을 선택하세요.'
+        },
+        ai: {
+          label: 'AI 로컬 모델',
+          moves: [
+            ['🤖 ~/.ollama/models', '올라마로 받은 로컬 LLM → 외장 03_AI모델/'],
+            ['🧠 AI 도구 모델 폴더', '예: ComfyUI models/, ~/.cache/huggingface → 03_AI모델/'],
+            ['⬇️ ~/Downloads', '데이터셋 · 모델 압축 파일 → 04_다운로드/']
+          ],
+          keeps: ['macOS · 시스템', '설치한 앱', '지금 돌리는 중인 작업 파일 · 프롬프트 메모'],
+          gain: '모델 1개에 수 GB~수십 GB · 몇 개면 수백 GB',
+          tip: '올라마는 OLLAMA_MODELS 같은 환경변수·설정으로 모델 위치를 바꿀 수 있어요. 정확한 방법은 AI에게 “이 모델 폴더를 외장으로 옮기는 방법”을 물어보면 금방 나와요.'
+        },
+        download: {
+          label: '다운로드·게임·압축 파일',
+          moves: [
+            ['⬇️ ~/Downloads', '설치 파일(.dmg) · 압축 · 임시 파일 → 외장 04_다운로드/'],
+            ['📦 ~/Desktop · ~/Documents', '오래된 설치 파일 · 압축본 → 04_다운로드/'],
+            ['🎬 ~/Movies', '오래된 영상 · 녹화본 → 01_영상/']
+          ],
+          keeps: ['macOS · 시스템', '설치한 앱', '자주 쓰는 문서 · 작업 파일'],
+          gain: '수십~수백 GB (오래된 설치 파일이 은근히 큽니다)',
+          tip: '다운로드 폴더는 설치·압축 파일이 가장 빨리 쌓여요. 월 1회만 정리해도 내부 SSD가 가벼워져요.'
+        },
+        office: {
+          label: '사무·문서·웹 위주',
+          moves: [
+            ['⬇️ ~/Downloads', '오래된 설치 파일 · 첨부 · 압축 → 04_다운로드/'],
+            ['📷 ~/Pictures · 🎬 ~/Movies', '몇 년 전 사진 · 영상 자료 → 02_사진/ · 01_영상/'],
+            ['🗂️ 오래된 문서 · 자료', '최근 1년이 지난 폴더 → 용도별 폴더로 정리']
+          ],
+          keeps: ['macOS · 시스템', '설치한 앱', '최근 작업 중인 문서 (~/Documents)'],
+          gain: '수십 GB 내외 (오래된 다운로드·자료 정리 시)',
+          tip: '사무용은 큰 파일이 적어요. 다운로드 정리 + 오래된 사진·영상만 외장으로 보내도 1년은 넉넉해요.'
+        }
+      };
+
+      var dxState = { cap: null, use: null, free: null };
+      var dxWasComplete = false;
+
+      function dxVerdict(capKey, useKey, freeKey) {
+        var c = DX_CAP[capKey], u = DX_USE[useKey], f = DX_FREE[freeKey];
+        var tail;
+        if (f.label === '50GB 미만') tail = '바로 외장 SSD 2TB로 옮겨야 해요';
+        else if (useKey === 'office' && c.gb >= 1024) tail = '외장 없이도 당장은 괜찮아요';
+        else if (c.gb >= 2048) tail = '내부가 넉넉해도 대용량 원본은 외장으로 빼두세요';
+        else if (c.gb <= 512) tail = '외장 SSD 2TB가 사실상 필수예요';
+        else tail = '외장 SSD 2TB가 딱이에요';
+        return c.label + ' 맥 · ' + u.label + ' → ' + tail;
+      }
+
+      function dxSummary(capKey, useKey, freeKey) {
+        var c = DX_CAP[capKey];
+        var capNote = '';
+        if (c.gb <= 256) capNote = '256GB 내부는 macOS·앱만으로도 금방 차요. ';
+        else if (c.gb <= 512) capNote = '512GB 내부는 영상·사진·모델을 같이 두기엔 금세 빡빡해져요. ';
+        else if (c.gb >= 2048) capNote = '내부 2TB가 있어 당장은 여유로워요. ';
+        else capNote = '1TB면 조금 여유가 있지만 대용량 원본까지 두면 얘기가 달라져요. ';
+        return capNote + DX_FREE[freeKey].summary;
+      }
+
+      function dxBuildText() {
+        var s = dxState;
+        if (!s.cap || !s.use) return '';
+        var fKey = s.free || 'unknown';
+        var c = DX_CAP[s.cap], u = DX_USE[s.use], f = DX_FREE[fKey];
+        var lines = [];
+        lines.push('내 맥 용량 진단 결과');
+        lines.push('· 맥 내부 SSD: ' + c.label);
+        lines.push('· 주 용도: ' + u.label);
+        lines.push('· 남은 공간: ' + f.label);
+        lines.push('· 결론: ' + dxVerdict(s.cap, s.use, fKey));
+        lines.push('');
+        lines.push('➡️ 외장 SSD로 옮길 폴더 (추천 순서)');
+        u.moves.forEach(function (m, i) { lines.push((i + 1) + '. ' + m[0] + ' — ' + m[1]); });
+        lines.push('');
+        lines.push('📌 맥 안에 남길 폴더');
+        u.keeps.forEach(function (k) { lines.push('- ' + k); });
+        lines.push('');
+        lines.push('💾 예상 확보 공간: ' + u.gain);
+        lines.push('💡 팁: ' + u.tip);
+        return lines.join('\n');
+      }
+
+      function dxRender() {
+        var s = dxState;
+        var resultEl = document.getElementById('dxResult');
+        var emptyEl = document.getElementById('dxEmpty');
+        if (!s.cap || !s.use) {
+          resultEl.classList.remove('is-on');
+          emptyEl.classList.remove('is-off');
+          document.getElementById('diagnoseResult').textContent = '';
+          return;
+        }
+        var fKey = s.free || 'unknown';
+        var u = DX_USE[s.use];
+
+        document.getElementById('dxVerdict').textContent = dxVerdict(s.cap, s.use, fKey);
+        document.getElementById('dxSummary').textContent = dxSummary(s.cap, s.use, fKey);
+
+        var moveHtml = '';
+        u.moves.forEach(function (m) {
+          moveHtml += '<li><b>' + m[0] + '</b><span>' + m[1] + '</span></li>';
+        });
+        document.getElementById('dxMoveList').innerHTML = moveHtml;
+
+        var keepHtml = '';
+        u.keeps.forEach(function (k) { keepHtml += '<li>' + k + '</li>'; });
+        document.getElementById('dxKeepList').innerHTML = keepHtml;
+
+        document.getElementById('dxGain').textContent = u.gain;
+        document.getElementById('dxTip').textContent = u.tip;
+        document.getElementById('diagnoseResult').textContent = dxBuildText();
+
+        emptyEl.classList.add('is-off');
+        resultEl.classList.add('is-on');
+
+        var complete = !!(s.cap && s.use && s.free);
+        if (complete && !dxWasComplete) {
+          dxWasComplete = true;
+          setTimeout(function () {
+            try { resultEl.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {}
+          }, 80);
+        }
+      }
+
+      function dxUpdateProgress() {
+        var n = (dxState.cap ? 1 : 0) + (dxState.use ? 1 : 0) + (dxState.free ? 1 : 0);
+        document.getElementById('dxProgressText').textContent = n + ' / 3 답변';
+        document.getElementById('dxProgressFill').style.width = Math.round(n / 3 * 100) + '%';
+        document.getElementById('dxProgressTrack').setAttribute('aria-valuenow', String(n));
+      }
+
+      document.querySelectorAll('.dx-opt').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var q = btn.getAttribute('data-q');
+          var val = btn.getAttribute('data-val');
+          dxState[q] = val;
+          document.querySelectorAll('.dx-opt[data-q="' + q + '"]').forEach(function (b) {
+            b.setAttribute('aria-checked', b === btn ? 'true' : 'false');
+          });
+          dxUpdateProgress();
+          dxRender();
+        });
+      });
+    })();
+  </script>
+<!-- free-click-tracker: abacus.jasoncameron.dev · neutral ns · no cookie/storage -->
+<script>
+(function(){
+  var A='https://abacus.jasoncameron.dev/hit/aimb-free-20261225/', P='ssd_';
+  function hit(e){try{var u=A+P+e,f=window.fetch;if(f){f(u,{method:'GET',mode:'no-cors',keepalive:true,cache:'no-store'}).catch(function(){});}else{(new Image()).src=u;}}catch(_){}}
+  try{hit('pv');}catch(_){}
+  document.addEventListener('click',function(e){
+    try{
+      var t=e.target;if(!t||!t.closest)return;
+      var a=t.closest('a[href]');
+      if(a){var h=a.getAttribute('href')||'';
+        if(h.indexOf('pickle.com/i/')>-1)return hit('pickle_click');
+        if(h.indexOf('muse.ai/join')>-1)return hit('muse_click');
+        if(h.indexOf('instagram.com/ai.money.brief')>-1)return hit('follow_click');
+        if(h.indexOf('../macmini/')>-1)return hit('series_macmini_click');
+        if(h.indexOf('../remote/')>-1)return hit('series_remote_click');
+      }
+      var b=t.closest('button');
+      if(b){
+        if(b.hasAttribute('data-copy'))return hit('copy');
+        var s=(b.getAttribute('onclick')||'')+' '+(b.getAttribute('aria-label')||'');
+        if(s.indexOf('7WNWB4FYHPS4')>-1||s.indexOf('피클 초대 코드')>-1)return hit('pickle_copy');
+        if(s.indexOf('ZIWLXS')>-1||s.indexOf('뮤즈 초대 코드')>-1)return hit('muse_copy');
+      }
+    }catch(_){}
+  },true);
+})();
+</script>
+
+</body>
+</html>
