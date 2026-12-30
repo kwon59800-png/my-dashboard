@@ -1,0 +1,2799 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>옛날 사진 한 장에 '선 하나' — 연말 추억 영상 만드는 법 + AI 프롬프트 3종 | @ai.money.brief</title>
+  <meta name="description" content="어두운 겨울 골목 사진 위에 빛나는 선 하나를 그어 연말 추억 영상을 만드는 방법. 폰 3분(인스타 스토리 발광 브러시) · Edits·CapCut 마스크 키프레임 · SVG stroke-dashoffset + Canvas 스파클 코드까지 3가지 방법, 복붙용 AI 프롬프트 3종(군고구마·공중전화·손편지·이불 감성 복원 / 빛나는 선 모션 / 황금 스파클 Happy New Year 엔딩), 무음본 BGM 15~25% 꿀팁까지. 댓글 '추억' 무료 가이드.">
+  <meta property="og:title" content="옛날 사진 한 장에 '선 하나' — 연말 추억 영상 만드는 법">
+  <meta property="og:description" content="폰 3분 발광 브러시 · Edits/CapCut 마스크 키프레임 · SVG+Canvas 코드 · 복붙 AI 프롬프트 3종 · 댓글 '추억' 무료 가이드">
+  <meta name="theme-color" content="#fbf8f2">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #fbf8f2;
+      --ink: #1d2438;
+      --ink-sub: #525d76;
+      --ink-muted: #8490a8;
+      --node-bg: rgba(255, 255, 255, 0.80);
+      --node-border: rgba(255, 255, 255, 0.85);
+      --node-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 1px 2px rgba(29, 36, 56, 0.05), 0 18px 40px -18px rgba(29, 36, 56, 0.20);
+      --inner-bg: rgba(255, 255, 255, 0.88);
+      --inner-shadow: 0 2px 10px -2px rgba(29, 36, 56, 0.06), 0 0 0 1px rgba(29, 36, 56, 0.05);
+
+      --teal: #0d9488;
+      --teal-bg: #e6f7f4;
+      --blue: #2563eb;
+      --blue-bg: #edf5ff;
+      --amber: #d98a0b;
+      --amber-bg: #fff6e3;
+      --rose: #e11d48;
+      --rose-bg: #fff1f3;
+      --violet: #7c3aed;
+      --violet-bg: #f4f1ff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+    }
+
+    body {
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Emoji', system-ui, sans-serif;
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(55% 38% at 0% 0%, #f8cfe1, transparent 70%),
+        radial-gradient(55% 40% at 100% 15%, #cfe0f8, transparent 70%),
+        radial-gradient(60% 40% at 20% 55%, #fbe6d2, transparent 70%),
+        radial-gradient(55% 40% at 95% 80%, #d9f2e6, transparent 70%),
+        radial-gradient(rgba(29, 36, 56, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+      background-attachment: fixed;
+      padding: 14px 14px 56px;
+    }
+
+    .canvas {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* Floating Top Pill Bar */
+    .top-pill-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px 8px 14px;
+      margin-bottom: 18px;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 999px;
+      box-shadow: 0 10px 28px -12px rgba(29, 36, 56, 0.18), 0 1px 2px rgba(29, 36, 56, 0.05);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(220, 39, 67, 0.25);
+    }
+
+    .brand-meta { min-width: 0; }
+
+    .brand-handle {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-desc {
+      font-size: 11px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .follow-pill-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 55%, #fcb045 100%);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 6px 16px -4px rgba(253, 29, 29, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .follow-pill-btn:active { transform: scale(0.95); }
+
+    /* Node Card (PromptWhat Style) */
+    .node {
+      background: var(--node-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--node-border);
+      border-radius: 26px;
+      box-shadow: var(--node-shadow);
+      padding: 20px 18px;
+      position: relative;
+    }
+
+    /* Dashed Node Connector */
+    .connector {
+      height: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .conn-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2.5px solid #ec4899;
+      z-index: 2;
+      box-shadow: 0 2px 5px rgba(236, 72, 153, 0.25);
+      animation: connPulse 2.4s ease-in-out infinite;
+    }
+
+    .conn-dot.blue { border-color: #3b82f6; box-shadow: 0 2px 5px rgba(59, 130, 246, 0.25); }
+    .conn-dot.amber { border-color: #f59e0b; box-shadow: 0 2px 5px rgba(245, 158, 11, 0.25); }
+    .conn-dot.emerald { border-color: #10b981; box-shadow: 0 2px 5px rgba(16, 185, 129, 0.25); }
+    .conn-dot.violet { border-color: #8b5cf6; box-shadow: 0 2px 5px rgba(139, 92, 246, 0.25); }
+
+    .conn-line {
+      width: 0;
+      height: 14px;
+      border-left: 2px dashed rgba(132, 144, 168, 0.45);
+    }
+
+    /* Node Header */
+    .node-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .node-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px -4px rgba(29, 36, 56, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .badge-pink { background: linear-gradient(135deg, #f472b6, #db2777); }
+    .badge-blue { background: linear-gradient(135deg, #60a5fa, #2563eb); }
+    .badge-amber { background: linear-gradient(135deg, #fbbf24, #d97706); }
+    .badge-emerald { background: linear-gradient(135deg, #34d399, #059669); }
+    .badge-violet { background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+    .badge-teal { background: linear-gradient(135deg, #2dd4bf, #0d9488); }
+    .badge-rose { background: linear-gradient(135deg, #fb7185, #e11d48); }
+
+    .node-title-wrap { flex: 1; min-width: 0; }
+
+    .node-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      line-height: 1.25;
+      word-break: keep-all;
+    }
+
+    .node-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      word-break: keep-all;
+    }
+
+    /* Hero */
+    .hero-node { overflow: hidden; padding-top: 22px; }
+
+    .hero-badge-row { margin-bottom: 14px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px 6px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(13, 148, 136, 0.10), rgba(59, 130, 246, 0.10));
+      border: 1px solid rgba(13, 148, 136, 0.24);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #0d6b5c;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #34d399, #10a37f);
+      box-shadow: 0 0 0 3px rgba(16, 163, 127, 0.16);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      font-size: clamp(23px, 6.4vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .title-accent {
+      background: linear-gradient(transparent 58%, #ffe3a3 58%, #ffd166 92%);
+      padding: 0 2px;
+      border-radius: 4px;
+    }
+
+    .hero-desc {
+      font-size: 13.5px;
+      color: var(--ink-sub);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .hero-desc strong { color: var(--ink); font-weight: 800; }
+
+    /* One-line summary card */
+    .one-line-card {
+      background: var(--inner-bg);
+      border-radius: 20px;
+      padding: 13px 14px;
+      box-shadow: var(--inner-shadow);
+      margin-bottom: 16px;
+    }
+
+    .one-line-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #0d6b5c;
+      background: #e6f7f4;
+      border: 1px solid rgba(13, 148, 136, 0.22);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 7px;
+    }
+
+    .one-line-text {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .mini-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .mini-chip {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .mini-chip.teal { background: var(--teal-bg); color: #0b6b63; border-color: rgba(13, 148, 136, 0.2); }
+    .mini-chip.blue { background: var(--blue-bg); color: #1d4ed8; border-color: rgba(37, 99, 235, 0.2); }
+    .mini-chip.amber { background: var(--amber-bg); color: #9a5a05; border-color: rgba(245, 158, 11, 0.22); }
+    .mini-chip.rose { background: var(--rose-bg); color: #be123c; border-color: rgba(244, 63, 94, 0.2); }
+    .mini-chip.violet { background: var(--violet-bg); color: #5b21b6; border-color: rgba(124, 58, 237, 0.2); }
+
+    .mini-arrow {
+      font-size: 10px;
+      color: var(--ink-muted);
+      font-weight: 800;
+    }
+
+    /* Hero CTA */
+    .hero-cta {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 15px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #12a37f 0%, #0d6b5c 55%, #0a4f44 100%);
+      color: #fff;
+      font-size: clamp(13.5px, 4.1vw, 15px);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+      text-align: center;
+      text-decoration: none;
+      word-break: keep-all;
+      box-shadow: 0 14px 26px -10px rgba(13, 107, 92, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.15s ease;
+    }
+
+    .hero-cta:active { transform: scale(0.97); }
+
+    .hero-cta::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: translateX(-120%) skewX(-18deg);
+      animation: shimmerSweep 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .cta-play {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    .hero-cta-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 9px;
+      font-weight: 600;
+    }
+
+    #prep, #steps, #filevault, #cheat, #follow, .step-card { scroll-margin-top: 78px; }
+
+    /* Prep list */
+    .prep-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .prep-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 16px;
+      background: #fbf8f2;
+      border: 1px solid rgba(29, 36, 56, 0.06);
+    }
+
+    .prep-ico { font-size: 18px; flex-shrink: 0; line-height: 1.3; }
+
+    .prep-txt {
+      flex: 1;
+      min-width: 0;
+      font-size: 12.3px;
+      line-height: 1.55;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .prep-txt strong { color: var(--ink); font-weight: 800; }
+
+    /* Progress bar */
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 12px 13px;
+      border-radius: 18px;
+      background: var(--inner-bg);
+      box-shadow: var(--inner-shadow);
+      margin-bottom: 14px;
+    }
+
+    .progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .progress-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink-sub);
+      letter-spacing: -0.01em;
+    }
+
+    .progress-text {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 800;
+      color: #0b6b63;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(29, 36, 56, 0.07);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #34d399 0%, #14b8a6 45%, #3b82f6 100%);
+      box-shadow: 0 0 10px rgba(20, 184, 166, 0.38);
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Setup guide steps */
+    .setup-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-card {
+      background: var(--inner-bg);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: var(--inner-shadow);
+      transition: box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .step-card.is-done {
+      background: linear-gradient(180deg, rgba(236, 253, 245, 0.92) 0%, rgba(255, 255, 255, 0.9) 70%);
+      box-shadow: var(--inner-shadow), inset 0 0 0 1.5px rgba(16, 185, 129, 0.30);
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #34d399, #0d9488);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px -4px rgba(13, 148, 136, 0.45);
+      white-space: nowrap;
+    }
+
+    .step-num.blue { background: linear-gradient(135deg, #60a5fa, #2563eb); box-shadow: 0 4px 10px -4px rgba(37, 99, 235, 0.4); }
+    .step-num.amber { background: linear-gradient(135deg, #fbbf24, #d97706); box-shadow: 0 4px 10px -4px rgba(217, 119, 6, 0.4); }
+    .step-num.rose { background: linear-gradient(135deg, #fb7185, #e11d48); box-shadow: 0 4px 10px -4px rgba(225, 29, 72, 0.4); }
+    .step-num.violet { background: linear-gradient(135deg, #a78bfa, #7c3aed); box-shadow: 0 4px 10px -4px rgba(124, 58, 237, 0.4); }
+
+    .step-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+
+    .step-desc {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .step-desc strong { color: var(--ink); font-weight: 800; }
+
+    .step-desc + .step-desc { margin-top: -2px; }
+
+    /* macOS UI path chips */
+    .ui-path {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin: 0 0 10px;
+    }
+
+    .path-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #fbf8f2;
+      border: 1px solid rgba(29, 36, 56, 0.08);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .path-chip.hot {
+      background: var(--teal-bg);
+      border-color: rgba(13, 148, 136, 0.24);
+      color: #0b6b63;
+    }
+
+    .path-arrow {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--ink-muted);
+    }
+
+    /* Checklist */
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 11px;
+      border-radius: 14px;
+      background: #fbf8f2;
+      border: 1px solid rgba(29, 36, 56, 0.07);
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+      -webkit-user-select: none;
+      user-select: none;
+      margin-top: 10px;
+    }
+
+    .check-item:active { background: #f4f1e8; }
+
+    .check-item input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .check-box {
+      width: 21px;
+      height: 21px;
+      border-radius: 7px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      border: 1.6px solid rgba(132, 144, 168, 0.55);
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .check-box::after {
+      content: '';
+      width: 10px;
+      height: 5px;
+      border-left: 2px solid #fff;
+      border-bottom: 2px solid #fff;
+      transform: rotate(-45deg) translate(0.5px, -1px) scale(0);
+      transition: transform 0.18s ease;
+    }
+
+    .check-item input:checked + .check-box {
+      background: linear-gradient(145deg, #34d399, #0d9488);
+      border-color: #0d9488;
+      transform: scale(1.04);
+    }
+
+    .check-item input:checked + .check-box::after { transform: rotate(-45deg) translate(0.5px, -1px) scale(1); }
+
+    .check-item input:focus-visible + .check-box { outline: 2px solid #0d9488; outline-offset: 2px; }
+
+    .check-text {
+      flex: 1;
+      min-width: 0;
+      font-size: 12.3px;
+      line-height: 1.5;
+      color: var(--ink-sub);
+      word-break: keep-all;
+      transition: color 0.2s ease;
+    }
+
+    .check-text b { color: var(--ink); font-weight: 800; }
+
+    .check-item input:checked ~ .check-text {
+      color: var(--ink-muted);
+      text-decoration: line-through;
+      text-decoration-color: rgba(132, 144, 168, 0.5);
+    }
+
+    .check-item:has(input:checked) {
+      background: #ecfdf5;
+      border-color: rgba(16, 185, 129, 0.28);
+    }
+
+    /* Code / command card */
+    .code-card {
+      border-radius: 18px;
+      background: #1d2438;
+      color: #e2e8f0;
+      overflow: hidden;
+      margin-top: 9px;
+      box-shadow: 0 10px 22px -12px rgba(29, 36, 56, 0.45);
+    }
+
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px 9px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .code-tag {
+      font-size: 10px;
+      font-weight: 800;
+      color: #93c5fd;
+      letter-spacing: 0.01em;
+      line-height: 1.35;
+      min-width: 0;
+    }
+
+    .copy-pill-btn {
+      flex-shrink: 0;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .copy-pill-btn:active { transform: scale(0.95); }
+    .copy-pill-btn.copied { background: #10b981; }
+
+    .code-card pre {
+      margin: 0;
+      padding: 12px 14px 14px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .code-card code {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+      font-size: 12px;
+      line-height: 1.65;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      margin: 0;
+    }
+
+    .notify-pill {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(29, 36, 56, 0.035);
+      font-size: 11.5px;
+      color: var(--ink-sub);
+      word-break: keep-all;
+      margin-top: 10px;
+      line-height: 1.55;
+    }
+
+    .notify-pill strong { color: var(--ink); font-weight: 800; }
+    .notify-ico { flex-shrink: 0; }
+
+    .notify-pill.warn {
+      background: #fff7e6;
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      color: #8a5a0b;
+    }
+
+    .notify-pill.warn strong { color: #7a4a00; }
+
+    .notify-pill.good {
+      background: #ecfdf5;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      color: #0f6b55;
+    }
+
+    .notify-pill.good strong { color: #065f46; }
+
+    .key-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+
+    .key-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #fbf8f2;
+      border: 1px solid rgba(29, 36, 56, 0.08);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .key-chip strong { color: var(--ink); font-weight: 800; }
+
+    /* FileVault tip blocks */
+    .fv-tip {
+      margin-top: 14px;
+      padding: 14px 13px;
+      border-radius: 20px;
+      background: var(--inner-bg);
+      box-shadow: var(--inner-shadow);
+    }
+
+    .fv-tip.warn-tip {
+      background: linear-gradient(180deg, #fffaf0 0%, rgba(255, 255, 255, 0.92) 60%);
+      box-shadow: var(--inner-shadow), inset 0 0 0 1px rgba(245, 158, 11, 0.20);
+    }
+
+    .fv-tip-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.35;
+      margin-bottom: 7px;
+      word-break: keep-all;
+    }
+
+    .fv-tip-no {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      box-shadow: 0 4px 10px -4px rgba(217, 119, 6, 0.45);
+    }
+
+    .fv-tip-no.rose {
+      background: linear-gradient(135deg, #fb7185, #e11d48);
+      box-shadow: 0 4px 10px -4px rgba(225, 29, 72, 0.45);
+    }
+
+    .fv-tip p {
+      font-size: 12.3px;
+      color: var(--ink-sub);
+      line-height: 1.6;
+      word-break: keep-all;
+      margin-bottom: 8px;
+    }
+
+    .fv-tip p strong { color: var(--ink); font-weight: 800; }
+
+    .caution-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .caution-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 14px;
+      background: #fff7e6;
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #8a5a0b;
+      word-break: keep-all;
+    }
+
+    .caution-list li strong { color: #7a4a00; font-weight: 800; }
+    .caution-ico { flex-shrink: 0; }
+
+    /* Cheat sheet */
+    .cheat-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cheat-item {
+      padding: 13px 13px 12px;
+      border-radius: 20px;
+      background: var(--inner-bg);
+      box-shadow: var(--inner-shadow);
+    }
+
+    .cheat-item .code-card { margin-top: 0; }
+
+    .cheat-label {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.35;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .cheat-pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--violet-bg);
+      border: 1px solid rgba(124, 58, 237, 0.2);
+      color: #5b21b6;
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .cheat-pill.teal { background: var(--teal-bg); border-color: rgba(13, 148, 136, 0.22); color: #0b6b63; }
+    .cheat-pill.amber { background: var(--amber-bg); border-color: rgba(245, 158, 11, 0.24); color: #8a5a0b; }
+    .cheat-pill.rose { background: var(--rose-bg); border-color: rgba(244, 63, 94, 0.22); color: #be123c; }
+
+    .cheat-note {
+      margin-top: 8px;
+      font-size: 11.3px;
+      line-height: 1.55;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .cheat-note strong { color: var(--ink); font-weight: 800; }
+
+    .cheat-note code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fbf8f2;
+      padding: 1px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(29, 36, 56, 0.08);
+      overflow-wrap: anywhere;
+    }
+
+    /* Follow banner */
+    .follow-node {
+      text-align: center;
+      padding: 26px 18px 22px;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 246, 250, 0.86) 55%, rgba(239, 250, 245, 0.86) 100%);
+    }
+
+    .follow-emoji {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 12px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #fff1f3, #ffe4e6);
+      border: 1px solid rgba(244, 63, 94, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 27px;
+      box-shadow: 0 10px 20px -10px rgba(244, 63, 94, 0.35);
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    .follow-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.32;
+      color: var(--ink);
+      word-break: keep-all;
+      margin-bottom: 8px;
+    }
+
+    .follow-desc {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .dm-keyword-pill {
+      display: inline-block;
+      padding: 9px 15px;
+      border-radius: 16px;
+      background: rgba(29, 36, 56, 0.045);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--ink-sub);
+      margin-bottom: 14px;
+      word-break: keep-all;
+      max-width: 100%;
+    }
+
+    .dm-keyword-pill strong { color: var(--ink); font-weight: 800; }
+
+    .bottom-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 55%, #fcb045 100%);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 10px 22px -6px rgba(253, 29, 29, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .bottom-cta-btn:active { transform: scale(0.97); }
+
+    .secondary-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: 9px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(29, 36, 56, 0.1);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 2px 8px -2px rgba(29, 36, 56, 0.08);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .secondary-link-btn:active { transform: scale(0.97); }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 20px;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #1d2438;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      white-space: nowrap;
+      max-width: calc(100vw - 28px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Motion */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-18deg); }
+      100% { transform: translateX(220%) skewX(-18deg); }
+    }
+
+    @keyframes connPulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.35); opacity: 1; }
+    }
+
+    .reveal-node {
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-node.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-node { opacity: 1; transform: none; transition: none; }
+      .hero-cta::after, .conn-dot, .follow-emoji { animation: none; }
+      html { scroll-behavior: auto; }
+      .progress-fill { transition: none; }
+    }
+  </style>
+<style>
+    /* Invite Cards (Pickle · Meta Muse) */
+    .invite-node { scroll-margin-top: 82px; }
+    .invite-node .node-sub { word-break: keep-all; }
+    .invite-node .node-badge {
+      background: linear-gradient(135deg, #f472b6, #db2777);
+      color: #fff;
+      box-shadow: 0 6px 14px -4px rgba(29, 36, 56, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .invite-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .invite-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+      padding: 14px;
+      border-radius: 22px;
+      background: var(--inner-bg);
+      box-shadow: var(--inner-shadow);
+      text-align: left;
+    }
+
+    .invite-card.pickle {
+      background: linear-gradient(180deg, #fff3f5 0%, rgba(255, 255, 255, 0.92) 58%);
+      box-shadow: var(--inner-shadow), inset 0 0 0 1px rgba(244, 63, 94, 0.16);
+    }
+
+    .invite-card.muse {
+      background: linear-gradient(180deg, #eff6ff 0%, rgba(255, 255, 255, 0.92) 58%);
+      box-shadow: var(--inner-shadow), inset 0 0 0 1px rgba(0, 129, 251, 0.16);
+    }
+
+    .invite-top {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .invite-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: #fff;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: 0 4px 10px -2px rgba(29, 36, 56, 0.10);
+    }
+
+    .invite-ico img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .invite-ico.pickle-wrap { padding: 0; }
+    .invite-ico.pickle-wrap img { object-fit: cover; border-radius: 12px; }
+
+    .invite-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.25;
+      min-width: 0;
+    }
+
+    .invite-name span {
+      display: block;
+      margin-top: 2px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: -0.01em;
+    }
+
+    .invite-one {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .invite-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: auto;
+      padding: 11px 12px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      transition: transform 0.15s ease;
+    }
+
+    .invite-btn:active { transform: scale(0.97); }
+
+    .invite-btn.pickle {
+      background: linear-gradient(135deg, #fb7185 0%, #f43f5e 55%, #e11d48 100%);
+      box-shadow: 0 8px 18px -6px rgba(225, 29, 72, 0.42);
+    }
+
+    .invite-btn.muse {
+      background: linear-gradient(135deg, #60a5fa 0%, #0081fb 60%, #1d4ed8 100%);
+      box-shadow: 0 8px 18px -6px rgba(0, 129, 251, 0.40);
+    }
+
+    .invite-code-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 6px 5px 11px;
+      border-radius: 999px;
+      background: #1d2438;
+      color: #fff;
+    }
+
+    .invite-code-row .code-label {
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 700;
+      color: #93c5fd;
+    }
+
+    .invite-code-row code {
+      flex: 1;
+      min-width: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .invite-copy-btn {
+      flex-shrink: 0;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .invite-copy-btn.copied { background: #10b981; }
+
+    .invite-tip {
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--ink-sub);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .invite-tip strong {
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .invite-tip .hl-muse {
+      display: inline;
+      padding: 1px 5px;
+      border-radius: 6px;
+      background: rgba(0, 129, 251, 0.10);
+      color: #1d4ed8;
+      font-weight: 800;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .invite-tip .step-arrow { color: var(--ink-muted); font-weight: 800; }
+
+    .invite-disclosure {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(132, 144, 168, 0.35);
+      font-size: 10.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      text-align: left;
+      word-break: keep-all;
+    }
+
+    @media (max-width: 480px) {
+      .invite-grid { grid-template-columns: 1fr; }
+    }
+    /* Auto 리드마그넷 확장 */
+    #prep, #tools, #pitfalls, #cheat, #series, #follow, .step-card { scroll-margin-top: 78px; }
+
+    .step-desc code, .notify-pill code, .fv-tip code, .caution-list code, .prep-txt code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fbf8f2;
+      padding: 1px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(29, 36, 56, 0.08);
+      overflow-wrap: anywhere;
+    }
+
+    .path-chip.wrap { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
+
+    .inline-link {
+      color: #1d4ed8;
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      word-break: keep-all;
+    }
+
+    .series-stack { display: grid; gap: 10px; margin-top: 14px; }
+
+    .series-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #eef5ff 0%, #e3eeff 100%);
+      border: 1px solid rgba(37, 99, 235, 0.24);
+      color: #1d4ed8;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.35;
+      text-align: center;
+      text-decoration: none;
+      word-break: keep-all;
+      box-shadow: 0 10px 20px -12px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      transition: transform 0.15s ease;
+    }
+
+    .series-link.teal {
+      background: linear-gradient(135deg, #e9faf6 0%, #d9f5ee 100%);
+      border-color: rgba(13, 148, 136, 0.26);
+      color: #0b6b63;
+      box-shadow: 0 10px 20px -12px rgba(13, 148, 136, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .series-link:active { transform: scale(0.97); }
+
+    .footer-link {
+      color: var(--ink-sub);
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* 체크리스트 문장 안 코드 */
+    .check-text code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fbf8f2;
+      padding: 1px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(29, 36, 56, 0.08);
+      overflow-wrap: anywhere;
+    }
+
+    /* 상단 고정 배너 — 좁은 화면에선 두 줄로 */
+    @media (max-width: 460px) {
+      .top-pill-bar { flex-wrap: wrap; row-gap: 8px; border-radius: 24px; padding: 8px 10px; }
+      .top-pill-bar .brand-left { flex: 1 1 100%; }
+      .follow-pill-btn { flex: 1 1 100%; justify-content: center; padding: 9px 12px; font-size: 12.5px; line-height: 1.3; }
+      #prep, #tools, #pitfalls, #cheat, #series, #follow, .step-card { scroll-margin-top: 128px; }
+    }
+</style>
+
+<style>
+    /* ---- free/skills additions ---- */
+    #quickstart, #skills, #security, #follow, .skill-card { scroll-margin-top: 82px; }
+    .section-lead { font-size: 12.5px; color: var(--ink-sub); line-height: 1.6; word-break: keep-all; margin-bottom: 12px; }
+    .section-lead strong { color: var(--ink); font-weight: 800; }
+    .quick-code .code-card { margin-top: 0; }
+    .quick-code .code-card code { font-size: 11.2px; line-height: 1.75; }
+    .agent-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .agent-pill { padding: 5px 10px; border-radius: 999px; background: #fbf8f2; border: 1px solid rgba(29, 36, 56, 0.08); font-size: 11px; font-weight: 800; color: var(--ink-sub); white-space: nowrap; }
+    .agent-pill.hot { background: #e6f7f4; border-color: rgba(13, 148, 136, 0.22); color: #0b6b63; }
+    .skill-card { padding: 16px; }
+    .skill-top { display: flex; align-items: flex-start; gap: 11px; margin-bottom: 9px; }
+    .skill-rank { width: 42px; height: 42px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; font-weight: 800; line-height: 1; box-shadow: 0 6px 14px -4px rgba(29, 36, 56, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.45); }
+    .skill-rank small { font-size: 8.5px; font-weight: 800; opacity: 0.92; margin-bottom: 2px; }
+    .skill-rank b { font-size: 17px; letter-spacing: -0.02em; }
+    .skill-rank.r1 { background: linear-gradient(135deg, #fbbf24, #d97706); }
+    .skill-rank.r2 { background: linear-gradient(135deg, #60a5fa, #2563eb); }
+    .skill-rank.r3 { background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+    .skill-rank.r4 { background: linear-gradient(135deg, #34d399, #059669); }
+    .skill-rank.r5 { background: linear-gradient(135deg, #fb7185, #e11d48); }
+    .skill-head { flex: 1; min-width: 0; }
+    .skill-name { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); line-height: 1.25; overflow-wrap: anywhere; }
+    .skill-name code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px; background: none; padding: 0; border: none; color: var(--ink); }
+    .skill-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 6px; }
+    .meta-chip { padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+    .meta-chip.repo { background: #edf5ff; color: #1d4ed8; border: 1px solid rgba(37, 99, 235, 0.18); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; max-width: 100%; overflow-wrap: anywhere; }
+    .meta-chip.count { background: #fff6e3; color: #9a5a05; border: 1px solid rgba(245, 158, 11, 0.24); }
+    .meta-chip.safe { background: #ecfdf5; color: #065f46; border: 1px solid rgba(16, 185, 129, 0.2); }
+    .skill-desc { font-size: 12.6px; line-height: 1.6; color: var(--ink-sub); word-break: keep-all; margin-bottom: 2px; }
+    .skill-desc strong { color: var(--ink); font-weight: 800; }
+    .sub-label { display: block; font-size: 10.5px; font-weight: 800; color: var(--ink-muted); margin: 11px 0 0; letter-spacing: -0.01em; }
+    .prompt-card { margin-top: 8px; border-radius: 18px; background: #fbf8f2; border: 1px solid rgba(29, 36, 56, 0.07); padding: 10px 12px 12px; }
+    .prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .prompt-tag { font-size: 10.5px; font-weight: 800; color: #0b6b63; line-height: 1.35; }
+    .prompt-copy-btn { flex-shrink: 0; border: none; background: #1d2438; color: #fff; font-family: inherit; font-size: 10.5px; font-weight: 800; padding: 6px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: background 0.15s ease, transform 0.15s ease; }
+    .prompt-copy-btn:active { transform: scale(0.95); }
+    .prompt-copy-btn.copied { background: #10b981; }
+    .prompt-text { font-size: 12.2px; line-height: 1.65; color: var(--ink); word-break: keep-all; }
+    .audit-list { display: grid; gap: 8px; }
+    .audit-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 15px; background: #fbf8f2; border: 1px solid rgba(29, 36, 56, 0.06); }
+    .audit-name { font-size: 12.2px; font-weight: 800; color: var(--ink); min-width: 0; }
+    .audit-val { flex-shrink: 0; font-size: 11.3px; font-weight: 800; color: #065f46; white-space: nowrap; }
+    .audit-val.mid { color: #8a5a0b; }
+    .audit-link { display: block; text-align: center; margin-top: 11px; font-size: 12px; font-weight: 800; color: #0d6b5c; text-decoration: none; padding: 9px 10px; border-radius: 999px; background: rgba(13, 148, 136, 0.08); border: 1px solid rgba(13, 148, 136, 0.18); }
+    .audit-link:active { opacity: 0.7; }
+    .invite-node { scroll-margin-top: 82px; }
+    .invite-node .node-sub { word-break: keep-all; }
+    .invite-node .node-badge { background: linear-gradient(135deg, #f472b6, #db2777); color: #fff; }
+    .invite-grid { display: grid; grid-template-columns: 1fr; gap: 11px; margin-top: 12px; }
+    .invite-card { border-radius: 20px; padding: 14px; background: #fbf8f2; border: 1px solid rgba(29, 36, 56, 0.06); }
+    .invite-card.pickle { background: linear-gradient(180deg, rgba(236, 253, 245, 0.92), rgba(251, 248, 242, 0.9)); border-color: rgba(16, 185, 129, 0.18); }
+    .invite-card.muse { background: linear-gradient(180deg, rgba(244, 241, 255, 0.92), rgba(251, 248, 242, 0.9)); border-color: rgba(124, 58, 237, 0.16); }
+    .invite-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .invite-ico { width: 40px; height: 40px; border-radius: 12px; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; box-shadow: 0 3px 8px -2px rgba(29, 36, 56, 0.14); }
+    .invite-ico img { width: 30px; height: 30px; object-fit: contain; display: block; }
+    .invite-ico.pickle-wrap { padding: 0; }
+    .invite-ico.pickle-wrap img { object-fit: cover; border-radius: 12px; width: 40px; height: 40px; }
+    .invite-name { font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.3; letter-spacing: -0.02em; }
+    .invite-name span { display: block; font-size: 10.5px; font-weight: 800; color: var(--ink-muted); margin-top: 2px; letter-spacing: 0; }
+    .invite-one { font-size: 11.8px; color: var(--ink-sub); line-height: 1.55; margin-bottom: 9px; word-break: keep-all; }
+    .invite-btn { display: flex; align-items: center; justify-content: center; width: 100%; padding: 11px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; text-decoration: none; color: #fff; box-shadow: 0 10px 20px -10px rgba(29, 36, 56, 0.35); transition: transform 0.15s ease; }
+    .invite-btn:active { transform: scale(0.97); }
+    .invite-btn.pickle { background: linear-gradient(135deg, #10a37f, #0d6b5c); }
+    .invite-btn.muse { background: linear-gradient(135deg, #7c3aed, #4f46e5); }
+    .invite-code-row { display: flex; align-items: center; gap: 7px; margin-top: 9px; padding: 8px 9px 8px 11px; border-radius: 13px; background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(29, 36, 56, 0.06); }
+    .invite-code-row .code-label { font-size: 10.5px; font-weight: 800; color: var(--ink-muted); flex-shrink: 0; }
+    .invite-code-row code { flex: 1; min-width: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 800; color: var(--ink); letter-spacing: 0.01em; overflow-wrap: anywhere; }
+    .invite-copy-btn { flex-shrink: 0; border: none; background: #1d2438; color: #fff; font-family: inherit; font-size: 10.5px; font-weight: 800; padding: 6px 11px; border-radius: 999px; cursor: pointer; transition: background 0.15s ease; }
+    .invite-copy-btn.copied { background: #10b981; }
+    .invite-tip { font-size: 10.8px; line-height: 1.55; color: var(--ink-sub); margin-top: 9px; word-break: keep-all; }
+    .invite-tip strong { color: var(--ink); font-weight: 800; }
+    .invite-tip .hl-muse { color: #5b21b6; font-weight: 800; }
+    .invite-tip .step-arrow { color: var(--ink-muted); font-weight: 800; }
+    .invite-disclosure { font-size: 10.5px; line-height: 1.55; color: var(--ink-muted); margin-top: 12px; word-break: keep-all; }
+    @media (max-width: 460px) {
+      #quickstart, #skills, #security, #follow, .skill-card { scroll-margin-top: 132px; }
+    }
+    @media (max-width: 360px) {
+      .skill-name code { font-size: 14px; }
+      .meta-chip.repo { font-size: 9.5px; }
+      .audit-row { padding: 9px 10px; }
+      .audit-name { font-size: 11.5px; }
+      .audit-val { font-size: 10.8px; }
+    }
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+    /* ===== free/memory additions — 연말 추억 · '선 하나' 리드마그넷 ===== */
+    @font-face { font-family: 'Paperlogy'; font-weight: 700; font-display: swap; src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2'); }
+    @font-face { font-family: 'Paperlogy'; font-weight: 800; font-display: swap; src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2') format('woff2'); }
+    @font-face { font-family: 'Paperlogy'; font-weight: 900; font-display: swap; src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-9Black.woff2') format('woff2'); }
+
+    :root {
+      --mem-gold: #d49a3a;
+      --mem-gold-soft: #f6e3bd;
+      --mem-night: #2c4257;
+      --mem-night-deep: #101d2a;
+      --mem-red: #b84a42;
+    }
+
+    body {
+      background-image:
+        radial-gradient(55% 38% at 0% 0%, #f7d9cb, transparent 70%),
+        radial-gradient(55% 40% at 100% 12%, #d7e2f1, transparent 70%),
+        radial-gradient(60% 40% at 18% 52%, #fbe8c9, transparent 70%),
+        radial-gradient(55% 40% at 96% 82%, #f3d9c9, transparent 70%),
+        radial-gradient(rgba(29, 36, 56, 0.055) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+    }
+
+    .hero-title, .node-title, .follow-title, .step-title, .tip-title, .hero-badge, .one-line-tag, .demo-play-btn, .demo-cap-top, .demo-cap-big {
+      font-family: 'Paperlogy', 'Pretendard Variable', Pretendard, sans-serif;
+    }
+    .inline-code, .demo-tag, .tip-desc code, .how-steps code, .cheat-note code {
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    }
+
+    #demo, #how, #prompts, #tips, #follow, #invite { scroll-margin-top: 82px; }
+
+    /* ---- Hero ---- */
+    .hero-badge.mem {
+      background: linear-gradient(135deg, rgba(212, 154, 58, 0.16), rgba(44, 66, 87, 0.12));
+      border-color: rgba(212, 154, 58, 0.42);
+      color: #7c4e0a;
+    }
+    .hero-badge.mem .badge-dot {
+      background: linear-gradient(135deg, #ffd36a, #d49a3a);
+      box-shadow: 0 0 0 3px rgba(212, 154, 58, 0.2);
+    }
+    .hero-title .title-accent {
+      background: linear-gradient(transparent 58%, #ffe3a6 58%, #f3c467 92%);
+    }
+    .hero-cta.mem {
+      background: linear-gradient(135deg, #41627f 0%, #2c4257 55%, #1a2c3d 100%);
+      box-shadow: 0 14px 26px -10px rgba(44, 66, 87, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    }
+    .hero-cta.mem .cta-play { background: rgba(255, 210, 120, 0.24); color: #ffe3a6; }
+
+    .node-badge.badge-night {
+      background: linear-gradient(135deg, #4a6a88, #22384d);
+      box-shadow: 0 6px 14px -4px rgba(34, 56, 77, 0.42), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    }
+    .node-badge.badge-gold {
+      background: linear-gradient(135deg, #f0c368, #c8892a);
+      box-shadow: 0 6px 14px -4px rgba(200, 137, 42, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .section-lead code, .prompt-use code {
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.8px; font-weight: 600; color: var(--ink); background: #fbf8f2;
+      padding: 1px 5px; border-radius: 5px; border: 1px solid rgba(29, 36, 56, 0.08);
+      overflow-wrap: anywhere;
+    }
+
+    /* ---- ② '선 하나' 미니 체험 ---- */
+    .demo-wrap { margin-top: 2px; }
+    .demo-stage {
+      position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 500px;
+      border-radius: 22px; overflow: hidden; background: #0b1622;
+      box-shadow: 0 22px 42px -24px rgba(10, 22, 34, 0.8), inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+      container-type: inline-size; isolation: isolate;
+    }
+    .demo-bg, .demo-line { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .demo-bg { transition: filter 0.9s ease; }
+    .demo-stage.ny-on .demo-bg { filter: brightness(0.52) saturate(0.92); }
+    .demo-line { pointer-events: none; z-index: 2; }
+    .demo-spark { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 5; }
+
+    .demo-caption {
+      position: absolute; top: 14px; left: 16px; right: 16px; z-index: 4; color: #fff;
+      line-height: 1.28; letter-spacing: -0.03em; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+      pointer-events: none;
+    }
+    .demo-cap-top { display: block; font-size: 14px; font-size: 4.4cqw; font-weight: 800; color: rgba(255, 255, 255, 0.94); }
+    .demo-cap-big { display: block; margin-top: 2px; font-size: 19px; font-size: 5.9cqw; font-weight: 900; }
+    .demo-cap-big em {
+      font-style: normal; color: #bfe6ff;
+      text-shadow: 0 0 14px rgba(110, 200, 255, 0.9), 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    .demo-tag {
+      position: absolute; right: 11px; bottom: 11px; z-index: 6;
+      padding: 4px 9px; border-radius: 999px;
+      background: rgba(8, 18, 28, 0.55); border: 1px solid rgba(255, 210, 120, 0.32);
+      color: #ffe3a6; font-size: 9.5px; font-weight: 600; letter-spacing: 0.04em;
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+    }
+    .demo-hint {
+      position: absolute; left: 11px; bottom: 11px; z-index: 6;
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 10px; border-radius: 999px;
+      background: rgba(8, 18, 28, 0.6); border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #e8eef6; font-size: 10.5px; font-weight: 700; line-height: 1.3;
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      transition: opacity 0.4s ease; pointer-events: none;
+    }
+    .demo-stage.is-playing .demo-hint, .demo-stage.ny-on .demo-hint { opacity: 0; }
+
+    .demo-ny {
+      position: absolute; inset: 0; z-index: 3;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 0.1em; padding-top: 6%; text-align: center; pointer-events: none;
+      opacity: 0; transform: scale(0.9) rotate(-3deg);
+      transition: opacity 0.7s ease, transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .demo-stage.ny-on .demo-ny { opacity: 1; transform: scale(1) rotate(-3deg); }
+    .demo-ny-line {
+      font-family: 'Great Vibes', 'Snell Roundhand', 'Segoe Script', cursive;
+      font-size: 44px; font-size: 14.5cqw; line-height: 1.08; font-weight: 400;
+      color: #ffe08a;
+      text-shadow: 0 0 8px rgba(255, 214, 120, 0.95), 0 0 22px rgba(255, 176, 64, 0.7), 0 0 44px rgba(255, 150, 40, 0.45);
+    }
+    .demo-ny-line.ny-2 { font-size: 39px; font-size: 12.6cqw; margin-top: -0.08em; }
+    .demo-ny-smile {
+      width: 34px; width: 10.4cqw; height: auto; margin-top: 0.2em;
+      filter: drop-shadow(0 0 8px rgba(255, 196, 84, 0.85));
+    }
+
+    .demo-controls { display: flex; align-items: center; gap: 8px; margin-top: 12px; }
+    .demo-play-btn {
+      flex: 1; min-width: 0; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 14px 16px; border: none; border-radius: 999px; cursor: pointer;
+      font-size: 14.5px; font-weight: 800; letter-spacing: -0.02em; color: #2a1d08;
+      background: linear-gradient(135deg, #ffe3a6 0%, #f0c368 45%, #d49a3a 100%);
+      box-shadow: 0 12px 24px -10px rgba(212, 154, 58, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.55);
+      transition: transform 0.15s ease, background 0.25s ease, color 0.25s ease;
+    }
+    .demo-play-btn:active { transform: scale(0.97); }
+    .demo-play-btn.is-playing {
+      background: linear-gradient(135deg, #41627f, #2c4257); color: #fff;
+      box-shadow: 0 12px 24px -10px rgba(44, 66, 87, 0.62);
+    }
+    .demo-play-ico { font-size: 12px; line-height: 1; }
+    .demo-note {
+      margin-top: 9px; font-size: 11px; line-height: 1.55; color: var(--ink-muted);
+      text-align: center; word-break: keep-all; font-weight: 600;
+    }
+    .demo-wrap .key-row { justify-content: center; margin-top: 10px; }
+
+    /* ---- ③ '선 긋는 법' 3단계 가이드 ---- */
+    .how-flow { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0 0 12px; }
+    .how-flow .mini-arrow { font-size: 10px; color: var(--ink-muted); font-weight: 800; }
+
+    .how-steps { list-style: none; display: flex; flex-direction: column; gap: 7px; margin: 2px 0 10px; }
+    .how-steps li {
+      position: relative; display: flex; align-items: flex-start; gap: 9px;
+      padding: 9px 11px 9px 10px; border-radius: 14px;
+      background: #fbf8f2; border: 1px solid rgba(29, 36, 56, 0.07);
+      font-size: 12.2px; line-height: 1.58; color: var(--ink-sub); word-break: keep-all;
+    }
+    .how-steps li .hs-n {
+      flex-shrink: 0; width: 19px; height: 19px; margin-top: 1px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: linear-gradient(135deg, #ffd98a, #d49a3a); color: #3a2a10;
+      font-size: 10.5px; font-weight: 800; font-family: 'Paperlogy', 'Pretendard Variable', sans-serif;
+    }
+    .how-steps li .hs-txt { flex: 1; min-width: 0; }
+    .how-steps li strong { color: var(--ink); font-weight: 800; }
+    .step-title code {
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12.5px; font-weight: 600; letter-spacing: -0.02em;
+      background: #fbf8f2; border: 1px solid rgba(29, 36, 56, 0.08);
+      border-radius: 6px; padding: 1px 5px; overflow-wrap: anywhere;
+    }
+    .step-card .ui-path { margin-bottom: 9px; }
+    .step-card .path-chip.night { background: #eef3f8; border-color: rgba(44, 66, 87, 0.22); color: #2c4257; }
+    .step-card .path-chip.gold { background: #fff6e3; border-color: rgba(212, 154, 58, 0.32); color: #7c4e0a; }
+    .step-card .tip-more { margin-top: 4px; }
+    .step-card .tip-more code, .step-desc code {
+      font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.6px; font-weight: 600; background: #fbf8f2; border: 1px solid rgba(29, 36, 56, 0.08);
+      border-radius: 5px; padding: 0 5px; overflow-wrap: anywhere;
+    }
+    .code-note { display: flex; flex-direction: column; gap: 4px; margin-top: 8px; font-size: 11.3px; line-height: 1.55; color: var(--ink-sub); word-break: keep-all; }
+    .code-note strong { color: var(--ink); font-weight: 800; }
+
+    /* ---- ④ 프롬프트 ---- */
+    .prompt-use { font-size: 12.2px; line-height: 1.6; color: var(--ink-sub); word-break: keep-all; margin-bottom: 9px; }
+    .prompt-use strong { color: var(--ink); font-weight: 800; }
+    .set-item .code-card { margin-top: 0; }
+    .set-tag { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; background: linear-gradient(135deg, #1d2438, #37405c); color: #fff; font-size: 10.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
+    .set-tag.amber { background: linear-gradient(135deg, #f0c368, #c8892a); }
+    .set-tag.blue { background: linear-gradient(135deg, #6f9cc4, #2c4257); }
+    .set-tag.rose { background: linear-gradient(135deg, #d9857d, #b84a42); }
+    .set-tag.violet { background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+    .set-tag.teal { background: linear-gradient(135deg, #34d399, #0d9488); }
+    .cheat-note { margin-top: 8px; font-size: 11.3px; line-height: 1.55; color: var(--ink-sub); word-break: keep-all; }
+    .cheat-note strong { color: var(--ink); font-weight: 800; }
+
+    /* ---- ⑤ 꿀팁 ---- */
+    .tip-stack { display: flex; flex-direction: column; gap: 10px; }
+    .tip-card {
+      border-radius: 20px; padding: 14px 14px 13px;
+      background: linear-gradient(160deg, #fff8ec 0%, #ffffff 62%, #f4f8fc 100%);
+      border: 1px solid rgba(212, 154, 58, 0.26);
+      box-shadow: 0 12px 24px -18px rgba(212, 154, 58, 0.5);
+    }
+    .tip-card.t2 {
+      background: linear-gradient(160deg, #f1f6fb 0%, #ffffff 62%, #fff8ec 100%);
+      border-color: rgba(44, 66, 87, 0.2);
+      box-shadow: 0 12px 24px -18px rgba(44, 66, 87, 0.45);
+    }
+    .tip-head { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; flex-wrap: wrap; }
+    .tip-no {
+      display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px;
+      background: linear-gradient(135deg, #f0c368, #c8892a); color: #fff;
+      font-size: 11px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
+      box-shadow: 0 4px 10px -4px rgba(200, 137, 42, 0.45);
+    }
+    .tip-card.t2 .tip-no { background: linear-gradient(135deg, #4a6a88, #2c4257); box-shadow: 0 4px 10px -4px rgba(44, 66, 87, 0.5); }
+    .tip-title {
+      font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3;
+      color: var(--ink); word-break: keep-all;
+    }
+    .tip-desc { font-size: 12.4px; line-height: 1.62; color: var(--ink-sub); word-break: keep-all; }
+    .tip-desc strong { color: var(--ink); font-weight: 800; }
+
+    .vol-meter { display: flex; align-items: center; gap: 9px; margin-top: 11px; }
+    .vol-track { position: relative; flex: 1; height: 9px; border-radius: 999px; background: rgba(29, 36, 56, 0.08); overflow: hidden; }
+    .vol-range {
+      position: absolute; top: 0; bottom: 0; left: 15%; width: 10%; border-radius: 999px;
+      background: linear-gradient(90deg, #ffd98a, #d49a3a);
+      box-shadow: 0 0 10px rgba(212, 154, 58, 0.55);
+    }
+    .vol-marks { display: flex; justify-content: space-between; font-size: 9.5px; font-weight: 700; color: var(--ink-muted); margin-top: -3px; padding: 0 1px; }
+    .vol-lab { flex-shrink: 0; font-size: 10.8px; font-weight: 800; color: #7c4e0a; white-space: nowrap; }
+
+    .tl-wrap { margin-top: 11px; }
+    .tl-track { position: relative; height: 10px; border-radius: 999px; background: rgba(29, 36, 56, 0.08); overflow: hidden; }
+    .tl-flow { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(111, 156, 196, 0.55), rgba(212, 154, 58, 0.55)); border-radius: 999px; }
+    .tl-quiet { position: absolute; top: 0; bottom: 0; background: rgba(16, 29, 42, 0.78); border-left: 1.5px solid #b84a42; border-right: 1.5px solid #b84a42; }
+    .tl-quiet.q1 { left: 44.4%; width: 4.9%; }
+    .tl-quiet.q2 { left: 58.4%; width: 2.1%; }
+    .tl-ends { display: flex; justify-content: space-between; margin-top: 4px; font-size: 9.5px; font-weight: 700; color: var(--ink-muted); }
+    .tl-legend { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+    .tl-key {
+      display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 999px;
+      background: #fbf8f2; border: 1px solid rgba(29, 36, 56, 0.08);
+      font-size: 10.2px; font-weight: 800; color: var(--ink-sub); white-space: nowrap;
+    }
+    .tl-key i { width: 8px; height: 8px; border-radius: 2px; background: #16283b; border: 1px solid #b84a42; flex-shrink: 0; }
+    .tl-key b { color: var(--ink); font-weight: 800; }
+
+    .fact-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .fact-chip {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 5px 10px; border-radius: 999px; background: #fbf8f2;
+      border: 1px solid rgba(29, 36, 56, 0.08); font-size: 10.6px; font-weight: 800; color: var(--ink-sub);
+      white-space: nowrap;
+    }
+    .fact-chip b { color: var(--ink); font-weight: 800; }
+
+    @media (max-width: 460px) {
+      #demo, #how, #prompts, #tips, #follow, #invite { scroll-margin-top: 132px; }
+    }
+    @media (max-width: 360px) {
+      .hero-node .mini-flow .mini-arrow { display: none; }
+      .hero-node .mini-chip { font-size: 9.6px; padding: 4px 7px; }
+      .how-flow .mini-arrow { display: none; }
+      .demo-tag { font-size: 9px; padding: 3px 7px; }
+      .demo-hint { font-size: 9.8px; padding: 4px 8px; }
+      .fact-chip { font-size: 9.8px; padding: 4px 8px; }
+      .tl-key { font-size: 9.6px; }
+    }
+</style>
+</head>
+
+<body>
+  <div class="canvas">
+
+    <!-- Floating Top Pill Bar -->
+    <div class="top-pill-bar">
+      <div class="brand-left">
+        <div class="brand-avatar">AI</div>
+        <div class="brand-meta">
+          <div class="brand-handle">@ai.money.brief</div>
+          <div class="brand-desc">매일 아침 1분 AI 뉴스 · 무료 자료실</div>
+        </div>
+      </div>
+      <a class="follow-pill-btn" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener">팔로우하고 다음 꿀팁도 받기 →</a>
+    </div>
+
+    <!-- ① Hero -->
+    <section class="node hero-node reveal-node is-visible" id="top">
+      <div class="hero-badge-row">
+        <span class="hero-badge mem"><span class="badge-dot"></span>무료 가이드 · 연말 추억 영상 만들기</span>
+      </div>
+      <h1 class="hero-title">옛날 사진 한 장에<br><span class="title-accent">‘선 하나’</span> 그어<br>연말 추억 영상 만드는 법</h1>
+      <p class="hero-desc">어두운 겨울 골목 사진 위에 <strong>빛나는 선 하나</strong>만 스르륵 그어 보세요. 군고구마 냄새, 공중전화 앞의 설렘, 꾹꾹 눌러쓴 손편지 — 그 시절 연말이 다시 켜집니다. <strong>폰에서 3분</strong>이면 인스타에 올릴 수 있고, <strong>AI 프롬프트 3종</strong>도 복사 한 번이면 준비 끝.</p>
+
+      <div class="one-line-card">
+        <span class="one-line-tag">🧭 3줄 요약 · 연말 추억 영상 만드는 순서</span>
+        <p class="one-line-text">“어두운 겨울 사진 한 장 고르기 → 빛나는 선 하나 긋기(또는 AI에게 맡기기) → 잔잔한 BGM 15~25% 깔고 업로드”</p>
+        <div class="mini-flow" aria-label="연말 추억 영상 만드는 순서">
+          <span class="mini-chip amber">1 겨울 사진 고르기</span>
+          <span class="mini-arrow">→</span>
+          <span class="mini-chip blue">2 선 하나 긋기</span>
+          <span class="mini-arrow">→</span>
+          <span class="mini-chip teal">3 프롬프트·업로드</span>
+        </div>
+      </div>
+
+      <a class="hero-cta mem" href="#demo">
+        <span class="cta-play" aria-hidden="true">▶</span>
+        <span>‘선 하나’ 미니 체험 바로 보기</span>
+      </a>
+      <p class="hero-cta-note">버튼 한 번으로 재생 · 복사 가능한 AI 프롬프트 3종 포함 · 무료</p>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot amber"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot"></div>
+    </div>
+
+    <!-- ② '선 하나' 미니 체험 -->
+    <section class="node reveal-node" id="demo">
+      <div class="node-head">
+        <div class="node-badge badge-night" aria-hidden="true">✨</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">바로 눌러보는 ‘선 하나’ 미니 체험</h2>
+          <p class="node-sub">어두운 겨울 골목 위에 빛나는 선이 그려지고, 황금 스파클이 반짝여요</p>
+        </div>
+      </div>
+
+      <p class="section-lead">아래 <strong>‘선 그리기 재생’</strong> 버튼을 눌러 보세요. <strong>푸른빛에서 황금빛으로</strong> 번지는 선 하나가 겨울 골목을 가로지르고, 끝에서 <strong>Happy New Year</strong>가 반짝입니다. 이 카드도 사진 파일 없이 <strong>순수 코드(SVG · Canvas)</strong>로 그린 예시예요.</p>
+
+      <div class="demo-wrap">
+        <div class="demo-stage" id="demoStage" role="img" aria-label="어두운 겨울 골목 카드 위에 빛나는 선 하나가 그려지고 황금빛 Happy New Year가 반짝이는 미니 체험">
+          <svg class="demo-bg" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="dSky" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#07121d"/><stop offset=".5" stop-color="#102335"/><stop offset="1" stop-color="#1b3045"/>
+              </linearGradient>
+              <radialGradient id="dHalo" cx=".5" cy=".45" r=".62">
+                <stop offset="0" stop-color="#3e628a" stop-opacity=".55"/><stop offset="1" stop-color="#3e628a" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="dGround" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#28415a"/><stop offset="1" stop-color="#0a1521"/>
+              </linearGradient>
+              <linearGradient id="dBldL" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#182b3f"/><stop offset="1" stop-color="#0b1725"/>
+              </linearGradient>
+              <linearGradient id="dBldR" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#1d334a"/><stop offset="1" stop-color="#0e1d2d"/>
+              </linearGradient>
+              <linearGradient id="dTree" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#1f5c52"/><stop offset="1" stop-color="#0e2d2b"/>
+              </linearGradient>
+              <radialGradient id="dVig" cx=".5" cy=".5" r=".72">
+                <stop offset=".55" stop-color="#040a12" stop-opacity="0"/><stop offset="1" stop-color="#040a12" stop-opacity=".62"/>
+              </radialGradient>
+              <filter id="dBlur2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.4"/></filter>
+              <filter id="dBlur5" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"/></filter>
+              <filter id="dBlur8" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="8"/></filter>
+            </defs>
+
+            <rect width="400" height="500" fill="url(#dSky)"/>
+            <rect width="400" height="500" fill="url(#dHalo)"/>
+
+            <g fill="#dfe9f5" opacity=".7">
+              <circle cx="36" cy="28" r=".9"/><circle cx="84" cy="52" r=".7"/><circle cx="142" cy="22" r="1"/>
+              <circle cx="222" cy="40" r=".7"/><circle cx="286" cy="18" r=".9"/><circle cx="338" cy="58" r=".8"/>
+              <circle cx="372" cy="30" r=".6"/><circle cx="176" cy="76" r=".6"/><circle cx="30" cy="62" r=".6"/>
+            </g>
+
+            <rect x="146" y="212" width="108" height="160" fill="#0c1a29"/>
+            <circle cx="200" cy="330" r="66" fill="#ffcf7a" opacity=".16" filter="url(#dBlur8)"/>
+
+            <polygon points="0,486 150,372 250,372 400,486" fill="url(#dGround)"/>
+            <rect x="0" y="486" width="400" height="14" fill="#0a1521"/>
+            <ellipse cx="200" cy="430" rx="46" ry="30" fill="#ffd58a" opacity=".12" filter="url(#dBlur8)"/>
+
+            <!-- left building + windows -->
+            <polygon points="0,74 150,205 150,372 0,486" fill="url(#dBldL)"/>
+            <polyline points="0,74 150,205" stroke="#2b4560" stroke-width="1.2" fill="none" opacity=".7"/>
+            <g>
+              <polygon points="4.0,142.4 24.0,154.6 24.0,180.6 4.0,168.4" fill="#ffcf7a" opacity=".68"/>
+              <polygon points="4.0,223.5 24.0,229.2 24.0,255.2 4.0,249.5" fill="#ffcf7a" opacity=".55"/>
+              <polygon points="4.0,304.6 24.0,303.7 24.0,329.7 4.0,330.6" fill="#ffcf7a" opacity=".55"/>
+              <polygon points="31.5,231.3 48.5,236.2 48.5,262.2 31.5,257.3" fill="#ffcf7a" opacity=".55"/>
+              <polygon points="31.5,303.4 48.5,302.7 48.5,328.7 31.5,329.4" fill="#16283b" opacity=".85"/>
+              <polygon points="31.5,375.5 48.5,369.3 48.5,395.3 31.5,401.5" fill="#ffcf7a" opacity=".55"/>
+              <polygon points="59.0,176.0 73.0,184.6 73.0,210.6 59.0,202.0" fill="#ffcf7a" opacity=".55"/>
+              <polygon points="59.0,239.2 73.0,243.1 73.0,269.1 59.0,265.2" fill="#ffcf7a" opacity=".9"/>
+              <polygon points="59.0,302.3 73.0,301.7 73.0,327.7 59.0,328.3" fill="#ffcf7a" opacity=".55"/>
+              <polygon points="59.0,365.4 73.0,360.3 73.0,386.3 59.0,391.4" fill="#16283b" opacity=".85"/>
+              <polygon points="86.0,192.5 98.0,199.9 98.0,225.9 86.0,218.5" fill="#16283b" opacity=".85"/>
+              <polygon points="86.0,246.9 98.0,250.3 98.0,276.3 86.0,272.9" fill="#ffcf7a" opacity=".55"/>
+              <polygon points="86.0,301.2 98.0,300.7 98.0,326.7 86.0,327.2" fill="#ffcf7a" opacity=".9"/>
+              <polygon points="111.0,207.8 121.0,214.0 121.0,240.0 111.0,233.8" fill="#ffcf7a" opacity=".68"/>
+              <polygon points="111.0,254.0 121.0,256.8 121.0,282.8 111.0,280.0" fill="#ffcf7a" opacity=".68"/>
+              <polygon points="111.0,300.1 121.0,299.7 121.0,325.7 111.0,326.1" fill="#ffcf7a" opacity=".68"/>
+              <polygon points="111.0,346.3 121.0,342.6 121.0,368.6 111.0,372.3" fill="#ffcf7a" opacity=".8"/>
+              <polygon points="130.0,259.4 138.0,261.7 138.0,287.7 130.0,285.4" fill="#ffcf7a" opacity=".68"/>
+              <polygon points="130.0,299.3 138.0,299.0 138.0,325.0 130.0,325.3" fill="#ffcf7a" opacity=".68"/>
+              <polygon points="130.0,339.3 138.0,336.3 138.0,362.3 130.0,365.3" fill="#ffcf7a" opacity=".55"/>
+            </g>
+
+            <!-- right building + windows -->
+            <polygon points="400,74 250,205 250,372 400,486" fill="url(#dBldR)"/>
+            <polyline points="400,74 250,205" stroke="#2f4c69" stroke-width="1.2" fill="none" opacity=".7"/>
+            <g>
+              <polygon points="376.0,154.6 396.0,142.4 396.0,168.4 376.0,180.6" fill="#ffcf7a" opacity=".9"/>
+              <polygon points="376.0,229.2 396.0,223.5 396.0,249.5 376.0,255.2" fill="#ffcf7a" opacity=".68"/>
+              <polygon points="376.0,303.7 396.0,304.6 396.0,330.6 376.0,329.7" fill="#ffcf7a" opacity=".9"/>
+              <polygon points="351.5,169.6 368.5,159.2 368.5,185.2 351.5,195.6" fill="#16283b" opacity=".85"/>
+              <polygon points="351.5,236.2 368.5,231.3 368.5,257.3 351.5,262.2" fill="#16283b" opacity=".85"/>
+              <polygon points="351.5,302.7 368.5,303.4 368.5,329.4 351.5,328.7" fill="#ffcf7a" opacity=".8"/>
+              <polygon points="351.5,369.3 368.5,375.5 368.5,401.5 351.5,395.3" fill="#ffcf7a" opacity=".55"/>
+              <polygon points="327.0,243.1 341.0,239.2 341.0,265.2 327.0,269.1" fill="#ffcf7a" opacity=".9"/>
+              <polygon points="327.0,301.7 341.0,302.3 341.0,328.3 327.0,327.7" fill="#16283b" opacity=".85"/>
+              <polygon points="327.0,360.3 341.0,365.4 341.0,391.4 327.0,386.3" fill="#16283b" opacity=".85"/>
+              <polygon points="302.0,199.9 314.0,192.5 314.0,218.5 302.0,225.9" fill="#ffcf7a" opacity=".68"/>
+              <polygon points="302.0,250.3 314.0,246.9 314.0,272.9 302.0,276.3" fill="#16283b" opacity=".85"/>
+              <polygon points="302.0,300.7 314.0,301.2 314.0,327.2 302.0,326.7" fill="#16283b" opacity=".85"/>
+              <polygon points="302.0,351.1 314.0,355.5 314.0,381.5 302.0,377.1" fill="#ffcf7a" opacity=".55"/>
+              <polygon points="279.0,214.0 289.0,207.8 289.0,233.8 279.0,240.0" fill="#ffcf7a" opacity=".68"/>
+              <polygon points="279.0,256.8 289.0,254.0 289.0,280.0 279.0,282.8" fill="#ffcf7a" opacity=".9"/>
+              <polygon points="279.0,299.7 289.0,300.1 289.0,326.1 279.0,325.7" fill="#ffcf7a" opacity=".68"/>
+              <polygon points="262.0,261.7 270.0,259.4 270.0,285.4 262.0,287.7" fill="#ffcf7a" opacity=".8"/>
+              <polygon points="262.0,299.0 270.0,299.3 270.0,325.3 262.0,325.0" fill="#ffcf7a" opacity=".55"/>
+              <polygon points="262.0,336.3 270.0,339.3 270.0,365.3 262.0,362.3" fill="#ffcf7a" opacity=".8"/>
+            </g>
+
+            <!-- christmas tree -->
+            <g>
+              <rect x="196.5" y="384" width="7" height="16" rx="2" fill="#33261a"/>
+              <polygon points="200,262 170,318 230,318" fill="url(#dTree)"/>
+              <polygon points="200,292 158,352 242,352" fill="url(#dTree)"/>
+              <polygon points="200,322 148,386 252,386" fill="url(#dTree)"/>
+              <g fill="#ffd36a">
+                <circle cx="200" cy="290" r="2.2"/><circle cx="186" cy="308" r="1.8"/><circle cx="214" cy="306" r="2"/>
+                <circle cx="178" cy="338" r="2.1"/><circle cx="206" cy="334" r="1.6"/><circle cx="224" cy="342" r="2"/>
+                <circle cx="164" cy="366" r="2"/><circle cx="190" cy="358" r="2.3"/><circle cx="216" cy="368" r="1.8"/>
+                <circle cx="240" cy="372" r="1.9"/><circle cx="176" cy="380" r="1.7"/><circle cx="228" cy="356" r="1.5"/>
+              </g>
+              <g fill="#ffd36a" opacity=".55" filter="url(#dBlur2)">
+                <circle cx="200" cy="290" r="4"/><circle cx="190" cy="358" r="4.5"/><circle cx="178" cy="338" r="4"/><circle cx="224" cy="342" r="4"/>
+              </g>
+              <polygon points="200,246 203.5,256.5 214,258 205.5,264 208,275 200,268 192,275 194.5,264 186,258 196.5,256.5" fill="#ffe08a" filter="url(#dBlur2)" opacity=".8"/>
+              <polygon points="200,249 202.6,257 210.5,258 204.5,262.5 206.5,270.5 200,265.5 193.5,270.5 195.5,262.5 189.5,258 197.4,257" fill="#fff0b8"/>
+            </g>
+
+            <!-- lamp post -->
+            <g>
+              <rect x="117" y="322" width="2.2" height="150" fill="#0a1521"/>
+              <path d="M117 324 Q117 312 128 312 L136 312" stroke="#0a1521" stroke-width="2.2" fill="none"/>
+              <circle cx="137" cy="314" r="9" fill="#ffcf7a" opacity=".35" filter="url(#dBlur5)"/>
+              <ellipse cx="137" cy="314" rx="3.6" ry="4.6" fill="#ffe3a6"/>
+            </g>
+
+            <!-- string lights -->
+            <path d="M 4 116 Q 200 198 396 116" fill="none" stroke="#3c5872" stroke-width="1.1" opacity=".8"/>
+            <g fill="#ffd98a">
+              <circle cx="44.8" cy="132" r="2.2"/><circle cx="83.6" cy="143" r="2.2"/><circle cx="122.4" cy="150.8" r="2.2"/>
+              <circle cx="161.2" cy="155.4" r="2.2"/><circle cx="200" cy="157" r="2.4"/><circle cx="238.8" cy="155.4" r="2.2"/>
+              <circle cx="277.6" cy="150.8" r="2.2"/><circle cx="316.4" cy="143" r="2.2"/><circle cx="355.2" cy="132" r="2.2"/>
+            </g>
+            <g fill="#ffcf7a" opacity=".5" filter="url(#dBlur2)">
+              <circle cx="44.8" cy="132" r="4.4"/><circle cx="83.6" cy="143" r="4.4"/><circle cx="122.4" cy="150.8" r="4.4"/>
+              <circle cx="161.2" cy="155.4" r="4.4"/><circle cx="200" cy="157" r="4.8"/><circle cx="238.8" cy="155.4" r="4.4"/>
+              <circle cx="277.6" cy="150.8" r="4.4"/><circle cx="316.4" cy="143" r="4.4"/><circle cx="355.2" cy="132" r="4.4"/>
+            </g>
+
+            <rect width="400" height="500" fill="url(#dVig)"/>
+          </svg>
+
+          <!-- glowing line layer -->
+          <svg class="demo-line" viewBox="0 0 400 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs>
+              <linearGradient id="memLineGrad" x1="0" y1="1" x2="1" y2="0">
+                <stop offset="0" stop-color="#7fd4ff"/>
+                <stop offset="0.45" stop-color="#bfe6ff"/>
+                <stop offset="0.72" stop-color="#ffd36a"/>
+                <stop offset="1" stop-color="#ffe8a8"/>
+              </linearGradient>
+              <filter id="memBlurL" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="6.5"/></filter>
+              <filter id="memBlurS" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="2.4"/></filter>
+              <filter id="memHeadGlow" x="-300%" y="-300%" width="700%" height="700%">
+                <feGaussianBlur stdDeviation="2.6" result="hb"/>
+                <feMerge><feMergeNode in="hb"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            <path class="mem-draw" d="M 56 404 C 120 392 118 330 184 318 S 286 262 328 128" fill="none" stroke="#8fd4ff" stroke-width="16" stroke-linecap="round" opacity=".3" filter="url(#memBlurL)"/>
+            <path class="mem-draw" d="M 56 404 C 120 392 118 330 184 318 S 286 262 328 128" fill="none" stroke="url(#memLineGrad)" stroke-width="7" stroke-linecap="round" opacity=".8" filter="url(#memBlurS)"/>
+            <path class="mem-draw" d="M 56 404 C 120 392 118 330 184 318 S 286 262 328 128" fill="none" stroke="url(#memLineGrad)" stroke-width="3.2" stroke-linecap="round"/>
+            <circle id="memHead" cx="56" cy="404" r="4.6" fill="#fff6d8" opacity="0" filter="url(#memHeadGlow)"/>
+          </svg>
+
+          <canvas class="demo-spark" id="demoSpark" aria-hidden="true"></canvas>
+
+          <div class="demo-caption">
+            <span class="demo-cap-top">옛날 사진 한 장에</span>
+            <span class="demo-cap-big"><em>‘선 하나’</em> 그었더니</span>
+          </div>
+
+          <div class="demo-ny" id="demoNy" aria-hidden="true">
+            <div class="demo-ny-line">Happy</div>
+            <div class="demo-ny-line ny-2">New Year</div>
+            <svg class="demo-ny-smile" viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="19" fill="none" stroke="#ffd36a" stroke-width="2.6"/>
+              <circle cx="17.4" cy="20" r="2.3" fill="#ffd36a"/>
+              <circle cx="30.6" cy="20" r="2.3" fill="#ffd36a"/>
+              <path d="M14.6 28.2c3.6 5.2 15.2 5.2 18.8 0" fill="none" stroke="#ffd36a" stroke-width="2.6" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <span class="demo-hint" id="demoHint">▶ 아래 ‘선 그리기 재생’을 눌러 보세요</span>
+          <span class="demo-tag">LIVE DEMO · 코드로 그린 예시</span>
+        </div>
+
+        <div class="demo-controls">
+          <button id="demoPlay" class="demo-play-btn" type="button" data-track="demo_play">
+            <span class="demo-play-ico" id="demoPlayIco" aria-hidden="true">▶</span><span id="demoPlayTxt">선 그리기 재생</span>
+          </button>
+        </div>
+        <p class="demo-note">같은 코드가 이 페이지에 그대로 들어 있어요 — 아래 <strong>방법 C</strong> 스니펫을 복사해 내 사진으로 바꿔 보세요.</p>
+
+        <div class="key-row" aria-label="미니 체험 구현 방식">
+          <span class="key-chip"><strong>SVG</strong> stroke-dashoffset</span>
+          <span class="key-chip"><strong>Canvas</strong> 스파클 파티클</span>
+          <span class="key-chip"><strong>이미지 0장</strong> · 순수 코드</span>
+        </div>
+      </div>
+
+      <div class="notify-pill">
+        <span class="notify-ico" aria-hidden="true">📌</span>
+        <span>선이 그려지는 시간은 <strong>2.3초</strong> — 영상 속 “선 하나 그었더니” 장면과 같은 느낌으로 맞췄어요. 버튼을 다시 누르면 언제든 처음부터 다시 재생돼요.</span>
+      </div>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot violet"></div>
+    </div>
+
+    <!-- ③ '선 긋는 법' 3단계 가이드 -->
+    <section class="node reveal-node" id="how">
+      <div class="node-head">
+        <div class="node-badge badge-gold" aria-hidden="true">🖌️</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">‘선 긋는 법’ 3단계 가이드</h2>
+          <p class="node-sub">폰 3분(방법 A) · 편집 앱(방법 B) · 코드·AI 자동화(방법 C)</p>
+        </div>
+      </div>
+
+      <p class="section-lead">영상의 뼈대는 똑같아요 — <strong>① 어두운 겨울 사진 한 장</strong>을 고르고 → <strong>② 그 위에 빛나는 선 하나</strong>를 긋고 → <strong>③ 짧은 문장과 엔딩</strong>을 얹으면 끝. 쓰는 도구에 맞는 방법 하나만 골라 따라 하세요.</p>
+
+      <div class="how-flow" aria-label="선 하나 그리는 순서">
+        <span class="mini-chip amber">1 겨울 사진 한 장</span>
+        <span class="mini-arrow">→</span>
+        <span class="mini-chip blue">2 빛나는 선 하나</span>
+        <span class="mini-arrow">→</span>
+        <span class="mini-chip teal">3 문장·엔딩 얹기</span>
+      </div>
+
+      <div class="setup-stack">
+        <!-- 방법 A -->
+        <div class="step-card" id="how-a">
+          <div class="step-top">
+            <span class="step-num amber">방법 A</span>
+            <span class="step-title">초간단 · 폰 — 인스타 스토리·사진 앱·Edits 발광 브러시로 긋기</span>
+          </div>
+          <p class="step-desc">앱 설치 없이 <strong>인스타 스토리 안에서 3분</strong>이면 끝나요. 어두운 사진 위에 밝은 선이 올라가야 선명해요 — 불 켜진 골목·트리 사진이 제일 잘 받아요.</p>
+          <div class="ui-path" aria-label="인스타 스토리 진행 순서">
+            <span class="path-chip night">인스타 스토리</span><span class="path-arrow">→</span>
+            <span class="path-chip">사진 선택</span><span class="path-arrow">→</span>
+            <span class="path-chip gold">그리기 펜 · 발광 브러시</span><span class="path-arrow">→</span>
+            <span class="path-chip">한 번에 긋기</span>
+          </div>
+          <ol class="how-steps">
+            <li><span class="hs-n">1</span><span class="hs-txt">인스타 스토리 → 갤러리에서 <strong>어두운 겨울 거리 사진</strong> 한 장 선택</span></li>
+            <li><span class="hs-n">2</span><span class="hs-txt">상단 <strong>그리기(펜) 아이콘</strong> → 브러시 중 <strong>빛나는 느낌의 브러시</strong>(네온·글리터)를 고르고 <strong>파랑 또는 노랑</strong>으로, 손가락을 떼지 말고 <strong>한 번에 스르륵</strong> 긋기</span></li>
+            <li><span class="hs-n">3</span><span class="hs-txt"><strong>글씨(Aa)</strong> 도구로 문장 얹기 — “옛날 사진 한 장에 ‘선 하나’ 그었더니” → 오른쪽 위 <strong>저장(↓)</strong></span></li>
+            <li><span class="hs-n">4</span><span class="hs-txt">스토리로 바로 올리면 <strong>BGM을 고르고 볼륨만 15~25%</strong>로 낮추기</span></li>
+          </ol>
+          <p class="tip-more">💡 브러시 목록에 발광 펜이 없으면 — 보통 펜으로 선을 긋고 위에 <strong>네온·글리터 스티커</strong>를 겹쳐도 같은 느낌이 나요. 긋다가 손을 떼면 끊겨 보이니 <strong>실행취소 후 한 번에</strong>!</p>
+        </div>
+
+        <!-- 방법 B -->
+        <div class="step-card" id="how-b">
+          <div class="step-top">
+            <span class="step-num violet">방법 B</span>
+            <span class="step-title">영상 편집 — Edits·CapCut 마스크·키프레임으로 ‘그려지는 선’</span>
+          </div>
+          <p class="step-desc">선이 스스로 그려지는 것처럼 보이게 하는 정석은 <strong>같은 사진 두 장 + 마스크 키프레임</strong>이에요.</p>
+          <div class="ui-path" aria-label="영상 편집 진행 순서">
+            <span class="path-chip night">Edits · CapCut</span><span class="path-arrow">→</span>
+            <span class="path-chip">9:16 · 사진 3초</span><span class="path-arrow">→</span>
+            <span class="path-chip gold">마스크 · 키프레임</span><span class="path-arrow">→</span>
+            <span class="path-chip">내보내기</span>
+          </div>
+          <ol class="how-steps">
+            <li><span class="hs-n">1</span><span class="hs-txt">새 프로젝트를 <strong>9:16(1080×1920)</strong>으로 열고 겨울 사진 한 장을 <strong>3초</strong> 깔기</span></li>
+            <li><span class="hs-n">2</span><span class="hs-txt">사진을 한 번 더 <strong>복제해 위에 얹고</strong>, 위 사진에만 그리기·브러시로 <strong>발광 선</strong>을 그려 넣기</span></li>
+            <li><span class="hs-n">3</span><span class="hs-txt">위 레이어에 <strong>마스크 → 선형(Linear)</strong> → 처음엔 마스크 경계를 <strong>선 시작점</strong>에 두고 <strong>키프레임</strong></span></li>
+            <li><span class="hs-n">4</span><span class="hs-txt">0.5초 뒤 마스크 경계를 <strong>선 끝</strong>까지 밀고 키프레임 → 속도 곡선은 <strong>Ease out</strong>(천천히 멈추게)</span></li>
+            <li><span class="hs-n">5</span><span class="hs-txt">끝부분에 <strong>황금 글씨 ‘Happy New Year’</strong>와 <strong>반짝임 효과</strong>를 0.3초 겹치게 얹고 <strong>1080×1920 · 30fps</strong>로 내보내기</span></li>
+          </ol>
+          <p class="tip-more">💡 핵심은 <strong>‘선이 자라나는 구간 0.5~2초’의 키프레임 2개</strong>예요. 마스크가 어렵다면 <strong>지우개 키프레임</strong>이나 앱의 <strong>‘펜 그리기’ 효과</strong>로 같은 움직임을 만들 수 있어요.</p>
+        </div>
+
+        <!-- 방법 C -->
+        <div class="step-card" id="how-c">
+          <div class="step-top">
+            <span class="step-num blue">방법 C</span>
+            <span class="step-title">코드·AI 자동화 — SVG <code>stroke-dashoffset</code> + Canvas 스파클</span>
+          </div>
+          <p class="step-desc">선 하나를 <strong>정확한 곡선</strong>으로 그리고 스파클까지 반짝이게 하려면 코드가 제일 깔끔해요. 아래 스니펫을 <code>.html</code> 파일로 저장해 열거나, 클로드에 붙여넣고 <strong>“이 코드로 내 사진 위에 선이 그려지는 9:16 페이지를 만들어 줘”</strong>라고 하면 돼요.</p>
+          <div class="code-card">
+            <div class="code-head">
+              <span class="code-tag">방법 C 스니펫 · SVG stroke-dashoffset + Canvas 스파클 (단일 HTML)</span>
+              <button class="copy-pill-btn" type="button" data-copy="code" data-done="스니펫을 복사했어요!">복사</button>
+            </div>
+            <pre><code id="code">&lt;!DOCTYPE html&gt;
+&lt;html lang="ko"&gt;
+&lt;head&gt;
+&lt;meta charset="utf-8"&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+&lt;link href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;display=swap" rel="stylesheet"&gt;
+&lt;style&gt;
+  html,body{margin:0;height:100%;background:#08121d;overflow:hidden;font-family:sans-serif}
+  .stage{position:relative;width:100vw;height:100vh;display:grid;place-items:center;
+         background:radial-gradient(80% 60% at 50% 35%,#1c3148,#08121d 72%)}
+  svg{width:86vw;max-width:520px;overflow:visible}
+  .glow{fill:none;stroke-width:14;filter:blur(7px);opacity:.55}
+  .core{fill:none;stroke-width:3.2;stroke-linecap:round}
+  path.draw{stroke-dasharray:var(--len);stroke-dashoffset:var(--len);
+            animation:draw 2.3s ease-in-out forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+  #ny{font:italic 700 56px 'Snell Roundhand','Segoe Script','Great Vibes',cursive;
+      fill:#ffd36a;text-anchor:middle;opacity:0;transform-box:fill-box;transform-origin:center;
+      filter:drop-shadow(0 0 12px #ffb347);
+      animation:pop .9s cubic-bezier(.22,1,.36,1) 2.2s forwards}
+  @keyframes pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:scale(1)}}
+  #sp{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none}
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class="stage"&gt;
+  &lt;svg viewBox="0 0 400 460"&gt;
+    &lt;defs&gt;
+      &lt;linearGradient id="g" x1="0" y1="1" x2="1" y2="0"&gt;
+        &lt;stop offset="0" stop-color="#7fd4ff"/&gt;&lt;stop offset=".5" stop-color="#bfe6ff"/&gt;
+        &lt;stop offset="1" stop-color="#ffd36a"/&gt;
+      &lt;/linearGradient&gt;
+    &lt;/defs&gt;
+    &lt;path class="draw glow" stroke="url(#g)" d="M40 400 C110 385 96 320 176 306 S292 250 348 100"/&gt;
+    &lt;path class="draw core" stroke="url(#g)" d="M40 400 C110 385 96 320 176 306 S292 250 348 100"/&gt;
+    &lt;text id="ny" x="200" y="170"&gt;&lt;tspan x="200"&gt;Happy&lt;/tspan&gt;&lt;tspan x="200" dy="54" font-size="50"&gt;New Year&lt;/tspan&gt;&lt;/text&gt;
+  &lt;/svg&gt;
+&lt;/div&gt;
+&lt;canvas id="sp"&gt;&lt;/canvas&gt;
+&lt;script&gt;
+  // ① 선 길이를 재서 stroke-dashoffset 을 길이만큼 → 0 으로 줄이면 선이 그려져요
+  document.querySelectorAll('path.draw').forEach(function (p) {
+    p.style.setProperty('--len', p.getTotalLength());
+  });
+  // ② 타이틀이 뜨는 순간(2.2초)부터 Canvas 로 황금 스파클을 뿌려요
+  var cv = document.getElementById('sp'), cx = cv.getContext('2d');
+  function fit(){ cv.width = innerWidth * 2; cv.height = innerHeight * 2; cx.setTransform(2,0,0,2,0,0); }
+  fit(); addEventListener('resize', fit);
+  var P = [], start = performance.now() + 2200;
+  (function loop(now){
+    now = now || performance.now();
+    cx.clearRect(0, 0, innerWidth, innerHeight);
+    cx.globalCompositeOperation = 'lighter';
+    if (now &gt; start &amp;&amp; now &lt; start + 4200) for (var i = 0; i &lt; 2; i++) {
+      var a = Math.random() * 6.283, d = Math.random() * innerWidth * 0.26;
+      P.push({ x: innerWidth/2 + Math.cos(a) * d, y: innerHeight * 0.46 + Math.sin(a) * d * 0.7,
+               vx: (Math.random() - .5) * .4, vy: -.3 - Math.random() * .6,
+               r: .8 + Math.random() * 2.4, a: 1 });
+    }
+    for (var j = P.length - 1; j &gt;= 0; j--) {
+      var p = P[j]; p.x += p.vx; p.y += p.vy; p.a -= .014;
+      if (p.a &lt;= 0) { P.splice(j, 1); continue; }
+      cx.fillStyle = 'rgba(255,216,120,' + p.a + ')';
+      cx.beginPath();
+      cx.moveTo(p.x, p.y - p.r * 3); cx.lineTo(p.x + p.r, p.y);
+      cx.lineTo(p.x, p.y + p.r * 3); cx.lineTo(p.x - p.r, p.y);
+      cx.closePath(); cx.fill();
+    }
+    requestAnimationFrame(loop);
+  })();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+          </div>
+          <p class="cheat-note">※ 원리 3줄 — ① <code>path.getTotalLength()</code>로 선 길이를 재고 ② <code>stroke-dasharray</code>·<code>stroke-dashoffset</code>을 길이만큼 두었다가 0으로 줄이면 선이 그려져요 ③ 타이틀이 뜨는 순간 Canvas로 황금 스파클 파티클을 뿌려요. 이 페이지의 미니 체험도 같은 원리예요.</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot violet"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot amber"></div>
+    </div>
+
+    <!-- ④ 복붙용 AI 프롬프트 3종 -->
+    <section class="node reveal-node" id="prompts">
+      <div class="node-head">
+        <div class="node-badge badge-violet" aria-hidden="true">🧩</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">복붙용 AI 프롬프트 3종</h2>
+          <p class="node-sub">사진 감성 복원 → 빛나는 선 모션 → 황금 스파클 엔딩 — 복사 한 번</p>
+        </div>
+      </div>
+
+      <p class="section-lead">영상 속 장면을 AI(클로드·GPT·이미지/영상 생성 도구)에게 그대로 시키는 지시문이에요. <span class="inline-code">복사</span>를 누르고 새 대화에 붙여넣으면 돼요.</p>
+
+      <div class="cheat-stack">
+        <div class="cheat-item set-item" id="prompt-one">
+          <div class="cheat-label"><span class="set-tag amber">① 감성 복원</span><span>옛날 한국 겨울 연말 4장면 — 군고구마·공중전화·손편지·이불</span></div>
+          <p class="prompt-use">영상 앞부분의 4장면(<strong>군고구마 · 공중전화 · 손편지 · 이불 하나</strong>)을 1990~2000년대 겨울 필름 감성으로 만들고, 슬로우 줌과 자막·타임라인까지 잡아 주는 지시문이에요.</p>
+          <div class="code-card">
+            <div class="code-head">
+              <span class="code-tag">① 옛날 한국 겨울 연말 사진 감성 복원 + 움직임 주기</span>
+              <button class="copy-pill-btn" type="button" data-copy="prompt1" data-done="감성 복원 프롬프트를 복사했어요!">복사</button>
+            </div>
+            <pre><code id="prompt1">당신은 1990~2000년대 한국 겨울 연말 풍경을 따뜻한 필름 감성으로 그리는 비주얼 디렉터입니다.
+아래 4장면을 9:16 세로(720×1280 · 30fps)로 만들고, 각 장면 4초씩 이어 16초짜리 영상으로 만들어 주세요.
+장면마다 아주 느린 슬로우 줌(1.0 → 1.08배)과 김이 피어오르거나 눈이 흩날리는 미세한 움직임을 넣어 주세요.
+
+[4장면]
+1) 군고구마 — 거리 모퉁이 드럼통 화덕에서 김이 모락모락, 장갑 낀 손이 군고구마 한 알을 건넨다. 주황빛 화덕과 보랏빛 노을.
+2) 공중전화 — 저녁 가로등 아래 낡은 공중전화 부스, 수화기를 쥔 손과 차가운 유리 위 김 서림. 초록·노란 불빛.
+3) 손편지 — 전등 아래 책상 위 편지지와 만년필, 꾹꾹 눌러쓴 글씨, 옆에 김이 나는 코코아 한 잔. 종이 질감과 잉크 번짐.
+4) 이불 하나 — 낡은 TV와 낮은 형광등 아래, 온 가족이 이불 하나를 덮고 모여 앉아 귤을 까 먹는 뒷모습. 스웨터와 무릎 담요.
+
+[공통 스타일]
+- 1990~2000년대 한국 겨울, 필름 그레인, 살짝 바랜 따뜻한 색감(골드·앰버·미드나잇 블루)
+- 얼굴 클로즈업 대신 손·뒷모습·실루엣 중심으로 담아 주세요.
+- 장면마다 흰 고딕 자막을 얹어 주세요:
+  "발길을 붙잡던 군고구마 냄새" / "공중전화 앞의 긴 설렘" / "꾹꾹 눌러쓴 손편지" / "이불 하나면 충분했던 우리"
+- 장면 전환은 0.3초 크로스페이드. 음악은 넣지 말고 잔잔한 환경음만 아주 작게.
+
+먼저 장면별 이미지 프레임과 타임라인(시간·장면·자막) 표를 만들어 보여 주세요.</code></pre>
+          </div>
+        </div>
+
+        <div class="cheat-item set-item" id="prompt-two">
+          <div class="cheat-label"><span class="set-tag blue">② 글로우 라인</span><span>사진 위 빛나는 선이 스르륵 — SVG stroke-dashoffset 모션</span></div>
+          <p class="prompt-use">“<strong>옛날 사진 한 장에 선 하나 그었더니</strong>” 장면을 단일 HTML로 구현하는 지시문이에요. 선 글로우 <strong>세 겹</strong>, 선 끝을 따라가는 빛 점, 다 그어지면 <strong>Happy New Year</strong>와 스파클까지 시켜요.</p>
+          <div class="code-card">
+            <div class="code-head">
+              <span class="code-tag">② 사진 위 빛나는 선(글로우 라인) 모션 구현 지시문</span>
+              <button class="copy-pill-btn" type="button" data-copy="prompt2" data-done="글로우 라인 프롬프트를 복사했어요!">복사</button>
+            </div>
+            <pre><code id="prompt2">당신은 HTML·SVG·Canvas로 모션 그래픽을 만드는 프런트엔드 개발자입니다.
+"옛날 사진 한 장에 선 하나 그었더니" — 어두운 겨울 골목 사진 위에 빛나는 선이 스르륵 그려지는 장면을
+HTML 파일 1개(단일 파일)로 만들어 주세요.
+
+[결과물]
+- 9:16 세로(540×960) 단일 HTML. 외부 라이브러리 없이 SVG + Canvas + CSS만 사용.
+- 배경: 어두운 겨울 골목 분위기 — 짙은 미드나잇 블루(#08121d → #1b3045) 그라데이션,
+  불 켜진 창문이 있는 건물 실루엣, 가로등, 지나가는 전구 줄, Canvas로 흩날리는 눈.
+- 빛나는 선: SVG &lt;path&gt; 곡선 하나를 세 겹으로 겹쳐 그려요.
+  1) 넓게 퍼진 외곽 글로우 (stroke 16px + feGaussianBlur, 불투명도 0.3)
+  2) 중간 글로우 (stroke 7px + feGaussianBlur)
+  3) 또렷한 심선 (stroke 3px, stroke-linecap round, 그라데이션 #7fd4ff → #bfe6ff → #ffd36a)
+- 선이 그려지는 모션: path.getTotalLength()로 길이를 재고 stroke-dasharray = 길이,
+  stroke-dashoffset을 길이 → 0으로 약 2.3초 동안 ease-in-out으로 줄입니다.
+  선 끝에는 작은 빛 점(원)이 따라 움직이고, 다 그려지면 사라져요.
+- 선이 다 그려진 뒤: 배경이 살짝 어두워지고, 황금빛 손글씨 "Happy New Year"가
+  떠오르며 그 주변에서 4각 스파클 파티클이 Canvas로 반짝입니다(3~4초 뒤 잦아듦).
+
+[동작]
+- 하단에 '선 그리기 재생' 버튼 1개. 누르면 처음 상태로 되돌리고 다시 재생.
+- 자동 재생은 하지 않습니다. requestAnimationFrame 타임라인이라 프레임이 떨어져도 전체 길이(약 4초) 유지.
+- 콘솔 에러 0, 외부 요청 0. 완성된 코드를 한 번에 보여 주세요.</code></pre>
+          </div>
+        </div>
+
+        <div class="cheat-item set-item" id="prompt-three">
+          <div class="cheat-label"><span class="set-tag rose">③ 스파클 엔딩</span><span>황금 스파클 손글씨 “Happy New Year” + 스마일 — 8초 엔딩</span></div>
+          <p class="prompt-use">영상 마지막 <strong>8초 엔딩</strong> 전용 지시문이에요. 작은 불꽃이 톡 점화되고 → 손글씨가 스파크를 튀기며 그려지고 → 4각 별 스파클과 <strong>스마일</strong>이 그려지는 타임라인을 그대로 지시해요.</p>
+          <div class="code-card">
+            <div class="code-head">
+              <span class="code-tag">③ 황금 스파클 손글씨 “Happy New Year” 엔딩 구현 지시문</span>
+              <button class="copy-pill-btn" type="button" data-copy="prompt3" data-done="스파클 엔딩 프롬프트를 복사했어요!">복사</button>
+            </div>
+            <pre><code id="prompt3">당신은 HTML·Canvas로 타이틀 모션을 만드는 모션 디자이너입니다.
+영상 마지막 8초에 넣을 '황금 스파클 손글씨 엔딩'을 단일 HTML 파일 하나로 만들어 주세요.
+
+[장면 순서]
+- 배경: 거의 검은 미드나잇 블루(#080d16), 중앙은 비어 있는 상태로 시작.
+- 0~0.6초: 작은 황금 불꽃 하나가 왼쪽 위에서 톡 점화됩니다.
+- 0.6~3.5초: "Happy New Year" 손글씨가 불꽃놀이처럼 스파크를 튀기며 획을 따라 그려집니다.
+  (Canvas 글자 획을 따라 파티클을 뿌리는 방식 — 불티가 튀고 잔불이 사그라드는 파티클 200개 이하)
+- 3.5~5초: 글자 주변에서 4각 별 스파클이 계속 반짝이고, 아래에 웃는 얼굴(스마일) 아이콘이
+  황금빛 선으로 스케치되듯 그려집니다.
+- 5~8초: 스파클이 잦아들며 여운을 남기고 정지합니다.
+
+[스타일과 규칙]
+- 색: 황금(#ffd36a, #ffb347, #fff3c4) + 흰 하이라이트. 합성 모드는 'lighter', shadowBlur로 글로우.
+- 폰트: 커리시브 손글씨 — 'Snell Roundhand', 'Segoe Script', 'Great Vibes', cursive 순으로 폴백.
+- 9:16 세로(540×960), 단일 HTML 파일, 외부 라이브러리 없이 Canvas 2D만 사용.
+- '다시 재생' 버튼 1개. 첫 1회 자동 재생 후 정지. 콘솔 에러 0.
+- 배경은 화면에 꽉 채워 그대로 화면 녹화할 수 있게 해 주세요.</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="notify-pill">
+        <span class="notify-ico" aria-hidden="true">📌</span>
+        <span>①은 영상 앞 16초(4장면)용, ②③은 코드로 모션을 만드는 지시문이에요. 결과가 마음에 안 들면 “<strong>선을 더 가늘게·길게</strong>”, “<strong>스파클을 더 많이</strong>”처럼 한 가지만 바꿔 다시 요청해 보세요.</span>
+      </div>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot amber"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot"></div>
+    </div>
+
+    <!-- ⑤ 올리기 전 꿀팁 2가지 -->
+    <section class="node reveal-node" id="tips">
+      <div class="node-head">
+        <div class="node-badge badge-gold" aria-hidden="true">🎧</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">올리기 전 꿀팁 2가지</h2>
+          <p class="node-sub">무음본 46.67초 · 720×1280 · 30fps — BGM만 얹으면 완성</p>
+        </div>
+      </div>
+
+      <div class="tip-stack">
+        <div class="tip-card">
+          <div class="tip-head">
+            <span class="tip-no">꿀팁 1</span>
+            <span class="tip-title">업로드할 때 인스타 앱 BGM을 15~25%만 얹기</span>
+          </div>
+          <p class="tip-desc">이 영상은 <strong>음악 없는 무음본</strong>이에요. 인스타 업로드 화면에서 <strong>‘음악 추가’ → 잔잔한 피아노·오르골·캐럴 BGM</strong>을 고르고 <strong>볼륨을 15~25%</strong>로만 낮춰 주세요. 소리가 겹치지 않고, 연말 공기만 살짝 감기는 느낌이 나요.</p>
+          <div class="vol-meter" aria-hidden="true">
+            <span class="vol-lab">15~25%</span>
+            <span class="vol-track"><span class="vol-range"></span></span>
+          </div>
+          <div class="vol-marks" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+        </div>
+
+        <div class="tip-card t2">
+          <div class="tip-head">
+            <span class="tip-no">꿀팁 2</span>
+            <span class="tip-title">조용한 구간 2곳 — 미리보기로 이어짐만 확인</span>
+          </div>
+          <p class="tip-desc">0.6초 넘는 무음 구간이 <strong>2곳</strong> 있어요 — <strong>20.7~23.0초</strong>와 <strong>27.3~28.2초</strong>. BGM을 얹으면 자연스럽게 채워지지만, 미리보기에서 멈춘 듯 느껴지면 <strong>Edits·CapCut에서 그 구간을 크로스페이드로 이어 붙인 뒤</strong> 올리세요. 정지 화면은 <strong>0건</strong>(0.3초 단위 전환)이라 움직임은 끊기지 않아요.</p>
+          <div class="tl-wrap" aria-hidden="true">
+            <div class="tl-track">
+              <span class="tl-flow"></span>
+              <span class="tl-quiet q1"></span>
+              <span class="tl-quiet q2"></span>
+            </div>
+            <div class="tl-ends"><span>0초</span><span>46.67초</span></div>
+            <div class="tl-legend">
+              <span class="tl-key"><i></i><b>20.7~23.0초</b> 조용함 (2.3초)</span>
+              <span class="tl-key"><i></i><b>27.3~28.2초</b> 조용함 (1.0초)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="fact-row" aria-label="영상 정보">
+        <span class="fact-chip">⏱ <b>46.67초</b></span>
+        <span class="fact-chip">📐 <b>720×1280</b> (9:16)</span>
+        <span class="fact-chip">🎞 <b>30fps</b></span>
+        <span class="fact-chip">🎵 <b>무음본</b></span>
+        <span class="fact-chip">⏸ 정지 <b>0건</b></span>
+      </div>
+
+      <div class="notify-pill">
+        <span class="notify-ico" aria-hidden="true">📌</span>
+        <span>영상과 똑같이 나오지 않아도 정상이에요. 같은 지시라도 <strong>쓰는 도구·모델·사진</strong>에 따라 결과가 달라질 수 있어요.</span>
+      </div>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot soft"></div>
+    </div>
+
+    <!-- ⑥ Follow banner -->
+    <section class="node follow-node reveal-node" id="follow">
+      <div class="follow-emoji" aria-hidden="true">🎄</div>
+      <h2 class="follow-title">‘추억’ 한 마디면<br>연말 추억 가이드가 도착해요</h2>
+      <p class="follow-desc">@ai.money.brief · 매일 아침 1분, 직장인을 위한 AI 뉴스와<br>바로 쓰는 활용법을 올려요.</p>
+      <div class="dm-keyword-pill"><span>💬 영상에 댓글로 <strong>'추억'</strong> 남기면 이 가이드 + AI 프롬프트 3종을 DM으로 보내드려요</span></div>
+      <a class="bottom-cta-btn" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener">
+        📸 @ai.money.brief 팔로우하기 →
+      </a>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot soft"></div>
+    </div>
+
+    <!-- ⑦ Invite Cards (Pickle · Meta Muse) -->
+    <section class="node invite-node" id="invite" aria-label="피클 · 메타 뮤즈 카드">
+      <div class="node-head">
+        <div class="node-badge" aria-hidden="true">🎁</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">이런 지시문, AI 비서에게 맡겨보고 싶다면?</h2>
+          <p class="node-sub">직접 하기 귀찮으면 가볍게 먼저 시작해 보세요</p>
+        </div>
+      </div>
+
+      <div class="invite-grid">
+        <!-- Pickle -->
+        <div class="invite-card pickle">
+          <div class="invite-top">
+            <div class="invite-ico pickle-wrap"><img src="../agent/icons/pickle.png" alt="Pickle" loading="lazy"></div>
+            <div class="invite-name">피클 (Pickle)<span>무료 시작하기</span></div>
+          </div>
+          <p class="invite-one">내 일정·메일·웹 업무를 대신 챙기는 AI 비서</p>
+          <a class="invite-btn pickle" href="https://pickle.com/i/7WNWB4FYHPS4" target="_blank" rel="noopener">피클 시작하기 →</a>
+          <div class="invite-code-row">
+            <span class="code-label">초대 코드</span>
+            <code>7WNWB4FYHPS4</code>
+            <button type="button" class="invite-copy-btn" aria-label="피클 초대 코드 복사" onclick="pkCopyCode(this, '7WNWB4FYHPS4')">복사</button>
+          </div>
+          <p class="invite-tip">앱 먼저 설치 말고 <strong>링크부터 열기 <span class="step-arrow">→</span> 같은 번호 문자 인증 완료</strong> 시 양쪽 모두 하루 사용량 전체 초기화 티켓 1장 지급 (선착순 마감)</p>
+        </div>
+
+        <!-- Meta Muse -->
+        <div class="invite-card muse">
+          <div class="invite-top">
+            <div class="invite-ico"><img src="../agent/icons/meta.svg" alt="Meta Muse" loading="lazy"></div>
+            <div class="invite-name">Meta Muse<span>무료 시작하기</span></div>
+          </div>
+          <p class="invite-one">트렌드 스캔·SNS 운영에 강한 메타 AI 에이전트</p>
+          <a class="invite-btn muse" href="https://muse.ai/join" target="_blank" rel="noopener">뮤즈 시작하기 →</a>
+          <div class="invite-code-row">
+            <span class="code-label">초대 코드</span>
+            <code>ZIWLXS</code>
+            <button type="button" class="invite-copy-btn" aria-label="뮤즈 초대 코드 복사" onclick="pkCopyCode(this, 'ZIWLXS')">복사</button>
+          </div>
+          <p class="invite-tip">가입 후 <strong>48시간 내</strong> <span class="hl-muse">설정 &gt; 일반 &gt; 사용량 &gt; 초대 코드 사용</span>에 <strong>ZIWLXS</strong> 입력 시 양쪽 각 10억 토큰 지급</p>
+        </div>
+      </div>
+
+      <p class="invite-disclosure">※ 대가성 안내: 위 링크·코드로 가입이 완료되면 작성자에게도 동일 혜택이 지급됩니다. 피클·뮤즈는 무료로 시작할 수 있으며 비밀번호나 결제를 요구하면 사기입니다.</p>
+    </section>
+
+    <script>
+      function pkCopyCode(btn, code) {
+        var done = function () {
+          if (btn.classList.contains('copied')) return;
+          var old = btn.textContent;
+          btn.textContent = '복사됨 ✓';
+          btn.classList.add('copied');
+          setTimeout(function () { btn.textContent = old; btn.classList.remove('copied'); }, 1600);
+        };
+        var fallback = function () {
+          var ta = document.createElement('textarea');
+          ta.value = code;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '0';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(done).catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+    </script>
+
+    <div class="footer-note">
+      설명용 가이드 페이지입니다 · 인스타그램·메타와 제휴·후원 관계가 없습니다<br>
+      ※ 영상 정보(46.67초 · 720×1280 · 30fps · 무음본)는 이번 릴스 실측 기준이며 달라질 수 있습니다. · © 2026 AI 머니브리프 <a class="footer-link" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener">@ai.money.brief</a>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">✓ 복사됐어요!</div>
+
+  <script>
+    var toastTimer = null;
+
+    function showToast(msg) {
+      var toast = document.getElementById('toast');
+      toast.textContent = '✓ ' + (msg || '복사됐어요!');
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+    }
+
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function copyFrom(targetId, btn, doneMsg) {
+      var el = document.getElementById(targetId);
+      if (!el) return;
+      var text = el.textContent.replace(/\r/g, '').trim();
+      if (!text) return;
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = '복사됨 ✓';
+        btn.classList.add('copied');
+        showToast(doneMsg);
+        setTimeout(function () {
+          btn.textContent = old;
+          btn.classList.remove('copied');
+        }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () {
+          fallbackCopy(text);
+          done();
+        });
+      } else {
+        fallbackCopy(text);
+        done();
+      }
+    }
+
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        copyFrom(btn.getAttribute('data-copy'), btn, btn.getAttribute('data-done') || '복사됐어요!');
+      });
+    });
+
+    // Scroll reveal
+    (function () {
+      var nodes = document.querySelectorAll('.reveal-node');
+      if (!('IntersectionObserver' in window)) {
+        nodes.forEach(function (n) { n.classList.add('is-visible'); });
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      nodes.forEach(function (n) { observer.observe(n); });
+    })();
+  </script>
+
+  <!-- '선 하나' 미니 체험 — SVG stroke-dashoffset + Canvas 스파클 -->
+  <script>
+  (function () {
+    var stage = document.getElementById('demoStage');
+    if (!stage) return;
+    var drawPaths = Array.prototype.slice.call(document.querySelectorAll('.demo-line .mem-draw'));
+    var head = document.getElementById('memHead');
+    var spark = document.getElementById('demoSpark');
+    var btn = document.getElementById('demoPlay');
+    var btnIco = document.getElementById('demoPlayIco');
+    var btnTxt = document.getElementById('demoPlayTxt');
+    var ctx = spark.getContext('2d');
+
+    var LEN = drawPaths[0].getTotalLength();
+    drawPaths.forEach(function (p) {
+      p.style.strokeDasharray = LEN + ' ' + LEN;
+      p.style.strokeDashoffset = LEN;
+    });
+    if (head) head.setAttribute('opacity', '0');
+
+    var W = 0, H = 0, DPR = 1;
+    function fit() {
+      var r = stage.getBoundingClientRect();
+      W = Math.max(1, r.width); H = Math.max(1, r.height);
+      DPR = Math.min(window.devicePixelRatio || 1, 2);
+      spark.width = Math.round(W * DPR);
+      spark.height = Math.round(H * DPR);
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+    }
+    fit();
+    window.addEventListener('resize', fit);
+    if (window.ResizeObserver) { new ResizeObserver(fit).observe(stage); }
+
+    var reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+    // 눈송이
+    var flakes = [];
+    for (var i = 0; i < 44; i++) {
+      flakes.push({ x: Math.random(), y: Math.random(), r: 0.6 + Math.random() * 1.4, v: 0.018 + Math.random() * 0.045, w: Math.random() * 6.28, a: 0.22 + Math.random() * 0.55 });
+    }
+
+    // 스파클
+    var stars = [
+      { x: 0.50, y: 0.36, r: 5.4, ph: 0.3 },
+      { x: 0.27, y: 0.47, r: 3.4, ph: 1.7 },
+      { x: 0.74, y: 0.43, r: 3.9, ph: 2.9 },
+      { x: 0.34, y: 0.64, r: 3.0, ph: 4.4 },
+      { x: 0.67, y: 0.62, r: 4.1, ph: 5.1 },
+      { x: 0.50, y: 0.76, r: 2.6, ph: 0.9 }
+    ];
+    var parts = [];
+    var nyOn = false;
+    var sparkleEnd = 0;
+    var running = false, rafId = 0;
+    var inView = true, pageVisible = !document.hidden;
+
+    function star(x, y, r, alpha) {
+      ctx.beginPath();
+      for (var k = 0; k < 8; k++) {
+        var ang = k * Math.PI / 4;
+        var rad = (k % 2 === 0) ? r : r * 0.3;
+        ctx.lineTo(x + Math.cos(ang) * rad, y + Math.sin(ang) * rad);
+      }
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(255,218,126,' + alpha.toFixed(3) + ')';
+      ctx.fill();
+    }
+
+    function frame(now) {
+      if (!running) return;
+      ctx.clearRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'source-over';
+      if (!reduce) {
+        for (var i = 0; i < flakes.length; i++) {
+          var f = flakes[i];
+          f.y += f.v * 0.016;
+          if (f.y > 1.04) { f.y = -0.04; f.x = Math.random(); }
+          var fx = (f.x + Math.sin(f.w + now * 0.0007) * 0.012) * W;
+          ctx.beginPath();
+          ctx.arc(fx, f.y * H, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = 'rgba(226,238,250,' + (f.a * 0.55).toFixed(3) + ')';
+          ctx.fill();
+        }
+      }
+      if (nyOn) {
+        ctx.globalCompositeOperation = 'lighter';
+        for (var q = 0; q < stars.length; q++) {
+          var st = stars[q];
+          var tw = 0.45 + 0.55 * Math.abs(Math.sin(now * 0.0028 + st.ph));
+          star(st.x * W, st.y * H, st.r * (0.8 + 0.35 * tw), 0.25 + 0.65 * tw);
+        }
+        if (now < sparkleEnd) {
+          for (var e = 0; e < 2; e++) {
+            if (parts.length < 120) {
+              var a = Math.random() * Math.PI * 2, d = Math.random() * Math.min(W, H) * 0.26;
+              parts.push({ x: W * 0.5 + Math.cos(a) * d, y: H * 0.48 + Math.sin(a) * d * 0.82, vx: (Math.random() - 0.5) * 0.34, vy: -0.22 - Math.random() * 0.5, r: 0.8 + Math.random() * 2.3, a: 0.95, decay: 0.007 + Math.random() * 0.012 });
+            }
+          }
+        }
+        for (var s = parts.length - 1; s >= 0; s--) {
+          var p = parts[s];
+          p.x += p.vx; p.y += p.vy; p.a -= p.decay;
+          if (p.a <= 0) { parts.splice(s, 1); continue; }
+          star(p.x, p.y, p.r, p.a);
+        }
+      }
+      rafId = requestAnimationFrame(frame);
+    }
+
+    function startLoop() {
+      if (running || !inView || !pageVisible) return;
+      running = true;
+      rafId = requestAnimationFrame(frame);
+    }
+    function stopLoop() {
+      running = false;
+      cancelAnimationFrame(rafId);
+    }
+
+    if (window.IntersectionObserver) {
+      new IntersectionObserver(function (en) {
+        inView = en[0].isIntersecting;
+        if (inView) startLoop(); else stopLoop();
+      }, { threshold: 0.05 }).observe(stage);
+    } else {
+      inView = true;
+    }
+    document.addEventListener('visibilitychange', function () {
+      pageVisible = !document.hidden;
+      if (pageVisible) startLoop(); else stopLoop();
+    });
+    startLoop();
+
+    var playRaf = 0, nyTimer = 0, nyShown = false, playing = false;
+
+    function resetAll() {
+      cancelAnimationFrame(playRaf);
+      clearTimeout(nyTimer);
+      stage.classList.remove('ny-on', 'is-playing');
+      drawPaths.forEach(function (p) { p.style.strokeDashoffset = LEN; });
+      if (head) head.setAttribute('opacity', '0');
+      nyOn = false; nyShown = false; playing = false; sparkleEnd = 0; parts.length = 0;
+      btn.classList.remove('is-playing');
+      btnIco.textContent = '▶';
+      btnTxt.textContent = '선 그리기 재생';
+    }
+
+    function easeInOut(t) { return t < 0.5 ? 2 * t * t : 1 - Math.pow(-2 * t + 2, 2) / 2; }
+
+    function revealNy() {
+      if (nyShown) return;
+      nyShown = true; playing = false;
+      stage.classList.remove('is-playing');
+      stage.classList.add('ny-on');
+      nyOn = true;
+      sparkleEnd = performance.now() + 3800;
+      if (head) head.setAttribute('opacity', '0');
+      btn.classList.remove('is-playing');
+      btnIco.textContent = '↻';
+      btnTxt.textContent = '다시 재생';
+      startLoop();
+    }
+
+    function playDemo() {
+      resetAll();
+      playing = true;
+      stage.classList.add('is-playing');
+      btn.classList.add('is-playing');
+      btnIco.textContent = '✎';
+      btnTxt.textContent = '선이 그려지는 중…';
+      startLoop();
+      var t0 = performance.now(), DUR = 2300;
+      function step(now) {
+        if (!playing) return;
+        var t = Math.min(1, (now - t0) / DUR);
+        var e = easeInOut(t);
+        var off = LEN * (1 - e);
+        drawPaths.forEach(function (p) { p.style.strokeDashoffset = off; });
+        var pt = drawPaths[0].getPointAtLength(LEN * e);
+        if (head) {
+          head.setAttribute('cx', pt.x); head.setAttribute('cy', pt.y);
+          head.setAttribute('opacity', t < 0.99 ? String(Math.min(1, 0.35 + t * 4)) : '0');
+        }
+        if (t < 1) { playRaf = requestAnimationFrame(step); }
+        else { revealNy(); }
+      }
+      playRaf = requestAnimationFrame(step);
+      nyTimer = setTimeout(function () { if (playing) revealNy(); }, DUR + 160);
+    }
+
+    if (btn) btn.addEventListener('click', playDemo);
+    resetAll();
+  })();
+  </script>
+
+<!-- free-click-tracker: abacus.jasoncameron.dev · neutral ns · no cookie/storage -->
+<script>
+(function(){
+  var A='https://abacus.jasoncameron.dev/hit/aimb-free-20261225/', P='memory_';
+  function hit(e){try{var u=A+P+e,f=window.fetch;if(f){f(u,{method:'GET',mode:'no-cors',keepalive:true,cache:'no-store'}).catch(function(){});}else{(new Image()).src=u;}}catch(_){}}
+  try{hit('pv');}catch(_){}
+  document.addEventListener('click',function(e){
+    try{
+      var t=e.target;if(!t||!t.closest)return;
+      var a=t.closest('a[href]');
+      if(a){var h=a.getAttribute('href')||'';
+        if(h.indexOf('pickle.com/i/')>-1)return hit('pickle_click');
+        if(h.indexOf('muse.ai/join')>-1)return hit('muse_click');
+        if(h.indexOf('instagram.com/ai.money.brief')>-1)return hit('follow_click');
+      }
+      var b=t.closest('button');
+      if(b){
+        if(b.hasAttribute('data-track'))return hit(b.getAttribute('data-track'));
+        if(b.hasAttribute('data-copy')){
+          var c=b.getAttribute('data-copy');
+          hit('copy');
+          if(c==='prompt1'||c==='prompt2'||c==='prompt3'||c==='code')hit(c+'_copy');
+          return;
+        }
+        var s=(b.getAttribute('onclick')||'')+' '+(b.getAttribute('aria-label')||'');
+        if(s.indexOf('7WNWB4FYHPS4')>-1||s.indexOf('피클 초대 코드')>-1)return hit('pickle_copy');
+        if(s.indexOf('ZIWLXS')>-1||s.indexOf('뮤즈 초대 코드')>-1)return hit('muse_copy');
+      }
+    }catch(_){}
+  },true);
+})();
+</script>
+
+</body>
+</html>
