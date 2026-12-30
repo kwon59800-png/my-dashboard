@@ -1,0 +1,2549 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>AI가 본 건 남의 사주 · 2027 신년사주 만세력 + AI 복붙 질문 키트 | @ai.money.brief</title>
+  <meta name="description" content="AI한테 그냥 물으면 남의 사주를 봐줄 수도 있어요 — 클로드에 도구 없이 생일 10개를 물어봤더니 정답은 1개. 무료 만세력에서 여덟 글자(년·월·일·시주)를 확인하고, 인터랙티브 빌더로 2027 정미년(丁未年) 1~12월 '밀 때·쉴 때·준비' 표 질문을 복사해 가세요. 복붙 질문 세트 4종 포함. 댓글 '2027' 무료 자료.">
+  <meta property="og:title" content="AI가 본 건 남의 사주 · 2027 신년사주 만세력 + AI 질문 키트">
+  <meta property="og:description" content="생일 10개 중 1개만 정답 · 무료 만세력 여덟 글자 확인법 · 2027 정미년 1~12월 밀 때·쉴 때·준비 표 질문 빌더 · 복붙 질문 4종 · 댓글 '2027' 무료 자료">
+  <meta name="theme-color" content="#fbf8f2">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --bg-base: #fbf8f2;
+      --ink: #1d2438;
+      --ink-sub: #525d76;
+      --ink-muted: #8490a8;
+      --node-bg: rgba(255, 255, 255, 0.80);
+      --node-border: rgba(255, 255, 255, 0.85);
+      --node-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.92), 0 1px 2px rgba(29, 36, 56, 0.05), 0 18px 40px -18px rgba(29, 36, 56, 0.20);
+      --inner-bg: rgba(255, 255, 255, 0.88);
+      --inner-shadow: 0 2px 10px -2px rgba(29, 36, 56, 0.06), 0 0 0 1px rgba(29, 36, 56, 0.05);
+
+      --teal: #0d9488;
+      --teal-bg: #e6f7f4;
+      --blue: #2563eb;
+      --blue-bg: #edf5ff;
+      --amber: #d98a0b;
+      --amber-bg: #fff6e3;
+      --rose: #e11d48;
+      --rose-bg: #fff1f3;
+      --violet: #7c3aed;
+      --violet-bg: #f4f1ff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-base);
+    }
+
+    body {
+      font-family: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple Color Emoji', 'Noto Color Emoji', 'Segoe UI Emoji', system-ui, sans-serif;
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      background-image:
+        radial-gradient(55% 38% at 0% 0%, #f8cfe1, transparent 70%),
+        radial-gradient(55% 40% at 100% 15%, #cfe0f8, transparent 70%),
+        radial-gradient(60% 40% at 20% 55%, #fbe6d2, transparent 70%),
+        radial-gradient(55% 40% at 95% 80%, #d9f2e6, transparent 70%),
+        radial-gradient(rgba(29, 36, 56, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 22px 22px;
+      background-attachment: fixed;
+      padding: 14px 14px 56px;
+    }
+
+    .canvas {
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    /* Floating Top Pill Bar */
+    .top-pill-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 10px 8px 14px;
+      margin-bottom: 18px;
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      border-radius: 999px;
+      box-shadow: 0 10px 28px -12px rgba(29, 36, 56, 0.18), 0 1px 2px rgba(29, 36, 56, 0.05);
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .brand-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: 800;
+      font-size: 14px;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(220, 39, 67, 0.25);
+    }
+
+    .brand-meta { min-width: 0; }
+
+    .brand-handle {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -0.02em;
+    }
+
+    .brand-desc {
+      font-size: 11px;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .follow-pill-btn {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 55%, #fcb045 100%);
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 6px 16px -4px rgba(253, 29, 29, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .follow-pill-btn:active { transform: scale(0.95); }
+
+    /* Node Card (PromptWhat Style) */
+    .node {
+      background: var(--node-bg);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--node-border);
+      border-radius: 26px;
+      box-shadow: var(--node-shadow);
+      padding: 20px 18px;
+      position: relative;
+    }
+
+    /* Dashed Node Connector */
+    .connector {
+      height: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .conn-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2.5px solid #ec4899;
+      z-index: 2;
+      box-shadow: 0 2px 5px rgba(236, 72, 153, 0.25);
+      animation: connPulse 2.4s ease-in-out infinite;
+    }
+
+    .conn-dot.blue { border-color: #3b82f6; box-shadow: 0 2px 5px rgba(59, 130, 246, 0.25); }
+    .conn-dot.amber { border-color: #f59e0b; box-shadow: 0 2px 5px rgba(245, 158, 11, 0.25); }
+    .conn-dot.emerald { border-color: #10b981; box-shadow: 0 2px 5px rgba(16, 185, 129, 0.25); }
+    .conn-dot.violet { border-color: #8b5cf6; box-shadow: 0 2px 5px rgba(139, 92, 246, 0.25); }
+
+    .conn-line {
+      width: 0;
+      height: 14px;
+      border-left: 2px dashed rgba(132, 144, 168, 0.45);
+    }
+
+    /* Node Header */
+    .node-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .node-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      color: #fff;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px -4px rgba(29, 36, 56, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .badge-pink { background: linear-gradient(135deg, #f472b6, #db2777); }
+    .badge-blue { background: linear-gradient(135deg, #60a5fa, #2563eb); }
+    .badge-amber { background: linear-gradient(135deg, #fbbf24, #d97706); }
+    .badge-emerald { background: linear-gradient(135deg, #34d399, #059669); }
+    .badge-violet { background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+    .badge-teal { background: linear-gradient(135deg, #2dd4bf, #0d9488); }
+    .badge-rose { background: linear-gradient(135deg, #fb7185, #e11d48); }
+
+    .node-title-wrap { flex: 1; min-width: 0; }
+
+    .node-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      line-height: 1.25;
+      word-break: keep-all;
+    }
+
+    .node-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+      word-break: keep-all;
+    }
+
+    /* Hero */
+    .hero-node { overflow: hidden; padding-top: 22px; }
+
+    .hero-badge-row { margin-bottom: 14px; }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 13px 6px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(13, 148, 136, 0.10), rgba(59, 130, 246, 0.10));
+      border: 1px solid rgba(13, 148, 136, 0.24);
+      font-size: 11.5px;
+      font-weight: 800;
+      color: #0d6b5c;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+    }
+
+    .badge-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #34d399, #10a37f);
+      box-shadow: 0 0 0 3px rgba(16, 163, 127, 0.16);
+      flex-shrink: 0;
+    }
+
+    .hero-title {
+      font-size: clamp(23px, 6.4vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.035em;
+      line-height: 1.3;
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .title-accent {
+      background: linear-gradient(transparent 58%, #ffe3a3 58%, #ffd166 92%);
+      padding: 0 2px;
+      border-radius: 4px;
+    }
+
+    .hero-desc {
+      font-size: 13.5px;
+      color: var(--ink-sub);
+      margin-bottom: 14px;
+      word-break: keep-all;
+    }
+
+    .hero-desc strong { color: var(--ink); font-weight: 800; }
+
+    /* One-line summary card */
+    .one-line-card {
+      background: var(--inner-bg);
+      border-radius: 20px;
+      padding: 13px 14px;
+      box-shadow: var(--inner-shadow);
+      margin-bottom: 16px;
+    }
+
+    .one-line-tag {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #0d6b5c;
+      background: #e6f7f4;
+      border: 1px solid rgba(13, 148, 136, 0.22);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 7px;
+    }
+
+    .one-line-text {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.55;
+      word-break: keep-all;
+    }
+
+    .mini-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin-top: 10px;
+    }
+
+    .mini-chip {
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 800;
+      border: 1px solid transparent;
+      white-space: nowrap;
+    }
+
+    .mini-chip.teal { background: var(--teal-bg); color: #0b6b63; border-color: rgba(13, 148, 136, 0.2); }
+    .mini-chip.blue { background: var(--blue-bg); color: #1d4ed8; border-color: rgba(37, 99, 235, 0.2); }
+    .mini-chip.amber { background: var(--amber-bg); color: #9a5a05; border-color: rgba(245, 158, 11, 0.22); }
+    .mini-chip.rose { background: var(--rose-bg); color: #be123c; border-color: rgba(244, 63, 94, 0.2); }
+    .mini-chip.violet { background: var(--violet-bg); color: #5b21b6; border-color: rgba(124, 58, 237, 0.2); }
+
+    .mini-arrow {
+      font-size: 10px;
+      color: var(--ink-muted);
+      font-weight: 800;
+    }
+
+    /* Hero CTA */
+    .hero-cta {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      width: 100%;
+      padding: 15px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #12a37f 0%, #0d6b5c 55%, #0a4f44 100%);
+      color: #fff;
+      font-size: clamp(13.5px, 4.1vw, 15px);
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.3;
+      text-align: center;
+      text-decoration: none;
+      word-break: keep-all;
+      box-shadow: 0 14px 26px -10px rgba(13, 107, 92, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: transform 0.15s ease;
+    }
+
+    .hero-cta:active { transform: scale(0.97); }
+
+    .hero-cta::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.28), transparent);
+      transform: translateX(-120%) skewX(-18deg);
+      animation: shimmerSweep 3.2s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .cta-play {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.2);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      flex-shrink: 0;
+    }
+
+    .hero-cta-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 9px;
+      font-weight: 600;
+    }
+
+    #prep, #steps, #filevault, #cheat, #follow, .step-card { scroll-margin-top: 78px; }
+
+    /* Prep list */
+    .prep-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .prep-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 16px;
+      background: #fbf8f2;
+      border: 1px solid rgba(29, 36, 56, 0.06);
+    }
+
+    .prep-ico { font-size: 18px; flex-shrink: 0; line-height: 1.3; }
+
+    .prep-txt {
+      flex: 1;
+      min-width: 0;
+      font-size: 12.3px;
+      line-height: 1.55;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .prep-txt strong { color: var(--ink); font-weight: 800; }
+
+    /* Progress bar */
+    .progress-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding: 12px 13px;
+      border-radius: 18px;
+      background: var(--inner-bg);
+      box-shadow: var(--inner-shadow);
+      margin-bottom: 14px;
+    }
+
+    .progress-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .progress-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--ink-sub);
+      letter-spacing: -0.01em;
+    }
+
+    .progress-text {
+      flex-shrink: 0;
+      font-size: 12px;
+      font-weight: 800;
+      color: #0b6b63;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .progress-track {
+      height: 9px;
+      border-radius: 999px;
+      background: rgba(29, 36, 56, 0.07);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #34d399 0%, #14b8a6 45%, #3b82f6 100%);
+      box-shadow: 0 0 10px rgba(20, 184, 166, 0.38);
+      transition: width 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Setup guide steps */
+    .setup-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .step-card {
+      background: var(--inner-bg);
+      border-radius: 24px;
+      padding: 16px;
+      box-shadow: var(--inner-shadow);
+      transition: box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+    .step-card.is-done {
+      background: linear-gradient(180deg, rgba(236, 253, 245, 0.92) 0%, rgba(255, 255, 255, 0.9) 70%);
+      box-shadow: var(--inner-shadow), inset 0 0 0 1.5px rgba(16, 185, 129, 0.30);
+    }
+
+    .step-top {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #34d399, #0d9488);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      flex-shrink: 0;
+      box-shadow: 0 4px 10px -4px rgba(13, 148, 136, 0.45);
+      white-space: nowrap;
+    }
+
+    .step-num.blue { background: linear-gradient(135deg, #60a5fa, #2563eb); box-shadow: 0 4px 10px -4px rgba(37, 99, 235, 0.4); }
+    .step-num.amber { background: linear-gradient(135deg, #fbbf24, #d97706); box-shadow: 0 4px 10px -4px rgba(217, 119, 6, 0.4); }
+    .step-num.rose { background: linear-gradient(135deg, #fb7185, #e11d48); box-shadow: 0 4px 10px -4px rgba(225, 29, 72, 0.4); }
+    .step-num.violet { background: linear-gradient(135deg, #a78bfa, #7c3aed); box-shadow: 0 4px 10px -4px rgba(124, 58, 237, 0.4); }
+
+    .step-title {
+      font-size: 15.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.3;
+      word-break: keep-all;
+    }
+
+    .step-desc {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      margin-bottom: 10px;
+      word-break: keep-all;
+    }
+
+    .step-desc strong { color: var(--ink); font-weight: 800; }
+
+    .step-desc + .step-desc { margin-top: -2px; }
+
+    /* macOS UI path chips */
+    .ui-path {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      margin: 0 0 10px;
+    }
+
+    .path-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #fbf8f2;
+      border: 1px solid rgba(29, 36, 56, 0.08);
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.35;
+      white-space: nowrap;
+    }
+
+    .path-chip.hot {
+      background: var(--teal-bg);
+      border-color: rgba(13, 148, 136, 0.24);
+      color: #0b6b63;
+    }
+
+    .path-arrow {
+      font-size: 10px;
+      font-weight: 800;
+      color: var(--ink-muted);
+    }
+
+    /* Checklist */
+    .check-list {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 9px 11px;
+      border-radius: 14px;
+      background: #fbf8f2;
+      border: 1px solid rgba(29, 36, 56, 0.07);
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease;
+      -webkit-user-select: none;
+      user-select: none;
+      margin-top: 10px;
+    }
+
+    .check-item:active { background: #f4f1e8; }
+
+    .check-item input {
+      position: absolute;
+      opacity: 0;
+      width: 1px;
+      height: 1px;
+      pointer-events: none;
+    }
+
+    .check-box {
+      width: 21px;
+      height: 21px;
+      border-radius: 7px;
+      flex-shrink: 0;
+      margin-top: 1px;
+      border: 1.6px solid rgba(132, 144, 168, 0.55);
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .check-box::after {
+      content: '';
+      width: 10px;
+      height: 5px;
+      border-left: 2px solid #fff;
+      border-bottom: 2px solid #fff;
+      transform: rotate(-45deg) translate(0.5px, -1px) scale(0);
+      transition: transform 0.18s ease;
+    }
+
+    .check-item input:checked + .check-box {
+      background: linear-gradient(145deg, #34d399, #0d9488);
+      border-color: #0d9488;
+      transform: scale(1.04);
+    }
+
+    .check-item input:checked + .check-box::after { transform: rotate(-45deg) translate(0.5px, -1px) scale(1); }
+
+    .check-item input:focus-visible + .check-box { outline: 2px solid #0d9488; outline-offset: 2px; }
+
+    .check-text {
+      flex: 1;
+      min-width: 0;
+      font-size: 12.3px;
+      line-height: 1.5;
+      color: var(--ink-sub);
+      word-break: keep-all;
+      transition: color 0.2s ease;
+    }
+
+    .check-text b { color: var(--ink); font-weight: 800; }
+
+    .check-item input:checked ~ .check-text {
+      color: var(--ink-muted);
+      text-decoration: line-through;
+      text-decoration-color: rgba(132, 144, 168, 0.5);
+    }
+
+    .check-item:has(input:checked) {
+      background: #ecfdf5;
+      border-color: rgba(16, 185, 129, 0.28);
+    }
+
+    /* Code / command card */
+    .code-card {
+      border-radius: 18px;
+      background: #1d2438;
+      color: #e2e8f0;
+      overflow: hidden;
+      margin-top: 9px;
+      box-shadow: 0 10px 22px -12px rgba(29, 36, 56, 0.45);
+    }
+
+    .code-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 10px 9px 14px;
+      background: rgba(255, 255, 255, 0.06);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .code-tag {
+      font-size: 10px;
+      font-weight: 800;
+      color: #93c5fd;
+      letter-spacing: 0.01em;
+      line-height: 1.35;
+      min-width: 0;
+    }
+
+    .copy-pill-btn {
+      flex-shrink: 0;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+
+    .copy-pill-btn:active { transform: scale(0.95); }
+    .copy-pill-btn.copied { background: #10b981; }
+
+    .code-card pre {
+      margin: 0;
+      padding: 12px 14px 14px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+
+    .code-card code {
+      display: block;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+      font-size: 12px;
+      line-height: 1.65;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      margin: 0;
+    }
+
+    .notify-pill {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(29, 36, 56, 0.035);
+      font-size: 11.5px;
+      color: var(--ink-sub);
+      word-break: keep-all;
+      margin-top: 10px;
+      line-height: 1.55;
+    }
+
+    .notify-pill strong { color: var(--ink); font-weight: 800; }
+    .notify-ico { flex-shrink: 0; }
+
+    .notify-pill.warn {
+      background: #fff7e6;
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      color: #8a5a0b;
+    }
+
+    .notify-pill.warn strong { color: #7a4a00; }
+
+    .notify-pill.good {
+      background: #ecfdf5;
+      border: 1px solid rgba(16, 185, 129, 0.2);
+      color: #0f6b55;
+    }
+
+    .notify-pill.good strong { color: #065f46; }
+
+    .key-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 9px;
+    }
+
+    .key-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: #fbf8f2;
+      border: 1px solid rgba(29, 36, 56, 0.08);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .key-chip strong { color: var(--ink); font-weight: 800; }
+
+    /* FileVault tip blocks */
+    .fv-tip {
+      margin-top: 14px;
+      padding: 14px 13px;
+      border-radius: 20px;
+      background: var(--inner-bg);
+      box-shadow: var(--inner-shadow);
+    }
+
+    .fv-tip.warn-tip {
+      background: linear-gradient(180deg, #fffaf0 0%, rgba(255, 255, 255, 0.92) 60%);
+      box-shadow: var(--inner-shadow), inset 0 0 0 1px rgba(245, 158, 11, 0.20);
+    }
+
+    .fv-tip-title {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.35;
+      margin-bottom: 7px;
+      word-break: keep-all;
+    }
+
+    .fv-tip-no {
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #fbbf24, #d97706);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 800;
+      box-shadow: 0 4px 10px -4px rgba(217, 119, 6, 0.45);
+    }
+
+    .fv-tip-no.rose {
+      background: linear-gradient(135deg, #fb7185, #e11d48);
+      box-shadow: 0 4px 10px -4px rgba(225, 29, 72, 0.45);
+    }
+
+    .fv-tip p {
+      font-size: 12.3px;
+      color: var(--ink-sub);
+      line-height: 1.6;
+      word-break: keep-all;
+      margin-bottom: 8px;
+    }
+
+    .fv-tip p strong { color: var(--ink); font-weight: 800; }
+
+    .caution-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .caution-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      padding: 9px 11px;
+      border-radius: 14px;
+      background: #fff7e6;
+      border: 1px solid rgba(245, 158, 11, 0.22);
+      font-size: 11.5px;
+      line-height: 1.55;
+      color: #8a5a0b;
+      word-break: keep-all;
+    }
+
+    .caution-list li strong { color: #7a4a00; font-weight: 800; }
+    .caution-ico { flex-shrink: 0; }
+
+    /* Cheat sheet */
+    .cheat-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .cheat-item {
+      padding: 13px 13px 12px;
+      border-radius: 20px;
+      background: var(--inner-bg);
+      box-shadow: var(--inner-shadow);
+    }
+
+    .cheat-item .code-card { margin-top: 0; }
+
+    .cheat-label {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.35;
+      margin-bottom: 8px;
+      word-break: keep-all;
+    }
+
+    .cheat-pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--violet-bg);
+      border: 1px solid rgba(124, 58, 237, 0.2);
+      color: #5b21b6;
+      font-size: 10px;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    .cheat-pill.teal { background: var(--teal-bg); border-color: rgba(13, 148, 136, 0.22); color: #0b6b63; }
+    .cheat-pill.amber { background: var(--amber-bg); border-color: rgba(245, 158, 11, 0.24); color: #8a5a0b; }
+    .cheat-pill.rose { background: var(--rose-bg); border-color: rgba(244, 63, 94, 0.22); color: #be123c; }
+
+    .cheat-note {
+      margin-top: 8px;
+      font-size: 11.3px;
+      line-height: 1.55;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .cheat-note strong { color: var(--ink); font-weight: 800; }
+
+    .cheat-note code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fbf8f2;
+      padding: 1px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(29, 36, 56, 0.08);
+      overflow-wrap: anywhere;
+    }
+
+    /* Follow banner */
+    .follow-node {
+      text-align: center;
+      padding: 26px 18px 22px;
+      overflow: hidden;
+      background: linear-gradient(160deg, rgba(255, 255, 255, 0.9) 0%, rgba(255, 246, 250, 0.86) 55%, rgba(239, 250, 245, 0.86) 100%);
+    }
+
+    .follow-emoji {
+      width: 54px;
+      height: 54px;
+      margin: 0 auto 12px;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #fff1f3, #ffe4e6);
+      border: 1px solid rgba(244, 63, 94, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 27px;
+      box-shadow: 0 10px 20px -10px rgba(244, 63, 94, 0.35);
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    .follow-title {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.32;
+      color: var(--ink);
+      word-break: keep-all;
+      margin-bottom: 8px;
+    }
+
+    .follow-desc {
+      font-size: 12.5px;
+      color: var(--ink-sub);
+      margin-bottom: 12px;
+      word-break: keep-all;
+    }
+
+    .dm-keyword-pill {
+      display: inline-block;
+      padding: 9px 15px;
+      border-radius: 16px;
+      background: rgba(29, 36, 56, 0.045);
+      font-size: 11.5px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--ink-sub);
+      margin-bottom: 14px;
+      word-break: keep-all;
+      max-width: 100%;
+    }
+
+    .dm-keyword-pill strong { color: var(--ink); font-weight: 800; }
+
+    .bottom-cta-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #833ab4 0%, #fd1d1d 55%, #fcb045 100%);
+      color: #fff;
+      font-size: 14.5px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 10px 22px -6px rgba(253, 29, 29, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .bottom-cta-btn:active { transform: scale(0.97); }
+
+    .secondary-link-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: 9px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(29, 36, 56, 0.1);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: 0 2px 8px -2px rgba(29, 36, 56, 0.08);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .secondary-link-btn:active { transform: scale(0.97); }
+
+    .footer-note {
+      text-align: center;
+      font-size: 11px;
+      color: var(--ink-muted);
+      margin-top: 20px;
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #1d2438;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 100;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      white-space: nowrap;
+      max-width: calc(100vw - 28px);
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Motion */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes shimmerSweep {
+      0% { transform: translateX(-120%) skewX(-18deg); }
+      100% { transform: translateX(220%) skewX(-18deg); }
+    }
+
+    @keyframes connPulse {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.35); opacity: 1; }
+    }
+
+    .reveal-node {
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal-node.is-visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal-node { opacity: 1; transform: none; transition: none; }
+      .hero-cta::after, .conn-dot, .follow-emoji { animation: none; }
+      html { scroll-behavior: auto; }
+      .progress-fill { transition: none; }
+    }
+  </style>
+<style>
+    /* Invite Cards (Pickle · Meta Muse) */
+    .invite-node { scroll-margin-top: 82px; }
+    .invite-node .node-sub { word-break: keep-all; }
+    .invite-node .node-badge {
+      background: linear-gradient(135deg, #f472b6, #db2777);
+      color: #fff;
+      box-shadow: 0 6px 14px -4px rgba(29, 36, 56, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    }
+
+    .invite-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .invite-card {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+      padding: 14px;
+      border-radius: 22px;
+      background: var(--inner-bg);
+      box-shadow: var(--inner-shadow);
+      text-align: left;
+    }
+
+    .invite-card.pickle {
+      background: linear-gradient(180deg, #fff3f5 0%, rgba(255, 255, 255, 0.92) 58%);
+      box-shadow: var(--inner-shadow), inset 0 0 0 1px rgba(244, 63, 94, 0.16);
+    }
+
+    .invite-card.muse {
+      background: linear-gradient(180deg, #eff6ff 0%, rgba(255, 255, 255, 0.92) 58%);
+      box-shadow: var(--inner-shadow), inset 0 0 0 1px rgba(0, 129, 251, 0.16);
+    }
+
+    .invite-top {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .invite-ico {
+      width: 34px;
+      height: 34px;
+      border-radius: 12px;
+      background: #fff;
+      padding: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      box-shadow: 0 4px 10px -2px rgba(29, 36, 56, 0.10);
+    }
+
+    .invite-ico img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .invite-ico.pickle-wrap { padding: 0; }
+    .invite-ico.pickle-wrap img { object-fit: cover; border-radius: 12px; }
+
+    .invite-name {
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      line-height: 1.25;
+      min-width: 0;
+    }
+
+    .invite-name span {
+      display: block;
+      margin-top: 2px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      letter-spacing: -0.01em;
+    }
+
+    .invite-one {
+      font-size: 12px;
+      line-height: 1.45;
+      color: var(--ink-sub);
+      word-break: keep-all;
+    }
+
+    .invite-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: 100%;
+      margin-top: auto;
+      padding: 11px 12px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 12.5px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      text-decoration: none;
+      transition: transform 0.15s ease;
+    }
+
+    .invite-btn:active { transform: scale(0.97); }
+
+    .invite-btn.pickle {
+      background: linear-gradient(135deg, #fb7185 0%, #f43f5e 55%, #e11d48 100%);
+      box-shadow: 0 8px 18px -6px rgba(225, 29, 72, 0.42);
+    }
+
+    .invite-btn.muse {
+      background: linear-gradient(135deg, #60a5fa 0%, #0081fb 60%, #1d4ed8 100%);
+      box-shadow: 0 8px 18px -6px rgba(0, 129, 251, 0.40);
+    }
+
+    .invite-code-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 6px 5px 11px;
+      border-radius: 999px;
+      background: #1d2438;
+      color: #fff;
+    }
+
+    .invite-code-row .code-label {
+      flex-shrink: 0;
+      font-size: 10px;
+      font-weight: 700;
+      color: #93c5fd;
+    }
+
+    .invite-code-row code {
+      flex: 1;
+      min-width: 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .invite-copy-btn {
+      flex-shrink: 0;
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .invite-copy-btn.copied { background: #10b981; }
+
+    .invite-tip {
+      font-size: 11px;
+      line-height: 1.5;
+      color: var(--ink-sub);
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .invite-tip strong {
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .invite-tip .hl-muse {
+      display: inline;
+      padding: 1px 5px;
+      border-radius: 6px;
+      background: rgba(0, 129, 251, 0.10);
+      color: #1d4ed8;
+      font-weight: 800;
+      box-decoration-break: clone;
+      -webkit-box-decoration-break: clone;
+    }
+
+    .invite-tip .step-arrow { color: var(--ink-muted); font-weight: 800; }
+
+    .invite-disclosure {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(132, 144, 168, 0.35);
+      font-size: 10.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+      text-align: left;
+      word-break: keep-all;
+    }
+
+    @media (max-width: 480px) {
+      .invite-grid { grid-template-columns: 1fr; }
+    }
+    /* Auto 리드마그넷 확장 */
+    #prep, #tools, #pitfalls, #cheat, #series, #follow, .step-card { scroll-margin-top: 78px; }
+
+    .step-desc code, .notify-pill code, .fv-tip code, .caution-list code, .prep-txt code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fbf8f2;
+      padding: 1px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(29, 36, 56, 0.08);
+      overflow-wrap: anywhere;
+    }
+
+    .path-chip.wrap { white-space: normal; word-break: keep-all; overflow-wrap: anywhere; }
+
+    .inline-link {
+      color: #1d4ed8;
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      word-break: keep-all;
+    }
+
+    .series-stack { display: grid; gap: 10px; margin-top: 14px; }
+
+    .series-link {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 14px 16px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #eef5ff 0%, #e3eeff 100%);
+      border: 1px solid rgba(37, 99, 235, 0.24);
+      color: #1d4ed8;
+      font-size: 13.5px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      line-height: 1.35;
+      text-align: center;
+      text-decoration: none;
+      word-break: keep-all;
+      box-shadow: 0 10px 20px -12px rgba(37, 99, 235, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+      transition: transform 0.15s ease;
+    }
+
+    .series-link.teal {
+      background: linear-gradient(135deg, #e9faf6 0%, #d9f5ee 100%);
+      border-color: rgba(13, 148, 136, 0.26);
+      color: #0b6b63;
+      box-shadow: 0 10px 20px -12px rgba(13, 148, 136, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    }
+
+    .series-link:active { transform: scale(0.97); }
+
+    .footer-link {
+      color: var(--ink-sub);
+      font-weight: 800;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* 체크리스트 문장 안 코드 */
+    .check-text code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fbf8f2;
+      padding: 1px 6px;
+      border-radius: 6px;
+      border: 1px solid rgba(29, 36, 56, 0.08);
+      overflow-wrap: anywhere;
+    }
+
+    /* 상단 고정 배너 — 좁은 화면에선 두 줄로 */
+    @media (max-width: 460px) {
+      .top-pill-bar { flex-wrap: wrap; row-gap: 8px; border-radius: 24px; padding: 8px 10px; }
+      .top-pill-bar .brand-left { flex: 1 1 100%; }
+      .follow-pill-btn { flex: 1 1 100%; justify-content: center; padding: 9px 12px; font-size: 12.5px; line-height: 1.3; }
+      #prep, #tools, #pitfalls, #cheat, #series, #follow, .step-card { scroll-margin-top: 128px; }
+    }
+</style>
+
+<style>
+    /* ---- free/skills additions ---- */
+    #quickstart, #skills, #security, #follow, .skill-card { scroll-margin-top: 82px; }
+    .section-lead { font-size: 12.5px; color: var(--ink-sub); line-height: 1.6; word-break: keep-all; margin-bottom: 12px; }
+    .section-lead strong { color: var(--ink); font-weight: 800; }
+    .quick-code .code-card { margin-top: 0; }
+    .quick-code .code-card code { font-size: 11.2px; line-height: 1.75; }
+    .agent-pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .agent-pill { padding: 5px 10px; border-radius: 999px; background: #fbf8f2; border: 1px solid rgba(29, 36, 56, 0.08); font-size: 11px; font-weight: 800; color: var(--ink-sub); white-space: nowrap; }
+    .agent-pill.hot { background: #e6f7f4; border-color: rgba(13, 148, 136, 0.22); color: #0b6b63; }
+    .skill-card { padding: 16px; }
+    .skill-top { display: flex; align-items: flex-start; gap: 11px; margin-bottom: 9px; }
+    .skill-rank { width: 42px; height: 42px; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; font-weight: 800; line-height: 1; box-shadow: 0 6px 14px -4px rgba(29, 36, 56, 0.25), inset 0 1px 1px rgba(255, 255, 255, 0.45); }
+    .skill-rank small { font-size: 8.5px; font-weight: 800; opacity: 0.92; margin-bottom: 2px; }
+    .skill-rank b { font-size: 17px; letter-spacing: -0.02em; }
+    .skill-rank.r1 { background: linear-gradient(135deg, #fbbf24, #d97706); }
+    .skill-rank.r2 { background: linear-gradient(135deg, #60a5fa, #2563eb); }
+    .skill-rank.r3 { background: linear-gradient(135deg, #a78bfa, #7c3aed); }
+    .skill-rank.r4 { background: linear-gradient(135deg, #34d399, #059669); }
+    .skill-rank.r5 { background: linear-gradient(135deg, #fb7185, #e11d48); }
+    .skill-head { flex: 1; min-width: 0; }
+    .skill-name { font-size: 16px; font-weight: 800; letter-spacing: -0.02em; color: var(--ink); line-height: 1.25; overflow-wrap: anywhere; }
+    .skill-name code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 15px; background: none; padding: 0; border: none; color: var(--ink); }
+    .skill-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin-top: 6px; }
+    .meta-chip { padding: 3px 8px; border-radius: 999px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+    .meta-chip.repo { background: #edf5ff; color: #1d4ed8; border: 1px solid rgba(37, 99, 235, 0.18); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 10px; max-width: 100%; overflow-wrap: anywhere; }
+    .meta-chip.count { background: #fff6e3; color: #9a5a05; border: 1px solid rgba(245, 158, 11, 0.24); }
+    .meta-chip.safe { background: #ecfdf5; color: #065f46; border: 1px solid rgba(16, 185, 129, 0.2); }
+    .skill-desc { font-size: 12.6px; line-height: 1.6; color: var(--ink-sub); word-break: keep-all; margin-bottom: 2px; }
+    .skill-desc strong { color: var(--ink); font-weight: 800; }
+    .sub-label { display: block; font-size: 10.5px; font-weight: 800; color: var(--ink-muted); margin: 11px 0 0; letter-spacing: -0.01em; }
+    .prompt-card { margin-top: 8px; border-radius: 18px; background: #fbf8f2; border: 1px solid rgba(29, 36, 56, 0.07); padding: 10px 12px 12px; }
+    .prompt-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+    .prompt-tag { font-size: 10.5px; font-weight: 800; color: #0b6b63; line-height: 1.35; }
+    .prompt-copy-btn { flex-shrink: 0; border: none; background: #1d2438; color: #fff; font-family: inherit; font-size: 10.5px; font-weight: 800; padding: 6px 11px; border-radius: 999px; cursor: pointer; white-space: nowrap; transition: background 0.15s ease, transform 0.15s ease; }
+    .prompt-copy-btn:active { transform: scale(0.95); }
+    .prompt-copy-btn.copied { background: #10b981; }
+    .prompt-text { font-size: 12.2px; line-height: 1.65; color: var(--ink); word-break: keep-all; }
+    .audit-list { display: grid; gap: 8px; }
+    .audit-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 12px; border-radius: 15px; background: #fbf8f2; border: 1px solid rgba(29, 36, 56, 0.06); }
+    .audit-name { font-size: 12.2px; font-weight: 800; color: var(--ink); min-width: 0; }
+    .audit-val { flex-shrink: 0; font-size: 11.3px; font-weight: 800; color: #065f46; white-space: nowrap; }
+    .audit-val.mid { color: #8a5a0b; }
+    .audit-link { display: block; text-align: center; margin-top: 11px; font-size: 12px; font-weight: 800; color: #0d6b5c; text-decoration: none; padding: 9px 10px; border-radius: 999px; background: rgba(13, 148, 136, 0.08); border: 1px solid rgba(13, 148, 136, 0.18); }
+    .audit-link:active { opacity: 0.7; }
+    .invite-node { scroll-margin-top: 82px; }
+    .invite-node .node-sub { word-break: keep-all; }
+    .invite-node .node-badge { background: linear-gradient(135deg, #f472b6, #db2777); color: #fff; }
+    .invite-grid { display: grid; grid-template-columns: 1fr; gap: 11px; margin-top: 12px; }
+    .invite-card { border-radius: 20px; padding: 14px; background: #fbf8f2; border: 1px solid rgba(29, 36, 56, 0.06); }
+    .invite-card.pickle { background: linear-gradient(180deg, rgba(236, 253, 245, 0.92), rgba(251, 248, 242, 0.9)); border-color: rgba(16, 185, 129, 0.18); }
+    .invite-card.muse { background: linear-gradient(180deg, rgba(244, 241, 255, 0.92), rgba(251, 248, 242, 0.9)); border-color: rgba(124, 58, 237, 0.16); }
+    .invite-top { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .invite-ico { width: 40px; height: 40px; border-radius: 12px; background: #fff; display: flex; align-items: center; justify-content: center; overflow: hidden; flex-shrink: 0; box-shadow: 0 3px 8px -2px rgba(29, 36, 56, 0.14); }
+    .invite-ico img { width: 30px; height: 30px; object-fit: contain; display: block; }
+    .invite-ico.pickle-wrap { padding: 0; }
+    .invite-ico.pickle-wrap img { object-fit: cover; border-radius: 12px; width: 40px; height: 40px; }
+    .invite-name { font-size: 14.5px; font-weight: 800; color: var(--ink); line-height: 1.3; letter-spacing: -0.02em; }
+    .invite-name span { display: block; font-size: 10.5px; font-weight: 800; color: var(--ink-muted); margin-top: 2px; letter-spacing: 0; }
+    .invite-one { font-size: 11.8px; color: var(--ink-sub); line-height: 1.55; margin-bottom: 9px; word-break: keep-all; }
+    .invite-btn { display: flex; align-items: center; justify-content: center; width: 100%; padding: 11px 12px; border-radius: 999px; font-size: 13px; font-weight: 800; text-decoration: none; color: #fff; box-shadow: 0 10px 20px -10px rgba(29, 36, 56, 0.35); transition: transform 0.15s ease; }
+    .invite-btn:active { transform: scale(0.97); }
+    .invite-btn.pickle { background: linear-gradient(135deg, #10a37f, #0d6b5c); }
+    .invite-btn.muse { background: linear-gradient(135deg, #7c3aed, #4f46e5); }
+    .invite-code-row { display: flex; align-items: center; gap: 7px; margin-top: 9px; padding: 8px 9px 8px 11px; border-radius: 13px; background: rgba(255, 255, 255, 0.72); border: 1px solid rgba(29, 36, 56, 0.06); }
+    .invite-code-row .code-label { font-size: 10.5px; font-weight: 800; color: var(--ink-muted); flex-shrink: 0; }
+    .invite-code-row code { flex: 1; min-width: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; font-weight: 800; color: var(--ink); letter-spacing: 0.01em; overflow-wrap: anywhere; }
+    .invite-copy-btn { flex-shrink: 0; border: none; background: #1d2438; color: #fff; font-family: inherit; font-size: 10.5px; font-weight: 800; padding: 6px 11px; border-radius: 999px; cursor: pointer; transition: background 0.15s ease; }
+    .invite-copy-btn.copied { background: #10b981; }
+    .invite-tip { font-size: 10.8px; line-height: 1.55; color: var(--ink-sub); margin-top: 9px; word-break: keep-all; }
+    .invite-tip strong { color: var(--ink); font-weight: 800; }
+    .invite-tip .hl-muse { color: #5b21b6; font-weight: 800; }
+    .invite-tip .step-arrow { color: var(--ink-muted); font-weight: 800; }
+    .invite-disclosure { font-size: 10.5px; line-height: 1.55; color: var(--ink-muted); margin-top: 12px; word-break: keep-all; }
+    @media (max-width: 460px) {
+      #quickstart, #skills, #security, #follow, .skill-card { scroll-margin-top: 132px; }
+    }
+    @media (max-width: 360px) {
+      .skill-name code { font-size: 14px; }
+      .meta-chip.repo { font-size: 9.5px; }
+      .audit-row { padding: 9px 10px; }
+      .audit-name { font-size: 11.5px; }
+      .audit-val { font-size: 10.8px; }
+    }
+</style>
+<style>
+    /* ===== free/2027 additions — 2027 신년사주 (만세력 계산 + AI 풀이) 질문 키트 ===== */
+    #why, #manseoryeok, #builder, #sets, #tips, #follow, #invite, .bld-result { scroll-margin-top: 82px; }
+
+    .hero-badge.saju {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(225, 29, 72, 0.10));
+      border-color: rgba(217, 138, 11, 0.30);
+      color: #8a4a05;
+    }
+    .tip-more { font-size: 11.6px; line-height: 1.6; color: var(--ink-sub); word-break: keep-all; margin-top: 8px; }
+    .tip-more strong { color: var(--ink); font-weight: 800; }
+
+    .hero-title .title-accent {
+      background: linear-gradient(transparent 58%, #ffe1e6 58%, #ffc0cc 92%);
+    }
+
+    .saju-lead { font-size: 12.8px; color: var(--ink-sub); line-height: 1.62; word-break: keep-all; margin-bottom: 12px; }
+    .saju-lead strong { color: var(--ink); font-weight: 800; }
+
+    .inline-code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px; font-weight: 700; color: var(--ink); background: #fbf8f2;
+      padding: 1px 6px; border-radius: 6px; border: 1px solid rgba(29, 36, 56, 0.08);
+      overflow-wrap: anywhere;
+    }
+    .notify-pill code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 10.8px; font-weight: 700; background: rgba(29, 36, 56, 0.06);
+      padding: 1px 5px; border-radius: 5px; overflow-wrap: anywhere;
+    }
+
+    /* ---- 왜 그냥 물으면 틀릴까 ---- */
+    .test-band {
+      border-radius: 22px; padding: 15px 14px 14px;
+      background: linear-gradient(160deg, #fff3f5 0%, #fffaf0 58%, #f2f5ff 100%);
+      border: 1px solid rgba(225, 29, 72, 0.18);
+      box-shadow: 0 12px 26px -18px rgba(225, 29, 72, 0.45);
+    }
+    .test-kicker { display: inline-block; font-size: 11px; font-weight: 800; color: #b91c42; background: rgba(255, 255, 255, 0.78); border: 1px solid rgba(225, 29, 72, 0.18); padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; word-break: keep-all; }
+    .test-big { font-size: clamp(20px, 5.8vw, 25px); font-weight: 800; letter-spacing: -0.03em; color: var(--ink); line-height: 1.25; word-break: keep-all; }
+    .test-big b { color: #d21d47; font-weight: 800; }
+    .test-tiles { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
+    .tt { border-radius: 12px; padding: 8px 2px 7px; text-align: center; line-height: 1.25; word-break: keep-all; }
+    .tt .tt-ico { display: block; font-size: 15px; font-weight: 800; line-height: 1.15; }
+    .tt .tt-name { display: block; font-size: 9.5px; font-weight: 800; }
+    .tt .tt-res { display: block; font-size: 9.5px; font-weight: 800; margin-top: 1px; }
+    .tt.wrong { background: #fff1f3; border: 1px solid rgba(225, 29, 72, 0.14); color: #b91c42; }
+    .tt.right { background: #e7f8ee; border: 1px solid rgba(16, 185, 129, 0.40); color: #0f7a4f; box-shadow: 0 6px 14px -8px rgba(16, 185, 129, 0.55); }
+    .test-foot { margin-top: 10px; text-align: center; font-size: 10.8px; font-weight: 800; color: var(--ink-muted); letter-spacing: -0.01em; word-break: keep-all; }
+
+    .why-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+    .why-row { display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px; border-radius: 15px; background: #fbf8f2; border: 1px solid rgba(29, 36, 56, 0.06); }
+    .why-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 8px; background: linear-gradient(135deg, #fb7185, #e11d48); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 800; }
+    .why-txt { flex: 1; min-width: 0; font-size: 12.2px; line-height: 1.55; color: var(--ink-sub); word-break: keep-all; }
+    .why-txt b { color: var(--ink); font-weight: 800; }
+
+    .role-split { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 6px; align-items: stretch; margin-top: 12px; }
+    .role-card { border-radius: 18px; padding: 12px 8px 11px; text-align: center; word-break: keep-all; }
+    .role-card.calc { background: linear-gradient(180deg, #fff8e8 0%, #ffffff 85%); border: 1px solid rgba(217, 138, 11, 0.28); }
+    .role-card.ai { background: linear-gradient(180deg, #f1efff 0%, #ffffff 85%); border: 1px solid rgba(124, 58, 237, 0.24); }
+    .role-ico { display: block; font-size: 20px; line-height: 1.2; margin-bottom: 3px; }
+    .role-card b { display: block; font-size: 13px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; }
+    .role-card span.role-sub { display: block; font-size: 10.5px; font-weight: 700; color: var(--ink-sub); margin-top: 3px; line-height: 1.4; }
+    .role-arrow { display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800; color: var(--ink-muted); }
+
+    /* ---- 1단계: 만세력 ---- */
+    .howto-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 12px; }
+    .howto-row { display: flex; align-items: flex-start; gap: 9px; padding: 10px 12px; border-radius: 15px; background: #fbf8f2; border: 1px solid rgba(29, 36, 56, 0.06); }
+    .howto-num { flex-shrink: 0; width: 22px; height: 22px; border-radius: 8px; background: linear-gradient(135deg, #fbbf24, #d97706); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 800; }
+    .howto-txt { flex: 1; min-width: 0; font-size: 12.2px; line-height: 1.55; color: var(--ink-sub); word-break: keep-all; }
+    .howto-txt b { display: block; color: var(--ink); font-weight: 800; font-size: 12.5px; margin-bottom: 1px; }
+
+    .glyph-card { border-radius: 22px; padding: 13px 12px 12px; background: var(--inner-bg); box-shadow: var(--inner-shadow); margin-bottom: 12px; }
+    .glyph-note { font-size: 10.8px; color: var(--ink-muted); text-align: center; line-height: 1.55; margin-bottom: 10px; word-break: keep-all; }
+    .glyph-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+    .glyph-col { border-radius: 16px; background: #fbf8f2; border: 1px solid rgba(29, 36, 56, 0.07); padding: 8px 3px 9px; text-align: center; min-width: 0; }
+    .glyph-label { display: block; font-size: 10px; font-weight: 800; color: var(--ink-muted); margin-bottom: 5px; white-space: nowrap; }
+    .glyph-pair { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .glyph-ch { width: 34px; height: 34px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 17px; font-weight: 800; line-height: 1; }
+    .glyph-ch.stem { background: #1d2438; color: #fff; box-shadow: 0 4px 10px -6px rgba(29, 36, 56, 0.55); }
+    .glyph-ch.branch { background: #ffffff; color: #1d2438; border: 1px solid rgba(29, 36, 56, 0.16); }
+    .glyph-legend { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 9px; font-size: 10.3px; font-weight: 700; color: var(--ink-muted); word-break: keep-all; }
+    .glyph-legend i { display: inline-block; width: 9px; height: 9px; border-radius: 3px; margin-right: 4px; vertical-align: -1px; }
+    .glyph-legend .lg-stem { background: #1d2438; }
+    .glyph-legend .lg-branch { background: #fff; border: 1px solid rgba(29, 36, 56, 0.2); }
+    .glyph-order { margin-top: 8px; text-align: center; font-size: 10.8px; font-weight: 700; color: var(--ink-sub); line-height: 1.5; word-break: keep-all; }
+
+    /* ---- 2단계: 프롬프트 빌더 ---- */
+    .privacy-badge {
+      display: flex; align-items: flex-start; gap: 8px;
+      padding: 10px 12px; border-radius: 16px;
+      background: linear-gradient(135deg, #e7f8ee 0%, #eef8f5 100%);
+      border: 1px solid rgba(16, 185, 129, 0.30);
+      font-size: 11.6px; font-weight: 700; color: #0f6b55; line-height: 1.5; word-break: keep-all;
+      margin-bottom: 12px;
+    }
+    .privacy-badge strong { font-weight: 800; color: #0b5a46; }
+
+    .bld-q { padding: 13px 13px 12px; border-radius: 20px; background: var(--inner-bg); box-shadow: var(--inner-shadow); }
+    .bld-q + .bld-q { margin-top: 10px; }
+    .bld-q-title { display: flex; align-items: flex-start; gap: 7px; font-size: 13.3px; font-weight: 800; color: var(--ink); letter-spacing: -0.02em; line-height: 1.4; margin-bottom: 9px; word-break: keep-all; }
+    .bld-q-num { flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center; padding: 2px 8px; border-radius: 999px; background: linear-gradient(135deg, #a78bfa, #7c3aed); color: #fff; font-size: 10.5px; font-weight: 800; margin-top: 1px; }
+    .bld-q-num.gold { background: linear-gradient(135deg, #fbbf24, #d97706); }
+
+    .bld-inputs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
+    .bld-field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+    .bld-field label { font-size: 10.8px; font-weight: 800; color: var(--ink-sub); padding-left: 3px; white-space: nowrap; }
+    .bld-input {
+      width: 100%; min-width: 0; box-sizing: border-box;
+      border: 1.5px solid rgba(29, 36, 56, 0.12); border-radius: 13px;
+      background: #fbf8f2; color: var(--ink);
+      font-family: inherit; font-size: 16px; font-weight: 800; letter-spacing: -0.01em;
+      text-align: center; padding: 10px 4px; line-height: 1.3;
+      -webkit-appearance: none; appearance: none;
+    }
+    .bld-input::placeholder { color: #b3bccd; font-weight: 700; font-size: 14px; }
+    .bld-input:focus { outline: none; border-color: #7c3aed; background: #fff; box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.14); }
+    .bld-input:disabled { background: #eef1f6; color: var(--ink-muted); border-style: dashed; }
+    .bld-inputs-note { margin-top: 7px; font-size: 10.6px; color: var(--ink-muted); line-height: 1.5; word-break: keep-all; }
+
+    .bld-actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 9px; }
+    .bld-mini-btn {
+      border: 1px solid rgba(29, 36, 56, 0.12); background: #fff; color: var(--ink);
+      font-family: inherit; font-size: 11.8px; font-weight: 800; padding: 7px 12px;
+      border-radius: 999px; cursor: pointer; transition: transform 0.12s ease, background 0.15s ease;
+      word-break: keep-all;
+    }
+    .bld-mini-btn:active { transform: scale(0.96); }
+    .bld-mini-btn.gold { background: #fff3d6; border-color: rgba(217, 138, 11, 0.32); color: #8a4a05; }
+
+    .bld-check { margin-top: 9px; }
+    .bld-check .check-text { font-size: 11.8px; line-height: 1.45; color: var(--ink-sub); word-break: keep-all; }
+
+    .bld-opts { display: flex; flex-wrap: wrap; gap: 7px; }
+    .bld-opt {
+      border: 1px solid rgba(29, 36, 56, 0.10); background: #fbf8f2; color: var(--ink);
+      font-family: inherit; font-size: 12.4px; font-weight: 800; line-height: 1.35;
+      padding: 8px 14px; border-radius: 999px; cursor: pointer;
+      word-break: keep-all; transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+      text-align: left;
+    }
+    .bld-opt:active { transform: scale(0.96); }
+    .bld-opt:focus-visible { outline: 2px solid #7c3aed; outline-offset: 2px; }
+    .bld-opt[aria-checked="true"] { background: linear-gradient(135deg, #7c3aed 0%, #5b21b6 100%); border-color: #5b21b6; color: #fff; box-shadow: 0 6px 14px -6px rgba(91, 33, 182, 0.55); }
+    .bld-opt[data-q="gender"][aria-checked="true"] { background: linear-gradient(135deg, #d97706 0%, #b45309 100%); border-color: #b45309; box-shadow: 0 6px 14px -6px rgba(180, 83, 9, 0.5); }
+
+    .bld-empty { margin-top: 12px; padding: 14px 12px; border-radius: 18px; border: 1.5px dashed rgba(132, 144, 168, 0.45); text-align: center; font-size: 12.3px; color: var(--ink-muted); word-break: keep-all; line-height: 1.55; }
+    .bld-empty b { color: var(--ink-sub); font-weight: 800; }
+    .bld-empty.is-off { display: none; }
+    .bld-missing { display: block; margin-top: 4px; font-size: 11px; font-weight: 800; color: #8a5a05; }
+    .bld-missing:empty { display: none; }
+
+    .bld-result { display: none; margin-top: 12px; }
+    .bld-result.is-on { display: block; }
+    .bld-result-card {
+      border-radius: 22px; padding: 13px 13px 13px;
+      background: linear-gradient(160deg, #f6f3ff 0%, #fbf8f2 55%, #fffaf0 100%);
+      border: 1px solid rgba(124, 58, 237, 0.22);
+      box-shadow: 0 14px 28px -20px rgba(91, 33, 182, 0.5);
+    }
+    .bld-result-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 8px; }
+    .bld-result-tag { display: inline-block; font-size: 10px; font-weight: 800; color: #fff; background: #7c3aed; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .bld-result-sub { font-size: 10.5px; font-weight: 700; color: var(--ink-muted); word-break: keep-all; }
+    .bld-prompt {
+      margin: 0; padding: 11px 12px;
+      border-radius: 14px; background: #1d2438; color: #e6ebf6;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+      font-size: 11.6px; line-height: 1.65;
+      white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word;
+      max-height: 300px; overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+    .bld-copy-btn {
+      display: flex; align-items: center; justify-content: center; width: 100%; margin-top: 11px;
+      padding: 13px 14px; border: none; border-radius: 999px; background: #1d2438; color: #fff;
+      font-family: inherit; font-size: 13.5px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 10px 20px -12px rgba(29, 36, 56, 0.55);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .bld-copy-btn:active { transform: scale(0.97); }
+    .bld-copy-btn.copied { background: #10b981; }
+    .bld-note { font-size: 10.8px; color: var(--ink-muted); line-height: 1.55; margin-top: 10px; word-break: keep-all; }
+
+    /* ---- 복붙 질문 세트 4종 ---- */
+    .set-tag { display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 999px; background: linear-gradient(135deg, #1d2438, #37405c); color: #fff; font-size: 10.5px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap; }
+    .set-tag.blue { background: linear-gradient(135deg, #60a5fa, #2563eb); }
+    .set-tag.teal { background: linear-gradient(135deg, #34d399, #0d9488); }
+    .set-tag.rose { background: linear-gradient(135deg, #fb7185, #e11d48); }
+    .prompt-use { font-size: 12.2px; line-height: 1.6; color: var(--ink-sub); word-break: keep-all; margin-bottom: 9px; }
+    .prompt-use strong { color: var(--ink); font-weight: 800; }
+    .set-item .code-card { margin-top: 0; }
+
+    /* ---- 팁 ---- */
+    .tip-list { display: flex; flex-direction: column; gap: 8px; }
+    .tip-row { display: flex; align-items: flex-start; gap: 10px; padding: 11px 12px; border-radius: 16px; background: #fbf8f2; border: 1px solid rgba(29, 36, 56, 0.06); }
+    .tip-ico { font-size: 18px; flex-shrink: 0; line-height: 1.3; }
+    .tip-txt { flex: 1; min-width: 0; font-size: 12.2px; line-height: 1.55; color: var(--ink-sub); word-break: keep-all; }
+    .tip-txt b { display: block; color: var(--ink); font-weight: 800; font-size: 12.5px; margin-bottom: 1px; }
+
+    @media (max-width: 460px) {
+      #why, #manseoryeok, #builder, #sets, #tips, #follow, #invite, .bld-result { scroll-margin-top: 132px; }
+    }
+    @media (max-width: 360px) {
+      .hero-node .mini-flow .mini-arrow { display: none; }
+      .hero-node .mini-chip { font-size: 9.6px; padding: 4px 7px; }
+      .bld-opt { font-size: 11.6px; padding: 7px 10px; }
+      .bld-input { font-size: 15px; padding: 9px 2px; }
+      .glyph-ch { width: 30px; height: 30px; font-size: 15px; }
+      .tt { padding: 6px 1px 5px; }
+      .tt .tt-name, .tt .tt-res { font-size: 8.8px; }
+      .role-card b { font-size: 12px; }
+    }
+</style>
+</head>
+
+<body>
+  <div class="canvas">
+
+    <!-- Floating Top Pill Bar -->
+    <div class="top-pill-bar">
+      <div class="brand-left">
+        <div class="brand-avatar">AI</div>
+        <div class="brand-meta">
+          <div class="brand-handle">@ai.money.brief</div>
+          <div class="brand-desc">매일 아침 1분 AI 뉴스 · 무료 자료실</div>
+        </div>
+      </div>
+      <a class="follow-pill-btn" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener">팔로우하고 다음 꿀팁도 받기 →</a>
+    </div>
+
+    <!-- ① Hero -->
+    <section class="node hero-node reveal-node is-visible" id="top">
+      <div class="hero-badge-row">
+        <span class="hero-badge saju"><span class="badge-dot"></span>무료 질문 키트 · 2027 신년사주</span>
+      </div>
+      <h1 class="hero-title">AI가 본 건<br><span class="title-accent">남의 사주</span></h1>
+      <p class="hero-desc">AI한테 그냥 “내 2027년 사주 봐줘” 하고 물으면 <strong>남의 사주</strong>를 봐줄 수도 있어요. <strong>계산은 무료 만세력</strong>, <strong>풀이는 AI</strong>. 무료 만세력에서 내 여덟 글자만 뽑아 넣으면 <strong>2027 정미년(丁未年) 1~12월 ‘밀 때 · 쉴 때 · 준비’ 표</strong> 한 장으로 정리되는 질문을 바로 만들어 드려요.</p>
+
+      <div class="one-line-card">
+        <span class="one-line-tag">🧭 3줄 요약 · 2027 신년사주 제대로 보는 순서</span>
+        <p class="one-line-text">“무료 만세력에서 여덟 글자 확인 → 아래 빌더에서 내 사주 넣기 → 클로드에 붙여넣고 1~12월 표 받기”</p>
+        <div class="mini-flow" aria-label="2027 신년사주 제대로 보는 순서">
+          <span class="mini-chip amber">1 여덟 글자 확인</span>
+          <span class="mini-arrow">→</span>
+          <span class="mini-chip violet">2 질문 완성</span>
+          <span class="mini-arrow">→</span>
+          <span class="mini-chip teal">3 클로드 복붙</span>
+        </div>
+      </div>
+
+      <a class="hero-cta" href="#builder">
+        <span class="cta-play" aria-hidden="true">↓</span>
+        <span>내 2027 질문 만들기</span>
+      </a>
+      <p class="hero-cta-note">여덟 글자는 서버에도 브라우저에도 저장하지 않아요 · 복사 버튼 한 번으로 끝</p>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot amber"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot"></div>
+    </div>
+
+    <!-- ② 왜 그냥 물으면 틀릴까? -->
+    <section class="node reveal-node" id="why">
+      <div class="node-head">
+        <div class="node-badge badge-rose" aria-hidden="true">🤔</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">그냥 물으면 ‘남의 사주’가 나옵니다</h2>
+          <p class="node-sub">AI는 만세력을 계산하지 않아요 — 먼저 계산과 풀이를 나눠요</p>
+        </div>
+      </div>
+
+      <p class="saju-lead">AI에게 생년월일만 던지고 사주를 물으면, 그럴듯한 간지를 지어내 <strong>나와 상관없는 사주</strong>를 풀이하기 쉬워요. 직접 클로드한테 바로 물어봤더니 — <strong>생일 10개 중 정답은 딱 1개</strong>였어요.</p>
+
+      <div class="test-band">
+        <span class="test-kicker">🧪 생일 10개 시험 · 클로드한테 바로 물어봤더니</span>
+        <div class="test-big">10개 중 <b>1개</b>만 정답</div>
+        <div class="test-tiles" aria-label="생일 10개 시험 결과 — 10개 중 1개만 정답">
+          <div class="tt wrong"><span class="tt-ico">✕</span><span class="tt-name">생일 1</span><span class="tt-res">틀림</span></div>
+          <div class="tt wrong"><span class="tt-ico">✕</span><span class="tt-name">생일 2</span><span class="tt-res">틀림</span></div>
+          <div class="tt wrong"><span class="tt-ico">✕</span><span class="tt-name">생일 3</span><span class="tt-res">틀림</span></div>
+          <div class="tt wrong"><span class="tt-ico">✕</span><span class="tt-name">생일 4</span><span class="tt-res">틀림</span></div>
+          <div class="tt wrong"><span class="tt-ico">✕</span><span class="tt-name">생일 5</span><span class="tt-res">틀림</span></div>
+          <div class="tt wrong"><span class="tt-ico">✕</span><span class="tt-name">생일 6</span><span class="tt-res">틀림</span></div>
+          <div class="tt right"><span class="tt-ico">○</span><span class="tt-name">생일 7</span><span class="tt-res">정답</span></div>
+          <div class="tt wrong"><span class="tt-ico">✕</span><span class="tt-name">생일 8</span><span class="tt-res">틀림</span></div>
+          <div class="tt wrong"><span class="tt-ico">✕</span><span class="tt-name">생일 9</span><span class="tt-res">틀림</span></div>
+          <div class="tt wrong"><span class="tt-ico">✕</span><span class="tt-name">생일 10</span><span class="tt-res">틀림</span></div>
+        </div>
+        <div class="test-foot">Claude Sonnet · 도구 없이 · 1회 자체 시험</div>
+      </div>
+
+      <div class="why-list">
+        <div class="why-row">
+          <span class="why-num">1</span>
+          <div class="why-txt"><b>여덟 글자는 계산이 필요해요.</b> 입춘·절기·윤달·태어난 시각까지 따져야 나오는 값이에요. 도구 없이 답하면 이 계산이 빠져요.</div>
+        </div>
+        <div class="why-row">
+          <span class="why-num">2</span>
+          <div class="why-txt"><b>계산 없이 물으면 AI는 ‘그럴듯한 간지’를 만들어요.</b> 그 간지로 푼 사주는 내 사주가 아니에요.</div>
+        </div>
+        <div class="why-row">
+          <span class="why-num">3</span>
+          <div class="why-txt"><b>그래서 순서가 중요해요.</b> 계산은 만세력, 풀이는 AI. 아래 순서대로 하면 돼요.</div>
+        </div>
+      </div>
+
+      <div class="role-split" aria-label="역할 분담 — 계산은 만세력, 풀이는 AI">
+        <div class="role-card calc">
+          <span class="role-ico" aria-hidden="true">🧮</span>
+          <b>계산 = 만세력</b>
+          <span class="role-sub">생년월일·시간 →<br>여덟 글자</span>
+        </div>
+        <div class="role-arrow" aria-hidden="true">→</div>
+        <div class="role-card ai">
+          <span class="role-ico" aria-hidden="true">🤖</span>
+          <b>풀이 = AI</b>
+          <span class="role-sub">여덟 글자 →<br>2027년 흐름</span>
+        </div>
+      </div>
+
+      <div class="notify-pill warn">
+        <span class="notify-ico" aria-hidden="true">⚠️</span>
+        <span><strong>주의:</strong> 이 시험은 <strong>Claude Sonnet에게 도구 없이 1회 직접 물어본 자체 시험</strong> 결과예요. 모델·버전·질문 방식에 따라 달라질 수 있어요. 사주 풀이는 <strong>재미와 참고용</strong>이며, 의학·투자·법률 같은 중요한 결정은 직접 판단하세요.</span>
+      </div>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot amber"></div>
+    </div>
+
+    <!-- ③ 1단계: 무료 만세력에서 여덟 글자 확인 -->
+    <section class="node reveal-node" id="manseoryeok">
+      <div class="node-head">
+        <div class="node-badge badge-amber" aria-hidden="true">🔢</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">1단계 · 무료 만세력에서 여덟 글자 확인하기</h2>
+          <p class="node-sub">생년월일과 태어난 시간만 넣으면 무료 만세력이 계산해 줘요</p>
+        </div>
+      </div>
+
+      <div class="howto-list">
+        <div class="howto-row">
+          <span class="howto-num">1</span>
+          <div class="howto-txt"><b>검색창에 “만세력” 또는 “사주팔자 계산기” 검색</b>가입·설치 없이 무료로 쓰는 계산기가 많아요. 아무거나 하나 열면 돼요.</div>
+        </div>
+        <div class="howto-row">
+          <span class="howto-num">2</span>
+          <div class="howto-txt"><b>생년월일 · 태어난 시간 입력</b>태어난 시간은 아는 만큼(예: 오후 2시 30분) 넣어요. 모르면 ‘모름’으로 두고 다음 단계로.</div>
+        </div>
+        <div class="howto-row">
+          <span class="howto-num">3</span>
+          <div class="howto-txt"><b>결과에서 년주 · 월주 · 일주 · 시주 8글자 확인</b>각 주는 위아래 두 글자예요. 만세력 화면은 보통 왼쪽부터 시주 → 일주 → 월주 → 년주 순서로 나와요.</div>
+        </div>
+        <div class="howto-row">
+          <span class="howto-num">4</span>
+          <div class="howto-txt"><b>8글자를 한자 또는 한글 그대로 복사</b>아래 2단계 빌더의 네 칸(년주·월주·일주·시주)에 그대로 붙여넣으면 돼요.</div>
+        </div>
+      </div>
+
+      <div class="glyph-card" aria-label="여덟 글자 형식 예시">
+        <div class="glyph-note">아래는 <strong>예시(가상 인물 · 1995-03-14 14:30 양력 · 여성)</strong>예요. 이렇게 네 기둥을 보고, 위 글자와 아래 글자를 그대로 적어요.</div>
+        <div class="glyph-grid">
+          <div class="glyph-col">
+            <span class="glyph-label">시주 時柱</span>
+            <div class="glyph-pair"><span class="glyph-ch stem">辛</span><span class="glyph-ch branch">未</span></div>
+          </div>
+          <div class="glyph-col">
+            <span class="glyph-label">일주 日柱</span>
+            <div class="glyph-pair"><span class="glyph-ch stem">甲</span><span class="glyph-ch branch">辰</span></div>
+          </div>
+          <div class="glyph-col">
+            <span class="glyph-label">월주 月柱</span>
+            <div class="glyph-pair"><span class="glyph-ch stem">己</span><span class="glyph-ch branch">卯</span></div>
+          </div>
+          <div class="glyph-col">
+            <span class="glyph-label">년주 年柱</span>
+            <div class="glyph-pair"><span class="glyph-ch stem">乙</span><span class="glyph-ch branch">亥</span></div>
+          </div>
+        </div>
+        <div class="glyph-legend" aria-hidden="true">
+          <span><i class="lg-stem"></i>위 = 천간</span>
+          <span><i class="lg-branch"></i>아래 = 지지</span>
+        </div>
+        <div class="glyph-order">화면 순서가 시·일·월·년이어도 OK — 칸 이름(년주·월주·일주·시주)만 확인하고 그대로 옮겨 적으세요.</div>
+      </div>
+
+      <div class="setup-stack">
+        <div class="step-card">
+          <div class="step-top">
+            <span class="step-num amber">체크 1</span>
+            <span class="step-title">양력/음력 · 윤달 확인</span>
+          </div>
+          <p class="step-desc">태어난 날이 <strong>양력</strong>인지 <strong>음력</strong>인지, 음력이면 <strong>윤달</strong>인지 먼저 선택하세요. 여기를 잘못 고르면 여덟 글자가 통째로 달라져요.</p>
+          <p class="tip-more">음력 생일이면 ‘음력’ 버튼을 먼저 누르고, 윤달이 있었다면 ‘윤달’ 체크까지 해야 해요.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-top">
+            <span class="step-num blue">체크 2</span>
+            <span class="step-title">태어난 시간 모르면 ‘모름’ 처리</span>
+          </div>
+          <p class="step-desc">시주(時柱)를 모르면 아무 시간이나 넣지 말고 <strong>‘모름’</strong>이라고 그대로 적으세요. 년·월·일주 3주만으로도 풀이는 충분히 가능해요.</p>
+          <p class="tip-more">아래 2단계 빌더에서 <strong>‘태어난 시간을 몰라요’ 체크</strong>를 누르면 시주가 자동으로 ‘모름’ 처리돼요.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-top">
+            <span class="step-num rose">체크 3</span>
+            <span class="step-title">8글자 한자/한글 그대로 복사</span>
+          </div>
+          <p class="step-desc">화면에 나온 년주·월주·일주·시주를 <strong>한자 또는 한글 그대로</strong> 복사하세요. 다른 사이트 결과로 바꾸거나 마음대로 고치지 마세요.</p>
+          <p class="tip-more">한자는 한 글자씩(예: 乙亥), 한글은 두 글자(예: 을해)로 적어도 돼요.</p>
+        </div>
+      </div>
+
+      <div class="notify-pill good">
+        <span class="notify-ico" aria-hidden="true">💡</span>
+        <span>만세력 사이트마다 태어난 시각 경계(예: 밤 11시 이후) 처리 방식이 조금씩 달라요. <strong>한 사이트에서 나온 여덟 글자를 그대로</strong> 쓰면 일관성이 있어요.</span>
+      </div>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot amber"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot violet"></div>
+    </div>
+
+    <!-- ④ 2단계: 인터랙티브 프롬프트 빌더 -->
+    <section class="node reveal-node" id="builder">
+      <div class="node-head">
+        <div class="node-badge badge-violet" aria-hidden="true">🧩</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">2단계 · 내 사주를 넣으면 질문이 자동 완성</h2>
+          <p class="node-sub">여덟 글자 + 관심 분야 + 성별 → 2027 정미년 1~12월 표 질문</p>
+        </div>
+      </div>
+
+      <div class="privacy-badge">
+        <span aria-hidden="true">🔒</span>
+        <span>입력하신 정보는 <strong>기기 밖으로 전송되지 않아요</strong> · 서버 전송 0건 · 저장 안 함</span>
+      </div>
+
+      <div class="bld-q">
+        <p class="bld-q-title"><span class="bld-q-num gold">Q1</span><span>만세력에서 확인한 여덟 글자를 넣어 주세요</span></p>
+        <div class="bld-inputs">
+          <div class="bld-field">
+            <label for="bldY">년주</label>
+            <input class="bld-input" type="text" id="bldY" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="12" placeholder="예: 乙亥">
+          </div>
+          <div class="bld-field">
+            <label for="bldM">월주</label>
+            <input class="bld-input" type="text" id="bldM" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="12" placeholder="예: 己卯">
+          </div>
+          <div class="bld-field">
+            <label for="bldD">일주</label>
+            <input class="bld-input" type="text" id="bldD" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="12" placeholder="예: 甲辰">
+          </div>
+          <div class="bld-field">
+            <label for="bldH">시주</label>
+            <input class="bld-input" type="text" id="bldH" inputmode="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="12" placeholder="예: 辛未">
+          </div>
+        </div>
+        <p class="bld-inputs-note">각 칸에는 만세력에 나온 두 글자만 적으면 돼요. 예) 년주 乙亥 · 월주 己卯 · 일주 甲辰 · 시주 辛未</p>
+        <div class="bld-actions">
+          <button type="button" class="bld-mini-btn gold" id="bldExample" data-track="example_click">✨ 예시로 채우기</button>
+          <button type="button" class="bld-mini-btn" id="bldReset" data-track="reset_click">비우기</button>
+        </div>
+        <label class="check-item bld-check" for="bldHourUnknown">
+          <input type="checkbox" id="bldHourUnknown">
+          <span class="check-box" aria-hidden="true"></span>
+          <span class="check-text">태어난 시간을 몰라요 — 시주는 ‘모름’으로 처리할게요</span>
+        </label>
+      </div>
+
+      <div class="bld-q">
+        <p class="bld-q-title"><span class="bld-q-num">Q2</span><span>성별</span></p>
+        <div class="bld-opts" role="radiogroup" aria-label="성별">
+          <button type="button" class="bld-opt" role="radio" aria-checked="false" data-q="gender" data-val="남성">남성</button>
+          <button type="button" class="bld-opt" role="radio" aria-checked="false" data-q="gender" data-val="여성">여성</button>
+        </div>
+      </div>
+
+      <div class="bld-q">
+        <p class="bld-q-title"><span class="bld-q-num">Q3</span><span>2027년에 가장 궁금한 분야는?</span></p>
+        <div class="bld-opts" role="radiogroup" aria-label="관심 분야">
+          <button type="button" class="bld-opt" role="radio" aria-checked="false" data-q="topic" data-val="일">일</button>
+          <button type="button" class="bld-opt" role="radio" aria-checked="false" data-q="topic" data-val="재물">재물</button>
+          <button type="button" class="bld-opt" role="radio" aria-checked="false" data-q="topic" data-val="연애">연애</button>
+          <button type="button" class="bld-opt" role="radio" aria-checked="false" data-q="topic" data-val="건강">건강</button>
+          <button type="button" class="bld-opt" role="radio" aria-checked="false" data-q="topic" data-val="이직">이직</button>
+        </div>
+      </div>
+
+      <div class="bld-empty" id="bldEmpty">
+        👆 여덟 글자를 넣고 성별·관심 분야를 고르면 <b>여기에 질문이 자동으로 완성돼요.</b>
+        <span class="bld-missing" id="bldMissing"></span>
+      </div>
+
+      <div class="bld-result" id="bldResult" aria-live="polite">
+        <div class="bld-result-card">
+          <div class="bld-result-head">
+            <span class="bld-result-tag">완성된 2027 질문</span>
+            <span class="bld-result-sub">2027 정미년(丁未年) · 1~12월 표 포함</span>
+          </div>
+          <pre class="bld-prompt" id="builderPrompt"></pre>
+          <button type="button" class="bld-copy-btn" data-copy="builderPrompt" data-done="2027 질문을 복사했어요!">📋 이 질문 복사해서 클로드에 붙여넣기</button>
+          <p class="bld-note">※ 복사한 질문을 클로드·챗GPT의 <strong>새 대화</strong>에 그대로 붙여넣으면 돼요.</p>
+        </div>
+      </div>
+
+      <p class="bld-note">※ 입력한 내용은 이 화면 안에서만 쓰여요. 서버 전송 0건 · localStorage 저장 0건 — 화면을 닫거나 새로고침하면 사라져요.</p>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot violet"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot blue"></div>
+    </div>
+
+    <!-- ⑤ 복붙 질문 세트 4종 -->
+    <section class="node reveal-node" id="sets">
+      <div class="node-head">
+        <div class="node-badge badge-blue" aria-hidden="true">📚</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">복붙 질문 세트 4종</h2>
+          <p class="node-sub">빌더 질문과 함께 — 상황별로 골라 원클릭 복사</p>
+        </div>
+      </div>
+
+      <p class="section-lead">빌더에서 만든 질문이 기본이고, 아래 4종은 <strong>다른 각도로 더 파고들 때</strong> 쓰는 질문이에요. <span class="inline-code">(예: …)</span> 자리만 내 여덟 글자로 바꿔 붙여넣으면 돼요.</p>
+
+      <div class="cheat-stack">
+        <div class="cheat-item set-item" id="set-basic">
+          <div class="cheat-label"><span class="set-tag">① 기본 종합</span><span>1~12월 밀 때·쉴 때·준비 표 한 장으로 정리</span></div>
+          <p class="prompt-use">손에 한 장만 남기고 싶으면 이 질문부터. 2027년 1~12월을 <strong>밀 때 / 쉴 때 / 준비</strong>로 나눈 표를 만들어 줘요.</p>
+          <div class="code-card">
+            <div class="code-head">
+              <span class="code-tag">복붙 질문 ① · 기본 종합</span>
+              <button class="copy-pill-btn" type="button" data-copy="setBasic" data-done="기본 종합 질문을 복사했어요!">복사</button>
+            </div>
+            <pre><code id="setBasic">내 2027년 신년사주를 무료 만세력으로 계산한 여덟 글자로 풀이해 줘.
+
+[내 사주 — 만세력에서 확인한 여덟 글자]
+- 년주: (예: 乙亥)
+- 월주: (예: 己卯)
+- 일주: (예: 甲辰)
+- 시주: (예: 辛未) ※ 태어난 시간을 모르면 '모름'이라고 적기
+- 성별: (예: 여성)
+
+[부탁할 것]
+2027년은 정미년(丁未年)이야. 위 여덟 글자를 다시 계산하지 말고 그대로 사용해서, 2027년 1월~12월을 "밀 때 / 쉴 때 / 준비" 표 한 장으로 정리해 줘.
+
+표 형식:
+| 월 | 구분(밀 때·쉴 때·준비) | 한 줄 근거 | 이 달에 해볼 행동 1가지 |
+| 1월 | ... | ... | ... |
+(12월까지 12줄 모두)
+
+표 아래에:
+1) 2027년에 가장 중요한 달 2개
+2) 조심해야 할 달 1개
+3) "2027년 한 줄 요약"
+를 이유와 함께 짧게 적어 줘.
+
+단정적인 예언은 하지 말고, 재미와 참고용으로 차분하게 설명해 줘.</code></pre>
+          </div>
+        </div>
+
+        <div class="cheat-item set-item" id="set-work">
+          <div class="cheat-label"><span class="set-tag blue">② 일·커리어·재물</span><span>일과 돈의 흐름만 집중 질문</span></div>
+          <p class="prompt-use">2027년 <strong>일·커리어·재물</strong>만 집중해서 보고 싶을 때 쓰는 질문.</p>
+          <div class="code-card">
+            <div class="code-head">
+              <span class="code-tag">복붙 질문 ② · 일·커리어·재물 집중</span>
+              <button class="copy-pill-btn" type="button" data-copy="setWork" data-done="일·커리어·재물 질문을 복사했어요!">복사</button>
+            </div>
+            <pre><code id="setWork">[내 사주 — 만세력에서 확인한 여덟 글자]
+- 년주: (예: 乙亥)
+- 월주: (예: 己卯)
+- 일주: (예: 甲辰)
+- 시주: (예: 辛未)
+- 성별: (예: 여성)
+
+2027년 정미년(丁未年)을 기준으로 내 일·커리어·재물의 흐름만 집중해서 풀이해 줘. 위 여덟 글자는 다시 계산하지 말고 그대로 사용해.
+
+1. 일·커리어: 2027년에 잘 풀리는 달 2개와 부딪히는 달 2개를 골라, 내 여덟 글자와 연결해서 이유를 설명해 줘.
+2. 재물: 돈이 들어오기 좋은 달, 지출·투자 실수가 나기 쉬운 달을 표로 정리해 줘.
+3. 이직·이동·새 프로젝트·계약 중 2027년에 유리한 선택은 무엇이고, 피하면 좋을 시기는 언제인지 알려 줘.
+4. 월별로 "쓸 때 / 모을 때 / 계약 전 점검할 때" 행동을 한 줄씩 적어 줘.
+
+투자 종목 추천이나 수익 예측은 하지 말고, 재미와 참고용으로 설명해 줘.</code></pre>
+          </div>
+        </div>
+
+        <div class="cheat-item set-item" id="set-relation">
+          <div class="cheat-label"><span class="set-tag teal">③ 관계·협업·귀인</span><span>귀인과 피해야 할 패턴 질문</span></div>
+          <p class="prompt-use">2027년 <strong>관계·협업·귀인</strong>과 내가 반복해서 빠지는 패턴을 짚는 질문.</p>
+          <div class="code-card">
+            <div class="code-head">
+              <span class="code-tag">복붙 질문 ③ · 관계·협업·귀인·패턴</span>
+              <button class="copy-pill-btn" type="button" data-copy="setRelation" data-done="관계·협업 질문을 복사했어요!">복사</button>
+            </div>
+            <pre><code id="setRelation">[내 사주 — 만세력에서 확인한 여덟 글자]
+- 년주: (예: 乙亥)
+- 월주: (예: 己卯)
+- 일주: (예: 甲辰)
+- 시주: (예: 辛未)
+- 성별: (예: 여성)
+
+2027년 정미년(丁未年) 내 관계·협업·귀인의 흐름을 풀이해 줘. 위 여덟 글자는 다시 계산하지 말고 그대로 사용해.
+
+1. 귀인: 2027년에 도움이 되는 사람은 어떤 사람인지(선배·동료·상사·친구 중 누구인지, 어떤 성향인지)와 가까워지기 좋은 달을 알려 줘.
+2. 협업: 팀플레이·협업에서 주의해야 할 패턴 3가지와, 특히 조심해야 할 달을 짚어 줘.
+3. 반복 패턴: 내가 관계에서 자꾸 빠지는 실수(패턴)를 한 가지 골라 내 여덟 글자 근거와 함께 설명해 줘.
+4. 갈등: 사람과 부딪히기 쉬운 달과, 먼저 다가가면 풀리는 달을 표로 정리해 줘.
+
+사람을 단정해서 평가하지 말고, 재미와 참고용으로 설명해 줘.</code></pre>
+          </div>
+        </div>
+
+        <div class="cheat-item set-item" id="set-verify">
+          <div class="cheat-label"><span class="set-tag rose">④ 검증 질문</span><span>잘못된 풀이 거르기</span></div>
+          <p class="prompt-use">AI가 <strong>내 여덟 글자를 제대로 읽었는지</strong> 먼저 확인하고 풀이를 시작하게 하는 질문.</p>
+          <div class="code-card">
+            <div class="code-head">
+              <span class="code-tag">복붙 질문 ④ · 검증</span>
+              <button class="copy-pill-btn" type="button" data-copy="setVerify" data-done="검증 질문을 복사했어요!">복사</button>
+            </div>
+            <pre><code id="setVerify">내가 입력한 8글자가 맞는지 먼저 다시 적고 풀이해 줘.
+
+[내가 만세력에서 확인한 여덟 글자]
+- 년주: (예: 乙亥)
+- 월주: (예: 己卯)
+- 일주: (예: 甲辰)
+- 시주: (예: 辛未) ※ 모르면 '모름'
+- 성별: (예: 여성)
+
+[먼저 확인할 것 — 풀이 전에]
+1. 위 년주·월주·일주·시주 여덟 글자를 한 글자도 바꾸지 말고 그대로 다시 적어 줘.
+2. 내 일주(일간)가 무엇인지, 2027년 정미년(丁未年)의 천간과 지지가 무엇인지 먼저 밝혀 줘.
+3. 만세력 계산이 틀렸을 수 있는 부분이 있는지 짚어 줘. (입춘 전후 출생, 음력·윤달, 태어난 시간 모름, 밤 11시 이후 출생)
+4. 확실하지 않은 내용은 "추정"이라고 표시하고, 지어내지 마.
+
+[그다음]
+위 확인이 끝나면 내 여덟 글자와 2027년 정미년의 관계만 근거로, 1~12월을 "밀 때 / 쉴 때 / 준비"로 나눈 표 한 장으로 정리해 줘.
+재미와 참고용이라는 전제를 잊지 말고 설명해 줘.</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot blue"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot amber"></div>
+    </div>
+
+    <!-- ⑥ 복붙 전후 팁 -->
+    <section class="node reveal-node" id="tips">
+      <div class="node-head">
+        <div class="node-badge badge-amber" aria-hidden="true">💡</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">복붙 전후 팁 4가지</h2>
+          <p class="node-sub">이것만 지키면 답이 훨씬 정확해져요</p>
+        </div>
+      </div>
+
+      <div class="tip-list">
+        <div class="tip-row">
+          <span class="tip-ico" aria-hidden="true">🆕</span>
+          <div class="tip-txt"><b>꼭 ‘새 대화’에서 시작하세요</b>이전 대화나 다른 사람 사주가 섞이면 엉뚱한 풀이가 나와요. 새 대화를 열고 질문만 붙여넣으세요.</div>
+        </div>
+        <div class="tip-row">
+          <span class="tip-ico" aria-hidden="true">📊</span>
+          <div class="tip-txt"><b>표가 안 나오면 한 번 더</b>“방금 답을 1~12월 12줄 표로만 다시 정리해 줘”라고 이어서 물으면 돼요.</div>
+        </div>
+        <div class="tip-row">
+          <span class="tip-ico" aria-hidden="true">🔍</span>
+          <div class="tip-txt"><b>세트 ④ 검증 질문으로 한 번 더</b>AI가 여덟 글자를 잘못 읽고 풀이했다면, 검증 질문으로 먼저 잡아 주세요.</div>
+        </div>
+        <div class="tip-row">
+          <span class="tip-ico" aria-hidden="true">🎲</span>
+          <div class="tip-txt"><b>재미와 참고용으로만</b>사주는 자기성찰용이에요. 큰돈·건강·법률 결정은 사주 대신 사실과 전문가의 의견으로 판단하세요.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot"></div>
+    </div>
+
+    <!-- ⑦ Follow banner -->
+    <section class="node follow-node reveal-node" id="follow">
+      <div class="follow-emoji" aria-hidden="true">🔮</div>
+      <h2 class="follow-title">2027 신년사주 질문 세트,<br>매년 다시 꺼내 쓰세요</h2>
+      <p class="follow-desc">@ai.money.brief · 매일 아침 1분, 직장인을 위한 AI 뉴스와<br>바로 쓰는 활용법을 올려요.</p>
+      <div class="dm-keyword-pill"><span>💬 영상에 댓글로 <strong>'2027'</strong> 남기면 이 질문 세트를 DM으로 보내드려요</span></div>
+      <a class="bottom-cta-btn" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener">
+        📸 @ai.money.brief 팔로우하기 →
+      </a>
+    </section>
+
+    <div class="connector">
+      <div class="conn-dot"></div>
+      <div class="conn-line"></div>
+      <div class="conn-dot soft"></div>
+    </div>
+
+    <!-- ⑧ Invite Cards (Pickle · Meta Muse) -->
+    <section class="node invite-node" id="invite" aria-label="피클 · 메타 뮤즈 카드">
+      <div class="node-head">
+        <div class="node-badge" aria-hidden="true">🎁</div>
+        <div class="node-title-wrap">
+          <h2 class="node-title">이런 질문, AI 비서에게 맡겨보고 싶다면?</h2>
+          <p class="node-sub">직접 하기 귀찮으면 가볍게 먼저 시작해 보세요</p>
+        </div>
+      </div>
+
+      <div class="invite-grid">
+        <!-- Pickle -->
+        <div class="invite-card pickle">
+          <div class="invite-top">
+            <div class="invite-ico pickle-wrap"><img src="../agent/icons/pickle.png" alt="Pickle" loading="lazy"></div>
+            <div class="invite-name">피클 (Pickle)<span>무료 시작하기</span></div>
+          </div>
+          <p class="invite-one">내 일정·메일·웹 업무를 대신 챙기는 AI 비서</p>
+          <a class="invite-btn pickle" href="https://pickle.com/i/7WNWB4FYHPS4" target="_blank" rel="noopener">피클 시작하기 →</a>
+          <div class="invite-code-row">
+            <span class="code-label">초대 코드</span>
+            <code>7WNWB4FYHPS4</code>
+            <button type="button" class="invite-copy-btn" aria-label="피클 초대 코드 복사" onclick="pkCopyCode(this, '7WNWB4FYHPS4')">복사</button>
+          </div>
+          <p class="invite-tip">앱 먼저 설치 말고 <strong>링크부터 열기 <span class="step-arrow">→</span> 같은 번호 문자 인증 완료</strong> 시 양쪽 모두 하루 사용량 전체 초기화 티켓 1장 지급 (선착순 마감)</p>
+        </div>
+
+        <!-- Meta Muse -->
+        <div class="invite-card muse">
+          <div class="invite-top">
+            <div class="invite-ico"><img src="../agent/icons/meta.svg" alt="Meta Muse" loading="lazy"></div>
+            <div class="invite-name">Meta Muse<span>무료 시작하기</span></div>
+          </div>
+          <p class="invite-one">트렌드 스캔·SNS 운영에 강한 메타 AI 에이전트</p>
+          <a class="invite-btn muse" href="https://muse.ai/join" target="_blank" rel="noopener">뮤즈 시작하기 →</a>
+          <div class="invite-code-row">
+            <span class="code-label">초대 코드</span>
+            <code>ZIWLXS</code>
+            <button type="button" class="invite-copy-btn" aria-label="뮤즈 초대 코드 복사" onclick="pkCopyCode(this, 'ZIWLXS')">복사</button>
+          </div>
+          <p class="invite-tip">가입 후 <strong>48시간 내</strong> <span class="hl-muse">설정 &gt; 일반 &gt; 사용량 &gt; 초대 코드 사용</span>에 <strong>ZIWLXS</strong> 입력 시 양쪽 각 10억 토큰 지급</p>
+        </div>
+      </div>
+
+      <p class="invite-disclosure">※ 대가성 안내: 위 링크·코드로 가입이 완료되면 작성자에게도 동일 혜택이 지급됩니다. 피클·뮤즈는 무료로 시작할 수 있으며 비밀번호나 결제를 요구하면 사기입니다.</p>
+    </section>
+
+    <script>
+      function pkCopyCode(btn, code) {
+        var done = function () {
+          if (btn.classList.contains('copied')) return;
+          var old = btn.textContent;
+          btn.textContent = '복사됨 ✓';
+          btn.classList.add('copied');
+          setTimeout(function () { btn.textContent = old; btn.classList.remove('copied'); }, 1600);
+        };
+        var fallback = function () {
+          var ta = document.createElement('textarea');
+          ta.value = code;
+          ta.setAttribute('readonly', '');
+          ta.style.position = 'fixed';
+          ta.style.top = '0';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
+        };
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(code).then(done).catch(fallback);
+        } else {
+          fallback();
+        }
+      }
+    </script>
+
+    <div class="footer-note">
+      설명용 안내 페이지입니다 · 공식 브랜드/운영사 무관<br>
+      ※ 사주 풀이는 재미와 참고용이며, 의학·투자·법률 등 중요한 결정을 대신하지 않습니다. · © 2026 AI 머니브리프 <a class="footer-link" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener">@ai.money.brief</a>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite">✓ 복사됐어요!</div>
+
+  <script>
+    var toastTimer = null;
+
+    function showToast(msg) {
+      var toast = document.getElementById('toast');
+      toast.textContent = '✓ ' + (msg || '복사됐어요!');
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+    }
+
+    function fallbackCopy(text) {
+      var ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.top = '0';
+      ta.style.left = '0';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function copyFrom(targetId, btn, doneMsg) {
+      var el = document.getElementById(targetId);
+      if (!el) return;
+      var text = el.textContent.replace(/\r/g, '').trim();
+      if (!text) return;
+      var done = function () {
+        var old = btn.textContent;
+        btn.textContent = '복사됨 ✓';
+        btn.classList.add('copied');
+        showToast(doneMsg);
+        setTimeout(function () {
+          btn.textContent = old;
+          btn.classList.remove('copied');
+        }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () {
+          fallbackCopy(text);
+          done();
+        });
+      } else {
+        fallbackCopy(text);
+        done();
+      }
+    }
+
+    document.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        copyFrom(btn.getAttribute('data-copy'), btn, btn.getAttribute('data-done') || '복사됐어요!');
+      });
+    });
+
+    // Scroll reveal
+    (function () {
+      var nodes = document.querySelectorAll('.reveal-node');
+      if (!('IntersectionObserver' in window)) {
+        nodes.forEach(function (n) { n.classList.add('is-visible'); });
+        return;
+      }
+      var observer = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      nodes.forEach(function (n) { observer.observe(n); });
+    })();
+
+    // ===== 2단계: 2027 신년사주 프롬프트 빌더 (전송 0건 · 저장 0건) =====
+    (function () {
+      var state = { y: '', m: '', d: '', h: '', gender: '', topic: '', hourUnknown: false };
+
+      var inputs = {
+        y: document.getElementById('bldY'),
+        m: document.getElementById('bldM'),
+        d: document.getElementById('bldD'),
+        h: document.getElementById('bldH')
+      };
+      var hourUnk = document.getElementById('bldHourUnknown');
+      var emptyEl = document.getElementById('bldEmpty');
+      var missingEl = document.getElementById('bldMissing');
+      var resultEl = document.getElementById('bldResult');
+      var promptEl = document.getElementById('builderPrompt');
+
+      function missingList() {
+        var miss = [];
+        if (!state.y) miss.push('년주');
+        if (!state.m) miss.push('월주');
+        if (!state.d) miss.push('일주');
+        if (!state.hourUnknown && !state.h) miss.push('시주(또는 ‘시간 모름’ 체크)');
+        if (!state.gender) miss.push('성별');
+        if (!state.topic) miss.push('관심 분야');
+        return miss;
+      }
+
+      function buildPrompt() {
+        var hourTxt = state.hourUnknown ? '모름 (태어난 시간을 몰라 시주는 비워 둠)' : state.h;
+        return [
+          '당신은 명리학(사주) 풀이를 차분하고 이해하기 쉽게 설명해 주는 도우미입니다.',
+          '아래 내 여덟 글자(사주)를 기준으로 2027년 정미년(丁未年) 한 해의 흐름을 풀어 주세요.',
+          '',
+          '[내 사주 — 무료 만세력에서 확인한 여덟 글자]',
+          '- 성별: ' + state.gender,
+          '- 년주: ' + state.y,
+          '- 월주: ' + state.m,
+          '- 일주: ' + state.d,
+          '- 시주: ' + hourTxt,
+          '- 관심 분야: ' + state.topic,
+          '',
+          '[전제]',
+          '- 계산(만세력)은 이미 끝냈습니다. 위 여덟 글자를 다시 계산하거나 바꾸지 말고 그대로 사용하세요.',
+          '- 2027년은 정미년(丁未年)입니다. 2027년의 천간(丁)과 지지(未)가 내 사주와 어떻게 만나는지(합·충·형·파·해)를 근거로 풀이하세요.',
+          '- 위에 없는 정보(생년월일·출생지 등)는 지어내지 말고, 모르면 모른다고 말하세요.',
+          '- 단정적인 예언이나 겁주는 표현은 하지 말고, 재미와 참고용이라는 전제로 말하세요.',
+          '',
+          '[부탁할 것]',
+          '1. 먼저 내 여덟 글자를 한 줄로 다시 적고, 일주(일간)가 무엇인지 짚어 주세요.',
+          '2. 2027년 1월~12월을 아래 표 한 장으로 정리해 주세요. 각 달을 "밀 때 / 쉴 때 / 준비" 중 하나로 표시하고, 한 줄 근거와 이 달에 해볼 행동 1가지를 적어 주세요.',
+          '   | 월 | 구분(밀 때·쉴 때·준비) | 한 줄 근거 | 이 달에 해볼 행동 1가지 |',
+          '   | 1월 | ... | ... | ... |',
+          '   (12월까지 12줄 모두)',
+          '3. "' + state.topic + '" 관점에서 2027년에 가장 중요한 달 2개와 조심할 달 1개를 골라 이유를 설명해 주세요.',
+          '4. 마지막에 "2027년 한 줄 요약"과 "1월에 바로 해볼 행동 1가지"를 적어 주세요.'
+        ].join('\n');
+      }
+
+      function render() {
+        var miss = missingList();
+        if (miss.length) {
+          resultEl.classList.remove('is-on');
+          emptyEl.classList.remove('is-off');
+          var anyEntered = !!(state.y || state.m || state.d || state.h || state.gender || state.topic || state.hourUnknown);
+          missingEl.textContent = anyEntered ? ('아직 채울 것: ' + miss.join(' · ')) : '';
+          promptEl.textContent = '';
+          return;
+        }
+        promptEl.textContent = buildPrompt();
+        missingEl.textContent = '';
+        emptyEl.classList.add('is-off');
+        resultEl.classList.add('is-on');
+      }
+
+      Object.keys(inputs).forEach(function (k) {
+        inputs[k].addEventListener('input', function () {
+          state[k] = inputs[k].value.trim();
+          render();
+        });
+      });
+
+      hourUnk.addEventListener('change', function () {
+        state.hourUnknown = hourUnk.checked;
+        if (hourUnk.checked) {
+          state.h = '';
+          inputs.h.value = '';
+          inputs.h.disabled = true;
+          inputs.h.placeholder = '모름';
+        } else {
+          inputs.h.disabled = false;
+          inputs.h.placeholder = '예: 辛未';
+          state.h = inputs.h.value.trim();
+        }
+        render();
+      });
+
+      function setChecked(q, val) {
+        document.querySelectorAll('.bld-opt[data-q="' + q + '"]').forEach(function (b) {
+          b.setAttribute('aria-checked', b.getAttribute('data-val') === val ? 'true' : 'false');
+        });
+      }
+
+      document.querySelectorAll('.bld-opt').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var q = btn.getAttribute('data-q');
+          var val = btn.getAttribute('data-val');
+          state[q] = val;
+          setChecked(q, val);
+          render();
+        });
+      });
+
+      document.getElementById('bldExample').addEventListener('click', function () {
+        // 예시(가상 인물): 1995-03-14 14:30 양력 · 여성 — 내 실제 사주가 아님
+        inputs.y.value = '乙亥';
+        inputs.m.value = '己卯';
+        inputs.d.value = '甲辰';
+        inputs.h.value = '辛未';
+        state.y = '乙亥';
+        state.m = '己卯';
+        state.d = '甲辰';
+        state.h = '辛未';
+        state.hourUnknown = false;
+        hourUnk.checked = false;
+        inputs.h.disabled = false;
+        inputs.h.placeholder = '예: 辛未';
+        state.gender = '여성';
+        state.topic = '일';
+        setChecked('gender', '여성');
+        setChecked('topic', '일');
+        render();
+      });
+
+      document.getElementById('bldReset').addEventListener('click', function () {
+        ['y', 'm', 'd', 'h'].forEach(function (k) {
+          inputs[k].value = '';
+          inputs[k].disabled = false;
+          state[k] = '';
+        });
+        inputs.h.placeholder = '예: 辛未';
+        hourUnk.checked = false;
+        state.hourUnknown = false;
+        state.gender = '';
+        state.topic = '';
+        setChecked('gender', '');
+        setChecked('topic', '');
+        render();
+      });
+
+      render();
+    })();
+  </script>
+<!-- free-click-tracker: abacus.jasoncameron.dev · neutral ns · no cookie/storage -->
+<script>
+(function(){
+  var A='https://abacus.jasoncameron.dev/hit/aimb-free-20261225/', P='saju2027_';
+  function hit(e){try{var u=A+P+e,f=window.fetch;if(f){f(u,{method:'GET',mode:'no-cors',keepalive:true,cache:'no-store'}).catch(function(){});}else{(new Image()).src=u;}}catch(_){}}
+  try{hit('pv');}catch(_){}
+  document.addEventListener('click',function(e){
+    try{
+      var t=e.target;if(!t||!t.closest)return;
+      var a=t.closest('a[href]');
+      if(a){var h=a.getAttribute('href')||'';
+        if(h.indexOf('pickle.com/i/')>-1)return hit('pickle_click');
+        if(h.indexOf('muse.ai/join')>-1)return hit('muse_click');
+        if(h.indexOf('instagram.com/ai.money.brief')>-1)return hit('follow_click');
+      }
+      var b=t.closest('button');
+      if(b){
+        if(b.hasAttribute('data-copy')){
+          if(b.getAttribute('data-copy')==='builderPrompt')hit('builder_copy');
+          return hit('copy');
+        }
+        if(b.hasAttribute('data-track'))return hit(b.getAttribute('data-track'));
+        var s=(b.getAttribute('onclick')||'')+' '+(b.getAttribute('aria-label')||'');
+        if(s.indexOf('7WNWB4FYHPS4')>-1||s.indexOf('피클 초대 코드')>-1)return hit('pickle_copy');
+        if(s.indexOf('ZIWLXS')>-1||s.indexOf('뮤즈 초대 코드')>-1)return hit('muse_copy');
+      }
+    }catch(_){}
+  },true);
+})();
+</script>
+
+</body>
+</html>
