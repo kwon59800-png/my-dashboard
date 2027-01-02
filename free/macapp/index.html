@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>윈도우에서 맥 앱 실행 · WSM 사양표 &amp; 설치 가이드 — ★ 9,153 · v0.3.0 | @ai.money.brief</title>
+  <meta name="description" content="윈도우에서 맥 앱을 실행하는 오픈소스 WSM(★ 9,153 · Apache-2.0 · 최신 v0.3.0)의 내 PC 사양 체크표와 4단계 설치 가이드. 공식 Releases 링크와 실행 전 주의사항까지 한 장에 정리했습니다. 영상에 댓글 '맥앱' 남기면 무료로 받아가세요.">
+  <meta property="og:title" content="윈도우에서 맥 앱 실행 · WSM 사양표 &amp; 설치 가이드">
+  <meta property="og:description" content="★ 9,153 · Apache-2.0 · v0.3.0 — 내 PC 사양 체크표 + 4단계 설치 순서 + 공식 Releases 링크 · 댓글 '맥앱' 무료 자료">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0a0a0f">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://fastly.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230a0a0f'/%3E%3Ctext x='50' y='68' font-size='52' text-anchor='middle'%3E%F0%9F%96%A5%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<style>
+  @font-face {
+    font-family: 'Paperlogy';
+    font-weight: 700;
+    font-display: swap;
+    src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Paperlogy';
+    font-weight: 800;
+    font-display: swap;
+    src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Paperlogy';
+    font-weight: 900;
+    font-display: swap;
+    src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-9Black.woff2') format('woff2');
+  }
+
+  :root {
+    --bg: #0a0a0f;
+    --bg-2: #101018;
+    --surface: #101018;
+    --surface-2: #15161f;
+    --surface-3: #1e2030;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.15);
+    --ink: #f3f5f9;
+    --ink-sub: #aab3c5;
+    --ink-muted: #727b90;
+    --mint: #50d8c8;
+    --mint-hi: #8cf0e4;
+    --mint-dim: rgba(80, 216, 200, 0.12);
+    --mint-line: rgba(80, 216, 200, 0.38);
+    --green: #40d888;
+    --green-dim: rgba(64, 216, 136, 0.12);
+    --green-line: rgba(64, 216, 136, 0.4);
+    --amber: #f5b742;
+    --amber-dim: rgba(245, 183, 66, 0.12);
+    --amber-line: rgba(245, 183, 66, 0.42);
+    --rose: #ff7a88;
+    --rose-dim: rgba(255, 122, 136, 0.12);
+    --rose-line: rgba(255, 122, 136, 0.42);
+    --violet: #a999ff;
+    --radius: 20px;
+    --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+    --display: 'Paperlogy', 'Pretendard Variable', Pretendard, -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--sans);
+    background-color: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(60% 34% at 100% -4%, rgba(80, 216, 200, 0.16), transparent 70%),
+      radial-gradient(55% 30% at -10% 22%, rgba(64, 216, 136, 0.10), transparent 70%),
+      radial-gradient(50% 28% at 110% 68%, rgba(80, 216, 200, 0.07), transparent 70%);
+    background-repeat: no-repeat;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; color: inherit; }
+
+  /* ── Top bar ── */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    background: rgba(10, 10, 15, 0.78);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .brand-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--mint);
+    box-shadow: 0 0 0 4px rgba(80, 216, 200, 0.16);
+    flex: none;
+  }
+  .topbar-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--mint);
+    background: var(--mint-dim);
+    border: 1px solid var(--mint-line);
+    border-radius: 999px;
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 18px 72px;
+  }
+
+  /* ── Hero ── */
+  .hero { padding: 34px 0 10px; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--mint);
+    background: var(--mint-dim);
+    border: 1px solid var(--mint-line);
+    border-radius: 999px;
+    padding: 6px 13px;
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-family: var(--display);
+    font-size: clamp(34px, 9.6vw, 58px);
+    font-weight: 900;
+    line-height: 1.14;
+    letter-spacing: -0.035em;
+    word-break: keep-all;
+  }
+  h1 .mint {
+    color: var(--mint);
+    text-shadow: 0 0 34px rgba(80, 216, 200, 0.35);
+  }
+  h1 .num {
+    font-family: var(--mono);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+  }
+  .hero-sub {
+    margin-top: 16px;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--ink-sub);
+    word-break: keep-all;
+  }
+  .hero-sub strong { color: var(--ink); font-weight: 700; }
+  .hero-sub .star { color: var(--green); font-weight: 700; }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-sub);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 12px;
+    line-height: 1.3;
+  }
+  .meta-pill b { color: var(--ink); font-weight: 600; }
+  .meta-pill .dot { color: var(--mint); }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  /* ── Buttons ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 52px;
+    padding: 0 20px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    text-align: center;
+  }
+  .btn:active { transform: scale(0.975); }
+  .btn-primary {
+    background: var(--mint);
+    color: #04110f;
+    box-shadow: 0 10px 28px -12px rgba(80, 216, 200, 0.65);
+  }
+  .btn-primary:hover { background: var(--mint-hi); }
+  .btn-ghost {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--line-strong);
+  }
+  .btn-ghost:hover { border-color: var(--mint-line); color: var(--mint); }
+  .btn-ghost.copied { color: var(--mint); border-color: var(--mint-line); }
+  .btn-block { width: 100%; }
+
+  /* ── Stats ── */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 26px;
+  }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 12px 13px;
+    min-width: 0;
+  }
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+  .stat-value {
+    margin-top: 4px;
+    font-family: var(--mono);
+    font-size: clamp(17px, 4.4vw, 22px);
+    font-weight: 700;
+    color: var(--mint);
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+  .stat-value.green { color: var(--green); }
+  .stat-sub {
+    margin-top: 2px;
+    font-size: 11.5px;
+    color: var(--ink-sub);
+    word-break: keep-all;
+  }
+
+  /* ── Sections ── */
+  section { margin-top: 46px; }
+  section[id] { scroll-margin-top: 64px; }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .sec-num {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--mint);
+  }
+  .sec-title {
+    font-family: var(--display);
+    font-size: clamp(21px, 5.4vw, 26px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.3;
+    word-break: keep-all;
+  }
+  .sec-desc {
+    margin: -6px 0 16px;
+    font-size: 14.5px;
+    color: var(--ink-sub);
+    word-break: keep-all;
+  }
+
+  /* ── Official link cards ── */
+  .link-list { display: grid; gap: 12px; }
+  .link-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 16px 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .link-card.official {
+    border-color: var(--mint-line);
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(80, 216, 200, 0.12), transparent 60%),
+      var(--surface);
+  }
+  .link-card.official::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--mint), transparent);
+  }
+  .link-top { display: flex; align-items: flex-start; gap: 12px; }
+  .link-ico {
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--mint-dim);
+    border: 1px solid var(--mint-line);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    line-height: 1;
+  }
+  .link-ico.green { background: var(--green-dim); border-color: var(--green-line); }
+  .link-ico.amber { background: var(--amber-dim); border-color: var(--amber-line); }
+  .link-head { min-width: 0; flex: 1; }
+  .link-tag {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--mint);
+  }
+  .link-title {
+    font-family: var(--display);
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.3;
+    word-break: keep-all;
+  }
+  .link-url {
+    margin-top: 2px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--ink-sub);
+    word-break: break-all;
+    line-height: 1.45;
+  }
+  .link-desc {
+    margin-top: 11px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink-sub);
+    word-break: keep-all;
+  }
+  .link-desc strong { color: var(--ink); font-weight: 700; }
+  .link-desc code {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--mint-hi);
+    background: rgba(80, 216, 200, 0.08);
+    border-radius: 6px;
+    padding: 1px 5px;
+    white-space: nowrap;
+  }
+  .link-card .card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .link-card .card-actions .btn-primary { flex: 1 1 200px; }
+  .link-card .card-actions .btn-ghost { flex: 0 1 auto; padding: 0 16px; }
+
+  /* ── Callouts ── */
+  .callout {
+    margin-top: 14px;
+    border-radius: 14px;
+    padding: 13px 14px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    word-break: keep-all;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .callout .ico { flex: none; font-size: 16px; line-height: 1.4; }
+  .callout.warn {
+    background: var(--amber-dim);
+    border: 1px solid var(--amber-line);
+    color: #ffe2b0;
+  }
+  .callout.warn strong { color: var(--amber); }
+  .callout.warn code {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: #ffe2b0;
+    background: rgba(245, 183, 66, 0.14);
+    border-radius: 5px;
+    padding: 1px 5px;
+  }
+  .callout.danger {
+    background: var(--rose-dim);
+    border: 1px solid var(--rose-line);
+    color: #ffd6da;
+  }
+  .callout.danger strong { color: var(--rose); }
+  .callout.info {
+    background: var(--mint-dim);
+    border: 1px solid var(--mint-line);
+    color: #d3f7f2;
+  }
+  .callout.info strong { color: var(--mint); }
+
+  /* ── Spec card ── */
+  .spec-card {
+    background: linear-gradient(160deg, var(--surface-2), var(--surface));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 4px 18px;
+  }
+  .spec-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .spec-row:last-child { border-bottom: none; }
+  .spec-k {
+    flex: none;
+    width: 86px;
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--mint);
+    line-height: 1.5;
+    padding-top: 1px;
+    word-break: keep-all;
+  }
+  .spec-v { min-width: 0; flex: 1; }
+  .spec-v strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+  .spec-v span {
+    display: block;
+    margin-top: 3px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink-sub);
+    word-break: keep-all;
+  }
+  .spec-v code {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--mint-hi);
+    background: rgba(80, 216, 200, 0.08);
+    border-radius: 6px;
+    padding: 1px 5px;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+
+  .sub-head {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin: 26px 0 8px;
+  }
+  .sub-head h3 {
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+    word-break: keep-all;
+  }
+  .sub-head .mini-tag {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--mint);
+    background: var(--mint-dim);
+    border: 1px solid var(--mint-line);
+    border-radius: 999px;
+    padding: 3px 8px;
+    white-space: nowrap;
+  }
+  .sub-desc {
+    margin-bottom: 10px;
+    font-size: 13.5px;
+    color: var(--ink-sub);
+    word-break: keep-all;
+  }
+
+  /* ── Table ── */
+  .table-hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(80, 216, 200, 0.45) transparent;
+  }
+  .table-wrap::-webkit-scrollbar { height: 6px; }
+  .table-wrap::-webkit-scrollbar-thumb { background: rgba(80, 216, 200, 0.4); border-radius: 99px; }
+  table {
+    width: 100%;
+    min-width: 540px;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  thead th {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    text-align: left;
+    padding: 13px 12px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 13px 12px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr.top-row td { background: rgba(80, 216, 200, 0.055); }
+  th:first-child, td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--surface);
+    box-shadow: 1px 0 0 var(--line);
+    min-width: 140px;
+  }
+  thead th:first-child { background: var(--surface-2); z-index: 3; }
+  tbody tr.top-row td:first-child { background: #101d1e; }
+  .t-work { font-weight: 700; font-size: 13.5px; letter-spacing: -0.01em; }
+  .t-work span { display: block; font-family: var(--mono); font-size: 10.5px; font-weight: 500; color: var(--ink-muted); margin-top: 1px; letter-spacing: 0; }
+  .t-ram { font-family: var(--mono); font-weight: 700; color: var(--mint); font-size: 14px; }
+  .t-ram.green { color: var(--green); }
+  .t-alloc { font-family: var(--mono); font-size: 13px; color: var(--ink); }
+  .t-cpu { color: var(--ink-sub); font-size: 12.5px; }
+  .table-foot {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+  .table-foot b { color: var(--ink-sub); }
+
+  /* ── Interactive PC checklist ── */
+  .fit-panel {
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 16px 16px 15px;
+    margin-bottom: 12px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .fit-panel[data-state="fail"] { border-color: var(--rose-line); background: linear-gradient(160deg, rgba(255, 122, 136, 0.10), var(--surface) 70%); }
+  .fit-panel[data-state="warn"] { border-color: var(--amber-line); background: linear-gradient(160deg, rgba(245, 183, 66, 0.10), var(--surface) 70%); }
+  .fit-panel[data-state="ok"] { border-color: var(--green-line); background: linear-gradient(160deg, rgba(64, 216, 136, 0.10), var(--surface) 70%); }
+  .fit-panel[data-state="great"] { border-color: var(--mint-line); background: linear-gradient(160deg, rgba(80, 216, 200, 0.13), var(--surface) 70%); }
+  .fit-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .fit-status {
+    font-family: var(--display);
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+    word-break: keep-all;
+    color: var(--ink);
+  }
+  .fit-panel[data-state="fail"] .fit-status { color: var(--rose); }
+  .fit-panel[data-state="warn"] .fit-status { color: var(--amber); }
+  .fit-panel[data-state="ok"] .fit-status { color: var(--green); }
+  .fit-panel[data-state="great"] .fit-status { color: var(--mint); }
+  .fit-count {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 600;
+    color: var(--ink-sub);
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+  .fit-msg {
+    margin-top: 6px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    color: var(--ink-sub);
+    word-break: keep-all;
+  }
+  .fit-reset {
+    margin-top: 10px;
+    background: none;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 0 14px;
+    min-height: 44px;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: var(--ink-sub);
+    cursor: pointer;
+  }
+  .fit-reset:hover { color: var(--mint); border-color: var(--mint-line); }
+  .fit-reset[hidden] { display: none; }
+
+  .pc-list {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 4px 16px;
+  }
+  .pc-item {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 0;
+    min-height: 56px;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+  }
+  .pc-item:last-child { border-bottom: none; }
+  .pc-item input {
+    position: absolute;
+    opacity: 0;
+    width: 1px;
+    height: 1px;
+    pointer-events: none;
+  }
+  .pc-box {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    margin-top: 1px;
+    border-radius: 8px;
+    border: 1.5px solid var(--line-strong);
+    background: var(--surface-2);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 14px;
+    font-weight: 700;
+    color: transparent;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .pc-item input:checked + .pc-box {
+    background: var(--mint);
+    border-color: var(--mint);
+    color: #04110f;
+  }
+  .pc-item input:checked + .pc-box::after { content: "✓"; }
+  .pc-item input:focus-visible + .pc-box {
+    outline: 2px solid var(--mint);
+    outline-offset: 2px;
+  }
+  .pc-body { min-width: 0; flex: 1; }
+  .pc-name {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    line-height: 1.4;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+  .pc-req {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+    border-radius: 999px;
+    padding: 2px 7px;
+    border: 1px solid var(--mint-line);
+    color: var(--mint);
+    background: var(--mint-dim);
+    white-space: nowrap;
+  }
+  .pc-req.base { color: var(--green); background: var(--green-dim); border-color: var(--green-line); }
+  .pc-req.plus { color: var(--violet); background: rgba(169, 153, 255, 0.12); border-color: rgba(169, 153, 255, 0.4); }
+  .pc-desc {
+    display: block;
+    margin-top: 2px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink-sub);
+    word-break: keep-all;
+  }
+  .pc-desc code {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--mint-hi);
+    background: rgba(80, 216, 200, 0.08);
+    border-radius: 5px;
+    padding: 1px 4px;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+  .pc-item input:checked ~ .pc-body .pc-name { color: var(--mint); }
+  .pc-actions { margin-top: 14px; display: grid; gap: 10px; }
+  .pc-actions .btn { width: 100%; }
+  .pc-actions-note {
+    font-size: 12px;
+    color: var(--ink-muted);
+    text-align: center;
+    line-height: 1.55;
+    word-break: keep-all;
+  }
+
+  /* ── Install steps ── */
+  .step-list { list-style: none; display: grid; gap: 12px; }
+  .step-card {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 18px 16px 16px;
+    scroll-margin-top: 64px;
+  }
+  .step-card.featured {
+    border-color: var(--mint-line);
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(80, 216, 200, 0.10), transparent 60%),
+      var(--surface);
+  }
+  .step-num {
+    flex: none;
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    background: var(--mint-dim);
+    border: 1px solid var(--mint-line);
+    color: var(--mint);
+    font-family: var(--mono);
+    font-size: 15px;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+  .step-body { min-width: 0; flex: 1; }
+  .step-kicker {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+  .step-title {
+    font-family: var(--display);
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.35;
+    word-break: keep-all;
+    margin-top: 1px;
+  }
+  .step-text {
+    margin-top: 5px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--ink-sub);
+    word-break: keep-all;
+  }
+  .step-text strong { color: var(--ink); font-weight: 700; }
+  .step-text code {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--mint-hi);
+    background: rgba(80, 216, 200, 0.08);
+    border-radius: 6px;
+    padding: 1px 5px;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+  .step-card .install { margin-top: 12px; }
+  .step-card .code-row { margin-top: 8px; }
+  .step-card .card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+  }
+  .step-card .card-actions .btn-primary { flex: 1 1 180px; }
+  .step-card .card-actions .btn-ghost { flex: 0 1 auto; padding: 0 16px; }
+
+  .install {
+    margin-top: 16px;
+    background: #0b0c12;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 11px 12px 12px;
+  }
+  .link-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+  .code-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    background: var(--surface-3);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 9px 8px 9px 11px;
+  }
+  .code-row code {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--mint);
+    flex: 1;
+    min-width: 0;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  .code-copy {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 52px;
+    background: var(--surface-2);
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    padding: 0 12px;
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .code-copy.copied { color: var(--mint); border-color: var(--mint-line); }
+
+  /* ── Cautions ── */
+  .caution-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .caution {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 15px 14px;
+    min-width: 0;
+  }
+  .caution.amber { border-color: var(--amber-line); background: linear-gradient(165deg, rgba(245, 183, 66, 0.09), var(--surface) 65%); }
+  .caution.rose { border-color: var(--rose-line); background: linear-gradient(165deg, rgba(255, 122, 136, 0.08), var(--surface) 65%); }
+  .caution .c-ico { font-size: 20px; line-height: 1; }
+  .caution h3 {
+    margin-top: 9px;
+    font-family: var(--display);
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    line-height: 1.35;
+    word-break: keep-all;
+  }
+  .caution p {
+    margin-top: 5px;
+    font-size: 13px;
+    line-height: 1.6;
+    color: var(--ink-sub);
+    word-break: keep-all;
+  }
+  .caution p strong { color: var(--ink); }
+  .caution p code {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    color: var(--mint-hi);
+    background: rgba(80, 216, 200, 0.08);
+    border-radius: 5px;
+    padding: 1px 4px;
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+
+  .disclaimer-box {
+    margin-top: 14px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    line-height: 1.65;
+    word-break: keep-all;
+    padding: 0 2px;
+  }
+
+  /* ── Follow CTA ── */
+  .cta-card {
+    margin-top: 46px;
+    background:
+      radial-gradient(120% 120% at 100% 0%, rgba(80, 216, 200, 0.16), transparent 55%),
+      var(--surface);
+    border: 1px solid var(--mint-line);
+    border-radius: 24px;
+    padding: 26px 20px 22px;
+    text-align: center;
+  }
+  .cta-emoji { font-size: 34px; line-height: 1; }
+  .cta-title {
+    margin-top: 12px;
+    font-family: var(--display);
+    font-size: clamp(20px, 5.4vw, 25px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.32;
+    word-break: keep-all;
+  }
+  .cta-title .mint { color: var(--mint); }
+  .cta-desc {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--ink-sub);
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+  .keyword-pill {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 10px 16px;
+    border-radius: 18px;
+    background: var(--mint-dim);
+    border: 1px solid var(--mint-line);
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.5;
+    word-break: keep-all;
+    text-align: center;
+    max-width: 100%;
+  }
+  .keyword-pill strong { color: var(--mint); font-weight: 800; }
+  .cta-card .btn { margin-top: 18px; }
+
+  /* ── Invite cards ── */
+  .invite-card {
+    margin-top: 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 22px 18px 18px;
+  }
+  .invite-head { text-align: center; }
+  .invite-head h2 {
+    font-family: var(--display);
+    font-size: clamp(19px, 5vw, 23px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    word-break: keep-all;
+  }
+  .invite-head p {
+    margin-top: 6px;
+    font-size: 13.5px;
+    color: var(--ink-sub);
+  }
+  .invite-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .invite-item {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 16px 14px 14px;
+    min-width: 0;
+  }
+  .invite-top { display: flex; align-items: center; gap: 10px; }
+  .invite-ico {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    overflow: hidden;
+  }
+  .invite-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .invite-ico.pickle-wrap { background: #ffffff; border: 1px solid var(--line-strong); }
+  .invite-name { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+  .invite-name span { display: block; font-family: var(--mono); font-size: 10.5px; font-weight: 600; color: var(--mint); margin-top: 2px; letter-spacing: 0; }
+  .invite-one {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--ink-sub);
+    line-height: 1.5;
+    word-break: keep-all;
+    min-height: 39px;
+  }
+  .invite-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 12px;
+    min-height: 46px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .invite-btn.pickle { background: var(--mint); color: #04110f; }
+  .invite-btn.muse { background: #6d5bd0; color: #fff; }
+  .invite-code-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 7px 8px 7px 10px;
+  }
+  .code-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+  .invite-code-row code {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--mint);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+    min-width: 0;
+    letter-spacing: -0.02em;
+  }
+  .invite-copy-btn {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 48px;
+    background: var(--surface-3);
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    padding: 0 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .invite-copy-btn.copied { color: var(--mint); border-color: var(--mint-line); }
+  .invite-tip {
+    margin-top: 9px;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+    word-break: keep-all;
+  }
+  .invite-tip strong { color: var(--ink-sub); }
+  .invite-tip .hl-muse { color: var(--violet); }
+  .invite-disclosure {
+    margin-top: 14px;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    line-height: 1.6;
+    text-align: center;
+    word-break: keep-all;
+  }
+
+  /* ── Footer ── */
+  .footer-note {
+    margin-top: 38px;
+    padding: 18px 4px 0;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--ink-muted);
+    line-height: 1.7;
+    text-align: center;
+    word-break: keep-all;
+  }
+  .footer-link { color: var(--mint); font-weight: 600; }
+
+  /* ── Toast ── */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    transform: translate(-50%, 16px);
+    background: var(--mint);
+    color: #04110f;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 12px 20px;
+    border-radius: 999px;
+    box-shadow: 0 14px 34px -10px rgba(80, 216, 200, 0.55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    z-index: 90;
+    max-width: calc(100vw - 40px);
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ── Reveal ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .reveal.is-visible { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .btn { transition: none; }
+  }
+
+  @media (max-width: 560px) {
+    .caution-grid { grid-template-columns: 1fr; }
+    .invite-grid { grid-template-columns: 1fr; }
+    .invite-one { min-height: 0; }
+    .spec-k { width: 72px; }
+    .code-row { flex-direction: column; align-items: stretch; gap: 8px; }
+    .code-row .code-copy { align-self: flex-end; }
+  }
+  @media (max-width: 360px) {
+    .stats { grid-template-columns: 1fr; }
+    .step-card { gap: 10px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener">
+    <span class="brand-dot" aria-hidden="true"></span>
+    @ai.money.brief
+  </a>
+  <span class="topbar-tag">WSM 사양표</span>
+</header>
+
+<main class="wrap">
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero" aria-label="요약">
+    <div class="eyebrow">🖥️ 윈도우에서 맥 앱 실행 · 오픈소스 WSM</div>
+    <h1>윈도우에서<br>맥 앱 실행<br><span class="mint">WSM</span> 가이드</h1>
+    <p class="hero-sub">
+      윈도우 PC에서 macOS 앱을 창으로 띄우는 오픈소스 <strong>WSM</strong>.
+      GitHub <strong>★ <span class="star">9,153</span></strong> · <strong>Apache-2.0</strong> · 최신 <strong>v0.3.0</strong>(2026-12-31) 기준으로
+      <strong>내 PC 사양 체크표</strong>와 <strong>4단계 설치 순서</strong>를 한 장에 정리했습니다.
+    </p>
+    <div class="meta-row">
+      <span class="meta-pill"><span class="dot">●</span> <b>2027-01-02</b> 기준</span>
+      <span class="meta-pill"><span class="dot">●</span> GitHub <b>★ 9,153</b></span>
+      <span class="meta-pill"><span class="dot">●</span> <b>Apache-2.0</b></span>
+      <span class="meta-pill"><span class="dot">●</span> 최신 <b>v0.3.0</b></span>
+    </div>
+    <div class="hero-actions">
+      <button type="button" class="btn btn-primary" data-copy="copyAll" data-done="사양·설치 요약을 복사했어요">📋 사양·설치 요약 복사</button>
+      <a class="btn btn-ghost" href="#check">내 PC 체크하기 ↓</a>
+    </div>
+
+    <div class="stats" aria-label="핵심 수치">
+      <div class="stat">
+        <div class="stat-label">GitHub Stars</div>
+        <div class="stat-value green">★ 9,153</div>
+        <div class="stat-sub">2027-01-02 기준</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Latest</div>
+        <div class="stat-value">v0.3.0</div>
+        <div class="stat-sub">2026-12-31 출시</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">License</div>
+        <div class="stat-value">무료</div>
+        <div class="stat-sub">Apache-2.0 오픈소스</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 01 OFFICIAL LINKS ═══ -->
+  <section id="links" class="reveal">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">공식 링크 3곳</h2>
+    </div>
+    <p class="sec-desc">다운로드·저장소·한국어 안내 모두 공식 GitHub 한 곳에서 시작합니다. 저장소 주소는 <b>mxhm11cr/WSM</b>입니다.</p>
+
+    <div class="link-list">
+      <!-- Releases -->
+      <article class="link-card official">
+        <div class="link-top">
+          <span class="link-ico green" aria-hidden="true">⬇️</span>
+          <div class="link-head">
+            <div class="link-tag">Official Download · Releases</div>
+            <h3 class="link-title">공식 다운로드 (Releases)</h3>
+            <div class="link-url">github.com/mxhm11cr/WSM/releases</div>
+          </div>
+        </div>
+        <p class="link-desc">
+          최신 <strong>v0.3.0</strong>(2026-12-31) · 설치 파일 <code>WSM-Setup-0.3.0.exe</code>.
+          <strong>반드시 공식 Releases에서만 다운로드</strong>하고, 사칭·미러 사이트는 피하세요.
+        </p>
+        <div class="card-actions">
+          <a class="btn btn-primary" href="https://github.com/mxhm11cr/WSM/releases" target="_blank" rel="noopener">공식 Releases 열기 →</a>
+          <button type="button" class="btn btn-ghost" data-copy="linkReleases" data-done="Releases 링크를 복사했어요">링크 복사</button>
+        </div>
+      </article>
+
+      <!-- Repo -->
+      <article class="link-card">
+        <div class="link-top">
+          <span class="link-ico" aria-hidden="true">📦</span>
+          <div class="link-head">
+            <div class="link-tag">Official Repository</div>
+            <h3 class="link-title">공식 저장소</h3>
+            <div class="link-url">github.com/mxhm11cr/WSM</div>
+          </div>
+        </div>
+        <p class="link-desc">
+          <strong>★ 9,153</strong> · <strong>Apache-2.0</strong> · 2026-12-02 공개된 오픈소스 프로젝트.
+          기능 소개와 변경 내역, 이슈·업데이트는 저장소에서 확인하세요.
+        </p>
+        <div class="card-actions">
+          <a class="btn btn-ghost" href="https://github.com/mxhm11cr/WSM" target="_blank" rel="noopener">공식 저장소 열기 →</a>
+          <button type="button" class="btn btn-ghost" data-copy="linkRepo" data-done="저장소 링크를 복사했어요">링크 복사</button>
+        </div>
+      </article>
+
+      <!-- Korean README -->
+      <article class="link-card">
+        <div class="link-top">
+          <span class="link-ico amber" aria-hidden="true">🇰🇷</span>
+          <div class="link-head">
+            <div class="link-tag">Korean Install Guide</div>
+            <h3 class="link-title">한국어 설치 안내</h3>
+            <div class="link-url">github.com/mxhm11cr/WSM#readme</div>
+          </div>
+        </div>
+        <p class="link-desc">
+          README 상단의 <strong>한국어 (설치 안내)</strong> 섹션에서 설치 순서를 한국어로 볼 수 있습니다.
+          스크린샷·FAQ와 함께 저장소 첫 화면에서 바로 연결됩니다.
+        </p>
+        <div class="card-actions">
+          <a class="btn btn-ghost" href="https://github.com/mxhm11cr/WSM#readme" target="_blank" rel="noopener">한국어 안내 열기 →</a>
+          <button type="button" class="btn btn-ghost" data-copy="linkReadme" data-done="README 링크를 복사했어요">링크 복사</button>
+        </div>
+      </article>
+    </div>
+
+    <div class="callout danger">
+      <span class="ico" aria-hidden="true">🚨</span>
+      <div>
+        <strong>반드시 공식 Releases에서만 다운로드</strong> — 공식 저장소(<code>mxhm11cr/WSM</code>)의 Releases 외
+        비공식 빌드·미러 사이트·재업로드 파일은 사용하지 마세요. 사칭 사이트에 주의하고,
+        설치 전 파일 이름(<code>WSM-Setup-0.3.0.exe</code>)과 출처를 꼭 확인하세요.
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 02 SPEC ═══ -->
+  <section id="spec" class="reveal">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">내 PC 사양 체크표</h2>
+    </div>
+    <p class="sec-desc">설치 전에 아래 4가지를 먼저 확인하세요. 하나라도 빠지면 설치가 중간에 멈출 수 있습니다.</p>
+
+    <div class="spec-card">
+      <div class="spec-row">
+        <span class="spec-k">OS</span>
+        <div class="spec-v">
+          <strong>Windows 10 (21H2 이상) 또는 Windows 11</strong>
+          <span><code>x64</code> 권장 — <code>ARM64</code>(스냅드래곤 등)는 소프트웨어 에뮬레이션으로 매우 느립니다.</span>
+        </div>
+      </div>
+      <div class="spec-row">
+        <span class="spec-k">가상화</span>
+        <div class="spec-v">
+          <strong>BIOS/펌웨어 가상화 ON + Windows Hypervisor Platform(WHP) 활성화</strong>
+          <span>부팅 시 BIOS/UEFI에서 가상화를 켜고, Windows 기능 켜기/끄기에서 <code>Windows Hypervisor Platform</code>을 활성화하세요.</span>
+        </div>
+      </div>
+      <div class="spec-row">
+        <span class="spec-k">GPU · 저장장치</span>
+        <div class="spec-v">
+          <strong>Vulkan 지원 GPU · SSD 필수 권장</strong>
+          <span>GPU 가속은 Vulkan 1.3 드라이버가 필요하며, 구형 내장 GPU는 호환 그래픽으로 자동 전환될 수 있습니다.</span>
+        </div>
+      </div>
+      <div class="spec-row">
+        <span class="spec-k">초기 설치</span>
+        <div class="spec-v">
+          <strong>약 40~60분 · 인터넷 연결 필요</strong>
+          <span>클린 런타임 약 <code>20GB</code> 사용 — 다운로드·설치용 임시 공간이 별도로 필요하고, 앱을 설치하면 사용량이 늘어납니다.</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sub-head">
+      <h3>워크로드별 RAM · CPU 최소 사양</h3>
+      <span class="mini-tag">Xcode · iOS Simulator</span>
+    </div>
+    <p class="sub-desc">Windows에 남는 메모리·코어를 고려해 WSM 설정에서 할당량을 조절하세요.</p>
+    <div class="table-hint">↔ 좌우로 밀어서 비교하세요</div>
+    <div class="table-wrap" role="region" aria-label="워크로드별 RAM·CPU 최소 사양 표" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">워크로드</th>
+            <th scope="col">PC 최소 RAM</th>
+            <th scope="col">macOS 할당</th>
+            <th scope="col">CPU</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="top-row">
+            <td><span class="t-work">기본 Mac 앱 실행<span>Finder · Terminal · Safari 등</span></span></td>
+            <td class="t-ram">6GB</td>
+            <td class="t-alloc">—</td>
+            <td class="t-cpu">여유 있게 배분</td>
+          </tr>
+          <tr>
+            <td><span class="t-work">Xcode<span>iOS 시뮬레이터 제외</span></span></td>
+            <td class="t-ram">8GB</td>
+            <td class="t-alloc">약 4GB</td>
+            <td class="t-cpu">작업량·코어에 맞게</td>
+          </tr>
+          <tr>
+            <td><span class="t-work">iOS Simulator 포함<span>Xcode + 시뮬레이터</span></span></td>
+            <td class="t-ram green">16GB</td>
+            <td class="t-alloc">최소 8GB</td>
+            <td class="t-cpu">6 vCPU 이상 권장</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-foot">
+      ※ 기본 Mac 앱 실행의 macOS·CPU 할당은 최소값이 따로 명시돼 있지 않아 <b>—</b>로 두었습니다.
+      RAM·CPU 할당량은 WSM Settings에서 바꿀 수 있고, 큰 프로젝트·여러 시뮬레이터 기기는 더 많은 자원을 씁니다.
+    </p>
+
+    <div class="callout warn">
+      <span class="ico" aria-hidden="true">⚠️</span>
+      <div>
+        <strong>ARM64 PC는 특히 주의</strong> — Windows on ARM64(스냅드래곤 등)는 x64 에뮬레이션 위에서 QEMU 소프트웨어 CPU 에뮬레이션으로 동작해
+        설치·첫 부팅·CPU 작업이 x64 대비 <strong>몇 배 느립니다</strong>. 가능하면 x64 PC를 권장합니다.
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 03 INTERACTIVE CHECKLIST ═══ -->
+  <section id="check" class="reveal">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">내 PC 실행 가능 체크리스트</h2>
+    </div>
+    <p class="sec-desc">내 PC에 해당하는 항목을 탭하면 맨 위 상태 배지가 실행 가능 여부로 바로 바뀝니다.</p>
+
+    <div class="fit-panel" id="fitPanel" data-state="idle" role="status" aria-live="polite">
+      <div class="fit-head">
+        <span class="fit-status" id="fitStatus">⬜ 체크 전</span>
+        <span class="fit-count" id="fitCount">0 / 6 충족</span>
+      </div>
+      <p class="fit-msg" id="fitMsg">내 PC에 해당하는 항목을 탭하면 실행 가능 여부를 바로 판정해 드려요.</p>
+      <button type="button" class="fit-reset" id="fitReset" hidden>체크 초기화</button>
+    </div>
+
+    <div class="pc-list" aria-label="내 PC 실행 가능 체크리스트 항목">
+      <label class="pc-item">
+        <input type="checkbox" class="pc-cb" data-key="os" data-label="OS: Windows 10 21H2 이상 또는 Windows 11 · x64">
+        <span class="pc-box" aria-hidden="true"></span>
+        <span class="pc-body">
+          <span class="pc-name">OS — Windows 10 21H2+ / Windows 11 x64 <span class="pc-req">필수</span></span>
+          <span class="pc-desc">64비트 x64 기준입니다. ARM64는 소프트웨어 에뮬레이션으로 매우 느립니다.</span>
+        </span>
+      </label>
+      <label class="pc-item">
+        <input type="checkbox" class="pc-cb" data-key="virt" data-label="가상화: BIOS/펌웨어 가상화 ON + Windows Hypervisor Platform(WHP) 활성화">
+        <span class="pc-box" aria-hidden="true"></span>
+        <span class="pc-body">
+          <span class="pc-name">펌웨어 가상화 ON + WHP 활성화 <span class="pc-req">필수</span></span>
+          <span class="pc-desc">BIOS/UEFI에서 가상화를 켜고, Windows 기능에서 <code>Windows Hypervisor Platform</code>을 켭니다.</span>
+        </span>
+      </label>
+      <label class="pc-item">
+        <input type="checkbox" class="pc-cb" data-key="gpu" data-label="GPU: Vulkan 지원 GPU">
+        <span class="pc-box" aria-hidden="true"></span>
+        <span class="pc-body">
+          <span class="pc-name">Vulkan 지원 GPU <span class="pc-req">필수</span></span>
+          <span class="pc-desc">Vulkan 1.3 드라이버가 필요합니다. 구형 내장 GPU는 호환 그래픽으로 자동 전환됩니다.</span>
+        </span>
+      </label>
+      <label class="pc-item">
+        <input type="checkbox" class="pc-cb" data-key="ssd" data-label="저장장치: SSD + 여유 공간 40GB 이상">
+        <span class="pc-box" aria-hidden="true"></span>
+        <span class="pc-body">
+          <span class="pc-name">SSD + 여유 공간 40GB 이상 <span class="pc-req">필수</span></span>
+          <span class="pc-desc">클린 런타임 약 20GB에 더해 다운로드·설치용 임시 공간이 별도로 필요합니다.</span>
+        </span>
+      </label>
+      <label class="pc-item">
+        <input type="checkbox" class="pc-cb" data-key="ram8" data-label="RAM: 8GB 이상 (최소 6GB · Xcode는 8GB부터)">
+        <span class="pc-box" aria-hidden="true"></span>
+        <span class="pc-body">
+          <span class="pc-name">RAM 8GB 이상 <span class="pc-req base">기본</span></span>
+          <span class="pc-desc">최소 6GB. 8GB면 기본 Mac 앱과 Xcode(시뮬레이터 제외)까지 가능합니다.</span>
+        </span>
+      </label>
+      <label class="pc-item">
+        <input type="checkbox" class="pc-cb" data-key="ram16" data-label="RAM 16GB + 6 vCPU 이상 (iOS Simulator까지)">
+        <span class="pc-box" aria-hidden="true"></span>
+        <span class="pc-body">
+          <span class="pc-name">RAM 16GB + 6 vCPU 이상 <span class="pc-req plus">업그레이드</span></span>
+          <span class="pc-desc">iOS Simulator까지 원한다면 PC 16GB, macOS에 8GB 이상 할당·6 vCPU 이상 권장.</span>
+        </span>
+      </label>
+    </div>
+
+    <div class="pc-actions">
+      <button type="button" class="btn btn-primary" data-copy="copyAll" data-done="사양·설치 요약을 복사했어요">📋 사양·설치 요약 복사</button>
+      <p class="pc-actions-note">복사 버튼을 누르면 위 체크 결과와 사양·설치 순서가 한 번에 복사됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ═══ 04 INSTALL STEPS ═══ -->
+  <section id="install" class="reveal">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title">설치 순서 4단계 (v0.3.0)</h2>
+    </div>
+    <p class="sec-desc">공식 Releases에서 시작해 설정 마법사 → 내장 앱 실행까지 순서대로 따라 하면 됩니다.</p>
+
+    <ol class="step-list">
+      <li class="step-card featured">
+        <span class="step-num">1</span>
+        <div class="step-body">
+          <div class="step-kicker">STEP 01 · DOWNLOAD</div>
+          <h3 class="step-title">공식 GitHub Releases에서 설치 파일 다운로드</h3>
+          <p class="step-text">
+            최신 릴리즈(<strong>v0.3.0 · 2026-12-31</strong>)에서 <code>WSM-Setup-0.3.0.exe</code>를 받습니다.
+            x64와 ARM64 PC가 같은 설치 파일을 사용합니다.
+          </p>
+          <div class="install">
+            <div class="link-label">FILE NAME · 파일 이름 확인용</div>
+            <div class="code-row">
+              <code>WSM-Setup-0.3.0.exe</code>
+              <button type="button" class="code-copy" data-copy="cmdSetup" data-done="설치 파일 이름을 복사했어요" aria-label="설치 파일 이름 복사">복사</button>
+            </div>
+          </div>
+          <div class="card-actions">
+            <a class="btn btn-primary" href="https://github.com/mxhm11cr/WSM/releases" target="_blank" rel="noopener">공식 Releases 열기 →</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="step-card">
+        <span class="step-num">2</span>
+        <div class="step-body">
+          <div class="step-kicker">STEP 02 · INSTALL</div>
+          <h3 class="step-title">설치 프로그램 실행 · 설치 경로 선택</h3>
+          <p class="step-text">
+            내려받은 설치 프로그램을 실행하고 WSM을 설치할 경로를 고릅니다.
+            설치는 사용자 계정(<code>HKCU</code>)에만 쓰며 Windows 서비스·예약 작업·드라이버를 설치하지 않습니다.
+          </p>
+        </div>
+      </li>
+
+      <li class="step-card">
+        <span class="step-num">3</span>
+        <div class="step-body">
+          <div class="step-kicker">STEP 03 · SETUP WIZARD</div>
+          <h3 class="step-title">WSM 설정 마법사 실행 — macOS Tahoe 26 준비</h3>
+          <p class="step-text">
+            WSM을 열고 설정 마법사를 따라가면 <strong>Apple 공식 서버에서 macOS Tahoe 26</strong>을 다운로드·설치합니다.
+            SSD에서 <strong>약 40~60분</strong>이 걸리고 인터넷 연결이 필요합니다.
+            WSM 설치 파일에는 macOS 이미지가 들어 있지 않습니다.
+          </p>
+        </div>
+      </li>
+
+      <li class="step-card">
+        <span class="step-num">4</span>
+        <div class="step-body">
+          <div class="step-kicker">STEP 04 · RUN</div>
+          <h3 class="step-title">내장 앱 38종 또는 .dmg · .pkg · .app 실행</h3>
+          <p class="step-text">
+            <strong>Finder, Terminal, Safari 등 내장 앱 38종</strong>을 바로 실행하거나,
+            <code>.dmg</code> · <code>.pkg</code> · <code>.app</code> 파일을 추가해 실행합니다.
+            <strong>Xcode·iOS Simulator</strong>도 지원합니다.
+          </p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ═══ 05 CAUTIONS ═══ -->
+  <section id="caution" class="reveal">
+    <div class="sec-head">
+      <span class="sec-num">05</span>
+      <h2 class="sec-title">실행 전 꼭 알아둘 주의사항</h2>
+    </div>
+    <p class="sec-desc">설치 전에 아래 4가지를 꼭 읽어두세요.</p>
+
+    <div class="caution-grid">
+      <div class="caution rose">
+        <div class="c-ico" aria-hidden="true">🐣</div>
+        <h3>2026-12-02 공개된 신생 프로젝트</h3>
+        <p>이제 막 공개된 오픈소스입니다. <strong>공식 릴리즈 외 비공식 빌드·미러 금지</strong> — 설치 파일은 공식 Releases에서만 받으세요.</p>
+      </div>
+      <div class="caution amber">
+        <div class="c-ico" aria-hidden="true">🧪</div>
+        <h3>macOS Tahoe(26) 안정 · 27은 실험적</h3>
+        <p>macOS Tahoe(26)는 일반적으로 안정적입니다. <strong>macOS 27은 실험적</strong>이라 여유 공간 약 <strong>100GB</strong>와 빌드에 수 시간이 걸립니다.</p>
+      </div>
+      <div class="caution">
+        <div class="c-ico" aria-hidden="true">⚖️</div>
+        <h3>Apple EULA 라이선스 유의사항</h3>
+        <p>비애플 하드웨어에서 macOS 실행 시 <strong>Apple EULA 라이선스 유의사항</strong>이 적용됩니다. 학습·개인 테스트 전 관련 약관을 직접 확인하세요.</p>
+      </div>
+      <div class="caution">
+        <div class="c-ico" aria-hidden="true">🧩</div>
+        <h3>호환성·성능은 조합마다 다름</h3>
+        <p>앱·GPU·하드웨어 조합에 따라 호환성 및 성능 차이가 있습니다. 구형 내장 GPU·AMD 내장 그래픽은 가속이 제한될 수 있습니다.</p>
+      </div>
+    </div>
+
+    <p class="disclaimer-box">
+      ※ 본 페이지는 2027-01-02 기준 공개된 GitHub 저장소 정보를 정리한 참고 자료이며, WSM 공식 페이지가 아닙니다.
+      ★ 스타 수·버전·요구 사양은 변경될 수 있으므로 설치 전 반드시 공식 저장소와 Releases, README의 최신 내용을 확인하세요.
+    </p>
+  </section>
+
+  <!-- ═══ 06 FOLLOW CTA ═══ -->
+  <section class="cta-card reveal" id="follow" aria-label="팔로우 안내">
+    <div class="cta-emoji" aria-hidden="true">🖥️</div>
+    <h2 class="cta-title">윈도우에서 맥 앱,<br><span class="mint">WSM으로 직접 확인해 보세요</span></h2>
+    <p class="cta-desc">@ai.money.brief · 매일 아침 1분,<br>직장인을 위한 AI 뉴스와 활용법을 올려요.</p>
+    <div class="keyword-pill">💬 영상에 댓글로 <strong>'맥앱'</strong> 남기면 WSM 사양표·설치 가이드 링크를 DM으로 보내드려요</div>
+    <br>
+    <a class="btn btn-primary btn-block" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener">📸 @ai.money.brief 팔로우하기 →</a>
+  </section>
+
+  <!-- ═══ 07 INVITE ═══ -->
+  <section class="invite-card reveal" id="invite" aria-label="피클 · 메타 뮤즈 카드">
+    <div class="invite-head">
+      <h2>이런 작업, AI 비서에게 맡겨보고 싶다면?</h2>
+      <p>직접 하기 귀찮으면 가볍게 먼저 시작해 보세요</p>
+    </div>
+    <div class="invite-grid">
+      <!-- Pickle -->
+      <div class="invite-item">
+        <div class="invite-top">
+          <div class="invite-ico pickle-wrap"><img src="../agent/icons/pickle.png" alt="Pickle"></div>
+          <div class="invite-name">피클 (Pickle)<span>무료 시작하기</span></div>
+        </div>
+        <p class="invite-one">내 일정·메일·웹 업무를 대신 챙기는 AI 비서</p>
+        <a class="invite-btn pickle" href="https://pickle.com/i/7WNWB4FYHPS4" target="_blank" rel="noopener">피클 시작하기 →</a>
+        <div class="invite-code-row">
+          <span class="code-label">초대 코드</span>
+          <code>7WNWB4FYHPS4</code>
+          <button type="button" class="invite-copy-btn" aria-label="피클 초대 코드 복사" onclick="copyInviteCode(this, '7WNWB4FYHPS4')">복사</button>
+        </div>
+        <p class="invite-tip">앱 먼저 설치 말고 <strong>링크부터 열기 → 같은 번호 문자 인증 완료</strong> 시 양쪽 모두 하루 사용량 전체 초기화 티켓 1장 지급 (선착순 마감)</p>
+      </div>
+
+      <!-- Meta Muse -->
+      <div class="invite-item">
+        <div class="invite-top">
+          <div class="invite-ico"><img src="../agent/icons/meta.svg" alt="Meta Muse"></div>
+          <div class="invite-name">Meta Muse<span>무료 시작하기</span></div>
+        </div>
+        <p class="invite-one">트렌드 스캔·SNS 운영에 강한 메타 AI 에이전트</p>
+        <a class="invite-btn muse" href="https://muse.ai/join" target="_blank" rel="noopener">뮤즈 시작하기 →</a>
+        <div class="invite-code-row">
+          <span class="code-label">초대 코드</span>
+          <code>ZIWLXS</code>
+          <button type="button" class="invite-copy-btn" aria-label="뮤즈 초대 코드 복사" onclick="copyInviteCode(this, 'ZIWLXS')">복사</button>
+        </div>
+        <p class="invite-tip">가입 후 <strong>48시간 내</strong> <span class="hl-muse">설정 &gt; 일반 &gt; 사용량 &gt; 초대 코드 사용</span>에 <strong>ZIWLXS</strong> 입력 시 양쪽 각 10억 토큰 지급</p>
+      </div>
+    </div>
+    <p class="invite-disclosure">※ 대가성 안내: 위 링크·코드로 가입이 완료되면 작성자에게도 동일 혜택이 지급됩니다. 피클·뮤즈는 무료로 시작할 수 있으며 비밀번호나 결제를 요구하면 사기입니다.</p>
+  </section>
+
+  <div class="footer-note">
+    설명용 안내 페이지입니다 · WSM 및 공식 페이지와 제휴·후원 관계가 없습니다<br>
+    ※ 2027-01-02 기준 · ★ 스타 수·버전은 변동될 수 있습니다 · © 2027 AI 머니브리프
+    <a class="footer-link" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener">@ai.money.brief</a>
+  </div>
+
+</main>
+
+<!-- 복사용 원문 -->
+<pre id="copyAll" hidden>🖥️ 윈도우에서 맥 앱 실행 · WSM 사양표 &amp; 설치 가이드 (2027-01-02 기준 · ★ 9,153 · Apache-2.0 · 최신 v0.3.0)
+
+■ 공식 링크 (반드시 공식 Releases에서만 다운로드 — 사칭·미러 사이트 주의)
+· 공식 저장소: https://github.com/mxhm11cr/WSM
+· 공식 다운로드(Releases): https://github.com/mxhm11cr/WSM/releases
+· 한국어 설치 안내: https://github.com/mxhm11cr/WSM#readme
+
+■ 내 PC 사양 체크표
+· OS: Windows 10 (21H2 이상) 또는 Windows 11 — x64 권장 / ARM64는 소프트웨어 에뮬레이션으로 매우 느림
+· 가상화: BIOS/펌웨어 가상화 ON + Windows Hypervisor Platform(WHP) 활성화
+· GPU / 저장장치: Vulkan 지원 GPU · SSD 필수 권장
+· 초기 설치: 약 40~60분(인터넷 연결 필요) · 클린 런타임 약 20GB(임시 공간 별도 여유 필요)
+
+■ 워크로드별 RAM / CPU
+· 기본 Mac 앱 실행: PC RAM 6GB 최소
+· Xcode (iOS 시뮬레이터 제외): PC RAM 8GB 최소 · macOS에 약 4GB 할당
+· iOS Simulator 포함: PC RAM 16GB 최소 · macOS에 최소 8GB 할당 · 6 vCPU 이상 권장
+
+■ 설치 순서 4단계 (v0.3.0 · 2026-12-31)
+1. 공식 GitHub Releases에서 WSM-Setup-0.3.0.exe 다운로드 (x64·ARM64 공용 설치 파일)
+2. 설치 프로그램 실행 및 설치 경로 선택
+3. WSM 설정 마법사 실행 — Apple 공식 서버에서 macOS Tahoe 26 다운로드·준비 (SSD 기준 약 40~60분)
+4. 내장 앱 38종(Finder·Terminal·Safari 등) 또는 .dmg·.pkg·.app / Xcode·iOS Simulator 실행
+
+■ 실행 전 주의사항
+· 2026-12-02 공개된 신생 오픈소스 프로젝트 — 공식 릴리즈 외 비공식 빌드·미러 금지
+· macOS Tahoe(26)는 일반 안정, macOS 27은 실험적(여유 공간 약 100GB · 빌드 수 시간 소요)
+· 비애플 하드웨어에서 macOS 실행 시 Apple EULA 라이선스 유의사항 적용 — 학습·개인 테스트 전 약관 직접 확인 권장
+· 앱·GPU·하드웨어 조합에 따라 호환성·성능 차이 존재
+
+@ai.money.brief — 무료 자료실</pre>
+
+<pre id="linkReleases" hidden>https://github.com/mxhm11cr/WSM/releases</pre>
+<pre id="linkRepo" hidden>https://github.com/mxhm11cr/WSM</pre>
+<pre id="linkReadme" hidden>https://github.com/mxhm11cr/WSM#readme</pre>
+<pre id="cmdSetup" hidden>WSM-Setup-0.3.0.exe</pre>
+
+<div class="toast" id="toast" role="status" aria-live="polite">✓ 복사했어요!</div>
+
+<script>
+  var toastTimer = null;
+
+  function showToast(msg) {
+    var toast = document.getElementById('toast');
+    toast.textContent = '✓ ' + (msg || '복사했어요!');
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  function copyFrom(targetId, btn, doneMsg) {
+    var el = document.getElementById(targetId);
+    if (!el) return;
+    var text = el.textContent.replace(/\r/g, '').trim();
+    if (!text) return;
+    var done = function () {
+      var old = btn.textContent;
+      btn.textContent = '복사됨 ✓';
+      btn.classList.add('copied');
+      showToast(doneMsg);
+      setTimeout(function () {
+        btn.textContent = old;
+        btn.classList.remove('copied');
+      }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        fallbackCopy(text);
+        done();
+      });
+    } else {
+      fallbackCopy(text);
+      done();
+    }
+  }
+
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      copyFrom(btn.getAttribute('data-copy'), btn, btn.getAttribute('data-done') || '복사했어요!');
+    });
+  });
+
+  function copyInviteCode(btn, code) {
+    var done = function () {
+      if (btn.classList.contains('copied')) return;
+      var old = btn.textContent;
+      btn.textContent = '복사됨 ✓';
+      btn.classList.add('copied');
+      setTimeout(function () { btn.textContent = old; btn.classList.remove('copied'); }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(done).catch(function () { fallbackCopy(code); done(); });
+    } else {
+      fallbackCopy(code);
+      done();
+    }
+  }
+
+  // ── 내 PC 실행 가능 체크리스트 ──
+  (function () {
+    var boxes = Array.prototype.slice.call(document.querySelectorAll('.pc-cb'));
+    var panel = document.getElementById('fitPanel');
+    var statusEl = document.getElementById('fitStatus');
+    var countEl = document.getElementById('fitCount');
+    var msgEl = document.getElementById('fitMsg');
+    var resetBtn = document.getElementById('fitReset');
+    var copyEl = document.getElementById('copyAll');
+    var baseText = copyEl ? copyEl.textContent.replace(/\r/g, '').trim() : '';
+    var SHORT = {
+      os: 'OS (Win10 21H2+ / Win11 x64)',
+      virt: '펌웨어 가상화·WHP',
+      gpu: 'Vulkan GPU',
+      ssd: 'SSD 40GB+ 여유'
+    };
+
+    function byKey(key) {
+      for (var i = 0; i < boxes.length; i++) {
+        if (boxes[i].getAttribute('data-key') === key) return boxes[i];
+      }
+      return null;
+    }
+    function isChecked(key) {
+      var b = byKey(key);
+      return !!(b && b.checked);
+    }
+
+    function update() {
+      var n = boxes.filter(function (b) { return b.checked; }).length;
+      var missing = ['os', 'virt', 'gpu', 'ssd'].filter(function (k) { return !isChecked(k); });
+      var ram8 = isChecked('ram8');
+      var ram16 = isChecked('ram16');
+      var state = 'idle';
+      var status = '⬜ 체크 전';
+      var msg = '내 PC에 해당하는 항목을 탭하면 실행 가능 여부를 바로 판정해 드려요.';
+
+      if (n === 0) {
+        state = 'idle';
+      } else if (missing.length > 0) {
+        state = 'fail';
+        status = '❌ 필수 항목 ' + missing.length + '개 미충족';
+        msg = '아직 확인이 필요한 필수 항목: ' + missing.map(function (k) { return SHORT[k]; }).join(' · ');
+      } else if (!ram8) {
+        state = 'warn';
+        status = '⚠️ 핵심 4항목 OK · RAM 확인 필요';
+        msg = '기본 Mac 앱 실행은 RAM 6GB, Xcode(시뮬레이터 제외)는 8GB가 최소입니다. 내 PC RAM이 8GB 이상이면 체크해 주세요.';
+      } else if (ram16) {
+        state = 'great';
+        status = '🚀 iOS 시뮬레이터까지 가능';
+        msg = 'RAM 16GB · 6 vCPU 이상 권장 — Xcode와 iOS Simulator를 함께 쓰는 워크로드까지 커버합니다.';
+      } else {
+        state = 'ok';
+        status = '✅ 기본 실행 가능';
+        msg = '기본 Mac 앱과 Xcode(iOS 시뮬레이터 제외)까지 실행 가능한 사양입니다. 시뮬레이터까지 쓰려면 RAM 16GB·6 vCPU 이상을 권장합니다.';
+      }
+
+      panel.setAttribute('data-state', state);
+      statusEl.textContent = status;
+      countEl.textContent = n + ' / ' + boxes.length + ' 충족';
+      msgEl.textContent = msg;
+      resetBtn.hidden = n === 0;
+
+      if (copyEl) {
+        var lines = [];
+        if (n === 0) {
+          lines.push('· 아직 체크하지 않았어요 (체크리스트에서 내 PC 항목을 탭)');
+        } else {
+          lines.push('· 판정: ' + status);
+          boxes.forEach(function (b) {
+            lines.push((b.checked ? '  [✓] ' : '  [ ] ') + b.getAttribute('data-label'));
+          });
+        }
+        copyEl.textContent = baseText + '\n\n■ 내 PC 체크 결과\n' + lines.join('\n');
+      }
+    }
+
+    boxes.forEach(function (b) {
+      b.addEventListener('change', function () {
+        var key = b.getAttribute('data-key');
+        if (key === 'ram16' && b.checked) {
+          var r8 = byKey('ram8');
+          if (r8) r8.checked = true;
+        }
+        if (key === 'ram8' && !b.checked) {
+          var r16 = byKey('ram16');
+          if (r16) r16.checked = false;
+        }
+        if (window.__macappTrack) window.__macappTrack('check');
+        update();
+      });
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function () {
+        boxes.forEach(function (b) { b.checked = false; });
+        update();
+      });
+    }
+    update();
+  })();
+
+  // Scroll reveal
+  (function () {
+    var nodes = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      nodes.forEach(function (n) { n.classList.add('is-visible'); });
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.06 });
+    nodes.forEach(function (n) { observer.observe(n); });
+  })();
+</script>
+<!-- free-click-tracker: abacus.jasoncameron.dev · neutral ns · no cookie/storage -->
+<script>
+(function(){
+  var A='https://abacus.jasoncameron.dev/hit/aimb-free-20261225/', P='macapp_';
+  function hit(e){try{var u=A+P+e,f=window.fetch;if(f){f(u,{method:'GET',mode:'no-cors',keepalive:true,cache:'no-store'}).catch(function(){});}else{(new Image()).src=u;}}catch(_){}}
+  window.__macappTrack = hit;
+  try{hit('pv');}catch(_){}
+  document.addEventListener('click',function(e){
+    try{
+      var t=e.target;if(!t||!t.closest)return;
+      var a=t.closest('a[href]');
+      if(a){var h=a.getAttribute('href')||'';
+        if(h.indexOf('pickle.com/i/')>-1)return hit('pickle_click');
+        if(h.indexOf('muse.ai/join')>-1)return hit('muse_click');
+        if(h.indexOf('instagram.com/ai.money.brief')>-1)return hit('follow_click');
+        if(h.indexOf('github.com/mxhm11cr/WSM/releases')>-1)return hit('release_click');
+        if(h.indexOf('github.com/mxhm11cr/WSM#readme')>-1)return hit('readme_click');
+        if(h.indexOf('github.com/mxhm11cr/WSM')>-1)return hit('repo_click');
+      }
+      var b=t.closest('button');
+      if(b){
+        if(b.hasAttribute('data-copy')){
+          var c=b.getAttribute('data-copy');
+          hit('copy');
+          if(c==='copyAll')hit('copy_all');
+          else if(c.indexOf('cmd')===0)hit('install_copy');
+          else if(c.indexOf('link')===0)hit('link_copy');
+          return;
+        }
+        var s=(b.getAttribute('onclick')||'')+' '+(b.getAttribute('aria-label')||'');
+        if(s.indexOf('7WNWB4FYHPS4')>-1||s.indexOf('피클 초대 코드')>-1)return hit('pickle_copy');
+        if(s.indexOf('ZIWLXS')>-1||s.indexOf('뮤즈 초대 코드')>-1)return hit('muse_copy');
+      }
+    }catch(_){}
+  },true);
+})();
+</script>
+
+</body>
+</html>
