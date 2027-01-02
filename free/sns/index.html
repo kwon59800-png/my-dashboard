@@ -1,0 +1,1855 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>인스타 운영, 클로드 스킬 5곳 총정리 — 총 스타 약 35.4만 무료 오픈소스 | @ai.money.brief</title>
+  <meta name="description" content="인스타 운영을 FIND → WRITE → EDIT → POST → TRACK 5단계로 나누고, 단계마다 붙이는 무료 클로드 스킬 5곳(Last30Days · Humanizer · HyperFrames · Postiz · Instagram Agent Skill)을 스타 수·라이선스·설치 명령까지 한 장에 정리했습니다. 영상에 댓글 'SNS' 남기면 무료로 받아가세요.">
+  <meta property="og:title" content="인스타 운영, 클로드 스킬 5곳 총정리 — 총 스타 약 35.4만">
+  <meta property="og:description" content="Last30Days · Humanizer · HyperFrames · Postiz · Instagram Agent Skill — 5단계 워크플로 + 설치 명령 복사 + 한국어 적용 팁 · 댓글 'SNS' 무료 자료">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#0b0c10">
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <link rel="preconnect" href="https://fastly.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%230b0c10'/%3E%3Ctext x='50' y='68' font-size='56' text-anchor='middle'%3E%F0%9F%9B%A0%EF%B8%8F%3C/text%3E%3C/svg%3E">
+<style>
+  @font-face {
+    font-family: 'Paperlogy';
+    font-weight: 700;
+    font-display: swap;
+    src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-7Bold.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Paperlogy';
+    font-weight: 800;
+    font-display: swap;
+    src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-8ExtraBold.woff2') format('woff2');
+  }
+  @font-face {
+    font-family: 'Paperlogy';
+    font-weight: 900;
+    font-display: swap;
+    src: url('https://fastly.jsdelivr.net/gh/projectnoonnu/2408-3@1.0/Paperlogy-9Black.woff2') format('woff2');
+  }
+
+  :root {
+    --bg: #0b0c10;
+    --bg-2: #12141c;
+    --surface: #12141c;
+    --surface-2: #181b26;
+    --surface-3: #202433;
+    --line: rgba(255, 255, 255, 0.08);
+    --line-strong: rgba(255, 255, 255, 0.15);
+    --ink: #f3f5f9;
+    --ink-sub: #aab3c5;
+    --ink-muted: #727b90;
+    --mint: #50d8c8;
+    --mint-hi: #8cf0e4;
+    --mint-dim: rgba(80, 216, 200, 0.12);
+    --mint-line: rgba(80, 216, 200, 0.38);
+    --green: #40d888;
+    --green-dim: rgba(64, 216, 136, 0.12);
+    --green-line: rgba(64, 216, 136, 0.4);
+    --amber: #ffc266;
+    --amber-dim: rgba(255, 194, 102, 0.12);
+    --rose: #ff7a88;
+    --rose-dim: rgba(255, 122, 136, 0.12);
+    --rose-line: rgba(255, 122, 136, 0.42);
+    --violet: #a999ff;
+    --radius: 20px;
+    --mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+    --display: 'Paperlogy', 'Pretendard Variable', Pretendard, -apple-system, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html {
+    scroll-behavior: smooth;
+    background: var(--bg);
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    font-family: var(--sans);
+    background-color: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(60% 34% at 100% -4%, rgba(80, 216, 200, 0.16), transparent 70%),
+      radial-gradient(55% 30% at -10% 22%, rgba(64, 216, 136, 0.10), transparent 70%),
+      radial-gradient(50% 28% at 110% 68%, rgba(80, 216, 200, 0.07), transparent 70%);
+    background-repeat: no-repeat;
+  }
+
+  a { color: inherit; text-decoration: none; }
+  button { font-family: inherit; color: inherit; }
+
+  /* ── Top bar ── */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 18px;
+    background: rgba(11, 12, 16, 0.76);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    backdrop-filter: blur(18px) saturate(150%);
+    border-bottom: 1px solid var(--line);
+  }
+  .brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+  }
+  .brand-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--mint);
+    box-shadow: 0 0 0 4px rgba(80, 216, 200, 0.16);
+    flex: none;
+  }
+  .topbar-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--mint);
+    background: var(--mint-dim);
+    border: 1px solid var(--mint-line);
+    border-radius: 999px;
+    padding: 4px 10px;
+    white-space: nowrap;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 18px 72px;
+  }
+
+  /* ── Hero ── */
+  .hero { padding: 34px 0 10px; }
+  .eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--mint);
+    background: var(--mint-dim);
+    border: 1px solid var(--mint-line);
+    border-radius: 999px;
+    padding: 6px 13px;
+    margin-bottom: 18px;
+  }
+  h1 {
+    font-family: var(--display);
+    font-size: clamp(34px, 9.6vw, 58px);
+    font-weight: 900;
+    line-height: 1.14;
+    letter-spacing: -0.035em;
+    word-break: keep-all;
+  }
+  h1 .mint {
+    color: var(--mint);
+    text-shadow: 0 0 34px rgba(80, 216, 200, 0.35);
+  }
+  h1 .num {
+    font-family: var(--mono);
+    font-weight: 700;
+    letter-spacing: -0.05em;
+  }
+  .hero-sub {
+    margin-top: 16px;
+    font-size: 16px;
+    line-height: 1.65;
+    color: var(--ink-sub);
+    word-break: keep-all;
+  }
+  .hero-sub strong { color: var(--ink); font-weight: 700; }
+  .hero-sub .star { color: var(--green); font-weight: 700; }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 18px;
+  }
+  .meta-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-sub);
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 7px 12px;
+    line-height: 1.3;
+  }
+  .meta-pill b { color: var(--ink); font-weight: 600; }
+  .meta-pill .dot { color: var(--mint); }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 22px;
+  }
+
+  /* ── Buttons ── */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 52px;
+    padding: 0 20px;
+    border-radius: 14px;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+    text-align: center;
+  }
+  .btn:active { transform: scale(0.975); }
+  .btn-primary {
+    background: var(--mint);
+    color: #04110f;
+    box-shadow: 0 10px 28px -12px rgba(80, 216, 200, 0.65);
+  }
+  .btn-primary:hover { background: var(--mint-hi); }
+  .btn-ghost {
+    background: var(--surface);
+    color: var(--ink);
+    border-color: var(--line-strong);
+  }
+  .btn-ghost:hover { border-color: var(--mint-line); color: var(--mint); }
+  .btn-ghost.copied { color: var(--mint); border-color: var(--mint-line); }
+  .btn-block { width: 100%; }
+
+  /* ── Stats ── */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 26px;
+  }
+  .stat {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 12px 13px;
+    min-width: 0;
+  }
+  .stat-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+  .stat-value {
+    margin-top: 4px;
+    font-family: var(--mono);
+    font-size: clamp(17px, 4.4vw, 22px);
+    font-weight: 700;
+    color: var(--mint);
+    letter-spacing: -0.03em;
+    white-space: nowrap;
+  }
+  .stat-value.green { color: var(--green); }
+  .stat-sub {
+    margin-top: 2px;
+    font-size: 11.5px;
+    color: var(--ink-sub);
+    word-break: keep-all;
+  }
+
+  /* ── Sections ── */
+  section { margin-top: 46px; }
+  section[id] { scroll-margin-top: 64px; }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  .sec-num {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--mint);
+  }
+  .sec-title {
+    font-family: var(--display);
+    font-size: clamp(21px, 5.4vw, 26px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    line-height: 1.3;
+    word-break: keep-all;
+  }
+  .sec-desc {
+    margin: -6px 0 16px;
+    font-size: 14.5px;
+    color: var(--ink-sub);
+    word-break: keep-all;
+  }
+
+  /* ── Workflow strip ── */
+  .flow {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 4px;
+  }
+  .flow-step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 2px;
+    padding: 13px 6px 12px;
+    background: linear-gradient(165deg, var(--surface-2), var(--surface));
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    min-width: 0;
+    transition: border-color 0.16s ease, transform 0.16s ease;
+  }
+  .flow-step:hover, .flow-step:focus-visible { border-color: var(--mint-line); transform: translateY(-2px); }
+  .flow-step::after {
+    content: "→";
+    position: absolute;
+    right: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--mint);
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    opacity: 0.85;
+    z-index: 1;
+  }
+  .flow-step:last-child::after { display: none; }
+  .flow-idx {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    letter-spacing: 0.06em;
+  }
+  .flow-key {
+    font-family: var(--mono);
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--mint);
+    letter-spacing: 0.02em;
+    line-height: 1.3;
+  }
+  .flow-tool {
+    font-family: var(--display);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
+    word-break: break-word;
+  }
+  .flow-one {
+    font-size: 11px;
+    line-height: 1.35;
+    color: var(--ink-sub);
+    word-break: keep-all;
+  }
+
+  /* ── Summary card ── */
+  .summary-card {
+    background: linear-gradient(160deg, var(--surface-2), var(--surface));
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 6px 18px;
+  }
+  .summary-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .summary-item:last-child { border-bottom: none; }
+  .summary-rank {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--mint);
+    background: var(--mint-dim);
+    border-radius: 8px;
+    width: 28px;
+    height: 28px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    margin-top: 1px;
+  }
+  .summary-body { min-width: 0; flex: 1; }
+  .summary-name {
+    font-family: var(--display);
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: -0.015em;
+  }
+  .summary-name span {
+    font-family: var(--mono);
+    font-weight: 500;
+    color: var(--ink-sub);
+    font-size: 12px;
+    margin-left: 4px;
+  }
+  .summary-line {
+    margin-top: 2px;
+    font-size: 13.5px;
+    color: var(--ink-sub);
+    word-break: keep-all;
+  }
+  .summary-rate {
+    font-family: var(--mono);
+    font-weight: 700;
+    color: var(--green);
+    font-size: 13.5px;
+    white-space: nowrap;
+  }
+  .summary-line strong { color: var(--ink); font-weight: 700; }
+
+  /* ── Table ── */
+  .table-hint {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    margin-bottom: 8px;
+  }
+  .table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    scrollbar-width: thin;
+    scrollbar-color: rgba(80, 216, 200, 0.45) transparent;
+  }
+  .table-wrap::-webkit-scrollbar { height: 6px; }
+  .table-wrap::-webkit-scrollbar-thumb { background: rgba(80, 216, 200, 0.4); border-radius: 99px; }
+  table {
+    width: 100%;
+    min-width: 560px;
+    border-collapse: collapse;
+    font-size: 13.5px;
+  }
+  thead th {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    text-align: left;
+    padding: 13px 12px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--line);
+    white-space: nowrap;
+  }
+  tbody td {
+    padding: 13px 10px;
+    border-bottom: 1px solid var(--line);
+    vertical-align: middle;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody tr.top-row td { background: rgba(80, 216, 200, 0.055); }
+  th:first-child, td:first-child {
+    position: sticky;
+    left: 0;
+    z-index: 2;
+    background: var(--surface);
+    box-shadow: 1px 0 0 var(--line);
+    min-width: 112px;
+  }
+  thead th:first-child { background: var(--surface-2); z-index: 3; }
+  tbody tr.top-row td:first-child { background: #121d1f; }
+  .t-step { font-family: var(--mono); font-weight: 700; color: var(--mint); font-size: 13px; }
+  .t-name { font-weight: 700; font-size: 14px; letter-spacing: -0.01em; }
+  .t-role { display: block; font-family: var(--mono); font-size: 10.5px; color: var(--ink-sub); font-weight: 500; margin-top: 1px; white-space: normal; max-width: 160px; line-height: 1.35; }
+  .t-stars { font-family: var(--mono); font-weight: 700; color: var(--green); font-size: 13.5px; }
+  .t-lic { font-family: var(--mono); font-size: 12.5px; color: var(--ink); }
+  .t-lang { color: var(--ink-sub); font-size: 12.5px; }
+  .table-foot {
+    margin-top: 10px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+
+  /* ── Detail cards ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 20px 18px 18px;
+    margin-top: 14px;
+    position: relative;
+    overflow: hidden;
+    scroll-margin-top: 64px;
+  }
+  .card.featured {
+    border-color: var(--mint-line);
+    background:
+      radial-gradient(120% 90% at 100% 0%, rgba(80, 216, 200, 0.12), transparent 60%),
+      var(--surface);
+  }
+  .card.featured::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--mint), transparent);
+  }
+  .card-top {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 10px;
+  }
+  .card-idx {
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--mint);
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    border-radius: 999px;
+    padding: 4px 10px;
+    border: 1px solid var(--line-strong);
+    color: var(--ink-sub);
+    white-space: nowrap;
+  }
+  .badge.open { color: var(--mint); background: var(--mint-dim); border-color: var(--mint-line); }
+  .badge.green { color: var(--green); background: var(--green-dim); border-color: var(--green-line); }
+  .badge.rec { color: #04110f; background: var(--mint); border-color: var(--mint); font-family: var(--sans); font-weight: 800; }
+  .badge.amber { color: var(--amber); background: var(--amber-dim); border-color: rgba(255, 194, 102, 0.45); }
+  .badge.rose { color: var(--rose); background: var(--rose-dim); border-color: var(--rose-line); }
+
+  .card-title {
+    font-family: var(--display);
+    font-size: 24px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.25;
+  }
+  .card-role {
+    margin-top: 2px;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-sub);
+    letter-spacing: -0.005em;
+    word-break: break-all;
+  }
+
+  .rate-box {
+    margin-top: 16px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    background: rgba(64, 216, 136, 0.06);
+    border: 1px solid rgba(64, 216, 136, 0.24);
+    border-radius: 16px;
+    padding: 14px 16px;
+  }
+  .rate-usd {
+    font-family: var(--mono);
+    font-weight: 700;
+    font-size: clamp(26px, 7.6vw, 36px);
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+    color: var(--green);
+  }
+  .rate-usd .star-ico { color: var(--green); margin-right: 2px; }
+  .rate-cap {
+    font-family: var(--mono);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 4px;
+  }
+  .rate-krw {
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--ink);
+    line-height: 1.35;
+  }
+  .rate-krw small {
+    display: block;
+    font-family: var(--sans);
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--ink-muted);
+  }
+
+  .facts {
+    margin-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+  .fact {
+    display: grid;
+    grid-template-columns: 66px minmax(0, 1fr);
+    gap: 10px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+  }
+  .fact:last-child { border-bottom: none; }
+  .fact dt {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+    padding-top: 3px;
+  }
+  .fact dd {
+    font-size: 14.5px;
+    line-height: 1.55;
+    color: var(--ink);
+    word-break: keep-all;
+  }
+  .fact dd .sub { color: var(--ink-sub); }
+  .fact dd strong { color: var(--mint); font-weight: 700; }
+  .fact dd a { color: var(--mint); font-weight: 600; word-break: break-all; }
+  .fact dd code {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--mint-hi);
+    background: rgba(80, 216, 200, 0.08);
+    border-radius: 6px;
+    padding: 1px 5px;
+  }
+
+  .callout {
+    margin-top: 14px;
+    border-radius: 14px;
+    padding: 13px 14px;
+    font-size: 13.5px;
+    line-height: 1.6;
+    word-break: keep-all;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .callout .ico { flex: none; font-size: 16px; line-height: 1.4; }
+  .callout.warn {
+    background: var(--amber-dim);
+    border: 1px solid rgba(255, 194, 102, 0.4);
+    color: #ffe2b0;
+  }
+  .callout.warn strong { color: var(--amber); }
+  .callout.warn code {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: #ffe2b0;
+    background: rgba(255, 194, 102, 0.14);
+    border-radius: 5px;
+    padding: 1px 5px;
+  }
+  .callout.danger {
+    background: var(--rose-dim);
+    border: 1px solid var(--rose-line);
+    color: #ffd6da;
+  }
+  .callout.danger strong { color: var(--rose); }
+
+  /* ── Install box ── */
+  .install {
+    margin-top: 16px;
+    background: #0d0f15;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 11px 12px 12px;
+  }
+  .link-label {
+    font-family: var(--mono);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--ink-muted);
+  }
+  .code-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 8px;
+    background: var(--surface-3);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 9px 8px 9px 11px;
+  }
+  .code-row code {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--mint);
+    flex: 1;
+    min-width: 0;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  .code-copy {
+    flex: none;
+    background: var(--surface-2);
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    padding: 6px 10px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .code-copy.copied { color: var(--mint); border-color: var(--mint-line); }
+
+  .card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .card-actions .btn-primary { flex: 1 1 200px; }
+  .card-actions .btn-ghost { flex: 0 1 auto; padding: 0 16px; }
+
+  /* ── Checklist ── */
+  .checklist {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 6px 18px;
+  }
+  .check-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .check-item:last-child { border-bottom: none; }
+  .check-mark {
+    flex: none;
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background: var(--mint-dim);
+    border: 1px solid var(--mint-line);
+    color: var(--mint);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--mono);
+    font-size: 13px;
+    font-weight: 700;
+    margin-top: 1px;
+  }
+  .check-item p, .check-item .ci-body {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--ink);
+    word-break: keep-all;
+    min-width: 0;
+    flex: 1;
+  }
+  .check-item strong { color: var(--mint); font-weight: 700; }
+  .ci-body code {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--mint-hi);
+    background: rgba(80, 216, 200, 0.08);
+    border-radius: 6px;
+    padding: 1px 5px;
+  }
+  .prompt-box {
+    margin-top: 10px;
+    background: #0d0f15;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 11px 12px;
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .prompt-box code {
+    font-family: var(--mono);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.6;
+    color: var(--mint-hi);
+    flex: 1;
+    min-width: 0;
+    white-space: pre-wrap;
+    word-break: keep-all;
+    background: none;
+    padding: 0;
+  }
+  .prompt-box .code-copy { margin-top: 1px; }
+
+  .caution-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .caution {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 15px 14px;
+    min-width: 0;
+  }
+  .caution .c-ico { font-size: 20px; line-height: 1; }
+  .caution h3 {
+    margin-top: 9px;
+    font-family: var(--display);
+    font-size: 15.5px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+  }
+  .caution p {
+    margin-top: 5px;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink-sub);
+    word-break: keep-all;
+  }
+  .caution p strong { color: var(--ink); }
+
+  .disclaimer-box {
+    margin-top: 14px;
+    font-size: 12.5px;
+    color: var(--ink-muted);
+    line-height: 1.65;
+    word-break: keep-all;
+    padding: 0 2px;
+  }
+
+  /* ── Follow CTA ── */
+  .cta-card {
+    margin-top: 46px;
+    background:
+      radial-gradient(120% 120% at 100% 0%, rgba(80, 216, 200, 0.16), transparent 55%),
+      var(--surface);
+    border: 1px solid var(--mint-line);
+    border-radius: 24px;
+    padding: 26px 20px 22px;
+    text-align: center;
+  }
+  .cta-emoji { font-size: 34px; line-height: 1; }
+  .cta-title {
+    margin-top: 12px;
+    font-family: var(--display);
+    font-size: clamp(20px, 5.4vw, 25px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.32;
+    word-break: keep-all;
+  }
+  .cta-title .mint { color: var(--mint); }
+  .cta-desc {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--ink-sub);
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+  .keyword-pill {
+    display: inline-block;
+    margin-top: 16px;
+    padding: 10px 16px;
+    border-radius: 18px;
+    background: var(--mint-dim);
+    border: 1px solid var(--mint-line);
+    font-size: 13px;
+    color: var(--ink);
+    line-height: 1.5;
+    word-break: keep-all;
+    text-align: center;
+    max-width: 100%;
+  }
+  .keyword-pill strong { color: var(--mint); font-weight: 800; }
+  .cta-card .btn { margin-top: 18px; }
+
+  /* ── Invite cards ── */
+  .invite-card {
+    margin-top: 18px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    padding: 22px 18px 18px;
+  }
+  .invite-head { text-align: center; }
+  .invite-head h2 {
+    font-family: var(--display);
+    font-size: clamp(19px, 5vw, 23px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    word-break: keep-all;
+  }
+  .invite-head p {
+    margin-top: 6px;
+    font-size: 13.5px;
+    color: var(--ink-sub);
+  }
+  .invite-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-top: 18px;
+  }
+  .invite-item {
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 16px 14px 14px;
+    min-width: 0;
+  }
+  .invite-top { display: flex; align-items: center; gap: 10px; }
+  .invite-ico {
+    width: 38px;
+    height: 38px;
+    border-radius: 11px;
+    background: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    overflow: hidden;
+  }
+  .invite-ico img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .invite-ico.pickle-wrap { background: #ffffff; border: 1px solid var(--line-strong); }
+  .invite-name { font-size: 15px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.25; }
+  .invite-name span { display: block; font-family: var(--mono); font-size: 10.5px; font-weight: 600; color: var(--mint); margin-top: 2px; letter-spacing: 0; }
+  .invite-one {
+    margin-top: 10px;
+    font-size: 13px;
+    color: var(--ink-sub);
+    line-height: 1.5;
+    word-break: keep-all;
+    min-height: 39px;
+  }
+  .invite-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 12px;
+    min-height: 46px;
+    border-radius: 12px;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .invite-btn.pickle { background: var(--mint); color: #04110f; }
+  .invite-btn.muse { background: #6d5bd0; color: #fff; }
+  .invite-code-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 10px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 7px 8px 7px 10px;
+  }
+  .code-label {
+    font-family: var(--mono);
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--ink-muted);
+    white-space: nowrap;
+  }
+  .invite-code-row code {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--mint);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex: 1;
+    min-width: 0;
+    letter-spacing: -0.02em;
+  }
+  .invite-copy-btn {
+    flex: none;
+    background: var(--surface-3);
+    border: 1px solid var(--line-strong);
+    border-radius: 8px;
+    padding: 5px 9px;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .invite-copy-btn.copied { color: var(--mint); border-color: var(--mint-line); }
+  .invite-tip {
+    margin-top: 9px;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    line-height: 1.55;
+    word-break: keep-all;
+  }
+  .invite-tip strong { color: var(--ink-sub); }
+  .invite-tip .hl-muse { color: var(--violet); }
+  .invite-disclosure {
+    margin-top: 14px;
+    font-size: 11.5px;
+    color: var(--ink-muted);
+    line-height: 1.6;
+    text-align: center;
+    word-break: keep-all;
+  }
+
+  /* ── Footer ── */
+  .footer-note {
+    margin-top: 38px;
+    padding: 18px 4px 0;
+    border-top: 1px solid var(--line);
+    font-size: 12px;
+    color: var(--ink-muted);
+    line-height: 1.7;
+    text-align: center;
+    word-break: keep-all;
+  }
+  .footer-link { color: var(--mint); font-weight: 600; }
+
+  /* ── Toast ── */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    transform: translate(-50%, 16px);
+    background: var(--mint);
+    color: #04110f;
+    font-weight: 800;
+    font-size: 14px;
+    padding: 12px 20px;
+    border-radius: 999px;
+    box-shadow: 0 14px 34px -10px rgba(80, 216, 200, 0.55);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.22s ease, transform 0.22s ease;
+    z-index: 90;
+    max-width: calc(100vw - 40px);
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  /* ── Reveal ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .reveal.is-visible { opacity: 1; transform: none; }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; transition: none; }
+    .btn, .flow-step { transition: none; }
+  }
+
+  @media (max-width: 560px) {
+    .flow { grid-template-columns: 1fr; gap: 16px; }
+    .flow-step {
+      flex-direction: row;
+      align-items: center;
+      text-align: left;
+      gap: 10px;
+      padding: 11px 14px;
+    }
+    .flow-idx { flex: none; width: 20px; }
+    .flow-key { flex: none; width: 54px; }
+    .flow-tool { flex: none; }
+    .flow-one { flex: 1; text-align: right; }
+    .flow-step::after {
+      content: "↓";
+      right: auto;
+      left: 50%;
+      top: auto;
+      bottom: -16px;
+      transform: translateX(-50%);
+    }
+    .caution-grid { grid-template-columns: 1fr; }
+    .invite-grid { grid-template-columns: 1fr; }
+    .invite-one { min-height: 0; }
+    .rate-krw { text-align: left; }
+    .fact { grid-template-columns: 58px minmax(0, 1fr); }
+    .code-row { flex-direction: column; align-items: stretch; gap: 8px; }
+    .code-row .code-copy { align-self: flex-end; }
+    .prompt-box { flex-direction: column; align-items: stretch; gap: 8px; }
+    .prompt-box .code-copy { align-self: flex-end; margin-top: 0; }
+  }
+  @media (max-width: 360px) {
+    .stats { grid-template-columns: 1fr; }
+    .flow-one { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener">
+    <span class="brand-dot" aria-hidden="true"></span>
+    @ai.money.brief
+  </a>
+  <span class="topbar-tag">클로드 스킬 5곳</span>
+</header>
+
+<main class="wrap">
+
+  <!-- ═══ HERO ═══ -->
+  <section class="hero" aria-label="요약">
+    <div class="eyebrow">🛠️ 인스타 운영 · 무료 오픈소스 5종</div>
+    <h1>인스타 운영,<br>클로드 스킬<br><span class="mint"><span class="num">5곳</span> 총정리</span></h1>
+    <p class="hero-sub">
+      트렌드 찾기부터 말투 교정·영상 편집·예약 발행·성과 점검까지,
+      인스타 운영을 대신 맡아주는 <strong>무료 오픈소스 스킬 5곳</strong>을
+      <strong>총 스타 약 <span class="star">35.4만</span></strong> 기준으로 한 장에 정리했습니다.
+    </p>
+    <div class="meta-row">
+      <span class="meta-pill"><span class="dot">●</span> <b>2027-01-02</b> 기준</span>
+      <span class="meta-pill"><span class="dot">●</span> 저장소 <b>5곳</b></span>
+      <span class="meta-pill"><span class="dot">●</span> 전부 <b>무료</b> 오픈소스</span>
+    </div>
+    <div class="hero-actions">
+      <button type="button" class="btn btn-primary" data-copy="copyAll" data-done="5곳 저장소·설치 명령을 복사했어요" data-track="copy_all">📋 5곳 한 번에 복사</button>
+      <a class="btn btn-ghost" href="#workflow">5단계 워크플로 ↓</a>
+    </div>
+
+    <div class="stats" aria-label="핵심 수치">
+      <div class="stat">
+        <div class="stat-label">Total Stars</div>
+        <div class="stat-value green">35.4만</div>
+        <div class="stat-sub">5곳 스타 합계</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Repos</div>
+        <div class="stat-value">5곳</div>
+        <div class="stat-sub">단계별 1개씩</div>
+      </div>
+      <div class="stat">
+        <div class="stat-label">Cost</div>
+        <div class="stat-value">무료</div>
+        <div class="stat-sub">오픈소스 중심</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 00 WORKFLOW ═══ -->
+  <section id="workflow" class="reveal">
+    <div class="sec-head">
+      <span class="sec-num">00</span>
+      <h2 class="sec-title">5단계 워크플로 한 장</h2>
+    </div>
+    <p class="sec-desc">인스타 운영을 다섯 단계로 나누고, 단계마다 무료 스킬 하나씩 붙였습니다. 단계를 누르면 해당 카드로 이동합니다.</p>
+    <div class="flow" role="list" aria-label="FIND → WRITE → EDIT → POST → TRACK 5단계 워크플로">
+      <a class="flow-step" href="#card-find" role="listitem">
+        <span class="flow-idx">01</span>
+        <span class="flow-key">FIND</span>
+        <span class="flow-tool">Last30Days</span>
+        <span class="flow-one">30일 트렌드 리서치</span>
+      </a>
+      <a class="flow-step" href="#card-write" role="listitem">
+        <span class="flow-idx">02</span>
+        <span class="flow-key">WRITE</span>
+        <span class="flow-tool">Humanizer</span>
+        <span class="flow-one">AI 말투 → 사람 말투</span>
+      </a>
+      <a class="flow-step" href="#card-edit" role="listitem">
+        <span class="flow-idx">03</span>
+        <span class="flow-key">EDIT</span>
+        <span class="flow-tool">HyperFrames</span>
+        <span class="flow-one">HTML → MP4 영상 편집</span>
+      </a>
+      <a class="flow-step" href="#card-post" role="listitem">
+        <span class="flow-idx">04</span>
+        <span class="flow-key">POST</span>
+        <span class="flow-tool">Postiz</span>
+        <span class="flow-one">멀티 SNS 예약 발행</span>
+      </a>
+      <a class="flow-step" href="#card-track" role="listitem">
+        <span class="flow-idx">05</span>
+        <span class="flow-key">TRACK</span>
+        <span class="flow-tool">Instagram Agent Skill</span>
+        <span class="flow-one">훅·캡션·리서치 13종</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══ 01 SUMMARY ═══ -->
+  <section id="summary" class="reveal">
+    <div class="sec-head">
+      <span class="sec-num">01</span>
+      <h2 class="sec-title">한눈에 요약</h2>
+    </div>
+    <div class="summary-card">
+      <div class="summary-item">
+        <span class="summary-rank">01</span>
+        <div class="summary-body">
+          <div class="summary-name">Last30Days <span>mvanhorn/last30days-skill</span></div>
+          <div class="summary-line"><span class="summary-rate">★ 89,375</span> · MIT · <strong>FIND</strong> 30일 트렌드 리서치</div>
+        </div>
+      </div>
+      <div class="summary-item">
+        <span class="summary-rank">02</span>
+        <div class="summary-body">
+          <div class="summary-name">Humanizer <span>blader/humanizer</span></div>
+          <div class="summary-line"><span class="summary-rate">★ 86,578</span> · MIT · <strong>WRITE</strong> AI 말투 제거 (영문 기본)</div>
+        </div>
+      </div>
+      <div class="summary-item">
+        <span class="summary-rank">03</span>
+        <div class="summary-body">
+          <div class="summary-name">HyperFrames <span>heygen-com/hyperframes</span></div>
+          <div class="summary-line"><span class="summary-rate">★ 118,305</span> · Apache-2.0 · <strong>EDIT</strong> HTML → MP4 영상 편집</div>
+        </div>
+      </div>
+      <div class="summary-item">
+        <span class="summary-rank">04</span>
+        <div class="summary-body">
+          <div class="summary-name">Postiz <span>gitroomhq/postiz-app</span></div>
+          <div class="summary-line"><span class="summary-rate">★ 45,012</span> · AGPL-3.0 · <strong>POST</strong> 멀티 SNS 예약 발행</div>
+        </div>
+      </div>
+      <div class="summary-item">
+        <span class="summary-rank">05</span>
+        <div class="summary-body">
+          <div class="summary-name">Instagram Agent Skill <span>Jakeschincariol/instagram-agent-skill</span></div>
+          <div class="summary-line"><span class="summary-rate">★ 15,112</span> · MIT · <strong>TRACK</strong> 훅·캡션·리서치 13종</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 02 COMPARE TABLE ═══ -->
+  <section id="compare" class="reveal">
+    <div class="sec-head">
+      <span class="sec-num">02</span>
+      <h2 class="sec-title">5곳 비교표</h2>
+    </div>
+    <p class="sec-desc">스타 수는 2027-01-02 기준 실측값이며, 저장소마다 라이선스와 언어가 다릅니다.</p>
+    <div class="table-hint">↔ 좌우로 밀어서 비교하세요</div>
+    <div class="table-wrap" role="region" aria-label="클로드 스킬 5곳 비교표" tabindex="0">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">단계</th>
+            <th scope="col">저장소</th>
+            <th scope="col">★ 스타</th>
+            <th scope="col">라이선스</th>
+            <th scope="col">언어</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="top-row">
+            <td><span class="t-step">FIND</span></td>
+            <td><span class="t-name">Last30Days</span><span class="t-role">mvanhorn/last30days-skill</span></td>
+            <td class="t-stars">★ 89,375</td>
+            <td class="t-lic">MIT</td>
+            <td class="t-lang">Python</td>
+          </tr>
+          <tr>
+            <td><span class="t-step">WRITE</span></td>
+            <td><span class="t-name">Humanizer</span><span class="t-role">blader/humanizer</span></td>
+            <td class="t-stars">★ 86,578</td>
+            <td class="t-lic">MIT</td>
+            <td class="t-lang">—</td>
+          </tr>
+          <tr>
+            <td><span class="t-step">EDIT</span></td>
+            <td><span class="t-name">HyperFrames</span><span class="t-role">heygen-com/hyperframes</span></td>
+            <td class="t-stars">★ 118,305</td>
+            <td class="t-lic">Apache-2.0</td>
+            <td class="t-lang">TypeScript</td>
+          </tr>
+          <tr>
+            <td><span class="t-step">POST</span></td>
+            <td><span class="t-name">Postiz</span><span class="t-role">gitroomhq/postiz-app</span></td>
+            <td class="t-stars">★ 45,012</td>
+            <td class="t-lic">AGPL-3.0</td>
+            <td class="t-lang">TypeScript</td>
+          </tr>
+          <tr>
+            <td><span class="t-step">TRACK</span></td>
+            <td><span class="t-name">Instagram Agent Skill</span><span class="t-role">Jakeschincariol/instagram-agent-skill</span></td>
+            <td class="t-stars">★ 15,112</td>
+            <td class="t-lic">MIT</td>
+            <td class="t-lang">Python</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="table-foot">
+      ※ 합계 <b>354,382 스타(약 35.4만)</b> · 2027-01-02 기준 GitHub 공개 수치이며 매일 변동될 수 있습니다.
+      Humanizer는 별도 주 언어 표기가 없어 언어 칸을 <b>—</b>로 두었습니다.
+    </p>
+  </section>
+
+  <!-- ═══ 03 DETAIL CARDS ═══ -->
+  <section id="detail" class="reveal">
+    <div class="sec-head">
+      <span class="sec-num">03</span>
+      <h2 class="sec-title">단계별 상세 카드</h2>
+    </div>
+    <p class="sec-desc">각 카드의 설치 명령을 복사하거나, 공식 GitHub 저장소를 바로 열 수 있습니다.</p>
+
+    <!-- 1. FIND — Last30Days -->
+    <article class="card featured" id="card-find">
+      <div class="card-top">
+        <span class="card-idx">01</span>
+        <span class="badge rec">FIND</span>
+        <span class="badge green">★ 89,375</span>
+      </div>
+      <h3 class="card-title">Last30Days</h3>
+      <p class="card-role">mvanhorn/last30days-skill</p>
+      <div class="rate-box">
+        <div>
+          <div class="rate-cap">GitHub Stars · 2027-01-02 기준</div>
+          <div class="rate-usd">★ 89,375</div>
+        </div>
+        <div class="rate-krw">MIT License<small>Python · 무료 오픈소스</small></div>
+      </div>
+      <dl class="facts">
+        <div class="fact"><dt>단계</dt><dd><strong>FIND</strong> <span class="sub">— 어떤 주제가 뜨는지 먼저 찾기</span></dd></div>
+        <div class="fact"><dt>요약</dt><dd>최근 30일 동안 레딧·X·유튜브·틱톡·HN 등 15개+ 소스에서 어떤 주제가 뜨는지 병렬로 긁어와 핵심 브리프로 정리해 주는 리서치 스킬.</dd></div>
+      </dl>
+      <div class="install">
+        <div class="link-label">INSTALL · 터미널에 붙여넣기</div>
+        <div class="code-row">
+          <code>git clone https://github.com/mvanhorn/last30days-skill.git</code>
+          <button type="button" class="code-copy" data-copy="cmdLast30" data-done="Last30Days 설치 명령을 복사했어요" aria-label="Last30Days 설치 명령 복사">복사</button>
+        </div>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="https://github.com/mvanhorn/last30days-skill" target="_blank" rel="noopener" data-track="last30_click">GitHub 저장소 열기 →</a>
+        <button type="button" class="btn btn-ghost" data-copy="linkLast30" data-done="Last30Days 저장소 링크를 복사했어요">링크 복사</button>
+      </div>
+    </article>
+
+    <!-- 2. WRITE — Humanizer -->
+    <article class="card" id="card-write">
+      <div class="card-top">
+        <span class="card-idx">02</span>
+        <span class="badge rec">WRITE</span>
+        <span class="badge green">★ 86,578</span>
+        <span class="badge amber">영문 기본</span>
+      </div>
+      <h3 class="card-title">Humanizer</h3>
+      <p class="card-role">blader/humanizer</p>
+      <div class="rate-box">
+        <div>
+          <div class="rate-cap">GitHub Stars · 2027-01-02 기준</div>
+          <div class="rate-usd">★ 86,578</div>
+        </div>
+        <div class="rate-krw">MIT License<small>무료 오픈소스</small></div>
+      </div>
+      <dl class="facts">
+        <div class="fact"><dt>단계</dt><dd><strong>WRITE</strong> <span class="sub">— AI 티 나는 말투 걷어내기</span></dd></div>
+        <div class="fact"><dt>요약</dt><dd>위키피디아의 'AI 글쓰기 흔적' 26가지 패턴을 기준으로 딱딱한 AI 말투를 사람이 쓴 것처럼 고쳐 주는 스킬.</dd></div>
+      </dl>
+      <div class="callout warn">
+        <span class="ico" aria-hidden="true">🇺🇸</span>
+        <div>
+          <strong>기본 영문(English prose) 전용</strong> — 한국어 캡션·대본에 쓸 때는 <code>SKILL.md</code> 규칙을 참고해
+          <strong>"한국어 번역투·과장 표현 제거"</strong> 규칙을 추가해 쓰는 걸 권장합니다.
+          아래 <a href="#tips" style="color:var(--amber);font-weight:700;text-decoration:underline;">한국어 적용 팁</a>에 복사용 예시 프롬프트가 있습니다.
+        </div>
+      </div>
+      <div class="install">
+        <div class="link-label">INSTALL · 터미널에 붙여넣기</div>
+        <div class="code-row">
+          <code>npx skills add blader/humanizer</code>
+          <button type="button" class="code-copy" data-copy="cmdHumanizer" data-done="Humanizer 설치 명령을 복사했어요" aria-label="Humanizer 설치 명령 복사">복사</button>
+        </div>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="https://github.com/blader/humanizer" target="_blank" rel="noopener" data-track="humanizer_click">GitHub 저장소 열기 →</a>
+        <button type="button" class="btn btn-ghost" data-copy="linkHumanizer" data-done="Humanizer 저장소 링크를 복사했어요">링크 복사</button>
+      </div>
+    </article>
+
+    <!-- 3. EDIT — HyperFrames -->
+    <article class="card" id="card-edit">
+      <div class="card-top">
+        <span class="card-idx">03</span>
+        <span class="badge rec">EDIT</span>
+        <span class="badge green">★ 118,305</span>
+      </div>
+      <h3 class="card-title">HyperFrames</h3>
+      <p class="card-role">heygen-com/hyperframes</p>
+      <div class="rate-box">
+        <div>
+          <div class="rate-cap">GitHub Stars · 2027-01-02 기준</div>
+          <div class="rate-usd">★ 118,305</div>
+        </div>
+        <div class="rate-krw">Apache-2.0<small>TypeScript · 무료 오픈소스</small></div>
+      </div>
+      <dl class="facts">
+        <div class="fact"><dt>단계</dt><dd><strong>EDIT</strong> <span class="sub">— 영상 타임라인·자막·연출</span></dd></div>
+        <div class="fact"><dt>요약</dt><dd>HeyGen이 만든 오픈소스 AI 영상 편집기. HTML로 타임라인·자막·연출을 작성해 MP4로 렌더링하며 Claude Code·Codex와 연동 가능.</dd></div>
+        <div class="fact"><dt>홈피</dt><dd><a href="https://hyperframes.studio" target="_blank" rel="noopener">hyperframes.studio</a></dd></div>
+      </dl>
+      <div class="install">
+        <div class="link-label">INSTALL · 터미널에 붙여넣기</div>
+        <div class="code-row">
+          <code>git clone https://github.com/heygen-com/hyperframes.git</code>
+          <button type="button" class="code-copy" data-copy="cmdHyperframes" data-done="HyperFrames 설치 명령을 복사했어요" aria-label="HyperFrames 설치 명령 복사">복사</button>
+        </div>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="https://github.com/heygen-com/hyperframes" target="_blank" rel="noopener" data-track="hyperframes_click">GitHub 저장소 열기 →</a>
+        <a class="btn btn-ghost" href="https://hyperframes.studio" target="_blank" rel="noopener" data-track="hyperframes_site_click">홈페이지 →</a>
+        <button type="button" class="btn btn-ghost" data-copy="linkHyperframes" data-done="HyperFrames 저장소 링크를 복사했어요">링크 복사</button>
+      </div>
+    </article>
+
+    <!-- 4. POST — Postiz -->
+    <article class="card" id="card-post">
+      <div class="card-top">
+        <span class="card-idx">04</span>
+        <span class="badge rec">POST</span>
+        <span class="badge green">★ 45,012</span>
+        <span class="badge amber">셀프호스팅 무료</span>
+      </div>
+      <h3 class="card-title">Postiz</h3>
+      <p class="card-role">gitroomhq/postiz-app</p>
+      <div class="rate-box">
+        <div>
+          <div class="rate-cap">GitHub Stars · 2027-01-02 기준</div>
+          <div class="rate-usd">★ 45,012</div>
+        </div>
+        <div class="rate-krw">AGPL-3.0<small>TypeScript · 셀프호스팅 무료</small></div>
+      </div>
+      <dl class="facts">
+        <div class="fact"><dt>단계</dt><dd><strong>POST</strong> <span class="sub">— 여러 SNS 예약 발행</span></dd></div>
+        <div class="fact"><dt>요약</dt><dd>인스타·유튜브·틱톡·스레드·X 등 여러 SNS에 한 번에 예약 발행하는 에이전트 친화 소셜 스케줄러.</dd></div>
+      </dl>
+      <div class="callout warn">
+        <span class="ico" aria-hidden="true">💡</span>
+        <div>
+          <strong>셀프호스팅 무료(AGPL-3.0) / 클라우드(postiz.com) 유료</strong> — 직접 서버에 올리면 무료지만,
+          공식 클라우드 요금제는 별도 유료입니다. AGPL-3.0이라 수정해 재배포할 때는 소스 공개 조건이 붙습니다.
+        </div>
+      </div>
+      <div class="install">
+        <div class="link-label">INSTALL · 터미널에 붙여넣기</div>
+        <div class="code-row">
+          <code>git clone https://github.com/gitroomhq/postiz-app.git</code>
+          <button type="button" class="code-copy" data-copy="cmdPostiz" data-done="Postiz 설치 명령을 복사했어요" aria-label="Postiz 설치 명령 복사">복사</button>
+        </div>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="https://github.com/gitroomhq/postiz-app" target="_blank" rel="noopener" data-track="postiz_click">GitHub 저장소 열기 →</a>
+        <button type="button" class="btn btn-ghost" data-copy="linkPostiz" data-done="Postiz 저장소 링크를 복사했어요">링크 복사</button>
+      </div>
+    </article>
+
+    <!-- 5. TRACK — Instagram Agent Skill -->
+    <article class="card" id="card-track">
+      <div class="card-top">
+        <span class="card-idx">05</span>
+        <span class="badge rec">TRACK</span>
+        <span class="badge green">★ 15,112</span>
+      </div>
+      <h3 class="card-title">Instagram Agent Skill</h3>
+      <p class="card-role">Jakeschincariol/instagram-agent-skill</p>
+      <div class="rate-box">
+        <div>
+          <div class="rate-cap">GitHub Stars · 2027-01-02 기준</div>
+          <div class="rate-usd">★ 15,112</div>
+        </div>
+        <div class="rate-krw">MIT License<small>Python · 무료 오픈소스</small></div>
+      </div>
+      <dl class="facts">
+        <div class="fact"><dt>단계</dt><dd><strong>TRACK</strong> <span class="sub">— 기획·점검·성과 다듬기</span></dd></div>
+        <div class="fact"><dt>요약</dt><dd>26개 훅 공식 기반 릴스 기획, 바이럴 리서치, 캡션 린터, 휴머나이저까지 인스타 계정 운영용 13개 클로드 스킬 묶음.</dd></div>
+      </dl>
+      <div class="install">
+        <div class="link-label">INSTALL · 터미널에 붙여넣기</div>
+        <div class="code-row">
+          <code>git clone https://github.com/Jakeschincariol/instagram-agent-skill.git</code>
+          <button type="button" class="code-copy" data-copy="cmdIg" data-done="Instagram Agent Skill 설치 명령을 복사했어요" aria-label="Instagram Agent Skill 설치 명령 복사">복사</button>
+        </div>
+      </div>
+      <div class="card-actions">
+        <a class="btn btn-primary" href="https://github.com/Jakeschincariol/instagram-agent-skill" target="_blank" rel="noopener" data-track="instagram_skill_click">GitHub 저장소 열기 →</a>
+        <button type="button" class="btn btn-ghost" data-copy="linkIg" data-done="Instagram Agent Skill 저장소 링크를 복사했어요">링크 복사</button>
+      </div>
+    </article>
+  </section>
+
+  <!-- ═══ 04 TIPS ═══ -->
+  <section id="tips" class="reveal">
+    <div class="sec-head">
+      <span class="sec-num">04</span>
+      <h2 class="sec-title">한국어 적용 팁 체크리스트</h2>
+    </div>
+    <p class="sec-desc">설치 전에 아래 4가지만 확인하면 삽질을 줄일 수 있습니다.</p>
+
+    <div class="checklist">
+      <div class="check-item">
+        <span class="check-mark">1</span>
+        <div class="ci-body">
+          <p><strong>Humanizer 영문 → 한국어 응용</strong> — 원문은 영어 문체 교정용이라, 한국어 캡션·대본에는 아래처럼 규칙을 덧붙여 쓰세요.</p>
+          <div class="prompt-box">
+            <code>이 글을 blader/humanizer의 26가지 AI 글쓰기 패턴 기준으로 다듬되, 한국어 번역투·과장 표현·상투적 마무리 문장을 지우고 사실과 뜻은 그대로 두고 사람이 쓴 말투로만 고쳐 줘.</code>
+            <button type="button" class="code-copy" data-copy="tipPromptKo" data-done="한국어 응용 프롬프트를 복사했어요" aria-label="한국어 응용 프롬프트 복사">복사</button>
+          </div>
+        </div>
+      </div>
+      <div class="check-item">
+        <span class="check-mark">2</span>
+        <div class="ci-body">
+          <p><strong>Postiz 셀프호스팅 전 도메인·토큰 체크</strong> — 연동할 인스타·스레드·X 앱의 OAuth 리다이렉트 URL에 내 도메인을 등록하고, API 키·토큰은 <code>.env</code>에 따로 분리하세요. 클라우드(postiz.com)는 유료입니다.</p>
+        </div>
+      </div>
+      <div class="check-item">
+        <span class="check-mark">3</span>
+        <div class="ci-body">
+          <p><strong>스타 수는 2027-01-02 기준</strong> — ★ 숫자는 매일 변합니다. 참고용으로만 보고, 설치 명령·요구 환경은 각 저장소 README의 최신 내용을 확인하세요.</p>
+        </div>
+      </div>
+      <div class="check-item">
+        <span class="check-mark">4</span>
+        <div class="ci-body">
+          <p><strong>최종 게시 전 본인 검수 필수</strong> — 자동으로 만든 캡션·자막도 저작권·표현·플랫폼 정책은 올리기 전에 사람이 한 번 더 확인하세요.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="caution-grid">
+      <div class="caution">
+        <div class="c-ico" aria-hidden="true">🧾</div>
+        <h3>라이선스</h3>
+        <p>MIT·Apache-2.0은 자유롭게 쓸 수 있고, <strong>Postiz는 AGPL-3.0</strong>이라 수정해 재배포하면 소스 공개 조건이 붙습니다.</p>
+      </div>
+      <div class="caution">
+        <div class="c-ico" aria-hidden="true">⚙️</div>
+        <h3>설치 환경</h3>
+        <p>스킬마다 요구하는 <strong>런타임·API 키</strong>가 다릅니다. 설치는 저장소 README 순서대로 진행하세요.</p>
+      </div>
+      <div class="caution">
+        <div class="c-ico" aria-hidden="true">🔐</div>
+        <h3>계정 안전</h3>
+        <p>예약 발행 자동화는 <strong>공식 API 토큰</strong>을 쓰고, 비밀번호는 코드·환경변수에 메모로 남기지 마세요.</p>
+      </div>
+    </div>
+
+    <p class="disclaimer-box">
+      ※ 본 페이지는 2027-01-02 기준 공개된 GitHub 저장소 정보를 정리한 참고 자료입니다. 스타 수·라이선스·설치 방법은 변경될 수 있으므로
+      설치 전 반드시 각 저장소의 공식 페이지와 README에서 최신 내용을 확인하세요.
+    </p>
+  </section>
+
+  <!-- ═══ 05 FOLLOW CTA ═══ -->
+  <section class="cta-card reveal" id="follow" aria-label="팔로우 안내">
+    <div class="cta-emoji" aria-hidden="true">🛠️</div>
+    <h2 class="cta-title">인스타 운영,<br><span class="mint">스킬로 반자동으로 돌려보세요</span></h2>
+    <p class="cta-desc">@ai.money.brief · 매일 아침 1분,<br>직장인을 위한 AI 뉴스와 활용법을 올려요.</p>
+    <div class="keyword-pill">💬 영상에 댓글로 <strong>'SNS'</strong> 남기면 5곳 링크와 설치 명령을 DM으로 보내드려요</div>
+    <br>
+    <a class="btn btn-primary btn-block" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener" data-track="follow_click">📸 @ai.money.brief 팔로우하기 →</a>
+  </section>
+
+  <!-- ═══ 06 INVITE ═══ -->
+  <section class="invite-card reveal" id="invite" aria-label="피클 · 메타 뮤즈 카드">
+    <div class="invite-head">
+      <h2>이런 작업, AI 비서에게 맡겨보고 싶다면?</h2>
+      <p>직접 하기 귀찮으면 가볍게 먼저 시작해 보세요</p>
+    </div>
+    <div class="invite-grid">
+      <!-- Pickle -->
+      <div class="invite-item">
+        <div class="invite-top">
+          <div class="invite-ico pickle-wrap"><img src="../agent/icons/pickle.png" alt="Pickle"></div>
+          <div class="invite-name">피클 (Pickle)<span>무료 시작하기</span></div>
+        </div>
+        <p class="invite-one">내 일정·메일·웹 업무를 대신 챙기는 AI 비서</p>
+        <a class="invite-btn pickle" href="https://pickle.com/i/7WNWB4FYHPS4" target="_blank" rel="noopener">피클 시작하기 →</a>
+        <div class="invite-code-row">
+          <span class="code-label">초대 코드</span>
+          <code>7WNWB4FYHPS4</code>
+          <button type="button" class="invite-copy-btn" aria-label="피클 초대 코드 복사" onclick="copyInviteCode(this, '7WNWB4FYHPS4')">복사</button>
+        </div>
+        <p class="invite-tip">앱 먼저 설치 말고 <strong>링크부터 열기 → 같은 번호 문자 인증 완료</strong> 시 양쪽 모두 하루 사용량 전체 초기화 티켓 1장 지급 (선착순 마감)</p>
+      </div>
+
+      <!-- Meta Muse -->
+      <div class="invite-item">
+        <div class="invite-top">
+          <div class="invite-ico"><img src="../agent/icons/meta.svg" alt="Meta Muse"></div>
+          <div class="invite-name">Meta Muse<span>무료 시작하기</span></div>
+        </div>
+        <p class="invite-one">트렌드 스캔·SNS 운영에 강한 메타 AI 에이전트</p>
+        <a class="invite-btn muse" href="https://muse.ai/join" target="_blank" rel="noopener">뮤즈 시작하기 →</a>
+        <div class="invite-code-row">
+          <span class="code-label">초대 코드</span>
+          <code>ZIWLXS</code>
+          <button type="button" class="invite-copy-btn" aria-label="뮤즈 초대 코드 복사" onclick="copyInviteCode(this, 'ZIWLXS')">복사</button>
+        </div>
+        <p class="invite-tip">가입 후 <strong>48시간 내</strong> <span class="hl-muse">설정 &gt; 일반 &gt; 사용량 &gt; 초대 코드 사용</span>에 <strong>ZIWLXS</strong> 입력 시 양쪽 각 10억 토큰 지급</p>
+      </div>
+    </div>
+    <p class="invite-disclosure">※ 대가성 안내: 위 링크·코드로 가입이 완료되면 작성자에게도 동일 혜택이 지급됩니다. 피클·뮤즈는 무료로 시작할 수 있으며 비밀번호나 결제를 요구하면 사기입니다.</p>
+  </section>
+
+  <div class="footer-note">
+    설명용 안내 페이지입니다 · Last30Days·Humanizer·HyperFrames·Postiz·Instagram Agent Skill과 공식 페이지가 아니며 제휴·후원 관계가 없습니다<br>
+    ※ 2027-01-02 기준 · ★ 스타 수는 변동될 수 있습니다 · © 2027 AI 머니브리프
+    <a class="footer-link" href="https://www.instagram.com/ai.money.brief/" target="_blank" rel="noopener">@ai.money.brief</a>
+  </div>
+
+</main>
+
+<!-- 복사용 원문 -->
+<pre id="copyAll" hidden>🛠️ 인스타 운영, 클로드 스킬 5곳 총정리 (2027-01-02 기준 · 총 스타 약 35.4만 · 무료 오픈소스)
+
+1) FIND — Last30Days (mvanhorn/last30days-skill)
+   · ★ 89,375 · MIT · Python
+   · 최근 30일 동안 레딧·X·유튜브·틱톡·HN 등 15개+ 소스에서 어떤 주제가 뜨는지 병렬로 긁어와 핵심 브리프로 정리해 주는 리서치 스킬.
+   · 설치: git clone https://github.com/mvanhorn/last30days-skill.git
+   · https://github.com/mvanhorn/last30days-skill
+
+2) WRITE — Humanizer (blader/humanizer)
+   · ★ 86,578 · MIT
+   · 위키피디아의 'AI 글쓰기 흔적' 26가지 패턴을 기준으로 딱딱한 AI 말투를 사람이 쓴 것처럼 고쳐 주는 스킬.
+   · ※ 기본 영문(English prose) 전용 — 한국어 캡션·대본에는 SKILL.md 규칙을 참고해 "한국어 번역투·과장 표현 제거" 규칙을 추가해 쓰는 걸 권장
+   · 설치: npx skills add blader/humanizer
+   · https://github.com/blader/humanizer
+
+3) EDIT — HyperFrames (heygen-com/hyperframes)
+   · ★ 118,305 · Apache-2.0 · TypeScript
+   · HeyGen이 만든 오픈소스 AI 영상 편집기. HTML로 타임라인·자막·연출을 작성해 MP4로 렌더링하며 Claude Code·Codex와 연동 가능.
+   · 설치: git clone https://github.com/heygen-com/hyperframes.git
+   · https://github.com/heygen-com/hyperframes
+   · 홈페이지: https://hyperframes.studio
+
+4) POST — Postiz (gitroomhq/postiz-app)
+   · ★ 45,012 · AGPL-3.0 · TypeScript
+   · 인스타·유튜브·틱톡·스레드·X 등 여러 SNS에 한 번에 예약 발행하는 에이전트 친화 소셜 스케줄러.
+   · ※ 셀프호스팅 무료(AGPL-3.0) / 클라우드(postiz.com) 유료
+   · 설치: git clone https://github.com/gitroomhq/postiz-app.git
+   · https://github.com/gitroomhq/postiz-app
+
+5) TRACK — Instagram Agent Skill (Jakeschincariol/instagram-agent-skill)
+   · ★ 15,112 · MIT · Python
+   · 26개 훅 공식 기반 릴스 기획, 바이럴 리서치, 캡션 린터, 휴머나이저까지 인스타 계정 운영용 13개 클로드 스킬 묶음.
+   · 설치: git clone https://github.com/Jakeschincariol/instagram-agent-skill.git
+   · https://github.com/Jakeschincariol/instagram-agent-skill
+
+✅ 한국어 적용 팁
+· Humanizer 한국어 응용: "이 글을 blader/humanizer의 26가지 AI 글쓰기 패턴 기준으로 다듬되, 한국어 번역투·과장 표현·상투적 마무리 문장을 지우고 사실과 뜻은 그대로 두고 사람이 쓴 말투로만 고쳐 줘."
+· Postiz 셀프호스팅 전 OAuth 리다이렉트 URL에 내 도메인 등록, API 키·토큰은 .env에 분리
+· ★ 스타 수는 2027-01-02 기준(변동 가능), 설치 전 각 저장소 README 확인
+· 최종 게시 전 본인 검수 필수
+
+@ai.money.brief — 무료 자료실</pre>
+
+<pre id="tipPromptKo" hidden>이 글을 blader/humanizer의 26가지 AI 글쓰기 패턴 기준으로 다듬되, 한국어 번역투·과장 표현·상투적 마무리 문장을 지우고 사실과 뜻은 그대로 두고 사람이 쓴 말투로만 고쳐 줘.</pre>
+
+<pre id="cmdLast30" hidden>git clone https://github.com/mvanhorn/last30days-skill.git</pre>
+<pre id="cmdHumanizer" hidden>npx skills add blader/humanizer</pre>
+<pre id="cmdHyperframes" hidden>git clone https://github.com/heygen-com/hyperframes.git</pre>
+<pre id="cmdPostiz" hidden>git clone https://github.com/gitroomhq/postiz-app.git</pre>
+<pre id="cmdIg" hidden>git clone https://github.com/Jakeschincariol/instagram-agent-skill.git</pre>
+
+<pre id="linkLast30" hidden>https://github.com/mvanhorn/last30days-skill</pre>
+<pre id="linkHumanizer" hidden>https://github.com/blader/humanizer</pre>
+<pre id="linkHyperframes" hidden>https://github.com/heygen-com/hyperframes</pre>
+<pre id="linkPostiz" hidden>https://github.com/gitroomhq/postiz-app</pre>
+<pre id="linkIg" hidden>https://github.com/Jakeschincariol/instagram-agent-skill</pre>
+
+<div class="toast" id="toast" role="status" aria-live="polite">✓ 복사했어요!</div>
+
+<script>
+  var toastTimer = null;
+
+  function showToast(msg) {
+    var toast = document.getElementById('toast');
+    toast.textContent = '✓ ' + (msg || '복사했어요!');
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toast.classList.remove('show'); }, 2200);
+  }
+
+  function fallbackCopy(text) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '0';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  function copyFrom(targetId, btn, doneMsg) {
+    var el = document.getElementById(targetId);
+    if (!el) return;
+    var text = el.textContent.replace(/\r/g, '').trim();
+    if (!text) return;
+    var isSmall = btn.classList.contains('code-copy');
+    var done = function () {
+      var old = btn.textContent;
+      btn.textContent = '복사됨 ✓';
+      btn.classList.add('copied');
+      showToast(doneMsg);
+      setTimeout(function () {
+        btn.textContent = old;
+        btn.classList.remove('copied');
+      }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done).catch(function () {
+        fallbackCopy(text);
+        done();
+      });
+    } else {
+      fallbackCopy(text);
+      done();
+    }
+  }
+
+  document.querySelectorAll('[data-copy]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      copyFrom(btn.getAttribute('data-copy'), btn, btn.getAttribute('data-done') || '복사했어요!');
+    });
+  });
+
+  function copyInviteCode(btn, code) {
+    var done = function () {
+      if (btn.classList.contains('copied')) return;
+      var old = btn.textContent;
+      btn.textContent = '복사됨 ✓';
+      btn.classList.add('copied');
+      setTimeout(function () { btn.textContent = old; btn.classList.remove('copied'); }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(done).catch(function () { fallbackCopy(code); done(); });
+    } else {
+      fallbackCopy(code);
+      done();
+    }
+  }
+
+  // Scroll reveal
+  (function () {
+    var nodes = document.querySelectorAll('.reveal');
+    if (!('IntersectionObserver' in window)) {
+      nodes.forEach(function (n) { n.classList.add('is-visible'); });
+      return;
+    }
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.06 });
+    nodes.forEach(function (n) { observer.observe(n); });
+  })();
+</script>
+<!-- free-click-tracker: abacus.jasoncameron.dev · neutral ns · no cookie/storage -->
+<script>
+(function(){
+  var A='https://abacus.jasoncameron.dev/hit/aimb-free-20261225/', P='sns_';
+  function hit(e){try{var u=A+P+e,f=window.fetch;if(f){f(u,{method:'GET',mode:'no-cors',keepalive:true,cache:'no-store'}).catch(function(){});}else{(new Image()).src=u;}}catch(_){}}
+  try{hit('pv');}catch(_){}
+  document.addEventListener('click',function(e){
+    try{
+      var t=e.target;if(!t||!t.closest)return;
+      var a=t.closest('a[href]');
+      if(a){var h=a.getAttribute('href')||'';
+        if(h.indexOf('pickle.com/i/')>-1)return hit('pickle_click');
+        if(h.indexOf('muse.ai/join')>-1)return hit('muse_click');
+        if(h.indexOf('instagram.com/ai.money.brief')>-1)return hit('follow_click');
+        if(h.indexOf('github.com/mvanhorn/last30days-skill')>-1)return hit('last30_click');
+        if(h.indexOf('github.com/blader/humanizer')>-1)return hit('humanizer_click');
+        if(h.indexOf('hyperframes.studio')>-1)return hit('hyperframes_site_click');
+        if(h.indexOf('github.com/heygen-com/hyperframes')>-1)return hit('hyperframes_click');
+        if(h.indexOf('github.com/gitroomhq/postiz-app')>-1)return hit('postiz_click');
+        if(h.indexOf('github.com/Jakeschincariol/instagram-agent-skill')>-1)return hit('instagram_skill_click');
+      }
+      var b=t.closest('button');
+      if(b){
+        if(b.hasAttribute('data-copy')){
+          var c=b.getAttribute('data-copy');
+          hit('copy');
+          if(c==='copyAll')hit('copy_all');
+          else if(c==='tipPromptKo')hit('tip_prompt_copy');
+          else if(c.indexOf('cmd')===0)hit('install_copy');
+          else if(c.indexOf('link')===0)hit('link_copy');
+          return;
+        }
+        var s=(b.getAttribute('onclick')||'')+' '+(b.getAttribute('aria-label')||'');
+        if(s.indexOf('7WNWB4FYHPS4')>-1||s.indexOf('피클 초대 코드')>-1)return hit('pickle_copy');
+        if(s.indexOf('ZIWLXS')>-1||s.indexOf('뮤즈 초대 코드')>-1)return hit('muse_copy');
+      }
+    }catch(_){}
+  },true);
+})();
+</script>
+
+</body>
+</html>
